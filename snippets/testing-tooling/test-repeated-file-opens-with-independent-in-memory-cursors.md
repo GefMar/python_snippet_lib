@@ -31,12 +31,13 @@ overlapping handles and cleanup tests without a temporary directory.
 ## Implementation
 
 ```python
+from collections import defaultdict
 from collections.abc import Callable
 from io import StringIO
 
 
 def fixture_reader(files: dict[str, str]) -> Callable[[str], StringIO]:
-    contents = files.copy()
+    contents = dict(files)
 
     def open_text(name: str) -> StringIO:
         try:
@@ -51,7 +52,8 @@ def fixture_reader(files: dict[str, str]) -> Callable[[str], StringIO]:
 ## Example
 
 ```python
-read = fixture_reader({"items": "red\nblue\n", "empty": ""})
+files = defaultdict(str, {"items": "red\nblue\n", "empty": ""})
+read = fixture_reader(files)
 with read("items") as first:
     assert first.readline() == "red\n"
     with read("items") as second:
@@ -72,7 +74,8 @@ assert first.closed and existing.closed and empty.closed and missing == ("missin
 
 ## Trade-offs and Limitations
 
-The mapping is snapshotted when the fixture is built. Each stream has its
+The fixture takes a plain dictionary snapshot so a default factory cannot
+turn a missing file into an empty one. Each stream has its
 own buffer; writes are possible but are not persisted to later opens.
 This does not simulate encoding, permissions, filesystem metadata or the
 full signature and exceptions of `open`. Use real temporary files for
