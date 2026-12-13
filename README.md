@@ -22,12 +22,12 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 117 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 119 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 75 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 76 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 87 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 89 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 45 |
 
 ### Snippets
@@ -557,6 +557,7 @@ not edit it by hand.
 | [Join Two Strictly Increasing Streams by Exact Timestamp](snippets/data-processing/join-two-strictly-increasing-streams-by-exact-timestamp.md) | data-processing | pattern | data-transformation, resource-management, validation |
 | [Label Quarters by the Fiscal Year End](snippets/data-processing/label-quarters-by-the-fiscal-year-end.md) | data-processing | recipe | data-transformation, validation |
 | [Limit Text Lines Across Arbitrary Chunks](snippets/data-processing/limit-text-lines-across-arbitrary-chunks.md) | data-processing | recipe | parsing, resource-management |
+| [Locate Flat and Single-Sample Peaks in an Integer Series](snippets/data-processing/locate-flat-and-single-sample-peaks-in-an-integer-series.md) | data-processing | recipe | data-transformation, observability |
 | [Map Exact pandas Dtypes to a Neutral Storage Schema](snippets/data-processing/map-exact-pandas-dtypes-to-a-neutral-storage-schema.md) | data-processing | integration | data-transformation, interoperability, validation |
 | [Map String Offsets to Line and Column Across Mixed Newlines](snippets/data-processing/map-string-offsets-to-line-and-column-across-mixed-newlines.md) | data-processing | recipe | data-transformation, interoperability, validation |
 | [Map Unicode Decimal Digits to ASCII Without Changing Other Characters](snippets/data-processing/map-unicode-decimal-digits-to-ascii-without-changing-other-characters.md) | data-processing | recipe | data-transformation, interoperability |
@@ -572,6 +573,7 @@ not edit it by hand.
 | [Normalize a Finite Binary64 Value into a Canonical Half-Open Period](snippets/data-processing/normalize-a-finite-binary64-value-into-a-canonical-half-open-period.md) | data-processing | algorithm | data-transformation, validation |
 | [Normalize Optional CSV Columns in a Single Pass](snippets/data-processing/normalize-optional-csv-columns-in-a-single-pass.md) | data-processing | recipe | data-transformation, parsing, validation |
 | [Overlay Aligned Time Series at the Finest Step](snippets/data-processing/overlay-aligned-time-series-at-the-finest-step.md) | data-processing | algorithm | data-transformation, validation |
+| [Pair Repeated Keys by Occurrence Across Two Extracts](snippets/data-processing/pair-repeated-keys-by-occurrence-across-two-extracts.md) | data-processing | recipe | data-transformation, validation |
 | [Parse Pipe-Delimited Tables with Continuation Rows](snippets/data-processing/parse-pipe-delimited-tables-with-continuation-rows.md) | data-processing | algorithm | data-transformation, parsing |
 | [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](snippets/data-processing/partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md) | data-processing | algorithm | data-transformation, validation |
 | [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](snippets/data-processing/pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md) | data-processing | algorithm | data-transformation, validation |
@@ -745,6 +747,7 @@ not edit it by hand.
 | [Plan Verified Staged Partition Publication](snippets/storage-databases/plan-verified-staged-partition-publication.md) | storage-databases | algorithm | automation, persistence, validation |
 | [Project a Dataclass into a Validated Insert Row](snippets/storage-databases/project-a-dataclass-into-a-validated-insert-row.md) | storage-databases | recipe | data-transformation, persistence, validation |
 | [Publish a New POSIX File Without Replacement and Sync Directory Entries](snippets/storage-databases/publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md) | storage-databases | recipe | concurrency-control, persistence, resource-management |
+| [Read an Archive Subtree with zipfile.Path Without Extraction](snippets/storage-databases/read-an-archive-subtree-with-zipfile-path-without-extraction.md) | storage-databases | recipe | parsing, resource-management |
 | [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](snippets/storage-databases/read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md) | storage-databases | recipe | performance-optimization, resource-management, validation |
 | [Read and Write Bounded SQLite BLOB Slices with blobopen](snippets/storage-databases/read-and-write-bounded-sqlite-blob-slices-with-blobopen.md) | storage-databases | pattern | persistence, resource-management, validation |
 | [Read Every Named ZIP Member by ZipInfo When Names Repeat](snippets/storage-databases/read-every-named-zip-member-by-zipinfo-when-names-repeat.md) | storage-databases | recipe | parsing, persistence |
@@ -942,6 +945,7 @@ not edit it by hand.
 | [Compare a Bounded Text Capture Against a Golden Fixture](snippets/testing-tooling/compare-a-bounded-text-capture-against-a-golden-fixture.md) | testing-tooling | testing-technique | testing, validation |
 | [Compare Bounded Python Expressions Structurally without Execution](snippets/testing-tooling/compare-bounded-python-expressions-structurally-without-execution.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Copy a Test Fixture Tree with an Explicit Symlink Policy](snippets/testing-tooling/copy-a-test-fixture-tree-with-an-explicit-symlink-policy.md) | testing-tooling | testing-technique | resource-management, testing |
+| [Count Representable Steps Between Finite Binary64 Values](snippets/testing-tooling/count-representable-steps-between-finite-binary64-values.md) | testing-tooling | recipe | testing, validation |
 | [Decode Bounded Python Source Bytes with Python Encoding Detection](snippets/testing-tooling/decode-bounded-python-source-bytes-with-tokenize-detect-encoding.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Drive sched Events Deterministically with a Manually Advanced Clock](snippets/testing-tooling/drive-sched-events-deterministically-with-a-manually-advanced-clock.md) | testing-tooling | testing-technique | lifecycle-management, testing, validation |
 | [Enumerate Binary Gray-Code Test Cases with the Changed Bit](snippets/testing-tooling/enumerate-binary-gray-code-test-cases-with-the-changed-bit.md) | testing-tooling | testing-technique | data-transformation, testing |
@@ -999,6 +1003,7 @@ not edit it by hand.
 | [Trace Transaction Boundaries in a SQLite Test Fixture](snippets/testing-tooling/trace-transaction-boundaries-in-a-sqlite-test-fixture.md) | testing-tooling | testing-technique | persistence, testing |
 | [Verify Call Order Across Attached Mocks](snippets/testing-tooling/verify-call-order-across-multiple-mocks-with-attach-mock.md) | testing-tooling | testing-technique | testing, validation |
 | [Verify Calls to a Standalone Function with Autospec](snippets/testing-tooling/verify-calls-to-a-standalone-function-with-create-autospec.md) | testing-tooling | testing-technique | testing, validation |
+| [Verify Instance Receivers When Patching a Method with Autospec](snippets/testing-tooling/verify-instance-receivers-when-patching-a-method-with-autospec.md) | testing-tooling | testing-technique | testing |
 | [Verify Ordered HTTP Client Expectations with Bounded Mismatch Reports](snippets/testing-tooling/verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md) | testing-tooling | testing-technique | networking, testing, validation |
 | [Verify Synchronous Generator Cleanup Before and After First Next](snippets/testing-tooling/verify-synchronous-generator-cleanup-before-and-after-first-next.md) | testing-tooling | testing-technique | lifecycle-management, testing |
 | [Verify That an Async Collaborator Is Called and Awaited Exactly](snippets/testing-tooling/verify-that-an-async-collaborator-is-called-and-awaited-exactly.md) | testing-tooling | testing-technique | testing, validation |
