@@ -22,13 +22,13 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 119 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 122 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 76 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 89 |
-| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 45 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 90 |
+| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 46 |
 
 ### Snippets
 
@@ -544,6 +544,7 @@ not edit it by hand.
 | [Fan Out Events into Bounded Lookback Windows](snippets/data-processing/fan-out-events-into-bounded-lookback-windows.md) | data-processing | algorithm | data-transformation, resource-management, validation |
 | [Find a Half-Open Time Slice in Sorted Records with bisect](snippets/data-processing/find-a-half-open-time-slice-in-sorted-records-with-bisect.md) | data-processing | recipe | data-transformation |
 | [Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint](snippets/data-processing/find-deterministic-content-defined-boundaries-in-bounded-bytes-with-a-rolling-fingerprint.md) | data-processing | algorithm | caching, data-transformation, performance-optimization |
+| [Find the Largest Drop and Its First Recovery](snippets/data-processing/find-the-largest-drop-and-its-first-recovery.md) | data-processing | algorithm | data-transformation |
 | [Find the Nth Weekday in a Calendar Month](snippets/data-processing/find-the-nth-weekday-in-a-calendar-month.md) | data-processing | recipe | data-transformation |
 | [Forward Fill Only Short Missing Runs](snippets/data-processing/forward-fill-only-short-missing-runs.md) | data-processing | recipe | data-transformation, validation |
 | [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](snippets/data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md) | data-processing | algorithm | data-transformation, validation |
@@ -579,6 +580,7 @@ not edit it by hand.
 | [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](snippets/data-processing/pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md) | data-processing | algorithm | data-transformation, validation |
 | [Predict Join Row Counts Before Materializing Matches](snippets/data-processing/predict-join-row-counts-before-materializing-matches.md) | data-processing | recipe | resource-management, validation |
 | [Price a FIFO Withdrawal from Integer-Cost Inventory Lots](snippets/data-processing/price-a-fifo-withdrawal-from-integer-cost-inventory-lots.md) | data-processing | recipe | data-transformation, validation |
+| [Profile Absent, Null and Populated Fields in Sparse Records](snippets/data-processing/profile-absent-null-and-populated-fields-in-sparse-records.md) | data-processing | recipe | data-transformation, validation |
 | [Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows](snippets/data-processing/project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Project Bounded Records into Multiple Closed Output Schemas](snippets/data-processing/project-bounded-records-into-multiple-closed-output-schemas.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Project Nested Records with Explicit Field Paths](snippets/data-processing/project-nested-records-with-explicit-field-paths.md) | data-processing | recipe | data-transformation, validation |
@@ -607,6 +609,7 @@ not edit it by hand.
 | [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](snippets/data-processing/shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md) | data-processing | algorithm | data-transformation, validation |
 | [Sort by Integer Score with Missing Values Last in Both Directions](snippets/data-processing/sort-by-integer-score-with-missing-values-last-in-both-directions.md) | data-processing | recipe | data-transformation |
 | [Split a Half-Open Date Range into Clipped ISO Weeks](snippets/data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md) | data-processing | algorithm | data-transformation, validation |
+| [Split a Tick Interval Across Fixed-Width Buckets](snippets/data-processing/split-a-tick-interval-across-fixed-width-buckets.md) | data-processing | recipe | data-transformation, observability |
 | [Split Quoted and Bracketed Log Fields](snippets/data-processing/split-quoted-and-bracketed-log-fields.md) | data-processing | algorithm | data-transformation, parsing |
 | [Stream Count Deltas Between Two Sorted Inventories](snippets/data-processing/stream-count-deltas-between-two-sorted-inventories.md) | data-processing | algorithm | data-transformation, validation |
 | [Stream the Last Record of Each Consecutive Key Run](snippets/data-processing/stream-the-last-record-of-each-consecutive-key-run.md) | data-processing | recipe | data-transformation |
@@ -999,6 +1002,7 @@ not edit it by hand.
 | [Select unittest Methods by Pattern and Reject Empty Runs](snippets/testing-tooling/select-unittest-methods-by-pattern-and-reject-empty-runs.md) | testing-tooling | testing-technique | testing |
 | [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](snippets/testing-tooling/shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md) | testing-tooling | testing-technique | testing, validation |
 | [Test Fixed-Width Header Changes in a Private File Mapping](snippets/testing-tooling/test-fixed-width-header-changes-in-a-private-file-mapping.md) | testing-tooling | testing-technique | resource-management, testing |
+| [Test Repeated File Opens with Independent In-Memory Cursors](snippets/testing-tooling/test-repeated-file-opens-with-independent-in-memory-cursors.md) | testing-tooling | testing-technique | resource-management, testing |
 | [Test Short Reads with a Fragmented In-Memory Stream](snippets/testing-tooling/test-short-reads-with-a-fragmented-in-memory-stream.md) | testing-tooling | testing-technique | testing |
 | [Trace Transaction Boundaries in a SQLite Test Fixture](snippets/testing-tooling/trace-transaction-boundaries-in-a-sqlite-test-fixture.md) | testing-tooling | testing-technique | persistence, testing |
 | [Verify Call Order Across Attached Mocks](snippets/testing-tooling/verify-call-order-across-multiple-mocks-with-attach-mock.md) | testing-tooling | testing-technique | testing, validation |
@@ -1054,6 +1058,7 @@ not edit it by hand.
 | [Route Metric Label Values Through a Stable Overflow Bucket Under a Cardinality Cap](snippets/observability-operations/route-metric-label-values-through-a-stable-overflow-bucket-under-a-cardinality-cap.md) | observability-operations | pattern | observability, resource-management, validation |
 | [Scope Structured Log Fields with Context Variables](snippets/observability-operations/scope-structured-log-fields-with-context-variables.md) | observability-operations | pattern | concurrency-control, observability |
 | [Share Bounded Counters and Duration Histograms Across Spawned Processes](snippets/observability-operations/share-bounded-counters-and-duration-histograms-across-spawned-processes.md) | observability-operations | pattern | concurrency-control, observability, resource-management |
+| [Summarize the Visible Exception Chain Without Message Text](snippets/observability-operations/summarize-the-visible-exception-chain-without-message-text.md) | observability-operations | recipe | observability |
 | [Truncate Valid UTF-8 Text to a Byte Budget with an Explicit Marker](snippets/observability-operations/truncate-valid-utf-8-text-to-a-byte-budget-with-an-explicit-marker.md) | observability-operations | recipe | data-transformation, observability, validation |
 <!-- catalog:root:end -->
 
