@@ -18,17 +18,17 @@ not edit it by hand.
 | Category | Scope | Snippets |
 | --- | --- | ---: |
 | [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 54 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 252 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 254 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 49 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
 | [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 113 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 71 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 72 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 85 |
-| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 44 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 86 |
+| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 45 |
 
 ### Snippets
 
@@ -267,6 +267,7 @@ not edit it by hand.
 | [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](snippets/algorithms-data-structures/generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md) | algorithms-data-structures | algorithm | data-transformation, resource-management |
 | [Group a One-Dimensional NumPy Structured Array into Stable Index Sets](snippets/algorithms-data-structures/group-a-one-dimensional-numpy-structured-array-into-stable-index-sets.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Interpolate a Global Polynomial Exactly from Bounded Integer Points](snippets/algorithms-data-structures/interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md) | algorithms-data-structures | algorithm | data-transformation, validation |
+| [Intersect Two Stepped Ranges Without Enumerating Them](snippets/algorithms-data-structures/intersect-two-stepped-ranges-without-enumerating-them.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Invert a Validated Index Permutation to Restore Parallel Records](snippets/algorithms-data-structures/invert-a-validated-index-permutation-to-restore-parallel-records.md) | algorithms-data-structures | recipe | data-transformation, validation |
 | [Invert Bounded Nonzero Prime-Field Residues with One Modular Inversion](snippets/algorithms-data-structures/invert-bounded-nonzero-prime-field-residues-with-one-modular-inversion.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Maintain a Bounded Indexed Min-Priority Queue with Exact Updates](snippets/algorithms-data-structures/maintain-a-bounded-indexed-min-priority-queue-with-exact-updates.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
@@ -284,6 +285,7 @@ not edit it by hand.
 | [Measure the Unsigned Angle Between Two Planar Vectors](snippets/algorithms-data-structures/measure-the-unsigned-angle-between-two-planar-vectors.md) | algorithms-data-structures | recipe | data-transformation |
 | [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](snippets/algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Minimize a Bounded Complete DFA into a Canonical Reachable Form](snippets/algorithms-data-structures/minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
+| [Minimize Weighted Completion Time on One Worker](snippets/algorithms-data-structures/minimize-weighted-completion-time-on-one-worker.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Model Newest-Wins Lookups with Bounded Immutable LSM Segments](snippets/algorithms-data-structures/model-newest-wins-lookups-with-bounded-immutable-lsm-segments.md) | algorithms-data-structures | pattern | data-transformation, resource-management |
 | [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](snippets/algorithms-data-structures/partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](snippets/algorithms-data-structures/partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md) | algorithms-data-structures | algorithm | data-transformation, validation |
@@ -711,6 +713,7 @@ not edit it by hand.
 | [Find Reachable Vertices with a Recursive SQLite CTE](snippets/storage-databases/find-reachable-vertices-with-a-recursive-sqlite-cte.md) | storage-databases | recipe | data-transformation, persistence |
 | [Fingerprint a Bounded Flat File Set with Framed SHA-256](snippets/storage-databases/fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md) | storage-databases | recipe | caching, persistence, validation |
 | [Group Bounded SQLite Console Lines into Lexically Complete Batches Without Execution](snippets/storage-databases/group-bounded-sqlite-console-lines-into-lexically-complete-batches-without-execution.md) | storage-databases | recipe | automation, parsing, validation |
+| [Group Consecutive Activity Days per Key in SQLite](snippets/storage-databases/group-consecutive-activity-days-per-key-in-sqlite.md) | storage-databases | recipe | data-transformation, persistence |
 | [Group Hard-Linked Names in One POSIX Directory](snippets/storage-databases/group-hard-linked-names-in-one-posix-directory.md) | storage-databases | recipe | persistence, validation |
 | [Hand Off Bounded Bytes Through a Scoped Named Temporary Path](snippets/storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md) | storage-databases | recipe | interoperability, persistence, resource-management |
 | [Hold One SQLite WAL Read Snapshot Across Multiple Queries](snippets/storage-databases/hold-one-sqlite-wal-read-snapshot-across-multiple-queries.md) | storage-databases | pattern | persistence, resource-management |
@@ -977,6 +980,7 @@ not edit it by hand.
 | [Seal Test Mocks Against Unconfigured Collaborator Calls](snippets/testing-tooling/seal-test-mocks-against-unconfigured-collaborator-calls.md) | testing-tooling | testing-technique | testing, validation |
 | [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](snippets/testing-tooling/shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md) | testing-tooling | testing-technique | testing, validation |
 | [Test Fixed-Width Header Changes in a Private File Mapping](snippets/testing-tooling/test-fixed-width-header-changes-in-a-private-file-mapping.md) | testing-tooling | testing-technique | resource-management, testing |
+| [Test Short Reads with a Fragmented In-Memory Stream](snippets/testing-tooling/test-short-reads-with-a-fragmented-in-memory-stream.md) | testing-tooling | testing-technique | testing |
 | [Trace Transaction Boundaries in a SQLite Test Fixture](snippets/testing-tooling/trace-transaction-boundaries-in-a-sqlite-test-fixture.md) | testing-tooling | testing-technique | persistence, testing |
 | [Verify Call Order Across Attached Mocks](snippets/testing-tooling/verify-call-order-across-multiple-mocks-with-attach-mock.md) | testing-tooling | testing-technique | testing, validation |
 | [Verify Calls to a Standalone Function with Autospec](snippets/testing-tooling/verify-calls-to-a-standalone-function-with-create-autospec.md) | testing-tooling | testing-technique | testing, validation |
@@ -1005,6 +1009,7 @@ not edit it by hand.
 | [Compute Linux PSI Stall Deltas from Two Bounded System Snapshots](snippets/observability-operations/compute-linux-psi-stall-deltas-from-two-bounded-system-snapshots.md) | observability-operations | algorithm | data-transformation, observability, validation |
 | [Count Values in Fixed Upper-Bound Bins](snippets/observability-operations/count-values-in-fixed-upper-bound-bins.md) | observability-operations | algorithm | data-transformation, observability |
 | [Detect Wall Clock Divergence from Bracketed Monotonic Readings](snippets/observability-operations/detect-wall-clock-divergence-from-bracketed-monotonic-readings.md) | observability-operations | recipe | observability, validation |
+| [Find Repeated Handlers on a Logger Propagation Path](snippets/observability-operations/find-repeated-handlers-on-a-logger-propagation-path.md) | observability-operations | recipe | observability |
 | [Format Log Records as JSON with Explicit Extra Fields](snippets/observability-operations/format-log-records-as-json-with-explicit-extra-fields.md) | observability-operations | recipe | observability, serialization |
 | [Group Metric Samples by Their Exact Label-Key Shape](snippets/observability-operations/group-metric-samples-by-their-exact-label-key-shape.md) | observability-operations | algorithm | data-transformation, observability, validation |
 | [Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts](snippets/observability-operations/locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md) | observability-operations | algorithm | data-transformation, observability, validation |
