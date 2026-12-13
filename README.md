@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 56 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 57 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 115 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 117 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 74 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 75 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 86 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 87 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 45 |
 
 ### Snippets
@@ -58,6 +58,7 @@ not edit it by hand.
 | [Enforce Unique Contiguous Ordered Codes with IntEnum](snippets/python-language/enforce-unique-contiguous-ordered-codes-with-intenum.md) | python-language | idiom | interoperability, validation |
 | [Handle Search Exhaustion with for/else](snippets/python-language/handle-search-exhaustion-with-for-else.md) | python-language | idiom | data-transformation, validation |
 | [Initialize a Closed Cooperative super() Diamond by Consuming Keyword Arguments](snippets/python-language/initialize-a-closed-cooperative-super-diamond-by-consuming-keyword-arguments.md) | python-language | pattern | interoperability, validation |
+| [Inspect Declared Overload Signatures Without Calling the Implementation](snippets/python-language/inspect-declared-overload-signatures-without-calling-the-implementation.md) | python-language | recipe | interoperability |
 | [Inspect Trusted Runtime Annotations while Preserving Unresolved Names](snippets/python-language/inspect-trusted-runtime-annotations-while-preserving-unresolved-names.md) | python-language | recipe | automation, validation |
 | [Invalidate a Cached Property When Replacing Its Source Data](snippets/python-language/invalidate-a-cached-property-when-replacing-its-source-data.md) | python-language | recipe | caching, performance-optimization, testing |
 | [Keep a Compatibility Wrapper with warnings.deprecated](snippets/python-language/keep-a-compatibility-wrapper-with-warnings-deprecated.md) | python-language | pattern | interoperability, lifecycle-management, testing |
@@ -533,6 +534,7 @@ not edit it by hand.
 | [Derive Reciprocal Bid-Ask Quotes with Explicit Decimal Rounding](snippets/data-processing/derive-reciprocal-bid-ask-quotes-with-explicit-decimal-rounding.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Divide Bounded Decimals under an Explicit Context and Report Signals](snippets/data-processing/divide-bounded-decimals-under-an-explicit-context-and-report-signals.md) | data-processing | pattern | data-transformation, validation |
 | [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](snippets/data-processing/downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
+| [Encode Nullable Labels with Stable First-Seen Codes](snippets/data-processing/encode-nullable-labels-with-stable-first-seen-codes.md) | data-processing | recipe | data-transformation, serialization |
 | [Enforce a Many-to-One pandas Left-Merge Contract](snippets/data-processing/enforce-a-many-to-one-pandas-left-merge-contract.md) | data-processing | integration | data-transformation, interoperability, validation |
 | [Expand and Merge Bounded Structured Key Pairs with Stable Deduplication](snippets/data-processing/expand-and-merge-bounded-structured-key-pairs-with-stable-deduplication.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
 | [Extract a Finite 2D Bounding Box from Bounded WKB](snippets/data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md) | data-processing | integration | data-transformation, parsing, validation |
@@ -583,6 +585,7 @@ not edit it by hand.
 | [Reconcile a Bounded Partial Record Under Explicit Field Policies](snippets/data-processing/reconcile-a-bounded-partial-record-under-explicit-field-policies.md) | data-processing | pattern | concurrency-control, data-transformation, validation |
 | [Reject Ambiguous DictReader Headers and Ragged CSV Rows](snippets/data-processing/reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md) | data-processing | recipe | parsing, validation |
 | [Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound](snippets/data-processing/reorder-bounded-out-of-order-timestamped-records-under-a-declared-lateness-bound.md) | data-processing | pattern | data-transformation, resource-management, validation |
+| [Reorder Positional Rows to Match an Exact Header](snippets/data-processing/reorder-positional-rows-to-match-an-exact-header.md) | data-processing | recipe | data-transformation, validation |
 | [Replace Literal Strings in One Leftmost-Longest Pass](snippets/data-processing/replace-literal-strings-in-one-leftmost-longest-pass.md) | data-processing | recipe | data-transformation |
 | [Report Competition Ranks for Tied Scores](snippets/data-processing/report-competition-ranks-for-tied-scores.md) | data-processing | recipe | data-transformation |
 | [Report Missing Grid-Tick Runs Without Enumerating the Grid](snippets/data-processing/report-missing-grid-tick-runs-without-enumerating-the-grid.md) | data-processing | algorithm | data-transformation, observability, validation |
@@ -765,6 +768,7 @@ not edit it by hand.
 | [Spool a Bounded Byte Iterable into a Scoped Seekable Temporary File](snippets/storage-databases/spool-a-bounded-byte-iterable-into-a-scoped-seekable-temporary-file.md) | storage-databases | recipe | data-transformation, performance-optimization, resource-management |
 | [Store Bytes by Their Content Digest](snippets/storage-databases/store-bytes-by-their-content-digest.md) | storage-databases | recipe | caching, persistence |
 | [Suggest One-to-One File Content Matches Between Removed and Added Paths](snippets/storage-databases/suggest-one-to-one-file-content-matches-between-removed-and-added-paths.md) | storage-databases | recipe | automation, persistence, validation |
+| [Sum Only Earlier Timestamp Groups in SQLite](snippets/storage-databases/sum-only-earlier-timestamp-groups-in-sqlite.md) | storage-databases | recipe | data-transformation, persistence |
 | [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](snippets/storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md) | storage-databases | pattern | concurrency-control, persistence, validation |
 | [Validate a Bounded Stage-Verify-Pointer-Switch Log](snippets/storage-databases/validate-a-bounded-stage-verify-pointer-switch-log.md) | storage-databases | pattern | persistence, validation |
 | [Write Bounded Byte Segments Exactly with os.writev](snippets/storage-databases/write-bounded-byte-segments-exactly-with-os-writev.md) | storage-databases | recipe | performance-optimization, resource-management, validation |
@@ -988,6 +992,7 @@ not edit it by hand.
 | [Run Trusted Doctest Examples with an Explicit Namespace](snippets/testing-tooling/run-trusted-doctest-examples-with-an-explicit-namespace.md) | testing-tooling | testing-technique | testing, validation |
 | [Scan Bounded Macro Declarations into a Canonical Event Index](snippets/testing-tooling/scan-bounded-macro-declarations-into-a-canonical-event-index.md) | testing-tooling | algorithm | parsing, testing, validation |
 | [Seal Test Mocks Against Unconfigured Collaborator Calls](snippets/testing-tooling/seal-test-mocks-against-unconfigured-collaborator-calls.md) | testing-tooling | testing-technique | testing, validation |
+| [Select unittest Methods by Pattern and Reject Empty Runs](snippets/testing-tooling/select-unittest-methods-by-pattern-and-reject-empty-runs.md) | testing-tooling | testing-technique | testing |
 | [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](snippets/testing-tooling/shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md) | testing-tooling | testing-technique | testing, validation |
 | [Test Fixed-Width Header Changes in a Private File Mapping](snippets/testing-tooling/test-fixed-width-header-changes-in-a-private-file-mapping.md) | testing-tooling | testing-technique | resource-management, testing |
 | [Test Short Reads with a Fragmented In-Memory Stream](snippets/testing-tooling/test-short-reads-with-a-fragmented-in-memory-stream.md) | testing-tooling | testing-technique | testing |
