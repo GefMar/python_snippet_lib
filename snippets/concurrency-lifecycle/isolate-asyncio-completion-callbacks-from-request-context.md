@@ -52,7 +52,7 @@ async def observe_completion(*, already_done: bool) -> tuple[str, str]:
 
     if not already_done:
         work.set_result(None)
-    return await local, await shared
+    return await asyncio.shield(local), await asyncio.shield(shared)
 ```
 
 ## Example
@@ -77,7 +77,9 @@ A fresh context drops all inherited bindings, not just the request label.
 It cannot remove data captured in a closure or passed in the result.
 Callbacks are scheduled, not called inline: awaiting the work alone does
 not prove the observers have run. The two extra futures here signal that
-both observations are available. Using tokens from `ContextVar.set()`
+both observations are available. Shielding them lets the callbacks finish
+even if the waiting task is cancelled, without hiding cancellation from
+the caller. Using tokens from `ContextVar.set()`
 as context managers requires Python 3.14.
 
 ## Related Snippets
