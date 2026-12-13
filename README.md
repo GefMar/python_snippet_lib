@@ -18,16 +18,16 @@ not edit it by hand.
 | Category | Scope | Snippets |
 | --- | --- | ---: |
 | [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 53 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 246 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 48 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 248 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 49 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 111 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 112 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 81 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 71 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 82 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 83 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 43 |
 
 ### Snippets
@@ -162,6 +162,7 @@ not edit it by hand.
 | [Compute the Floor Nth Root of a Bounded Non-Negative Integer](snippets/algorithms-data-structures/compute-the-floor-nth-root-of-a-bounded-non-negative-integer.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Compute the Longest Palindromic Subsequence Length of Bounded Unicode Text](snippets/algorithms-data-structures/compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Compute the Minimum Cost of a Bounded Rooted Directed Arborescence](snippets/algorithms-data-structures/compute-the-minimum-cost-of-a-bounded-rooted-directed-arborescence.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
+| [Compute the Minimum Opening Stock for Ordered Changes](snippets/algorithms-data-structures/compute-the-minimum-opening-stock-for-ordered-changes.md) | algorithms-data-structures | algorithm | resource-management, validation |
 | [Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets](snippets/algorithms-data-structures/compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Compute the Signed Shoelace Double Area of a Bounded Integer Vertex Walk](snippets/algorithms-data-structures/compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
 | [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](snippets/algorithms-data-structures/compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md) | algorithms-data-structures | algorithm | data-transformation, validation |
@@ -251,6 +252,7 @@ not edit it by hand.
 | [Find the Leftmost Shortest Unicode Window Covering a Bounded Required Multiset](snippets/algorithms-data-structures/find-the-leftmost-shortest-unicode-window-covering-a-bounded-required-multiset.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Lexicographically First Eulerian Trail in a Bounded Directed Multigraph](snippets/algorithms-data-structures/find-the-lexicographically-first-eulerian-trail-in-a-bounded-directed-multigraph.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
 | [Find the Lexicographically First Target Position in a Bounded Row-and-Column-Sorted Integer Matrix](snippets/algorithms-data-structures/find-the-lexicographically-first-target-position-in-a-bounded-row-and-column-sorted-integer-matrix.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
+| [Find the Longest Span Without Repeated Keys](snippets/algorithms-data-structures/find-the-longest-span-without-repeated-keys.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Find the Matching Range for a Literal Prefix in Sorted Strings](snippets/algorithms-data-structures/find-the-matching-range-for-a-literal-prefix-in-sorted-strings.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Find the Narrowest Integer Range Covering Every Sorted Source](snippets/algorithms-data-structures/find-the-narrowest-integer-range-covering-every-sorted-source.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Proposer-Optimal Stable Matching for Complete Strict Preferences](snippets/algorithms-data-structures/find-the-proposer-optimal-stable-matching-for-complete-strict-preferences.md) | algorithms-data-structures | algorithm | data-transformation, validation |
@@ -350,6 +352,7 @@ not edit it by hand.
 | [Guard an Async Resource with Explicit Lifecycle States](snippets/concurrency-lifecycle/guard-an-async-resource-with-explicit-lifecycle-states.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Guard Readers with a Writer-Priority Read-Write Lock](snippets/concurrency-lifecycle/guard-readers-with-a-writer-priority-read-write-lock.md) | concurrency-lifecycle | pattern | concurrency-control, resource-management |
 | [Initialize One Shared Resource Lazily with Serialized Retries](snippets/concurrency-lifecycle/initialize-one-shared-resource-lazily-with-serialized-retries.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, retry-recovery |
+| [Isolate asyncio Completion Callbacks from Request Context](snippets/concurrency-lifecycle/isolate-asyncio-completion-callbacks-from-request-context.md) | concurrency-lifecycle | recipe | concurrency-control, observability |
 | [Keep Expected Item Failures Local in an asyncio TaskGroup](snippets/concurrency-lifecycle/keep-expected-item-failures-local-in-an-asyncio-taskgroup.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management |
 | [Map a Large Iterable with a Bounded Thread-Pool Submission Buffer](snippets/concurrency-lifecycle/map-a-large-iterable-with-a-bounded-thread-pool-submission-buffer.md) | concurrency-lifecycle | recipe | concurrency-control, resource-management |
 | [Own One External Mount Lease with Exception-Safe Cleanup](snippets/concurrency-lifecycle/own-one-external-mount-lease-with-exception-safe-cleanup.md) | concurrency-lifecycle | pattern | lifecycle-management, resource-management |
@@ -508,6 +511,7 @@ not edit it by hand.
 | [Convert Aware Datetimes to Exact Unix Microseconds](snippets/data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md) | data-processing | recipe | data-transformation, serialization |
 | [Count Changed Positions Between Two Run-Length Encoded Sequences](snippets/data-processing/count-changed-positions-between-two-run-length-encoded-sequences.md) | data-processing | algorithm | data-transformation, validation |
 | [Count Distinct Active Keys in a Trailing Event Window](snippets/data-processing/count-distinct-active-keys-in-a-trailing-event-window.md) | data-processing | algorithm | data-transformation, observability |
+| [Count Mixed Line Endings Before Normalizing Text](snippets/data-processing/count-mixed-line-endings-before-normalizing-text.md) | data-processing | recipe | parsing, validation |
 | [Count Static Imports Across Bounded Python Notebook Cells](snippets/data-processing/count-static-imports-across-bounded-python-notebook-cells.md) | data-processing | algorithm | data-transformation, parsing, validation |
 | [Count Working Dates in a Half-Open Range with Explicit Closures](snippets/data-processing/count-working-dates-in-a-half-open-range-with-explicit-closures.md) | data-processing | algorithm | data-transformation, validation |
 | [Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks](snippets/data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md) | data-processing | pattern | data-transformation, parsing, resource-management, validation |
@@ -958,6 +962,7 @@ not edit it by hand.
 | [Report Missing and Unknown Keys from a TypedDict Declaration](snippets/testing-tooling/report-missing-and-unknown-keys-from-a-typeddict-declaration.md) | testing-tooling | testing-technique | configuration, testing, validation |
 | [Report Missing Declared Protocol Members Without Binding Descriptors](snippets/testing-tooling/report-missing-declared-protocol-members-without-binding-descriptors.md) | testing-tooling | testing-technique | interoperability, testing, validation |
 | [Report Surplus and Shortage in a Fixture Using Signed Counts](snippets/testing-tooling/report-surplus-and-shortage-in-a-fixture-using-signed-counts.md) | testing-tooling | testing-technique | testing, validation |
+| [Restore a Shared Mapping After a Failing Test with patch.dict](snippets/testing-tooling/restore-a-shared-mapping-after-a-failing-test-with-patch-dict.md) | testing-tooling | testing-technique | testing |
 | [Run Trusted Doctest Examples with an Explicit Namespace](snippets/testing-tooling/run-trusted-doctest-examples-with-an-explicit-namespace.md) | testing-tooling | testing-technique | testing, validation |
 | [Scan Bounded Macro Declarations into a Canonical Event Index](snippets/testing-tooling/scan-bounded-macro-declarations-into-a-canonical-event-index.md) | testing-tooling | algorithm | parsing, testing, validation |
 | [Seal Test Mocks Against Unconfigured Collaborator Calls](snippets/testing-tooling/seal-test-mocks-against-unconfigured-collaborator-calls.md) | testing-tooling | testing-technique | testing, validation |
