@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 52 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 244 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 53 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 246 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 48 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
 | [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 111 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 81 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 71 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 109 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 81 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 82 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 43 |
 
 ### Snippets
@@ -82,6 +82,7 @@ not edit it by hand.
 | [Split a Bounded ExceptionGroup by Closed Exception Types](snippets/python-language/split-a-bounded-exceptiongroup-by-closed-exception-types.md) | python-language | pattern | validation |
 | [Split a One-Shot Iterable Before a Matching Item](snippets/python-language/split-a-one-shot-iterable-before-a-matching-item.md) | python-language | recipe | data-transformation, resource-management |
 | [Store Bounded Values by Weak Object Identity Without Equality or Hashing](snippets/python-language/store-bounded-values-by-weak-object-identity-without-equality-or-hashing.md) | python-language | pattern | caching, lifecycle-management |
+| [Suppress Only Expected Leaves of a Nested Exception Group](snippets/python-language/suppress-only-expected-leaves-of-a-nested-exception-group.md) | python-language | idiom | resource-management |
 | [Type a Narrow Structural Interface with Protocol](snippets/python-language/type-a-narrow-structural-interface-with-protocol.md) | python-language | pattern | interoperability, validation |
 | [Update Native Unsigned Integers In Place Through a Cast memoryview](snippets/python-language/update-native-unsigned-integers-in-place-through-a-cast-memoryview.md) | python-language | recipe | data-transformation, performance-optimization, validation |
 | [Validate Reused Fields with a Data Descriptor](snippets/python-language/validate-reused-fields-with-a-data-descriptor.md) | python-language | pattern | validation |
@@ -254,6 +255,7 @@ not edit it by hand.
 | [Find the Narrowest Integer Range Covering Every Sorted Source](snippets/algorithms-data-structures/find-the-narrowest-integer-range-covering-every-sorted-source.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Proposer-Optimal Stable Matching for Complete Strict Preferences](snippets/algorithms-data-structures/find-the-proposer-optimal-stable-matching-for-complete-strict-preferences.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Find the Shortest Exact Repeating Unit of a String](snippets/algorithms-data-structures/find-the-shortest-exact-repeating-unit-of-a-string.md) | algorithms-data-structures | algorithm | data-transformation, validation |
+| [Find the Shortest Span That Needs Sorting](snippets/algorithms-data-structures/find-the-shortest-span-that-needs-sorting.md) | algorithms-data-structures | algorithm | performance-optimization, validation |
 | [Find the Smallest Common Aligned Block Size Within a Limit](snippets/algorithms-data-structures/find-the-smallest-common-aligned-block-size-within-a-limit.md) | algorithms-data-structures | recipe | data-transformation, validation |
 | [Generate Event Times for a Linear Rate Ramp](snippets/algorithms-data-structures/generate-event-times-for-a-linear-rate-ramp.md) | algorithms-data-structures | algorithm | automation, performance-optimization |
 | [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](snippets/algorithms-data-structures/generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md) | algorithms-data-structures | algorithm | data-transformation, resource-management |
@@ -272,6 +274,7 @@ not edit it by hand.
 | [Map Keys with an Immutable Consistent Hash Ring](snippets/algorithms-data-structures/map-keys-with-an-immutable-consistent-hash-ring.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Map Points Between Rectangular Coordinate Spaces](snippets/algorithms-data-structures/map-points-between-rectangular-coordinate-spaces.md) | algorithms-data-structures | algorithm | data-transformation, interoperability |
 | [Match Strict Mutual Nearest Neighbors with a Comparison Budget](snippets/algorithms-data-structures/match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md) | algorithms-data-structures | algorithm | data-transformation, validation |
+| [Maximize the Minimum Gap Between Selected Sites](snippets/algorithms-data-structures/maximize-the-minimum-gap-between-selected-sites.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Measure the Unsigned Angle Between Two Planar Vectors](snippets/algorithms-data-structures/measure-the-unsigned-angle-between-two-planar-vectors.md) | algorithms-data-structures | recipe | data-transformation |
 | [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](snippets/algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Minimize a Bounded Complete DFA into a Canonical Reachable Form](snippets/algorithms-data-structures/minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
@@ -758,6 +761,7 @@ not edit it by hand.
 | [Decode a Bounded Prefixed Environment Snapshot under an Explicit Typed Schema](snippets/configuration-serialization/decode-a-bounded-prefixed-environment-snapshot-under-an-explicit-typed-schema.md) | configuration-serialization | recipe | configuration, parsing, validation |
 | [Decode a Bounded Uncompressed TAR into Regular-File Byte Records](snippets/configuration-serialization/decode-a-bounded-uncompressed-tar-into-regular-file-byte-records.md) | configuration-serialization | recipe | data-transformation, interoperability, validation |
 | [Decode a Closed Integer Capability Mask with Strict IntFlag Boundaries](snippets/configuration-serialization/decode-a-closed-integer-capability-mask-with-strict-intflag-boundaries.md) | configuration-serialization | recipe | configuration, interoperability, parsing, validation |
+| [Decode a Unicode Export by Its Longest Byte Order Mark](snippets/configuration-serialization/decode-a-unicode-export-by-its-longest-byte-order-mark.md) | configuration-serialization | recipe | interoperability, parsing |
 | [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](snippets/configuration-serialization/decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md) | configuration-serialization | recipe | interoperability, parsing, serialization, validation |
 | [Decode Fixed-Endian Signed 16-Bit Samples into a Native Array](snippets/configuration-serialization/decode-fixed-endian-signed-16-bit-samples-into-a-native-array.md) | configuration-serialization | recipe | data-transformation, interoperability |
 | [Decode Fixed-Width Packed Rows with a struct Iterator](snippets/configuration-serialization/decode-fixed-width-packed-rows-with-struct-iter-unpack.md) | configuration-serialization | recipe | interoperability, parsing |
@@ -932,6 +936,7 @@ not edit it by hand.
 | [Group Generated Text Artifacts by Exact Body for Review](snippets/testing-tooling/group-generated-text-artifacts-by-exact-body-for-review.md) | testing-tooling | testing-technique | automation, testing, validation |
 | [Identify a Corrupted Member in an Owned In-Memory ZIP Fixture](snippets/testing-tooling/identify-a-corrupted-member-in-an-owned-in-memory-zip-fixture.md) | testing-tooling | testing-technique | testing, validation |
 | [Index Bounded Python Scope Bindings with symtable without Execution](snippets/testing-tooling/index-bounded-python-scope-bindings-with-symtable-without-execution.md) | testing-tooling | testing-technique | parsing, testing, validation |
+| [Inject a Selected Failure While Delegating Other Calls to a Real Function](snippets/testing-tooling/inject-a-selected-failure-while-delegating-other-calls-to-a-real-function.md) | testing-tooling | testing-technique | testing |
 | [Inject One Failure at Every Ordered Checkpoint](snippets/testing-tooling/inject-one-failure-at-every-ordered-checkpoint.md) | testing-tooling | pattern | lifecycle-management, resource-management, testing, validation |
 | [Inspect Bounded Named Class Attributes Without Invoking Descriptors](snippets/testing-tooling/inspect-bounded-named-class-attributes-without-invoking-descriptors.md) | testing-tooling | testing-technique | automation, testing, validation |
 | [Invalidate Cached ABC Eligibility After Virtual Subclass Registration](snippets/testing-tooling/invalidate-cached-abc-eligibility-after-virtual-subclass-registration.md) | testing-tooling | testing-technique | caching, interoperability, testing |
