@@ -28,7 +28,8 @@ another null, so remove nulls before comparing the frequency tables.
 Use this to check whether joining two extracts on a nonunique column
 could exceed a row budget. Pass two finite streams containing one string
 or `None` per input row, in any order. The returned triple gives inner,
-left outer and full outer counts, in that order.
+left outer and full outer counts, in that order. A mapping supplies its
+keys once each, not a table of precomputed frequencies.
 
 ## Implementation
 
@@ -38,8 +39,8 @@ from collections.abc import Iterable
 
 
 def join_sizes(left: Iterable[str | None], right: Iterable[str | None]) -> tuple[int, int, int]:
-    a = Counter(left)
-    b = Counter(right)
+    a = Counter(key for key in left)
+    b = Counter(key for key in right)
     left_only = a.pop(None, 0)
     right_only = b.pop(None, 0)
 
@@ -61,6 +62,7 @@ right = ["red", None, "red", "red", "green"]
 assert join_sizes(iter(left), iter(right)) == (6, 8, 10)
 assert join_sizes([None], [None]) == (0, 1, 2)
 assert join_sizes([], ["x", "x"]) == (0, 0, 2)
+assert join_sizes({"x": 5}, {"x": 7, "y": 2}) == (1, 1, 2)
 assert join_sizes(["a"], ["A"]) == (0, 1, 2)
 ```
 
