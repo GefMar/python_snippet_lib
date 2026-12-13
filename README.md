@@ -17,14 +17,14 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 55 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 56 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 113 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 115 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 72 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 74 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 86 |
@@ -38,6 +38,7 @@ not edit it by hand.
 | [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](snippets/python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md) | python-language | recipe | data-transformation, validation |
 | [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](snippets/python-language/attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md) | python-language | pattern | lifecycle-management, resource-management |
 | [Attribute a Warning to the Caller Outside a Package](snippets/python-language/attribute-a-warning-to-the-caller-outside-a-package.md) | python-language | recipe | observability, validation |
+| [Await a Hook Result Only When It Is Awaitable](snippets/python-language/await-a-hook-result-only-when-it-is-awaitable.md) | python-language | idiom | interoperability, validation |
 | [Batch Any Iterable Lazily with itertools.batched](snippets/python-language/batch-any-iterable-lazily-with-itertools-batched.md) | python-language | idiom | data-transformation, resource-management |
 | [Bind Call Arguments and Materialize Defaults from a Signature](snippets/python-language/bind-call-arguments-and-materialize-defaults-from-a-signature.md) | python-language | recipe | data-transformation, testing, validation |
 | [Bind Non-Leading Positional Arguments with functools.Placeholder](snippets/python-language/bind-non-leading-positional-arguments-with-functools-placeholder.md) | python-language | idiom | data-transformation, validation |
@@ -542,6 +543,7 @@ not edit it by hand.
 | [Find a Half-Open Time Slice in Sorted Records with bisect](snippets/data-processing/find-a-half-open-time-slice-in-sorted-records-with-bisect.md) | data-processing | recipe | data-transformation |
 | [Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint](snippets/data-processing/find-deterministic-content-defined-boundaries-in-bounded-bytes-with-a-rolling-fingerprint.md) | data-processing | algorithm | caching, data-transformation, performance-optimization |
 | [Find the Nth Weekday in a Calendar Month](snippets/data-processing/find-the-nth-weekday-in-a-calendar-month.md) | data-processing | recipe | data-transformation |
+| [Forward Fill Only Short Missing Runs](snippets/data-processing/forward-fill-only-short-missing-runs.md) | data-processing | recipe | data-transformation, validation |
 | [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](snippets/data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md) | data-processing | algorithm | data-transformation, validation |
 | [Guard Decimal Conversion Against Implicit Binary Floats](snippets/data-processing/guard-decimal-conversion-against-implicit-binary-floats.md) | data-processing | recipe | data-transformation, validation |
 | [Integrate Regular Rate Samples Across Explicit Time Buckets](snippets/data-processing/integrate-regular-rate-samples-across-explicit-time-buckets.md) | data-processing | algorithm | data-transformation, observability, validation |
@@ -571,6 +573,7 @@ not edit it by hand.
 | [Parse Pipe-Delimited Tables with Continuation Rows](snippets/data-processing/parse-pipe-delimited-tables-with-continuation-rows.md) | data-processing | algorithm | data-transformation, parsing |
 | [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](snippets/data-processing/partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md) | data-processing | algorithm | data-transformation, validation |
 | [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](snippets/data-processing/pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md) | data-processing | algorithm | data-transformation, validation |
+| [Predict Join Row Counts Before Materializing Matches](snippets/data-processing/predict-join-row-counts-before-materializing-matches.md) | data-processing | recipe | resource-management, validation |
 | [Price a FIFO Withdrawal from Integer-Cost Inventory Lots](snippets/data-processing/price-a-fifo-withdrawal-from-integer-cost-inventory-lots.md) | data-processing | recipe | data-transformation, validation |
 | [Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows](snippets/data-processing/project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Project Bounded Records into Multiple Closed Output Schemas](snippets/data-processing/project-bounded-records-into-multiple-closed-output-schemas.md) | data-processing | recipe | data-transformation, resource-management, validation |
@@ -724,6 +727,7 @@ not edit it by hand.
 | [Inspect a Bounded SQLite Database Header from In-Memory Bytes](snippets/storage-databases/inspect-a-bounded-sqlite-database-header-from-in-memory-bytes.md) | storage-databases | recipe | parsing, persistence, validation |
 | [Inspect the Checksum-Valid Prefix of a Bounded SQLite WAL Image](snippets/storage-databases/inspect-the-checksum-valid-prefix-of-a-bounded-sqlite-wal-image.md) | storage-databases | recipe | parsing, persistence, validation |
 | [List an Open POSIX Directory After Its Path Is Replaced](snippets/storage-databases/list-an-open-posix-directory-after-its-path-is-replaced.md) | storage-databases | recipe | persistence, resource-management |
+| [Locate the First Differing Byte in Two Files](snippets/storage-databases/locate-the-first-differing-byte-in-two-files.md) | storage-databases | recipe | data-transformation, validation |
 | [Map a Namespaced POSIX Path Beneath a Logical Local Root](snippets/storage-databases/map-a-namespaced-posix-path-beneath-a-logical-local-root.md) | storage-databases | recipe | data-transformation, persistence, validation |
 | [Match a Literal Prefix with SQLite LIKE and an Explicit Escape](snippets/storage-databases/match-a-literal-prefix-with-sqlite-like-and-an-explicit-escape.md) | storage-databases | recipe | persistence, validation |
 | [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](snippets/storage-databases/open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md) | storage-databases | recipe | persistence, resource-management, security, validation |
@@ -741,6 +745,7 @@ not edit it by hand.
 | [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](snippets/storage-databases/read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md) | storage-databases | recipe | performance-optimization, resource-management, validation |
 | [Read and Write Bounded SQLite BLOB Slices with blobopen](snippets/storage-databases/read-and-write-bounded-sqlite-blob-slices-with-blobopen.md) | storage-databases | pattern | persistence, resource-management, validation |
 | [Read Every Named ZIP Member by ZipInfo When Names Repeat](snippets/storage-databases/read-every-named-zip-member-by-zipinfo-when-names-repeat.md) | storage-databases | recipe | parsing, persistence |
+| [Read from a Borrowed File Descriptor Without Closing or Reading Ahead](snippets/storage-databases/read-from-a-borrowed-file-descriptor-without-closing-or-reading-ahead.md) | storage-databases | recipe | parsing, resource-management |
 | [Read the Last Bounded Binary Lines with a Read-Only mmap](snippets/storage-databases/read-the-last-bounded-binary-lines-with-a-read-only-mmap.md) | storage-databases | recipe | parsing, performance-optimization, resource-management |
 | [Recognize a Stale SQLite WAL Write Upgrade by Its Extended Error Code](snippets/storage-databases/recognize-a-stale-sqlite-wal-write-upgrade-by-its-extended-error-code.md) | storage-databases | recipe | concurrency-control, persistence, retry-recovery |
 | [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](snippets/storage-databases/recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md) | storage-databases | recipe | parsing, persistence, validation |
