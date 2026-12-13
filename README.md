@@ -18,17 +18,17 @@ not edit it by hand.
 | Category | Scope | Snippets |
 | --- | --- | ---: |
 | [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 54 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 250 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 252 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 49 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 112 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 113 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 71 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 84 |
-| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 43 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 85 |
+| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 44 |
 
 ### Snippets
 
@@ -172,6 +172,7 @@ not edit it by hand.
 | [Convolve Bounded Integer Vectors under XOR with the Fast Walsh-Hadamard Transform](snippets/algorithms-data-structures/convolve-bounded-integer-vectors-under-xor-with-the-fast-walsh-hadamard-transform.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Convolve Bounded Subset Functions Modulo an Integer](snippets/algorithms-data-structures/convolve-bounded-subset-functions-modulo-an-integer.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Count and Witness Bounded Solutions of a Two-Variable Linear Diophantine Equation](snippets/algorithms-data-structures/count-and-witness-bounded-solutions-of-a-two-variable-linear-diophantine-equation.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
+| [Count Contiguous Spans with Sums Divisible by a Modulus](snippets/algorithms-data-structures/count-contiguous-spans-with-sums-divisible-by-a-modulus.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Count Distinct Non-Empty Palindromic Substrings of Bounded Unicode Text with a Palindromic Tree](snippets/algorithms-data-structures/count-distinct-non-empty-palindromic-substrings-of-bounded-unicode-text-with-a-palindromic-tree.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
 | [Count Distinct Non-Empty Substrings of Bounded Unicode Text with a Suffix Automaton](snippets/algorithms-data-structures/count-distinct-non-empty-substrings-of-bounded-unicode-text-with-a-suffix-automaton.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](snippets/algorithms-data-structures/count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
@@ -261,6 +262,7 @@ not edit it by hand.
 | [Find the Shortest Exact Repeating Unit of a String](snippets/algorithms-data-structures/find-the-shortest-exact-repeating-unit-of-a-string.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Find the Shortest Span That Needs Sorting](snippets/algorithms-data-structures/find-the-shortest-span-that-needs-sorting.md) | algorithms-data-structures | algorithm | performance-optimization, validation |
 | [Find the Smallest Common Aligned Block Size Within a Limit](snippets/algorithms-data-structures/find-the-smallest-common-aligned-block-size-within-a-limit.md) | algorithms-data-structures | recipe | data-transformation, validation |
+| [Find the Smallest Missing Nonnegative Integer in Place](snippets/algorithms-data-structures/find-the-smallest-missing-nonnegative-integer-in-place.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Generate Event Times for a Linear Rate Ramp](snippets/algorithms-data-structures/generate-event-times-for-a-linear-rate-ramp.md) | algorithms-data-structures | algorithm | automation, performance-optimization |
 | [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](snippets/algorithms-data-structures/generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md) | algorithms-data-structures | algorithm | data-transformation, resource-management |
 | [Group a One-Dimensional NumPy Structured Array into Stable Index Sets](snippets/algorithms-data-structures/group-a-one-dimensional-numpy-structured-array-into-stable-index-sets.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
@@ -543,6 +545,7 @@ not edit it by hand.
 | [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](snippets/data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md) | data-processing | algorithm | data-transformation, validation |
 | [Join Non-Overlapping Half-Open Validity Intervals by Exact Overlap](snippets/data-processing/join-non-overlapping-half-open-validity-intervals-by-exact-overlap.md) | data-processing | algorithm | data-transformation, validation |
 | [Join Two Strictly Increasing Streams by Exact Timestamp](snippets/data-processing/join-two-strictly-increasing-streams-by-exact-timestamp.md) | data-processing | pattern | data-transformation, resource-management, validation |
+| [Label Quarters by the Fiscal Year End](snippets/data-processing/label-quarters-by-the-fiscal-year-end.md) | data-processing | recipe | data-transformation, validation |
 | [Limit Text Lines Across Arbitrary Chunks](snippets/data-processing/limit-text-lines-across-arbitrary-chunks.md) | data-processing | recipe | parsing, resource-management |
 | [Map Exact pandas Dtypes to a Neutral Storage Schema](snippets/data-processing/map-exact-pandas-dtypes-to-a-neutral-storage-schema.md) | data-processing | integration | data-transformation, interoperability, validation |
 | [Map String Offsets to Line and Column Across Mixed Newlines](snippets/data-processing/map-string-offsets-to-line-and-column-across-mixed-newlines.md) | data-processing | recipe | data-transformation, interoperability, validation |
@@ -936,6 +939,7 @@ not edit it by hand.
 | [Find Newly Pending Tasks at an asyncio Test Boundary](snippets/testing-tooling/find-newly-pending-tasks-at-an-asyncio-test-boundary.md) | testing-tooling | testing-technique | concurrency-control, lifecycle-management, testing |
 | [Find Repeated Literal Dictionary Keys Without Executing Python](snippets/testing-tooling/find-repeated-literal-dictionary-keys-without-executing-python.md) | testing-tooling | testing-technique | testing, validation |
 | [Find the Lexicographically First Shortest Word Distinguishing Two States of a Bounded Complete DFA](snippets/testing-tooling/find-the-lexicographically-first-shortest-word-distinguishing-two-states-of-a-bounded-complete-dfa.md) | testing-tooling | testing-technique | testing, validation |
+| [Find Top-Level Definitions with Missing Docstrings Without Importing Source](snippets/testing-tooling/find-top-level-definitions-with-missing-docstrings-without-importing-source.md) | testing-tooling | testing-technique | testing, validation |
 | [Generate a Bounded One-Edit Byte Mutation Corpus](snippets/testing-tooling/generate-a-bounded-one-edit-byte-mutation-corpus.md) | testing-tooling | testing-technique | testing, validation |
 | [Generate a Deterministic Pairwise-Covering Matrix from Closed String Parameters](snippets/testing-tooling/generate-a-deterministic-pairwise-covering-matrix-from-closed-string-parameters.md) | testing-tooling | testing-technique | testing, validation |
 | [Generate a Minimal Cyclic Test Sequence Covering Every Fixed-Length Symbol Word](snippets/testing-tooling/generate-a-minimal-cyclic-test-sequence-covering-every-fixed-length-symbol-word.md) | testing-tooling | testing-technique | data-transformation, testing, validation |
@@ -1016,6 +1020,7 @@ not edit it by hand.
 | [Project a Bounded asyncio Call Graph Without Retaining Live Frames](snippets/observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md) | observability-operations | recipe | concurrency-control, observability, resource-management |
 | [Read a Bounded Log Delta Across One Rename-Based Rotation](snippets/observability-operations/read-a-bounded-log-delta-across-one-rename-based-rotation.md) | observability-operations | recipe | observability, resource-management, retry-recovery |
 | [Redact One LogRecord Field for One Handler Without Mutating Sibling Handlers](snippets/observability-operations/redact-one-logrecord-field-for-one-handler-without-mutating-sibling-handlers.md) | observability-operations | pattern | observability, security |
+| [Release Traceback Frame Locals While Retaining an Exception](snippets/observability-operations/release-traceback-frame-locals-while-retaining-an-exception.md) | observability-operations | recipe | observability, resource-management |
 | [Render a Bounded Prometheus Text Exposition for Integer Counter and Gauge Snapshots](snippets/observability-operations/render-a-bounded-prometheus-text-exposition-for-integer-counter-and-gauge-snapshots.md) | observability-operations | recipe | observability, serialization, validation |
 | [Reopen a POSIX Log Writer After External Rotation](snippets/observability-operations/reopen-a-posix-log-writer-after-external-rotation.md) | observability-operations | recipe | observability, resource-management |
 | [Report a Bounded Positive Allocation Delta from Filtered tracemalloc Snapshots](snippets/observability-operations/report-a-bounded-positive-allocation-delta-from-filtered-tracemalloc-snapshots.md) | observability-operations | recipe | observability, performance-optimization, testing |
