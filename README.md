@@ -17,15 +17,15 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 54 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 254 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 49 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 55 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
 | [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 113 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 72 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 86 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 45 |
@@ -53,6 +53,7 @@ not edit it by hand.
 | [Dispatch Named Strategies with an Explicit Function Mapping](snippets/python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md) | python-language | pattern | configuration, interoperability |
 | [Dispatch on an Exact Tuple of Argument Types](snippets/python-language/dispatch-on-an-exact-tuple-of-argument-types.md) | python-language | pattern | data-transformation, interoperability, validation |
 | [Dispatch on First-Argument Type with functools.singledispatch](snippets/python-language/dispatch-on-first-argument-type-with-functools-singledispatch.md) | python-language | idiom | automation, interoperability |
+| [Distinguish a Missing Optional Module from a Broken Import](snippets/python-language/distinguish-a-missing-optional-module-from-a-broken-import.md) | python-language | recipe | configuration |
 | [Enforce Unique Contiguous Ordered Codes with IntEnum](snippets/python-language/enforce-unique-contiguous-ordered-codes-with-intenum.md) | python-language | idiom | interoperability, validation |
 | [Handle Search Exhaustion with for/else](snippets/python-language/handle-search-exhaustion-with-for-else.md) | python-language | idiom | data-transformation, validation |
 | [Initialize a Closed Cooperative super() Diamond by Consuming Keyword Arguments](snippets/python-language/initialize-a-closed-cooperative-super-diamond-by-consuming-keyword-arguments.md) | python-language | pattern | interoperability, validation |
@@ -256,6 +257,7 @@ not edit it by hand.
 | [Find the Lexicographically First Eulerian Trail in a Bounded Directed Multigraph](snippets/algorithms-data-structures/find-the-lexicographically-first-eulerian-trail-in-a-bounded-directed-multigraph.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
 | [Find the Lexicographically First Target Position in a Bounded Row-and-Column-Sorted Integer Matrix](snippets/algorithms-data-structures/find-the-lexicographically-first-target-position-in-a-bounded-row-and-column-sorted-integer-matrix.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Longest Span Without Repeated Keys](snippets/algorithms-data-structures/find-the-longest-span-without-repeated-keys.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
+| [Find the Longest Suffix-Prefix Overlap of Two Byte Blocks](snippets/algorithms-data-structures/find-the-longest-suffix-prefix-overlap-of-two-byte-blocks.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Find the Matching Range for a Literal Prefix in Sorted Strings](snippets/algorithms-data-structures/find-the-matching-range-for-a-literal-prefix-in-sorted-strings.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Find the Narrowest Integer Range Covering Every Sorted Source](snippets/algorithms-data-structures/find-the-narrowest-integer-range-covering-every-sorted-source.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Proposer-Optimal Stable Matching for Complete Strict Preferences](snippets/algorithms-data-structures/find-the-proposer-optimal-stable-matching-for-complete-strict-preferences.md) | algorithms-data-structures | algorithm | data-transformation, validation |
@@ -283,6 +285,7 @@ not edit it by hand.
 | [Match Strict Mutual Nearest Neighbors with a Comparison Budget](snippets/algorithms-data-structures/match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Maximize the Minimum Gap Between Selected Sites](snippets/algorithms-data-structures/maximize-the-minimum-gap-between-selected-sites.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Measure the Unsigned Angle Between Two Planar Vectors](snippets/algorithms-data-structures/measure-the-unsigned-angle-between-two-planar-vectors.md) | algorithms-data-structures | recipe | data-transformation |
+| [Measure Trapped Water in a Unit-Width Height Profile](snippets/algorithms-data-structures/measure-trapped-water-in-a-unit-width-height-profile.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization |
 | [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](snippets/algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Minimize a Bounded Complete DFA into a Canonical Reachable Form](snippets/algorithms-data-structures/minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
 | [Minimize Weighted Completion Time on One Worker](snippets/algorithms-data-structures/minimize-weighted-completion-time-on-one-worker.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
@@ -372,6 +375,7 @@ not edit it by hand.
 | [Refresh an Async Value Within a Bounded Stale Window](snippets/concurrency-lifecycle/refresh-an-async-value-within-a-bounded-stale-window.md) | concurrency-lifecycle | pattern | caching, concurrency-control, lifecycle-management, retry-recovery |
 | [Refresh Bounded Named Targets at Their Nearest Monotonic Deadline](snippets/concurrency-lifecycle/refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md) | concurrency-lifecycle | pattern | caching, concurrency-control, lifecycle-management, retry-recovery |
 | [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](snippets/concurrency-lifecycle/report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md) | concurrency-lifecycle | algorithm | concurrency-control, resource-management, validation |
+| [Request an Event Loop Result from a Worker Thread](snippets/concurrency-lifecycle/request-an-event-loop-result-from-a-worker-thread.md) | concurrency-lifecycle | recipe | concurrency-control |
 | [Restore Thread-Local State Between Jobs on a Reused Worker](snippets/concurrency-lifecycle/restore-thread-local-state-between-jobs-on-a-reused-worker.md) | concurrency-lifecycle | recipe | concurrency-control, lifecycle-management |
 | [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](snippets/concurrency-lifecycle/reuse-one-pending-future-across-non-cancelling-poll-timeouts.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](snippets/concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md) | concurrency-lifecycle | pattern | automation, concurrency-control, lifecycle-management |
@@ -853,6 +857,7 @@ not edit it by hand.
 | [Render a Finite Decimal in Canonical Plain Notation](snippets/configuration-serialization/render-a-finite-decimal-in-canonical-plain-notation.md) | configuration-serialization | recipe | interoperability, serialization, validation |
 | [Render a Stable Unified Diff for Nested JSON Values](snippets/configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md) | configuration-serialization | recipe | serialization, testing, validation |
 | [Render Fixed Date Placeholders from an Explicit Anchor](snippets/configuration-serialization/render-fixed-date-placeholders-from-an-explicit-anchor.md) | configuration-serialization | recipe | automation, configuration, validation |
+| [Report JSON and TOML Syntax Locations Without Echoing Input](snippets/configuration-serialization/report-json-and-toml-syntax-locations-without-echoing-input.md) | configuration-serialization | recipe | parsing, validation |
 | [Report Missing Template Variables Before Substitution](snippets/configuration-serialization/report-missing-template-variables-before-substitution.md) | configuration-serialization | recipe | configuration, validation |
 | [Resolve a Bounded Configuration Fragment Graph](snippets/configuration-serialization/resolve-a-bounded-configuration-fragment-graph.md) | configuration-serialization | algorithm | configuration, data-transformation, validation |
 | [Resolve a Bounded Plain JSON Pointer](snippets/configuration-serialization/resolve-a-bounded-plain-json-pointer.md) | configuration-serialization | recipe | configuration, parsing, validation |
