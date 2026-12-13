@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 53 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 248 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 54 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 250 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 49 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
 | [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 112 |
-| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 81 |
+| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 71 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 110 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 83 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 84 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 43 |
 
 ### Snippets
@@ -49,6 +49,7 @@ not edit it by hand.
 | [Collect Decorated Methods in Class Definition Order](snippets/python-language/collect-decorated-methods-in-class-definition-order.md) | python-language | pattern | automation, configuration |
 | [Compute C3 Linearizations for a Bounded Indexed Class Hierarchy](snippets/python-language/compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md) | python-language | algorithm | automation, testing, validation |
 | [Deep Copy Related Roots with One Shared Object Graph](snippets/python-language/deep-copy-related-roots-with-one-shared-object-graph.md) | python-language | idiom | data-transformation |
+| [Dispatch Instance Methods on the First Payload Argument](snippets/python-language/dispatch-instance-methods-on-the-first-payload-argument.md) | python-language | idiom | data-transformation |
 | [Dispatch Named Strategies with an Explicit Function Mapping](snippets/python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md) | python-language | pattern | configuration, interoperability |
 | [Dispatch on an Exact Tuple of Argument Types](snippets/python-language/dispatch-on-an-exact-tuple-of-argument-types.md) | python-language | pattern | data-transformation, interoperability, validation |
 | [Dispatch on First-Argument Type with functools.singledispatch](snippets/python-language/dispatch-on-first-argument-type-with-functools-singledispatch.md) | python-language | idiom | automation, interoperability |
@@ -245,6 +246,7 @@ not edit it by hand.
 | [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](snippets/algorithms-data-structures/find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Find the Earliest Maximum-XOR Index Pair in Bounded Unsigned 64-Bit Integers with a Binary Trie](snippets/algorithms-data-structures/find-the-earliest-maximum-xor-index-pair-in-bounded-unsigned-64-bit-integers-with-a-binary-trie.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
 | [Find the First Non-Empty Contiguous Integer Span with an Exact Sum](snippets/algorithms-data-structures/find-the-first-non-empty-contiguous-integer-span-with-an-exact-sum.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
+| [Find the Largest Clear Square in a Boolean Grid](snippets/algorithms-data-structures/find-the-largest-clear-square-in-a-boolean-grid.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Find the Least Bounded Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step](snippets/algorithms-data-structures/find-the-least-bounded-discrete-logarithm-for-a-coprime-base-with-baby-step-giant-step.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, testing, validation |
 | [Find the Leftmost Longest Common Substring of Two Bounded Texts](snippets/algorithms-data-structures/find-the-leftmost-longest-common-substring-of-two-bounded-texts.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
 | [Find the Leftmost Longest Exact Text Palindrome with Manacher's Algorithm](snippets/algorithms-data-structures/find-the-leftmost-longest-exact-text-palindrome-with-manachers-algorithm.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
@@ -332,6 +334,7 @@ not edit it by hand.
 | [Sum a Bounded Signed Affine Floor Sequence with Euclidean Reduction](snippets/algorithms-data-structures/sum-a-bounded-signed-affine-floor-sequence-with-euclidean-reduction.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Sum Signed Integer Loads Across Sparse Half-Open Intervals](snippets/algorithms-data-structures/sum-signed-integer-loads-across-sparse-half-open-intervals.md) | algorithms-data-structures | algorithm | data-transformation, observability |
 | [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](snippets/algorithms-data-structures/test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md) | algorithms-data-structures | algorithm | performance-optimization, validation |
+| [Test Whether Two Strings Are Exactly One Edit Apart](snippets/algorithms-data-structures/test-whether-two-strings-are-exactly-one-edit-apart.md) | algorithms-data-structures | algorithm | performance-optimization, validation |
 | [Traverse a Parent Graph with Breadth-First Search](snippets/algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](snippets/algorithms-data-structures/two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Wrap Bounded ASCII Words with Minimum Squared Raggedness](snippets/algorithms-data-structures/wrap-bounded-ascii-words-with-minimum-squared-raggedness.md) | algorithms-data-structures | algorithm | data-transformation, testing, validation |
@@ -641,6 +644,7 @@ not edit it by hand.
 | [Compute Exact Nominal Krippendorff's Alpha from Bounded Ratings with Missing Values](snippets/machine-learning-statistics/compute-exact-nominal-krippendorffs-alpha-from-bounded-ratings-with-missing-values.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
 | [Compute Exact Pearson Chi-Square and Cramer's V Squared from a Bounded Contingency Table](snippets/machine-learning-statistics/compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
 | [Compute Exact Raw Cronbach's Alpha from a Bounded Integer Item-Score Matrix](snippets/machine-learning-statistics/compute-exact-raw-cronbachs-alpha-from-a-bounded-integer-item-score-matrix.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
+| [Compute Exact Sample Variance from Integer Frequencies](snippets/machine-learning-statistics/compute-exact-sample-variance-from-integer-frequencies.md) | machine-learning-statistics | recipe | data-transformation, validation |
 | [Compute Exact Signed Squared Cosine from Sparse Integer Vectors](snippets/machine-learning-statistics/compute-exact-signed-squared-cosine-from-sparse-integer-vectors.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Compute Exact Silhouette Coefficients from a Bounded Integer Dissimilarity Matrix](snippets/machine-learning-statistics/compute-exact-silhouette-coefficients-from-a-bounded-integer-dissimilarity-matrix.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
 | [Compute Exact Squared Energy Distance Between Two Bounded Integer Samples](snippets/machine-learning-statistics/compute-exact-squared-energy-distance-between-two-bounded-integer-samples.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
@@ -912,6 +916,7 @@ not edit it by hand.
 | [Capture Mutable Mock Arguments at Call Time](snippets/testing-tooling/capture-mutable-mock-arguments-at-call-time.md) | testing-tooling | testing-technique | testing, validation |
 | [Capture Unraisable Exception Types in a Scoped Test](snippets/testing-tooling/capture-unraisable-exception-types-in-a-scoped-test.md) | testing-tooling | testing-technique | lifecycle-management, observability, testing |
 | [Check a Bounded Complete History for Linearizability Against a Deterministic Model](snippets/testing-tooling/check-a-bounded-complete-history-for-linearizability-against-a-deterministic-model.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
+| [Check a Decorated Call Against Both Public and Wrapper Signatures](snippets/testing-tooling/check-a-decorated-call-against-both-public-and-wrapper-signatures.md) | testing-tooling | testing-technique | testing, validation |
 | [Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid](snippets/testing-tooling/classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Clean Up unittest Fixtures When setUp Fails with enterContext](snippets/testing-tooling/clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md) | testing-tooling | testing-technique | lifecycle-management, resource-management, testing |
 | [Compare a Bounded Text Capture Against a Golden Fixture](snippets/testing-tooling/compare-a-bounded-text-capture-against-a-golden-fixture.md) | testing-tooling | testing-technique | testing, validation |
