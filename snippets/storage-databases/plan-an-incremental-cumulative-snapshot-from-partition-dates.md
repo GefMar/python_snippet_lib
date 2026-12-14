@@ -3,6 +3,7 @@ title: "Plan an Incremental Cumulative Snapshot from Partition Dates"
 snippet_type: algorithm
 use_cases:
   - automation
+  - caching
   - data-transformation
   - validation
 tested_python:
@@ -26,6 +27,11 @@ that base in sorted order. Empty daily input and a base already at the target
 need no work, while a cumulative snapshot beyond the latest daily partition is
 rejected as inconsistent state.
 
+An independent daily query has a different reuse rule. A cumulative snapshot
+at the target date says nothing about whether that exact query ran. Cache its
+rows by date and normalized parameters, including an empty tuple when the
+query succeeded but found nothing.
+
 ## When to Use
 
 Use this algorithm after a trusted discovery layer has converted partition
@@ -38,14 +44,18 @@ not the producer's completeness policy. Add a separate continuity check when
 every day is required, and keep storage reads, writes, locking, and atomic
 publication in the execution layer.
 
+Use the separate daily helper for repeatable queries over stable partitions.
+Pass all options affecting the result as string pairs. For example, two
+regions on the same day must not share a cached report.
+
 ## Implementation
 
 ```python
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
 from itertools import islice
-
+from types import MappingProxyType
 
 _MAX_PARTITION_DATES = 10_000
 
@@ -97,15 +107,38 @@ def plan_incremental_cumulative_snapshot(
         return None
 
     selected_daily = tuple(
-        partition_date
-        for partition_date in daily
-        if base is None or partition_date > base
+        partition_date for partition_date in daily if base is None or partition_date > base
     )
     return CumulativeSnapshotPlan(
         target_date=target,
         base_date=base,
         daily_dates=selected_daily,
     )
+
+
+type DailyKey = tuple[date, tuple[tuple[str, str], ...]]
+type QueryOptions = Mapping[str, str]
+
+
+def daily_rows(
+    day: date,
+    params: QueryOptions,
+    *,
+    cache: dict[DailyKey, tuple[str, ...]],
+    query: Callable[[date, QueryOptions], tuple[str, ...]],
+) -> tuple[str, ...]:
+    if type(day) is not date:
+        raise TypeError("expected an exact date")
+    options = dict(params)
+    if any(type(k) is not str or type(v) is not str for k, v in options.items()):
+        raise TypeError("parameter names and values must be strings")
+    key = day, tuple(sorted(options.items()))
+    if key not in cache:
+        rows = query(day, MappingProxyType(options))
+        if type(rows) is not tuple or any(type(row) is not str for row in rows):
+            raise TypeError("query must return a tuple of strings")
+        cache[key] = rows
+    return cache[key]
 ```
 
 ## Example
@@ -138,7 +171,7 @@ for daily, cumulative in (
 ):
     try:
         plan_incremental_cumulative_snapshot(daily, cumulative)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         rejections.append(True)
 
 assert (
@@ -156,6 +189,26 @@ assert (
     None,
     3,
 )
+
+cache: dict[DailyKey, tuple[str, ...]] = {}
+calls = []
+
+
+def report(day: date, params: QueryOptions) -> tuple[str, ...]:
+    calls.append((day, params["region"]))
+    return () if params["region"] == "west" else ("open",)
+
+
+today = date(2026, 7, 27)
+options = {"region": "west", "status": "open"}
+assert daily_rows(today, options, cache=cache, query=report) == ()
+reordered = {"status": "open", "region": "west"}
+assert daily_rows(today, reordered, cache=cache, query=report) == ()
+options["region"] = "east"
+assert daily_rows(today, options, cache=cache, query=report) == ("open",)
+tomorrow = date(2026, 7, 28)
+assert daily_rows(tomorrow, options, cache=cache, query=report) == ("open",)
+assert calls == [(today, "west"), (today, "east"), (tomorrow, "east")]
 ```
 
 ## Trade-offs and Limitations
@@ -173,11 +226,17 @@ distinguished from intentionally absent partitions. The function does not
 validate contents, dependencies, schemas, retention, or whether a prior
 snapshot was published completely.
 
-This is a pure planner. It never opens partitions, combines records, reserves a
+The cumulative planner is pure. It never opens partitions, combines records, reserves a
 target name, writes output, or removes older snapshots. An executor must define
 ordering semantics within each partition, failure recovery, concurrency
 control, idempotency, and atomic publication before treating the target as
 available.
+
+`daily_rows` instead fills a caller-owned dictionary after a successful
+query. Parameter order must have no meaning. Keep one cache per query and
+input version; invalidate it when old partitions can change. A raised error
+does not populate the key. This example does not evict results or prevent
+concurrent misses from running the same query twice.
 
 ## Related Snippets
 
