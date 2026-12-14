@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 61 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 62 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 139 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 141 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 80 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 112 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 113 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 95 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 96 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
@@ -74,6 +74,7 @@ not edit it by hand.
 | [Make a Defensive Copy at a Mutable Input Boundary](snippets/python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md) | python-language | idiom | data-transformation, resource-management |
 | [Materialize a Package Resource Directory for a Path-Only Reader](snippets/python-language/materialize-a-package-resource-directory-for-a-path-only-reader.md) | python-language | recipe | interoperability, resource-management |
 | [Model a Quantity with One Canonical Unit](snippets/python-language/model-a-quantity-with-one-canonical-unit.md) | python-language | pattern | data-transformation, validation |
+| [Normalize Call Shapes Before an LRU Cache Lookup](snippets/python-language/normalize-call-shapes-before-an-lru-cache-lookup.md) | python-language | idiom | caching |
 | [Normalize Raw Docstring Indentation with inspect.cleandoc](snippets/python-language/normalize-raw-docstring-indentation-with-inspect-cleandoc.md) | python-language | idiom | data-transformation |
 | [Overwrite a BytesIO Range Without Moving Its Cursor](snippets/python-language/overwrite-a-bytesio-range-without-moving-its-cursor.md) | python-language | recipe | data-transformation, resource-management |
 | [Pass Constructor-Only Context with dataclasses.InitVar](snippets/python-language/pass-constructor-only-context-with-initvar.md) | python-language | idiom | data-transformation, validation |
@@ -542,6 +543,7 @@ not edit it by hand.
 | [Decode Strict CSV Records Across Arbitrary Text Chunks](snippets/data-processing/decode-strict-csv-records-across-arbitrary-text-chunks.md) | data-processing | pattern | data-transformation, parsing, resource-management, validation |
 | [Derive an Other Bucket from Exact pandas Totals](snippets/data-processing/derive-an-other-bucket-from-exact-pandas-totals.md) | data-processing | integration | data-transformation, validation |
 | [Derive Reciprocal Bid-Ask Quotes with Explicit Decimal Rounding](snippets/data-processing/derive-reciprocal-bid-ask-quotes-with-explicit-decimal-rounding.md) | data-processing | recipe | data-transformation, resource-management, validation |
+| [Diff Flat Records Without Confusing Null and Absence](snippets/data-processing/diff-flat-records-without-confusing-null-and-absence.md) | data-processing | recipe | data-transformation, validation |
 | [Divide Bounded Decimals under an Explicit Context and Report Signals](snippets/data-processing/divide-bounded-decimals-under-an-explicit-context-and-report-signals.md) | data-processing | pattern | data-transformation, validation |
 | [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](snippets/data-processing/downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
 | [Encode Nullable Labels with Stable First-Seen Codes](snippets/data-processing/encode-nullable-labels-with-stable-first-seen-codes.md) | data-processing | recipe | data-transformation, serialization |
@@ -574,6 +576,7 @@ not edit it by hand.
 | [Limit Text Lines Across Arbitrary Chunks](snippets/data-processing/limit-text-lines-across-arbitrary-chunks.md) | data-processing | recipe | parsing, resource-management |
 | [Locate Flat and Single-Sample Peaks in an Integer Series](snippets/data-processing/locate-flat-and-single-sample-peaks-in-an-integer-series.md) | data-processing | recipe | data-transformation, observability |
 | [Map Exact pandas Dtypes to a Neutral Storage Schema](snippets/data-processing/map-exact-pandas-dtypes-to-a-neutral-storage-schema.md) | data-processing | integration | data-transformation, interoperability, validation |
+| [Map Flat Offsets Back to Ragged Row Coordinates](snippets/data-processing/map-flat-offsets-back-to-ragged-row-coordinates.md) | data-processing | recipe | data-transformation, performance-optimization |
 | [Map String Offsets to Line and Column Across Mixed Newlines](snippets/data-processing/map-string-offsets-to-line-and-column-across-mixed-newlines.md) | data-processing | recipe | data-transformation, interoperability, validation |
 | [Map Unicode Decimal Digits to ASCII Without Changing Other Characters](snippets/data-processing/map-unicode-decimal-digits-to-ascii-without-changing-other-characters.md) | data-processing | recipe | data-transformation, interoperability |
 | [Map UTF-16 Code-Unit Offsets to Python String Boundaries](snippets/data-processing/map-utf-16-code-unit-offsets-to-python-string-boundaries.md) | data-processing | recipe | data-transformation, interoperability, validation |
@@ -814,6 +817,7 @@ not edit it by hand.
 | [Build a Bounded Ordered Rule Pipeline from Closed JSON Configuration](snippets/configuration-serialization/build-a-bounded-ordered-rule-pipeline-from-closed-json-configuration.md) | configuration-serialization | pattern | configuration, serialization, validation |
 | [Build a Canonical Binary Prefix Codebook from Declared Byte Code Lengths](snippets/configuration-serialization/build-a-canonical-binary-prefix-codebook-from-declared-byte-code-lengths.md) | configuration-serialization | algorithm | data-transformation, serialization, validation |
 | [Build a Deterministic Size-Capped USTAR Archive from Bytes](snippets/configuration-serialization/build-a-deterministic-size-capped-ustar-archive-from-bytes.md) | configuration-serialization | recipe | resource-management, serialization, validation |
+| [Build Reproducible ZIP Bytes with Fixed Member Metadata](snippets/configuration-serialization/build-reproducible-zip-bytes-with-fixed-member-metadata.md) | configuration-serialization | recipe | serialization, testing |
 | [Canonicalize Trusted Size-Capped XML for Stable UTF-8 Comparison](snippets/configuration-serialization/canonicalize-trusted-size-capped-xml-for-stable-utf-8-comparison.md) | configuration-serialization | recipe | serialization, testing, validation |
 | [Classify a Naive Local Datetime Against an Explicit ZoneInfo Transition](snippets/configuration-serialization/classify-a-naive-local-datetime-against-an-explicit-zoneinfo-transition.md) | configuration-serialization | algorithm | configuration, interoperability, validation |
 | [Convert a Weekday Bitmask to a Canonical Cron Schedule](snippets/configuration-serialization/convert-a-weekday-bitmask-to-a-canonical-cron-schedule.md) | configuration-serialization | recipe | configuration, serialization, validation |
@@ -1013,6 +1017,7 @@ not edit it by hand.
 | [Inventory Python Type Ignore Comments Without Matching String Literals](snippets/testing-tooling/inventory-python-type-ignore-comments-without-matching-string-literals.md) | testing-tooling | recipe | testing, validation |
 | [Keep Repeated Tokens in Matching Blocks with SequenceMatcher](snippets/testing-tooling/keep-repeated-tokens-in-matching-blocks-with-sequence-matcher.md) | testing-tooling | testing-technique | data-transformation, testing |
 | [Locate the Innermost Failing Expression as UTF-8 Byte Columns](snippets/testing-tooling/locate-the-innermost-failing-expression-as-utf-8-byte-columns.md) | testing-tooling | testing-technique | observability, testing |
+| [Map Top-Level Imports to Their Distribution Providers](snippets/testing-tooling/map-top-level-imports-to-their-distribution-providers.md) | testing-tooling | recipe | interoperability, testing |
 | [Measure Repeated Call Batches with an Injected timeit Clock](snippets/testing-tooling/measure-repeated-call-batches-with-an-injected-timeit-clock.md) | testing-tooling | testing-technique | performance-optimization, testing |
 | [Parse a Bounded Debugger Function Listing into Canonical Source Locations](snippets/testing-tooling/parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Parse a Bounded Space-Indented Test Outline into Leaf Paths](snippets/testing-tooling/parse-a-bounded-space-indented-test-outline-into-leaf-paths.md) | testing-tooling | algorithm | parsing, testing, validation |
