@@ -22,13 +22,13 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 143 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 145 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 81 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 113 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 114 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 97 |
-| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 98 |
+| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 48 |
 
 ### Snippets
 
@@ -545,6 +545,7 @@ not edit it by hand.
 | [Derive an Other Bucket from Exact pandas Totals](snippets/data-processing/derive-an-other-bucket-from-exact-pandas-totals.md) | data-processing | integration | data-transformation, validation |
 | [Derive Reciprocal Bid-Ask Quotes with Explicit Decimal Rounding](snippets/data-processing/derive-reciprocal-bid-ask-quotes-with-explicit-decimal-rounding.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Diff Flat Records Without Confusing Null and Absence](snippets/data-processing/diff-flat-records-without-confusing-null-and-absence.md) | data-processing | recipe | data-transformation, validation |
+| [Disambiguate Repeated Headers Without Stealing Original Names](snippets/data-processing/disambiguate-repeated-headers-without-stealing-original-names.md) | data-processing | recipe | data-transformation, interoperability |
 | [Divide Bounded Decimals under an Explicit Context and Report Signals](snippets/data-processing/divide-bounded-decimals-under-an-explicit-context-and-report-signals.md) | data-processing | pattern | data-transformation, validation |
 | [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](snippets/data-processing/downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
 | [Encode Nullable Labels with Stable First-Seen Codes](snippets/data-processing/encode-nullable-labels-with-stable-first-seen-codes.md) | data-processing | recipe | data-transformation, serialization |
@@ -632,6 +633,7 @@ not edit it by hand.
 | [Select the Fewest Contributors to Reach a Target Share](snippets/data-processing/select-the-fewest-contributors-to-reach-a-target-share.md) | data-processing | recipe | data-transformation, resource-management |
 | [Select Top Rows per Group with All Cutoff Ties](snippets/data-processing/select-top-rows-per-group-with-all-cutoff-ties.md) | data-processing | recipe | data-transformation |
 | [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](snippets/data-processing/shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md) | data-processing | algorithm | data-transformation, validation |
+| [Snap Jittered Samples to a Grid Without Duplicate Slots](snippets/data-processing/snap-jittered-samples-to-a-grid-without-duplicate-slots.md) | data-processing | recipe | data-transformation, validation |
 | [Sort by Integer Score with Missing Values Last in Both Directions](snippets/data-processing/sort-by-integer-score-with-missing-values-last-in-both-directions.md) | data-processing | recipe | data-transformation |
 | [Split a Half-Open Date Range into Clipped ISO Weeks](snippets/data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md) | data-processing | algorithm | data-transformation, validation |
 | [Split a Tick Interval Across Fixed-Width Buckets](snippets/data-processing/split-a-tick-interval-across-fixed-width-buckets.md) | data-processing | recipe | data-transformation, observability |
@@ -925,6 +927,7 @@ not edit it by hand.
 | [Serialize a Bounded INI Mapping Only When It Round-Trips Exactly](snippets/configuration-serialization/serialize-a-bounded-ini-mapping-only-when-it-round-trips-exactly.md) | configuration-serialization | recipe | configuration, serialization, validation |
 | [Substitute Typed Values into a JSON-Like Template](snippets/configuration-serialization/substitute-typed-values-into-a-json-like-template.md) | configuration-serialization | recipe | configuration, serialization, validation |
 | [Tokenize a Bounded POSIX-Style Argument String Without Expansion](snippets/configuration-serialization/tokenize-a-bounded-posix-style-argument-string-without-expansion.md) | configuration-serialization | recipe | configuration, parsing, validation |
+| [Tokenize Simple Expressions Without Skipping Invalid Characters](snippets/configuration-serialization/tokenize-simple-expressions-without-skipping-invalid-characters.md) | configuration-serialization | recipe | parsing, validation |
 | [Transform and Restore Bounded Bytes with a Canonical Move-to-Front Profile](snippets/configuration-serialization/transform-and-restore-bounded-bytes-with-a-canonical-move-to-front-profile.md) | configuration-serialization | algorithm | data-transformation, performance-optimization, serialization |
 | [Transform and Restore Bounded Bytes with a Sentinel-Free Burrows-Wheeler Transform](snippets/configuration-serialization/transform-and-restore-bounded-bytes-with-a-sentinel-free-burrows-wheeler-transform.md) | configuration-serialization | algorithm | data-transformation, serialization, validation |
 | [Audit a Bounded ZIP Central Directory Without Decompressing Members](snippets/security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md) | security-privacy | recipe | parsing, resource-management, security, validation |
@@ -977,6 +980,7 @@ not edit it by hand.
 | [Build Configuration Help from Dataclass Field Docs](snippets/testing-tooling/build-configuration-help-from-dataclass-field-docs.md) | testing-tooling | recipe | automation, configuration, testing |
 | [Capture Executed Lines for One Code Object with sys.monitoring](snippets/testing-tooling/capture-executed-lines-for-one-code-object-with-sys-monitoring.md) | testing-tooling | testing-technique | observability, testing |
 | [Capture Mutable Mock Arguments at Call Time](snippets/testing-tooling/capture-mutable-mock-arguments-at-call-time.md) | testing-tooling | testing-technique | testing, validation |
+| [Capture One Failing asyncio Callback by Handle](snippets/testing-tooling/capture-one-failing-asyncio-callback-by-handle.md) | testing-tooling | testing-technique | concurrency-control, testing |
 | [Capture Syntax Warnings Without Executing Python Source](snippets/testing-tooling/capture-syntax-warnings-without-executing-python-source.md) | testing-tooling | testing-technique | testing, validation |
 | [Capture Uncaught Worker Errors with a Scoped Thread Hook](snippets/testing-tooling/capture-uncaught-worker-errors-with-a-scoped-thread-hook.md) | testing-tooling | testing-technique | concurrency-control, testing |
 | [Capture Unraisable Exception Types in a Scoped Test](snippets/testing-tooling/capture-unraisable-exception-types-in-a-scoped-test.md) | testing-tooling | testing-technique | lifecycle-management, observability, testing |
@@ -1090,6 +1094,7 @@ not edit it by hand.
 | [Merge LoggerAdapter Defaults with Per-Call Logging Fields](snippets/observability-operations/merge-loggeradapter-defaults-with-per-call-logging-fields.md) | observability-operations | recipe | configuration, observability |
 | [Parse a Size-Capped systemd Journal Export Stream into Immutable Entries](snippets/observability-operations/parse-a-size-capped-systemd-journal-export-stream-into-immutable-entries.md) | observability-operations | recipe | observability, parsing, serialization, validation |
 | [Parse One Bounded RFC 5424 Syslog Message under a Closed Version-One Profile](snippets/observability-operations/parse-one-bounded-rfc-5424-syslog-message-under-a-closed-version-one-profile.md) | observability-operations | recipe | observability, parsing, validation |
+| [Preserve the Application Caller Across Logging Wrappers](snippets/observability-operations/preserve-the-application-caller-across-logging-wrappers.md) | observability-operations | recipe | observability, testing |
 | [Process Log Records in a Background Thread with QueueListener](snippets/observability-operations/process-log-records-in-a-background-thread-with-queuelistener.md) | observability-operations | recipe | concurrency-control, lifecycle-management, observability |
 | [Project a Bounded asyncio Call Graph Without Retaining Live Frames](snippets/observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md) | observability-operations | recipe | concurrency-control, observability, resource-management |
 | [Read a Bounded Log Delta Across One Rename-Based Rotation](snippets/observability-operations/read-a-bounded-log-delta-across-one-rename-based-rotation.md) | observability-operations | recipe | observability, resource-management, retry-recovery |
