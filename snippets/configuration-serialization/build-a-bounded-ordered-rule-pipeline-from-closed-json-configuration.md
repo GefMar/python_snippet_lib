@@ -35,6 +35,12 @@ an exact scalar parameter schema, and every configured step has its own stable
 identifier. The state is a bounded tuple of unique key/value pairs containing
 only immutable JSON scalars.
 
+The default pipeline follows document order. If a deployment needs a
+subset of the steps, pass the compiled pipeline and a separate schedule
+to `prepare_active_steps`. Smaller priorities run first. Ties keep the
+original document order, independent of the schedule's insertion order.
+The schedule does not change the JSON schema or skip input validation.
+
 Do not use this as a sandbox for untrusted Python. Callbacks are ordinary
 trusted callables and can still perform side effects if they violate the
 contract. Resource-owning extensions need a separate lifecycle design.
@@ -46,8 +52,7 @@ import json
 import math
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
-
+from dataclasses import dataclass, replace
 
 type JsonScalar = None | bool | int | float | str
 type FrozenValues = tuple[tuple[str, JsonScalar], ...]
@@ -329,6 +334,42 @@ def _pipeline_steps(value: object) -> tuple[CompiledRuleStep, ...]:
     return value.steps
 
 
+@dataclass(frozen=True, slots=True)
+class StepPolicy:
+    active: bool
+    priority: int
+
+
+def prepare_active_steps(
+    pipeline: RulePipeline,
+    schedule: dict[str, StepPolicy],
+    factory: Callable[[CompiledRuleStep], RuleTransform],
+) -> RulePipeline:
+    steps = _pipeline_steps(pipeline)
+    if type(schedule) is not dict or schedule.keys() != {step.step_id for step in steps}:
+        raise ValueError("supply one policy for every step and no extra entries")
+
+    active: list[CompiledRuleStep] = []
+    for step in steps:
+        policy = schedule[step.step_id]
+        if type(policy) is not StepPolicy or type(policy.active) is not bool:
+            raise TypeError("expected a step policy with a boolean active flag")
+        _scalar(policy.priority, "integer", "priority")
+        if policy.active:
+            active.append(step)
+    if not active:
+        raise ValueError("at least one step must remain active")
+    active.sort(key=lambda step: schedule[step.step_id].priority)
+
+    prepared: list[CompiledRuleStep] = []
+    for step in active:
+        transform = factory(step)
+        if not callable(transform):
+            raise TypeError("factory must return a transform")
+        prepared.append(replace(step, transform=transform))
+    return RulePipeline(tuple(prepared))
+
+
 def run_rule_pipeline(pipeline: RulePipeline, state: FrozenValues) -> FrozenValues:
     steps = _pipeline_steps(pipeline)
     current = _state(state)
@@ -387,6 +428,43 @@ pipeline = build_rule_pipeline(configuration, registry)
 result = run_rule_pipeline(pipeline, original)
 
 assert result == (("score", 5),) and original == (("score", 4),)
+
+extended = """
+{
+  "version": 1,
+  "steps": [
+    {"id": "finish", "rule": "offset@v1", "params": {"amount": 1}},
+    {"id": "raise", "rule": "offset@v1", "params": {"amount": 3}},
+    {"id": "skip", "rule": "ceiling@v1", "params": {"maximum": 0}},
+    {"id": "cap", "rule": "ceiling@v1", "params": {"maximum": 5}}
+  ]
+}
+"""
+schedule = {
+    "cap": StepPolicy(True, 1),
+    "skip": StepPolicy(False, 0),
+    "raise": StepPolicy(True, 1),
+    "finish": StepPolicy(True, 2),
+}
+created: list[str] = []
+
+
+def guard_score(step: CompiledRuleStep) -> RuleTransform:
+    created.append(step.step_id)
+
+    def checked(state: FrozenValues, params: FrozenValues) -> FrozenValues:
+        if type(dict(state).get("score")) is not int:
+            raise TypeError("expected an integer score")
+        return step.transform(state, params)
+
+    return checked
+
+
+base = build_rule_pipeline(extended, registry)
+prepared = prepare_active_steps(base, schedule, guard_score)
+assert created == ["raise", "cap", "finish"]
+assert run_rule_pipeline(prepared, original) == (("score", 6),)
+assert run_rule_pipeline(base, original) == (("score", 0),)
 ```
 
 ## Trade-offs and Limitations
@@ -401,8 +479,15 @@ The immutable tuple contract prevents transforms from mutating input state or
 parameters, but it cannot prove that a trusted callback is pure, deterministic,
 fast, or side-effect free. Failure stops at the first step and exposes only its
 bounded index, identifier, and exception type; there is no rollback. The code
-performs no imports, discovery, global registration, `eval`, factory calls,
+performs no dynamic imports, discovery, global registration, `eval`,
 installation, resource management, or execution of configuration-supplied code.
+
+Only the optional preparation pass calls a trusted transform factory.
+It validates every policy, including inactive entries, and rejects an
+empty selection before calling the factory. Sorting costs `O(s log s)`.
+Factory failures propagate directly and cannot undo earlier factory
+side effects. Prefer resource-free factories and keep the original
+pipeline when no customization is needed.
 
 ## Related Snippets
 

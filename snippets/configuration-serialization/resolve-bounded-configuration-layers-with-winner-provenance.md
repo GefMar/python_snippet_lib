@@ -40,12 +40,17 @@ explicit deletion sentinel when a higher layer must remove a key rather than
 set it to `None`. Parse files, environment variables, command-line text, and
 secrets before they reach this in-memory boundary.
 
+For a small trusted directory tree, discover flat TOML files in three mandatory directories: base, a named environment, then local. Sort names only within each directory. A global sort could let a late base filename undo a local override.
+
 ## Implementation
 
 ```python
 import math
 import re
+import tomllib
 from dataclasses import dataclass
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 _MAX_LAYERS = 16
 _MAX_TOTAL_PAIRS = 512
@@ -156,13 +161,38 @@ def resolve_configuration_layers(
         for key, value in values.items():
             winners[key] = ResolvedSetting(key, value, layer_name)
     return tuple(winners[key] for key in sorted(winners))
+
+
+def resolve_profile(root: Path, profile: str) -> tuple[ResolvedSetting, ...]:
+    if not re.fullmatch("[a-z][a-z0-9_]{0,30}", profile) or profile in {"base", "local"}:
+        raise ValueError("invalid environment name")
+    layers: list[ConfigurationLayer] = []
+    for group in ("base", profile, "local"):
+        folder = root / group
+        if folder.is_symlink() or not folder.is_dir():
+            raise ValueError("expected a profile directory")
+        for path in sorted(folder.iterdir(), key=lambda item: item.name):
+            if path.suffix != ".toml":
+                continue
+            name = f"{group}-{path.stem}"
+            if (
+                len(layers) >= _MAX_LAYERS
+                or not _LAYER_NAME(name)
+                or path.is_symlink()
+                or not path.is_file()
+            ):
+                raise ValueError("invalid or excess configuration file")
+            with path.open("rb") as stream:
+                raw = stream.read(_MAX_TOTAL_PAYLOAD_BYTES + 1)
+            if len(raw) > _MAX_TOTAL_PAYLOAD_BYTES:
+                raise ValueError("file exceeds the byte limit")
+            layers.append(ConfigurationLayer(name, tomllib.loads(raw.decode("utf-8"))))
+    return resolve_configuration_layers(tuple(layers))
 ```
 
 ## Example
 
 ```python
-
-
 base_values: dict[str, bool | int | float | str | None] = {
     "enabled": True,
     "label": "standard",
@@ -223,6 +253,20 @@ assert (
     True,
     True,
 )
+
+with TemporaryDirectory() as temp:
+    root = Path(temp)
+    for group in ("base", "preview", "local"):
+        (root / group).mkdir()
+    (root / "base/z.toml").write_text("level = 1", encoding="utf-8")
+    (root / "preview/b.toml").write_text("level = 3\nshow = true", encoding="utf-8")
+    (root / "preview/a.toml").write_text("level = 2", encoding="utf-8")
+    (root / "local/a.toml").write_text("show = false", encoding="utf-8")
+    settings = resolve_profile(root, "preview")
+assert settings == (
+    ResolvedSetting("level", 3, "preview-b"),
+    ResolvedSetting("show", False, "local-a"),
+)
 ```
 
 ## Trade-offs and Limitations
@@ -240,6 +284,8 @@ override history, distinguish an absent key from a later deletion, redact
 secrets, parse text, normalize key spelling, interpolate values, recurse into
 containers, or validate relationships between settings. Sorting keys makes the
 output deterministic but deliberately discards source insertion order.
+
+File discovery assumes a small, stable directory tree. It limits each read to 64 KiB plus one overflow byte, not the directory size or TOML parser complexity. At least one file is required. Names combine the group and stem with a hyphen; the group cannot contain one. Tables, arrays and dates fail the scalar checks. This is not a sandbox for concurrent or untrusted writers.
 
 ## Related Snippets
 
