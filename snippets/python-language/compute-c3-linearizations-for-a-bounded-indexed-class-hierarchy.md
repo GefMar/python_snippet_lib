@@ -1,10 +1,11 @@
 ---
-title: "Compute C3 Linearizations for a Bounded Indexed Class Hierarchy"
+title: "Compute C3 Linearizations for an Indexed Class Hierarchy"
 snippet_type: algorithm
 use_cases:
   - automation
   - testing
   - validation
+tags: [data-model, method-resolution-order]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - type-a-narrow-structural-interface-with-protocol.md
 ---
 
-# Compute C3 Linearizations for a Bounded Indexed Class Hierarchy
+# Compute C3 Linearizations for an Indexed Class Hierarchy
 
 ## Idea and Problem
 
@@ -31,8 +32,8 @@ still impose contradictory base orders; only that C3 inconsistency returns
 
 ## When to Use
 
-Use this algorithm to validate or explain a small declarative hierarchy that is
-intended to follow ordinary Python multiple-inheritance ordering. Integer
+Explain or validate the method resolution order of a small
+multiple-inheritance hierarchy without constructing Python classes. Integer
 indexes keep the model independent of imports and make the result easy to
 compare in tests.
 
@@ -215,4 +216,6 @@ initialization hooks, and import behavior are outside this representation.
 - [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
 - [Collect Decorated Methods in Class Definition Order](collect-decorated-methods-in-class-definition-order.md)
 - [Type a Narrow Structural Interface with Protocol](type-a-narrow-structural-interface-with-protocol.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - testing
+tags: [concurrency-tests, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ cancels remaining tasks.
 
 ## When to Use
 
-Use this in a controlled event loop when the operation is expected to finish
-its own background work before returning. Take both snapshots from the same
-loop. Give test-created tasks descriptive names and choose a checkpoint where
-the operation's documented cleanup has had a chance to finish.
+Look for leaked tasks in a controlled event loop when a coroutine must finish
+its background work before returning. Take both snapshots from the same loop.
+Give test-created tasks descriptive names and choose a checkpoint where the
+operation's documented cleanup has had a chance to finish.
 
 ## Implementation
 
@@ -83,6 +84,8 @@ cancel or join tasks, so ownership stays with the code that started them.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Project a Bounded asyncio Call Graph Without Retaining Live Frames](../observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
-- [Drain Bounded asyncio Queue Work with Graceful Shutdown](../concurrency-lifecycle/drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+- [Project an asyncio Call Graph Without Retaining Live Frames](../observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+- [Drain an asyncio Queue with Graceful Shutdown](../concurrency-lifecycle/drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

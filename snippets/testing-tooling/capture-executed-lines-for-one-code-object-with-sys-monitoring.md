@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - observability
   - testing
+tags: [debugging-and-profiling, sys-monitoring]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ slot when the diagnostic completes or the surrounding code raises.
 
 ## When to Use
 
-Use this in a controlled CPython test when line evidence from one known
-function is enough to explain which source ran. Reserve an available tool ID
-for your application, or use an isolated diagnostic process. Use a coverage
-tool if you need reports across modules or evidence for branches that share
-one source line.
+Track one known function in a controlled CPython test when the executed lines
+are enough to explain a failure. Reserve an available tool ID for your
+application, or use an isolated diagnostic process. Use a coverage tool if you
+need reports across modules or evidence for branches that share one source
+line.
 
 ## Implementation
 
@@ -106,6 +107,8 @@ counts. Line numbers refer to the source revision you ran.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Boolean Test Rows for Unique-Cause MC/DC Coverage](audit-bounded-boolean-test-rows-for-unique-cause-mc-dc-coverage.md)
+- [Audit Boolean Test Rows for Unique-Cause MC/DC Coverage](audit-bounded-boolean-test-rows-for-unique-cause-mc-dc-coverage.md)
 - [Report a Bounded Positive Allocation Delta from Filtered tracemalloc Snapshots](../observability-operations/report-a-bounded-positive-allocation-delta-from-filtered-tracemalloc-snapshots.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

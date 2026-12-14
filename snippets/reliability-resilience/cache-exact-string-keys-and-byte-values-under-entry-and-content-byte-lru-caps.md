@@ -5,6 +5,7 @@ use_cases:
   - caching
   - resource-management
   - validation
+tags: [caching-and-fallbacks, lru-cache]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Keep immutable byte values in least-recently-used order while enforcing both an entry count and an explicit retained-content byte budget.
+Evict the least recently used byte values until both the entry count and retained byte count fit their limits.
 
 An `OrderedDict` stores entries from least to most recently used. A hit or
 replacement moves its key to the newest end; insertion evicts from the oldest
@@ -27,10 +28,9 @@ its value length, rather than claiming to measure Python object memory.
 
 ## When to Use
 
-Use this cache for one process-local, blocking owner when keys are bounded text,
-values are already immutable bytes, and eviction by recent access is the desired
-policy. Returning `None` on a miss keeps a cached empty byte string distinct
-from absence.
+Choose this policy when recent access predicts reuse and a single synchronous
+owner controls the cache. Returning `None` on a miss keeps a cached empty byte
+string distinct from absence.
 
 Choose another component when entries need expiration, concurrent request
 coalescing, cross-process access, durable recovery, or a bound on actual Python
@@ -182,4 +182,6 @@ be treated as redacted diagnostics.
 - [Cache Values with a Monotonic TTL and Early Jitter](cache-values-with-a-monotonic-ttl-and-early-jitter.md)
 - [Replay a Frozen Read Outcome for an Exact Access Budget](replay-a-frozen-read-outcome-for-an-exact-access-budget.md)
 - [Bypass an LRU Cache with a Per-Call Predicate](../python-language/bypass-an-lru-cache-with-a-per-call-predicate.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Caching and fallbacks](README.md#caching-and-fallbacks)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - resource-management
+tags: [files-and-paths, file-comparison]
 tested_python:
   - "3.14"
 dependencies: []
@@ -78,4 +79,6 @@ The snapshot is not atomic if another process modifies either file. This follows
 <!-- catalog:related:start -->
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [queues-and-scheduling, priority-queues, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Partition a bounded queue snapshot into priority-ordered ready batches and an exact immutable remainder without executing any work.
+Split a queue into ready batches ordered by priority and a remainder to reconsider later.
 
 Items in the same canonical group share one priority and urgency policy. Full
 batches are ready immediately; the final partial batch becomes ready only when
@@ -28,10 +29,9 @@ batch still consumes the mandatory total budget.
 
 ## When to Use
 
-Use this algorithm when one queue owner can take a finite immutable snapshot,
-inject one trusted current tick, and atomically reconcile the returned plan
-with the real queue. It is useful when partial batches should wait briefly for
-more items without delaying already full batches.
+Plan from a frozen queue and one trusted tick, then apply the result atomically
+against the queue that produced it. Partial batches can wait briefly for more
+items without delaying full batches.
 
 Use a durable scheduler when multiple consumers race, work survives process
 failure, or leases and in-flight suppression are required. Define a different
@@ -328,7 +328,9 @@ item identifiers before acting on a plan.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
-- [Drain Bounded Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Drain Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

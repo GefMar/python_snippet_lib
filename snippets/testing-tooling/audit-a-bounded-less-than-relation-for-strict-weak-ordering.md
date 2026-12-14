@@ -1,9 +1,10 @@
 ---
-title: "Audit a Bounded Less-Than Relation for Strict Weak Ordering"
+title: "Audit a Less-Than Relation for Strict Weak Ordering"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, ordering]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md
 ---
 
-# Audit a Bounded Less-Than Relation for Strict Weak Ordering
+# Audit a Less-Than Relation for Strict Weak Ordering
 
 ## Idea and Problem
 
@@ -27,11 +28,10 @@ indices, so equal or repeated sample values remain distinguishable.
 
 ## When to Use
 
-Use this test helper for a small representative fixture when a domain-specific
-less-than relation controls sorting, ranking, ordered containers, or selection.
-It gives a concrete first witness when the sampled relation violates one of the
-laws and also detects ordinary exceptions, non-Boolean answers, and answers
-that change between two immediate calls.
+Check a custom less-than relation on a small representative sample before
+relying on it for sorting, ranking or selection. The checker reports the first
+counterexample. It also detects ordinary exceptions, non-Boolean answers and
+answers that change between two immediate calls.
 
 This is evidence about one finite sample, not a proof for the callback's whole
 domain. Prefer a normal key function when values can be mapped to an existing
@@ -292,5 +292,7 @@ observations also cannot guarantee that a stateful callback will stay stable.
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Rank and Unrank Index Permutations in itertools.permutations Order](../algorithms-data-structures/rank-and-unrank-index-permutations-in-itertools-permutations-order.md)
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

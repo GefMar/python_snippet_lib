@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [csv, delimiter]
 tested_python:
   - "3.14"
 dependencies: []
@@ -73,5 +74,7 @@ This finds a delimiter only within the closed candidate list, using the standard
 
 <!-- catalog:related:start -->
 - [Reject Ambiguous DictReader Headers and Ragged CSV Rows](reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md)
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

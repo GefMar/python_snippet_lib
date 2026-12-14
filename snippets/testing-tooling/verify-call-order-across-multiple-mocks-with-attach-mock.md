@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [mocking, call-order, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,9 @@ names, so one exact sequence can detect missing, reordered, or extra calls.
 
 ## When to Use
 
-Use this in a synchronous unit test when order across two or more injected
-dependencies is part of the behavior. Test only interactions whose order
-matters. Attach fresh mocks so every recorded call belongs to the operation
-under test.
+Assert order across several dependencies only if reversing the calls would
+change behavior, for example publishing a result before saving it. Attach
+fresh mocks so every recorded call belongs to the operation under test.
 
 ## Implementation
 
@@ -90,4 +90,6 @@ the assertion observes.
 <!-- catalog:related:start -->
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Capture Mutable Mock Arguments at Call Time](capture-mutable-mock-arguments-at-call-time.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Report Exact Capacity Deficits for Bounded Resource Profiles"
+title: "Report Exact Capacity Deficits for Resource Profiles"
 snippet_type: algorithm
 use_cases:
   - resource-management
   - validation
   - automation
+tags: [scheduling, capacity-planning]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md
 ---
 
-# Report Exact Capacity Deficits for Bounded Resource Profiles
+# Report Exact Capacity Deficits for Resource Profiles
 
 ## Idea and Problem
 
@@ -266,4 +267,6 @@ material risk.
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
 - [Route Estimated Work by Ordered Source and Size Rules](../data-processing/route-estimated-work-by-ordered-source-and-size-rules.md)
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](../data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Match RFC 6238 SHA-256 TOTP Codes over a Bounded Counter Window"
+title: "Match RFC 6238 SHA-256 TOTP Codes over a Counter Window"
 snippet_type: recipe
 use_cases:
   - interoperability
   - security
   - validation
+tags: [authentication, totp]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - verify-an-rfc-7636-s256-pkce-challenge.md
 ---
 
-# Match RFC 6238 SHA-256 TOTP Codes over a Bounded Counter Window
+# Match RFC 6238 SHA-256 TOTP Codes over a Counter Window
 
 ## Idea and Problem
 
-Match one fixed-profile TOTP code against every explicitly allowed time-step counter without hiding which counter matched.
+Check an eight-digit TOTP code against the allowed time steps and report every matching counter.
 
 [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html) defines TOTP as HOTP
 with a time-derived counter and permits SHA-256. Each counter is encoded as
@@ -31,10 +32,10 @@ returning all matching counters in ascending order.
 
 ## When to Use
 
-Use this primitive inside a system that already owns time-step calculation,
-secret protection, replay state, rate limits, and authentication policy. The
-closed profile is useful for interoperating with a provisioned 32-byte
-SHA-256, eight-digit TOTP configuration.
+The surrounding system must handle clock conversion, secret protection, replay
+tracking, rate limits and authentication decisions. The closed profile is useful
+for interoperating with a provisioned 32-byte SHA-256, eight-digit TOTP
+configuration.
 
 Choose the narrowest acceptance window that tolerates the system's measured
 clock skew and delivery delay. The supported zero-to-eight-step bounds are
@@ -155,16 +156,17 @@ Input type, length, digit, and boundary validation occurs before HMAC work.
 not make the surrounding Python function, HMAC implementation, process, or
 authentication system constant-time.
 
-A code match is not a complete authentication decision. The caller must
-derive counters from an agreed epoch and period, protect and provision keys,
-consume successful counters once, rate-limit attempts, and record replay or
-resynchronization state. This snippet provides no clock access, recovery code,
-secret storage, persistence, replay prevention, or transport security.
+A code match is not a complete authentication decision. The caller must derive
+counters from an agreed epoch and period, protect and provision keys, consume
+successful counters once, rate-limit attempts, and record replay or
+resynchronization state.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Create and Verify a Short-Lived HMAC Download URL](create-and-verify-a-short-lived-hmac-download-url.md)
 - [Verify an RFC 7636 S256 PKCE Challenge](verify-an-rfc-7636-s256-pkce-challenge.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authentication](README.md#authentication)
 <!-- catalog:related:end -->

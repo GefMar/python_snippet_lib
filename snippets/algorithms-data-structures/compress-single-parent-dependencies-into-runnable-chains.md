@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - performance-optimization
+tags: [scheduling, dependency-graph, graphlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -96,4 +97,6 @@ when a task has multiple prerequisites.
 <!-- catalog:related:start -->
 - [Plan Unblocked Dependency Waves with graphlib TopologicalSorter](plan-unblocked-dependency-waves-with-graphlib-topologicalsorter.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

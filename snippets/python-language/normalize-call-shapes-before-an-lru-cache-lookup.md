@@ -3,6 +3,7 @@ title: "Normalize Call Shapes Before an LRU Cache Lookup"
 snippet_type: idiom
 use_cases:
   - caching
+tags: [caching-and-weakrefs, lru-cache, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,8 +25,8 @@ positional order.
 
 ## When to Use
 
-Use this for repeated pure computations on small hashable inputs when
-argument spelling is irrelevant. Here the result is a tuple of lines
+Avoid separate cache entries for equivalent positional and keyword calls to a
+pure function with small, hashable inputs. Here the result is a tuple of lines
 that callers can safely share.
 
 ## Implementation
@@ -73,4 +74,6 @@ The example assumes a fresh cache and no other callers.
 <!-- catalog:related:start -->
 - [Bind Call Arguments and Materialize Defaults from a Signature](bind-call-arguments-and-materialize-defaults-from-a-signature.md)
 - [Bypass an LRU Cache with a Per-Call Predicate](bypass-an-lru-cache-with-a-per-call-predicate.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

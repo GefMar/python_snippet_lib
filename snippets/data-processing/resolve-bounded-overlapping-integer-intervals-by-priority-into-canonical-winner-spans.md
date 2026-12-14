@@ -1,9 +1,10 @@
 ---
-title: "Resolve Bounded Overlapping Integer Intervals by Priority into Canonical Winner Spans"
+title: "Resolve Overlapping Integer Intervals by Priority into Canonical Winner Spans"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [intervals-and-windows, sweep-line, heapq]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md
 ---
 
-# Resolve Bounded Overlapping Integer Intervals by Priority into Canonical Winner Spans
+# Resolve Overlapping Integer Intervals by Priority into Canonical Winner Spans
 
 ## Idea and Problem
 
@@ -192,15 +193,16 @@ Lazy heap removal may retain ended non-winning entries until they reach the
 heap root, but the fixed input limit bounds this storage.
 
 Inputs are exact immutable records with signed 64-bit integer endpoints and
-priorities. Every interval must be non-empty and completely contained in the
-domain. The output identifies a winner by its original zero-based input index;
-it does not copy payloads, retain losing contenders, aggregate equal
-priorities, or infer whether touching input intervals represent continuity.
+priorities. Every interval must be non-empty and completely contained in the domain.
+The winning index refers to the original input. Retain the records in that order if
+later processing needs their payloads.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Keyed Half-Open Intervals with Gap and Overlap Evidence](audit-bounded-keyed-half-open-intervals-with-gap-and-overlap-evidence.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Audit Keyed Half-Open Intervals with Gap and Overlap Evidence](audit-bounded-keyed-half-open-intervals-with-gap-and-overlap-evidence.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Find a Point in Disjoint Half-Open Intervals](../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

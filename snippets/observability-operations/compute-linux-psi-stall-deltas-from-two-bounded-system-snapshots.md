@@ -1,10 +1,11 @@
 ---
-title: "Compute Linux PSI Stall Deltas from Two Bounded System Snapshots"
+title: "Compute Linux PSI Stall Deltas from Two System Snapshots"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
   - validation
+tags: [profiling, linux-psi, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - compute-a-validated-delta-between-cumulative-histogram-snapshots.md
 ---
 
-# Compute Linux PSI Stall Deltas from Two Bounded System Snapshots
+# Compute Linux PSI Stall Deltas from Two System Snapshots
 
 ## Idea and Problem
 
-Turn two recorded Linux system pressure snapshots into exact stall-counter deltas over an explicit monotonic observation interval.
+Measure how much Linux pressure stall counters advanced between two readings.
 
 Each PSI lane carries recent percentage averages plus a cumulative microsecond
 counter. Parsing the closed two-line system format and subtracting monotonic
@@ -29,11 +30,9 @@ nanosecond observation interval without first rounding to `float`.
 
 ## When to Use
 
-Use this algorithm after a Linux-specific boundary has captured complete
-`/proc/pressure/cpu`, `memory`, or `io` bytes together with monotonic
-timestamps. It is useful for deterministic offline checks, custom scrape
-intervals, or alert inputs that need both the newest kernel averages and exact
-cumulative-counter deltas.
+Capture the same Linux pressure file for both readings, along with monotonic
+timestamps. Compare the interval totals with the latest kernel averages to
+distinguish recent stalls from a longer trend.
 
 Use a maintained system monitor when files must be read, cgroup pressure must
 be combined, resets must span host lifetimes, or collection and alerting need
@@ -305,4 +304,6 @@ resources, or provide a portability abstraction.
 - [Compute a Process CPU Rate from Two Linux procfs Samples](compute-a-process-cpu-rate-from-two-linux-procfs-samples.md)
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

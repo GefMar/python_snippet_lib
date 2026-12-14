@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - observability
+tags: [test-data, synthetic-data]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ value, making state transitions directly testable.
 
 ## When to Use
 
-Use this mutable generator in a single-threaded test that needs reproducible
-bursts rather than independent noise. Inject a dedicated `random.Random`
-instance with a known seed, or a compatible deterministic test double that
-implements `random()` and `randint()`. Keep the generator local to one test so
-its draw sequence cannot be changed by unrelated consumers.
+Simulate short bursts of a changing signal in a reproducible, single-threaded
+test instead of drawing independent noise at every step. Inject a dedicated
+`random.Random` instance with a known seed, or a compatible deterministic test
+double that implements `random()` and `randint()`. Keep the generator local to
+one test so its draw sequence cannot be changed by unrelated consumers.
 
 This is synthetic input, not telemetry instrumentation or a model of a real
 failure process. Prefer a fixed table of samples when an exact scenario is
@@ -230,4 +231,6 @@ or simulate gradual changes and correlated background noise.
 <!-- catalog:related:start -->
 - [Sample Stream Items Independently with a Fixed Probability](../data-processing/sample-stream-items-independently-with-a-fixed-probability.md)
 - [Hold a Switch Active Through a Monotonic Cooldown](../reliability-resilience/hold-a-switch-active-through-a-monotonic-cooldown.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Parse One Bounded PROXY Protocol Version 1 Line"
+title: "Parse One PROXY Protocol Version 1 Line"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [network-packets, proxy-protocol, ipaddress]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md
 ---
 
-# Parse One Bounded PROXY Protocol Version 1 Line
+# Parse One PROXY Protocol Version 1 Line
 
 ## Idea and Problem
 
-Parse one complete PROXY protocol version 1 line under a small canonical wire profile and return immutable advertised endpoint data.
+Extract the advertised endpoints from a PROXY protocol v1 line.
 
 The parser accepts only the short `UNKNOWN` form or an exact-space six-field
 `TCP4` or `TCP6` form. It validates CRLF framing, address-family syntax, and
@@ -29,10 +30,10 @@ text from that form.
 
 ## When to Use
 
-Use this recipe only after a dedicated PROXY-protocol listener has received
-one complete line from an authenticated or explicitly allowlisted transport
-peer. Keep the actual socket peer identity available for authorization and for
-the `UNKNOWN` case; advertised addresses are assertions made by that peer.
+Accept this line only on a dedicated PROXY listener and only from an authenticated
+or explicitly allowlisted transport peer. Keep the actual socket peer identity
+available for authorization and for the `UNKNOWN` case; advertised addresses are
+assertions made by that peer.
 
 Select this parser by listener configuration, never by inspecting arbitrary
 application traffic and guessing whether a header is present. Use a maintained
@@ -222,7 +223,9 @@ trusted.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Collapse IPv4-Mapped IPv6 Literals to One Canonical Address Key](collapse-ipv4-mapped-ipv6-literals-to-one-canonical-address-key.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

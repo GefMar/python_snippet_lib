@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [pandas, data-profiling, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -355,4 +356,6 @@ mutation is outside the contract.
 - [Reshape Repeated pandas Column Families with Wide-to-Long](reshape-repeated-pandas-column-families-with-wide-to-long.md)
 - [Audit pandas Missing-Value Shares Against Column Policies](audit-pandas-missing-value-shares-against-column-policies.md)
 - [Audit Candidate pandas Downcasts Before Applying Them](audit-candidate-pandas-downcasts-before-applying-them.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

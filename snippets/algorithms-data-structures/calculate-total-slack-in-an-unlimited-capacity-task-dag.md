@@ -5,6 +5,7 @@ use_cases:
   - automation
   - data-transformation
   - validation
+tags: [scheduling, critical-path, graphlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -106,6 +107,8 @@ release dates and per-task deadlines require a different scheduling model.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Critical Path in a Bounded Vertex-Weighted DAG](find-a-deterministic-critical-path-in-a-bounded-vertex-weighted-dag.md)
+- [Find a Deterministic Critical Path in a Vertex-Weighted DAG](find-a-deterministic-critical-path-in-a-bounded-vertex-weighted-dag.md)
 - [Plan Unblocked Dependency Waves with graphlib TopologicalSorter](plan-unblocked-dependency-waves-with-graphlib-topologicalsorter.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

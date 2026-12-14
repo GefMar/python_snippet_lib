@@ -3,6 +3,7 @@ title: "Verify Instance Receivers When Patching a Method with Autospec"
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [mocking, autospec, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,8 @@ argument shape.
 
 ## When to Use
 
-Use this when a caller must route work to the correct object and the real
-method has side effects. Keep the patch isolated from concurrent users of
-the same class.
+Check which instance received a call without running a method that has side
+effects. Keep the patch isolated from concurrent users of the same class.
 
 ## Implementation
 
@@ -83,4 +83,6 @@ with cheap real objects, checking their final state can be simpler.
 <!-- catalog:related:start -->
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Patch a Real Property with PropertyMock and Restore It on Error](patch-a-real-property-with-propertymock-and-restore-it-on-error.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

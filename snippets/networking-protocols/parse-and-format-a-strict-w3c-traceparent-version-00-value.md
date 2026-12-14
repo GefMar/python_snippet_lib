@@ -6,6 +6,7 @@ use_cases:
   - networking
   - parsing
   - validation
+tags: [trace-context, traceparent]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Parse and format the closed version-00 form of a W3C Trace Context traceparent value without accepting ambiguous spellings.
+Parse and format version 00 of the W3C traceparent field, rejecting noncanonical identifiers and reserved flag bits.
 
 [W3C Trace Context Level 2](https://www.w3.org/TR/trace-context-2/)
 defines a 55-character version-00 value containing a trace ID, parent ID, and
@@ -32,10 +33,8 @@ policy decisions to the caller.
 
 ## When to Use
 
-Use this parser after an HTTP boundary has already selected exactly one
-`traceparent` field value. It fits closed deployments that intentionally
-support only the current fixed version-00 grammar and prefer rejecting
-noncanonical input.
+Select exactly one `traceparent` field before parsing. This parser accepts only
+canonical version-00 values.
 
 Use a maintained tracing SDK when future-version forwarding, `tracestate`,
 baggage, propagation, ID generation, or sampling policy is required.
@@ -168,15 +167,15 @@ generated with sufficient randomness. Neither flag grants trust or authority.
 Inbound identifiers can correlate activity, so retention and logging policies
 remain the caller's responsibility.
 
-This snippet does not select among duplicate HTTP fields, trim whitespace,
-parse comma-joined values, support `tracestate` or baggage, generate IDs,
-enforce sampling, make trust decisions, define propagation policy, or parse
-future versions and extensions.
+Resolve duplicate headers before parsing. Whitespace and comma-joined values are
+rejected.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
 - [Scope Structured Log Fields with Context Variables](../observability-operations/scope-structured-log-fields-with-context-variables.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Trace context](README.md#trace-context)
 <!-- catalog:related:end -->

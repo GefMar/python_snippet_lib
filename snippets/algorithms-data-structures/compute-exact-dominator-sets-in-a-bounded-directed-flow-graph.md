@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Dominator Sets in a Bounded Directed Flow Graph"
+title: "Compute Exact Dominator Sets in a Directed Flow Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [graph-structure, dominators]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md
 ---
 
-# Compute Exact Dominator Sets in a Bounded Directed Flow Graph
+# Compute Exact Dominator Sets in a Directed Flow Graph
 
 ## Idea and Problem
 
@@ -206,7 +207,9 @@ for asymptotically faster algorithms on large graphs.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

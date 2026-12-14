@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - performance-optimization
+tags: [search-and-constraints, binary-search]
 tested_python:
   - "3.14"
 dependencies: []
@@ -87,6 +88,8 @@ a loop with a wraparound gap or a two-dimensional layout.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+- [Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, heap-merge, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -188,14 +189,15 @@ and then the smaller upper bound. Values may repeat across different sources,
 allowing a zero-width answer, but every individual source must be non-empty and
 strictly increasing.
 
-The function does not sort inputs, retain selection provenance, accept floats,
-produce approximate ranges, consume unbounded streams, or support mutable
-updates.
+The endpoints describe the range, not which observation to use from each source.
+Multiple values from one source can fall inside it.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

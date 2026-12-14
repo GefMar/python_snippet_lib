@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - persistence
   - retry-recovery
+tags: [sqlite-transactions, wal, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -105,4 +106,6 @@ a busy error and holds up other writers until the transaction ends.
 <!-- catalog:related:start -->
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Hold One SQLite WAL Read Snapshot Across Multiple Queries](hold-one-sqlite-wal-read-snapshot-across-multiple-queries.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

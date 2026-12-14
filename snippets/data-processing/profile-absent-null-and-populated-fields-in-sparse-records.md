@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, missing-values]
 tested_python:
   - "3.14"
 dependencies: []
@@ -80,5 +81,7 @@ inspect nested values or validate their types.
 
 <!-- catalog:related:start -->
 - [Align Uneven Nullable Columns Without Losing the Presence Bit](align-uneven-nullable-columns-without-losing-the-presence-bit.md)
-- [Merge Bounded Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
+- [Merge Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

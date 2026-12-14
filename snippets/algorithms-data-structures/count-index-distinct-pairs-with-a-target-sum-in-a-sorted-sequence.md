@@ -3,6 +3,7 @@ title: "Count Index-Distinct Pairs with a Target Sum in a Sorted Sequence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [sequences-and-windows, two-pointers, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -76,4 +77,6 @@ This does two linear passes, including the sortedness check, with constant auxil
 <!-- catalog:related:start -->
 - [Enumerate the K Smallest Pair Sums from Two Sorted Integer Sequences](enumerate-the-k-smallest-pair-sums-from-two-sorted-integer-sequences.md)
 - [Count Equal-Value Index Pairs in Offline Ranges with Mo's Algorithm](count-equal-value-index-pairs-in-offline-ranges-with-mos-algorithm.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

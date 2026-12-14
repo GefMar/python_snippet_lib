@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples"
+title: "Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [distributions, kolmogorov-smirnov, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md
 ---
 
-# Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples
+# Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples
 
 ## Idea and Problem
 
@@ -186,15 +187,17 @@ iteration-order-dependent gaps that do not occur at any valid CDF location.
 Sample replication leaves the distance unchanged, although sorting still
 processes every observation.
 
-This is a descriptive two-sided distance, not an exact hypothesis test. It
-returns no p-value, critical value, confidence band, significance decision, or
-one-sided statistic. In particular, exact arithmetic does not make
-continuous-null p-value formulas appropriate for discrete samples with ties.
+This is a descriptive two-sided distance, not an exact hypothesis test. Use a null
+distribution appropriate to the sampling process before interpreting the observed
+gap. In particular, exact arithmetic does not make continuous-null p-value formulas
+appropriate for discrete samples with ties.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
 - [Compute Exact Squared Spearman Rank Correlation with Direction](compute-exact-squared-spearman-rank-correlation-with-direction.md)
-- [Build an Exact Kaplan-Meier Curve for Bounded Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
+- [Build an Exact Kaplan-Meier Curve for Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

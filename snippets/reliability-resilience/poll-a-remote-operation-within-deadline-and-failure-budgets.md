@@ -6,6 +6,7 @@ use_cases:
   - networking
   - resource-management
   - retry-recovery
+tags: [retry-and-backoff, polling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Observe a remote operation until it succeeds or fails while bounding elapsed time, status reads, and consecutive transient read failures independently.
+Poll a remote operation with separate limits on elapsed time, total reads and consecutive transient failures.
 
 The adapter exposes only three states: pending, succeeded, and failed. Polling
 uses one monotonic deadline, clamps every sleep to the remaining time, retries
@@ -28,11 +29,11 @@ the retry boundary.
 
 ## When to Use
 
-Use this integration when a remote API starts work separately and exposes a
-cheap, idempotent status read. Adapt the transport response into the immutable
-`OperationStatus` before returning it. Select narrow exception classes that
-mean the status read may safely be repeated, and make the progress callback
-quick and side-effect-aware.
+The API must expose an inexpensive, idempotent status read separate from the
+operation that starts work. Adapt the transport response into the immutable
+`OperationStatus` before returning it. Select narrow exception classes that mean
+the status read may safely be repeated, and make the progress callback quick and
+side-effect-aware.
 
 Prefer a completion event, callback, or streaming API when the remote system
 offers one. Use a service-specific client when it defines retry headers,
@@ -357,4 +358,6 @@ work may still be running.
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Collect Matching Cursor Pages with an Explicit Page Budget](../networking-protocols/collect-matching-cursor-pages-with-an-explicit-page-budget.md)
 - [Compensate Completed Workflow Steps in Reverse Order](compensate-completed-workflow-steps-in-reverse-order.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

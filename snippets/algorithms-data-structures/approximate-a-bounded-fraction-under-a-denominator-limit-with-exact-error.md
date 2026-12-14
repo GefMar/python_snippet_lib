@@ -1,9 +1,10 @@
 ---
-title: "Approximate a Bounded Fraction under a Denominator Limit with Exact Error"
+title: "Limit a Fraction’s Denominator and Measure the Exact Error"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md
 ---
 
-# Approximate a Bounded Fraction under a Denominator Limit with Exact Error
+# Limit a Fraction’s Denominator and Measure the Exact Error
 
 ## Idea and Problem
 
@@ -155,19 +156,17 @@ number of continued-fraction steps is bounded.
 The documented `Fraction` contract promises a closest approximation under the
 denominator limit. CPython 3.14's implementation resolves equal distances by
 choosing the smaller denominator, then the lower value when equal denominators
-remain. The Example verifies that behavior explicitly but does not present it
-as a portable guarantee for every Python implementation or future version.
+remain. Other implementations may resolve ties differently.
 
-The helper limits representation size rather than application error. A small
-denominator can still create an unacceptable absolute or relative error, and
-the caller must decide that policy from the returned exact values. It does not
-convert floats or decimals, choose a denominator limit, enumerate alternate
-ties, or format the fraction for presentation.
+The denominator limit controls representation size. Check the returned error against
+the tolerance of the receiving format.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Rational Reduced Row-Echelon Form and Rank for a Bounded Integer Matrix](compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
-- [Evaluate a Bounded Float Polynomial with Fused Horner Steps](evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
+- [Compute Exact Rational Reduced Row-Echelon Form and Rank for an Integer Matrix](compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Evaluate a Float Polynomial with Fused Horner Steps](evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

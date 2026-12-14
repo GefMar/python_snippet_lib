@@ -1,10 +1,11 @@
 ---
-title: "Find a Canonical CYK Parse Witness for Bounded Tokens under a Strict CNF Grammar"
+title: "Find a Canonical CYK Parse Witness for Tokens under a Strict CNF Grammar"
 snippet_type: algorithm
 use_cases:
   - parsing
   - data-transformation
   - validation
+tags: [automata, cyk, functools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../configuration-serialization/evaluate-a-bounded-boolean-rule-tree-from-closed-json.md
 ---
 
-# Find a Canonical CYK Parse Witness for Bounded Tokens under a Strict CNF Grammar
+# Find a Canonical CYK Parse Witness for Tokens under a Strict CNF Grammar
 
 ## Idea and Problem
 
@@ -38,9 +39,9 @@ explicit spans are useful when acceptance alone is insufficient for tests,
 diagnostics, or downstream tree traversal.
 
 Use a parser generator when the source grammar needs precedence, associativity,
-semantic actions, recovery, or useful syntax errors. Convert a general context-
-free grammar to CNF in a separately tested step; conversion choices can change
-tree shape and should not be hidden inside this helper.
+semantic actions, recovery, or useful syntax errors. Convert a general context-free
+grammar to CNF in a separately tested step; conversion choices can change tree shape
+and should not be hidden inside this helper.
 
 ## Implementation
 
@@ -315,16 +316,16 @@ recurrence and deterministic witness over indexed production joins. Each node
 shares already-built immutable children, but dense ambiguous grammars can
 still approach the chart bound.
 
-The helper accepts only nonempty input and an already strict-CNF grammar. It
-does not perform epsilon or unit derivations, grammar conversion, semantic
-actions, precedence handling, recovery, probabilistic scoring, or enumeration
-of all parses. Lexicographic ties use Python string order over declared
-nonterminal names.
+The helper accepts only nonempty input and an already strict-CNF grammar. An
+ambiguous grammar may admit many parses. Only the selected parse is reconstructed.
+Lexicographic ties use Python string order over declared nonterminal names.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Plan a Minimum-Cost Parenthesization for a Bounded Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
-- [Parse a Bounded Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
-- [Evaluate a Bounded Boolean Rule Tree from Closed JSON](../configuration-serialization/evaluate-a-bounded-boolean-rule-tree-from-closed-json.md)
+- [Plan a Minimum-Cost Parenthesization for a Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
+- [Parse a Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
+- [Evaluate Boolean Rules from a JSON Tree](../configuration-serialization/evaluate-a-bounded-boolean-rule-tree-from-closed-json.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Automata](README.md#automata)
 <!-- catalog:related:end -->

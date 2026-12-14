@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, outliers, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ indices, and group names that did not meet the requested sample-size threshold.
 
 ## When to Use
 
-Use this algorithm as a bounded diagnostic when numeric observations belong to
+Use IQR fences as a bounded diagnostic when numeric observations belong to
 meaningfully comparable groups and an IQR rule has been selected in advance.
 Observation names must be unique, group labels must be stable, values must be
 finite real numbers, and the multiplier must be positive and finite.
@@ -257,4 +258,6 @@ the distribution when IQR fences are not appropriate.
 - [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

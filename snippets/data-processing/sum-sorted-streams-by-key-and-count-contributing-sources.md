@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [grouping-and-ranking, merge-join, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -101,6 +102,8 @@ retract earlier results.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage](co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Co-Group Sorted Integer Keys with Full-Outer Coverage](co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

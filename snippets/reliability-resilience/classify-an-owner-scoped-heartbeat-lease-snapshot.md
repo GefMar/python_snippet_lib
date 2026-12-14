@@ -6,6 +6,7 @@ use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [deadlines-and-scheduling, leases]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Classify one owner-scoped request against a bounded heartbeat lease snapshot without authorizing any action.
+Check whether a requested lease operation fits the observed owner and heartbeat without granting the lease.
 
 A snapshot is exactly `RELEASED`, with neither owner nor heartbeat, or `HELD`,
 with both a bounded owner and heartbeat. `CLAIM`, `RENEW`, `RELEASE`, and
@@ -28,10 +29,9 @@ caller's unchanged opaque correlation ID. No successor state is calculated.
 
 ## When to Use
 
-Use this algorithm after reading one coherent lease observation when request
-handling needs a small, deterministic first-pass classification. The caller
-supplies the observation time and positive stale interval as bounded integer
-time values from the same time domain.
+Pass one coherent observation to distinguish compatible requests from stale or
+conflicting ownership. The caller supplies the observation time and positive stale
+interval as bounded integer time values from the same time domain.
 
 `COMPATIBLE` means compatible with this snapshot only. Every real claim,
 renewal, or release still requires one atomic external operation that
@@ -321,7 +321,9 @@ particular, heartbeat age alone can never make reclamation safe.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decide Whether a Bounded Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
+- [Decide Whether a Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
 - [Select a Reusable Lease for an Explicit Remaining Horizon](../concurrency-lifecycle/select-a-reusable-lease-for-an-explicit-remaining-horizon.md)
-- [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](../concurrency-lifecycle/report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
+- [Report Equal-Share Lease Ownership Excess from a Queue Snapshot](../concurrency-lifecycle/report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

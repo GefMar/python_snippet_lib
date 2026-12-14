@@ -5,6 +5,7 @@ use_cases:
   - observability
   - persistence
   - testing
+tags: [sqlite-transactions, triggers, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,4 +103,6 @@ you need to attribute every change to its origin.
 <!-- catalog:related:start -->
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Trace Transaction Boundaries in a SQLite Test Fixture](../testing-tooling/trace-transaction-boundaries-in-a-sqlite-test-fixture.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

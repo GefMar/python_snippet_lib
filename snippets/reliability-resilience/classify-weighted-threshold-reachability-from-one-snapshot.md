@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [flow-control, quorum]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Determine whether an aggregate weighted outcome has met a required threshold, can still meet it through unknown weight, or can no longer meet it.
+Check whether a weighted threshold is met, still reachable or impossible even if all unknown outcomes count in favor.
 
 The snapshot partitions its total weight into successful, failed, and unknown
 outcomes. Success at or above the threshold is `MET`. Otherwise, an outcome is
@@ -27,10 +28,9 @@ below the threshold; every other snapshot is `PENDING`.
 
 ## When to Use
 
-Use this algorithm after obtaining one coherent, immutable aggregate from a
-fixed set of weighted outcomes. It fits a bounded approval or completion gate
-whose unresolved outcomes can only settle as success or failure and whose
-caller needs pure advice about whether to keep waiting.
+Start with one coherent summary of the weights for a fixed set of outcomes. For
+example, stop waiting for approvals once their combined weight cannot change the
+decision.
 
 Choose the weights and required threshold outside this function. Preserve
 participant identities before aggregation when membership, duplicate
@@ -150,7 +150,9 @@ consensus. It classifies one already aggregated snapshot and performs no action.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decide Whether a Bounded Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
+- [Decide Whether a Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
 - [Find a Strict Majority with Boyer-Moore Voting](../algorithms-data-structures/find-a-strict-majority-with-boyer-moore-voting.md)
 - [Classify Progress from Complete Bounded Counter Snapshots](../observability-operations/classify-progress-from-complete-bounded-counter-snapshots.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

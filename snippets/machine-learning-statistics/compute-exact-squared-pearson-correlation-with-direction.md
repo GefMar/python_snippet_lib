@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, pearson, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ negative, zero, or positive direction.
 
 ## When to Use
 
-Use this calculation for a bounded, completely observed set of paired integer
+Use Pearson correlation for a bounded, completely observed set of paired integer
 measurements when exact reproducibility matters and squared Pearson correlation
 is the chosen descriptive measure. It avoids binary floating-point rounding
 without changing the usual linear-correlation definition.
@@ -144,11 +145,11 @@ sign of the centered cross term; it is zero only for zero linear covariance.
 If either coordinate is constant, the denominator is zero and both correlation
 fields are returned as `None` rather than inventing a score.
 
-Pearson correlation describes linear association and can be strongly affected
-by outliers or a nonlinear relationship. Squaring removes the sign but does not
-make the value causal, inferential, or a regression fit. This function does not
-accept floats, missing values, weights, confidence intervals, hypothesis tests,
-regression options, or causal assumptions.
+Pearson correlation describes linear association and can be strongly affected by
+outliers or a nonlinear relationship. Squaring removes the sign but does not make
+the value causal, inferential, or a regression fit. For example, the values
+`1, 0, 1` have zero linear correlation with `-1, 0, 1` despite being their exact
+squares.
 
 ## Related Snippets
 
@@ -156,4 +157,6 @@ regression options, or causal assumptions.
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

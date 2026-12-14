@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [scheduling, priority]
 tested_python:
   - "3.14"
 dependencies: []
@@ -199,10 +200,8 @@ implements strict first-match priority, not scoring, weights, random fairness,
 load balancing, or rotation, so a permanently eligible early candidate can
 always win.
 
-This pure function does not fetch eligibility, inspect identities, authorize a
-choice, reserve capacity, perform an assignment, retry, synchronize concurrent
-callers, or do I/O. Its frozen inputs must represent one caller-owned decision
-snapshot.
+Selection does not reserve the candidate. If two requests can claim the same slot,
+check availability again when committing the assignment.
 
 ## Related Snippets
 
@@ -210,4 +209,6 @@ snapshot.
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Choose Grouped Endpoints with Explicit Random Fairness](../networking-protocols/choose-grouped-endpoints-with-explicit-random-fairness.md)
 - [Plan Priority Batches with an Age-Gated Tail](../concurrency-lifecycle/plan-priority-batches-with-an-age-gated-tail.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

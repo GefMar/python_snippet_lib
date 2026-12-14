@@ -1,10 +1,11 @@
 ---
-title: "Sum a Bounded Signed Affine Floor Sequence with Euclidean Reduction"
+title: "Sum a Signed Affine Floor Sequence with Euclidean Reduction"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, floor-sum]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - apportion-a-bounded-integer-total-by-exact-weights-with-largest-remainders.md
 ---
 
-# Sum a Bounded Signed Affine Floor Sequence with Euclidean Reduction
+# Sum a Signed Affine Floor Sequence with Euclidean Reduction
 
 ## Idea and Problem
 
@@ -264,16 +265,17 @@ modulus are at most `10^18`; the signed slope and intercept have absolute value
 at most `10^18`. A zero count still validates the other arguments before
 returning zero.
 
-The result follows Python's `//` rule for negative numerators, which rounds
-toward negative infinity rather than truncating toward zero. The function does
-not use floats, wrap the result modulo another integer, return individual
-terms, accept a non-positive or varying modulus, or handle nonlinear
-numerators.
+The result follows Python's `//` rule for negative numerators, which rounds toward
+negative infinity rather than truncating toward zero. The calculation returns the
+sum directly. It cannot provide the contribution of an individual index without
+another evaluation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Canonical Bézout Coefficients for Two Bounded Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
-- [Apportion a Bounded Integer Total by Exact Weights with Largest Remainders](apportion-a-bounded-integer-total-by-exact-weights-with-largest-remainders.md)
+- [Compute Canonical Bézout Coefficients for Two Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Apportion an Integer Total by Exact Weights with Largest Remainders](apportion-a-bounded-integer-total-by-exact-weights-with-largest-remainders.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

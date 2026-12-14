@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - performance-optimization
+tags: [hashing-and-sketches, rendezvous-hashing, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ ascending UTF-8 node identifier, so input order never affects the result.
 
 ## When to Use
 
-Use this function for reproducible cache affinity, best-effort replica
+Use rendezvous hashing for reproducible cache affinity, best-effort replica
 selection, or deterministic worker preference when membership is a small
 coherent snapshot. All participants must use exactly the same byte key, node
 identifiers, digest version, framing, and membership snapshot.
@@ -197,10 +198,9 @@ constant work when many membership snapshots share one key.
 
 Changing the version bytes, field widths, SHA-256, UTF-8 encoding, or tie rule
 changes placement and requires a migration. The public unkeyed digest does not
-defend against adversarially chosen keys or nodes. This function has no
-weights, health signals, load bound, mutable membership, distributed
-configuration agreement, or guarantee of balanced placement for a finite key
-set.
+defend against adversarially chosen keys or nodes. Node selection ignores current
+load. A single popular key can overload its preferred replica even if keys are
+evenly distributed.
 
 ## Related Snippets
 
@@ -208,4 +208,6 @@ set.
 - [Map Keys with an Immutable Consistent Hash Ring](map-keys-with-an-immutable-consistent-hash-ring.md)
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Choose Grouped Endpoints with Explicit Random Fairness](../networking-protocols/choose-grouped-endpoints-with-explicit-random-fairness.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

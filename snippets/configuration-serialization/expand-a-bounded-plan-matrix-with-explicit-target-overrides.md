@@ -1,10 +1,11 @@
 ---
-title: "Expand a Bounded Plan Matrix with Explicit Target Overrides"
+title: "Expand a Plan Matrix with Explicit Target Overrides"
 snippet_type: algorithm
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [rules-and-schemas, matrix-expansion, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - merge-nested-mappings-without-mutating-inputs.md
 ---
 
-# Expand a Bounded Plan Matrix with Explicit Target Overrides
+# Expand a Plan Matrix with Explicit Target Overrides
 
 ## Idea and Problem
 
@@ -29,10 +30,10 @@ are returned.
 
 ## When to Use
 
-Use this algorithm when a trusted configuration layer defines a small matrix of
-deployment, build, or test plans. Axis values must already be exact canonical
-ASCII strings; rejecting integers, booleans, and other coercible values prevents
-several distinct inputs from silently rendering as the same text.
+Generate a small matrix of deployment, build or test plans from trusted
+settings. Axis values must already be exact canonical ASCII strings; rejecting
+integers, booleans, and other coercible values prevents several distinct
+inputs from silently rendering as the same text.
 
 The precedence is explicit: base options are copied first, axis bindings replace
 same-named base options next, and the selected target override replaces them
@@ -528,22 +529,24 @@ The two-pass expansion allocates bounded preflight rows before allocating the
 returned tuple. Its aggregate budget measures the UTF-8 or ASCII content of
 every repeated plan field plus deterministic scalar and container framing; it
 is a logical in-memory limit, not a promise about any later wire encoding.
-Large or sparse matrices are better represented by a lazy iterator or a domain-
-specific planner, but those designs need a different way to prove global target
-uniqueness and validate every override.
+Large or sparse matrices are better represented by a lazy iterator or a
+domain-specific planner, but those designs need a different way to prove
+global target uniqueness and validate every override.
 
 Patterns support only lowercase ASCII literals and flat `{name}` placeholders:
 there is no escaping, formatting, nesting, evaluation, environment lookup, or
 shell expansion. Option values are bounded JSON-like trees, and all containers
-are copied into frozen records or tuples without mutating the inputs. Empty axes,
-unknown declarations or overrides, duplicate or non-string axis values, cycles,
-aliases, non-finite numbers, and rendered target collisions are rejected with
-fixed codes that never contain supplied names or values.
+are copied into frozen records or tuples without mutating the inputs. Empty
+axes, unknown declarations or overrides, duplicate or non-string axis values,
+cycles, aliases, non-finite numbers, and rendered target collisions are
+rejected with fixed codes that never contain supplied names or values.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
-- [Expand Bounded Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
+- [Parse a Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
+- [Expand Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

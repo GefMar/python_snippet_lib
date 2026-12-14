@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [text-and-unicode, prefix-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -170,18 +171,19 @@ assert (
 
 ## Trade-offs and Limitations
 
-For `n` items and `r` routes, the straightforward scan costs `O(n*r)` prefix
-tests and materializes all output references. Matching is case-sensitive and
-uses Python's exact Unicode code points; normalize before routing only when
-the domain defines an equivalence rule. Caller order is part of the contract,
-and adding a broader prefix earlier can redirect existing items. An extractor
-failure or invalid return aborts after earlier extractor calls. This pure
-partitioner does not provide streaming sinks, backpressure, rollback, or
-delivery guarantees.
+For `n` items and `r` routes, the straightforward scan costs `O(n*r)` prefix tests
+and materializes all output references. Matching is case-sensitive and uses Python's
+exact Unicode code points; normalize before routing only when the domain defines an
+equivalence rule. Caller order is part of the contract, and adding a broader prefix
+earlier can redirect existing items. An extractor failure or invalid return aborts
+after earlier extractor calls. Partitioning preserves the planned destinations.
+Sending each group is separate work, and a failure may leave some groups delivered.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
 - [Project Nested Records with Explicit Field Paths](project-nested-records-with-explicit-field-paths.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

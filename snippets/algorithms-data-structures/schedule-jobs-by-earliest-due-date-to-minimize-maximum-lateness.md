@@ -5,6 +5,7 @@ use_cases:
   - automation
   - data-transformation
   - resource-management
+tags: [scheduling, due-dates]
 tested_python:
   - "3.14"
 dependencies: []
@@ -101,4 +102,6 @@ the number of late jobs or their total lateness penalties.
 <!-- catalog:related:start -->
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
 - [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

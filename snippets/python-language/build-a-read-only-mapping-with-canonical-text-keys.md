@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - validation
+tags: [data-model, mappings]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ from silently overwriting one logical key.
 
 ## When to Use
 
-Use this recipe for a fixed lookup table whose text keys should match across
-case and canonical Unicode composition differences. It fits protocol labels or
-imported reference data when locale-independent caseless matching is the
-declared rule. Keep original spellings separately when they must be displayed,
-and use schema-specific identifier validation for security-sensitive names.
+Build a fixed lookup table for labels that should compare equal despite case
+or Unicode composition differences. Choose this rule only for
+locale-independent matching. Keep original spellings separately when they must
+be displayed, and use schema-specific identifier validation for
+security-sensitive names.
 
 ## Implementation
 
@@ -134,4 +135,6 @@ strict for data that needs a multi-value or explicit winner policy.
 
 <!-- catalog:related:start -->
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

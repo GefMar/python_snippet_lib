@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - networking
   - resource-management
+tags: [clients-and-pagination, cursor-pagination]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ falsey cursor as exhaustion or guessing that an empty page is terminal.
 
 ## When to Use
 
-Use this pattern when a synchronous cursor API applies filtering on the client
-and the caller needs a bounded materialized result rather than a lazy stream.
-The fetch callback must return ordered, materialized pages, cursor values must
-be hashable, and `None` must be the protocol's only exhaustion marker. Choose a
-positive page budget that limits calls even when few items match.
+Filter cursor pages locally when the API cannot filter on the server and only a
+limited number of matches are needed. The fetch callback must return ordered,
+materialized pages, cursor values must be hashable, and `None` must be the
+protocol's only exhaustion marker. Choose a positive page budget that limits calls
+even when few items match.
 
 Use the related lazy iterator when consumers can stop naturally while reading
 items and do not need a structured filtered-count decision. Keep transport
@@ -286,4 +287,6 @@ different ordering and consistency contracts.
 
 <!-- catalog:related:start -->
 - [Iterate Cursor-Paginated Results Lazily](iterate-cursor-paginated-results-lazily.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

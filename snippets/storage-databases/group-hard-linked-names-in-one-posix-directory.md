@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - validation
+tags: [files-and-paths, hard-links]
 tested_python:
   - "3.14"
 dependencies: []
@@ -86,6 +87,8 @@ affect that calculation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Build a File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

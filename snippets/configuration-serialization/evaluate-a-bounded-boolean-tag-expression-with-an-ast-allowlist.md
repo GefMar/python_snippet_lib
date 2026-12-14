@@ -1,10 +1,11 @@
 ---
-title: "Evaluate a Bounded Boolean Tag Expression with an AST Allowlist"
+title: "Evaluate a Boolean Tag Expression with an AST Allowlist"
 snippet_type: algorithm
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [rules-and-schemas, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md
 ---
 
-# Evaluate a Bounded Boolean Tag Expression with an AST Allowlist
+# Evaluate a Boolean Tag Expression with an AST Allowlist
 
 ## Idea and Problem
 
@@ -26,11 +27,11 @@ boolean evaluation. Independent source, node, and nesting limits bound work.
 
 ## When to Use
 
-Use this algorithm for small, local configuration predicates when Python's bit
-operator precedence is an acceptable documented grammar. Supply a finite set
-of allowed names and a subset that is currently selected. Prefer a dedicated
-parser when the syntax must evolve, error locations matter, or inputs cross a
-high-risk trust boundary; an AST allowlist is not an authorization engine.
+Write short tag predicates in configuration only if users can rely on Python's
+precedence rules for bitwise operators. Supply a finite set of allowed names
+and a subset that is currently selected. Prefer a dedicated parser when the
+syntax must evolve, error locations matter, or inputs cross a high-risk trust
+boundary; an AST allowlist is not an authorization engine.
 
 ## Implementation
 
@@ -262,6 +263,8 @@ allowlist rules and adversarial tests.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Expand Bounded Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
+- [Expand Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

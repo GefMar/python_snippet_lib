@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - persistence
   - automation
+tags: [streams-and-buffers, file-splitting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Copy a finite blocking binary stream into bounded numbered files without overwriting any path that already exists.
+Split a binary stream into numbered files without overwriting existing paths.
 
 One `read(size)` call is not guaranteed to fill the requested size, so each
 part combines short reads until it reaches the limit or the stream reports EOF
@@ -28,12 +29,11 @@ concurrent or stale name collision visible instead of replacing data.
 
 ## When to Use
 
-Use this recipe in a private staging directory when a finite export must be
-split before a separate upload or archival step. The caller must own the
-directory, bound the input independently, and keep the source open for the
-duration of the call. Use a format-specific multipart client when consumers
-need checksums, a manifest, retries, resume, or atomic publication of the
-complete set.
+Choose a private staging directory when splitting an export for upload or
+archival. The caller must own the directory, bound the input independently, and
+keep the source open for the duration of the call. Use a format-specific multipart
+client when consumers need checksums, a manifest, retries, resume, or atomic
+publication of the complete set.
 
 ## Implementation
 
@@ -151,4 +151,6 @@ compression, encryption, upload, resume, or reassembly protocol.
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

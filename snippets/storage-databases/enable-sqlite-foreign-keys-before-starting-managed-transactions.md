@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - validation
+tags: [sqlite-schema, foreign-keys, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,4 +103,6 @@ unit of work in that case.
 <!-- catalog:related:start -->
 - [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

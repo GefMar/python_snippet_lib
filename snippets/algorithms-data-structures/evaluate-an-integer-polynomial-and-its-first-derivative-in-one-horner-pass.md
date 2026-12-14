@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [polynomials-and-matrices, horner-method]
 tested_python:
   - "3.14"
 dependencies: []
@@ -78,6 +79,8 @@ are fractional. Each call consumes its coefficient iterable.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Evaluate a Bounded Float Polynomial with Fused Horner Steps](evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Evaluate a Float Polynomial with Fused Horner Steps](evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

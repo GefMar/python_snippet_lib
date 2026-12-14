@@ -1,9 +1,10 @@
 ---
-title: "Find One Deterministic Satisfying Assignment for Bounded 2-CNF"
+title: "Find One Deterministic Satisfying Assignment for 2-CNF"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [search-and-constraints, two-sat]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - resolve-stable-ordering-constraints-with-topological-sort.md
 ---
 
-# Find One Deterministic Satisfying Assignment for Bounded 2-CNF
+# Find One Deterministic Satisfying Assignment for 2-CNF
 
 ## Idea and Problem
 
@@ -305,16 +306,17 @@ but it is not promised to be the lexicographically smallest satisfying
 assignment. Tautological clauses are accepted because they impose no
 restriction.
 
-The function returns no proof, unsatisfiable core, implication path, or count
-of satisfying assignments. It handles exactly two literals per clause and one
-complete static formula; it does not support wider clauses, incremental
-updates, weighted preferences, optimization, assumptions, or partial
-assignments.
+The function returns no proof, unsatisfiable core, implication path, or count of
+satisfying assignments. A unit clause can be written by repeating its literal.
+Replacing a three-literal clause with all its pairs would make the constraint
+stricter.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

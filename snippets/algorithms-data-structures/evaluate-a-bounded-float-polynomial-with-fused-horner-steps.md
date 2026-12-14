@@ -1,10 +1,11 @@
 ---
-title: "Evaluate a Bounded Float Polynomial with Fused Horner Steps"
+title: "Evaluate a Float Polynomial with Fused Horner Steps"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, horner-method, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md
 ---
 
-# Evaluate a Bounded Float Polynomial with Fused Horner Steps
+# Evaluate a Float Polynomial with Fused Horner Steps
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ step per coefficient after the leading term.
 
 ## When to Use
 
-Use this algorithm for a small, already ordered tuple of binary64 coefficients
+Use Horner's method for a small, already ordered tuple of binary64 coefficients
 when the Python 3.14 fused-operation semantics are the desired numeric
 contract. Coefficients are supplied in descending degree order, and every
 input and intermediate result must remain finite.
@@ -125,17 +126,17 @@ multiply-add may be faster on hardware with direct support, but this recipe
 does not promise a performance improvement on every Python build or platform.
 Its primary contract is one correctly rounded fused operation per Horner step.
 
-The result still accumulates rounding error across steps and may be
-ill-conditioned for the chosen coefficient basis and input. This helper does
-not reorder coefficients, construct or interpolate polynomials, compute
-derivatives, accept complex or exact numeric types, vectorize work, use a
-BLAS/GPU backend, compensate across multiple passes, or produce interval or
-forward-error bounds.
+The result still accumulates rounding error across steps and may be ill-conditioned
+for the chosen coefficient basis and input. Each fused multiply-add rounds once, but
+earlier rounding errors still propagate. Cancellation near a root can make relative
+error large.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
-- [Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats](../machine-learning-statistics/compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
-- [Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Compute a Numerically Stable Log-Sum-Exp for Finite Floats](../machine-learning-statistics/compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+- [Fit an Exact Ordinary Least-Squares Line to Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

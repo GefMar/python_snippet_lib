@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
+tags: [thread-synchronization, barrier, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -109,4 +110,6 @@ since a waiting participant occupies its worker.
 <!-- catalog:related:start -->
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Summarize the Visible Exception Chain Without Message Text"
 snippet_type: recipe
 use_cases:
   - observability
+tags: [exceptions, exception-chaining]
 tested_python:
   - "3.14"
 dependencies: []
@@ -94,4 +95,6 @@ details, so use an allowlist for externally visible labels.
 <!-- catalog:related:start -->
 - [Capture a Bounded Pickle-Friendly Exception Report](capture-a-bounded-pickle-friendly-exception-report.md)
 - [Release Traceback Frame Locals While Retaining an Exception](release-traceback-frame-locals-while-retaining-an-exception.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Exceptions](README.md#exceptions)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - testing
   - validation
+tags: [source-analysis, type-comments, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,9 @@ from each tag but keep any code list and trailing explanation intact.
 
 ## When to Use
 
-Use this to review suppressions in a small trusted Python source file
-without importing it. An empty tag means no text follows the directive
-apart from whitespace. The line numbers are one-based.
+Review type-checking suppressions in a small trusted Python file without
+importing it. An empty tag means no text follows the directive apart from
+whitespace. The line numbers are one-based.
 
 ## Implementation
 
@@ -66,6 +67,8 @@ comments. Parsing deeply nested or oversized input can exhaust resources.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
 - [Find Top-Level Definitions with Missing Docstrings Without Importing Source](find-top-level-definitions-with-missing-docstrings-without-importing-source.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
+tags: [precision-and-rounding, running-totals, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -79,4 +80,6 @@ across chunk boundaries.
 <!-- catalog:related:start -->
 - [Round Signed Integer Quantities to a Step with Ties to Even](round-signed-integer-quantities-to-a-step-with-ties-to-even.md)
 - [Build Quantized Decimal Views with Deltas at Explicit Scales](build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

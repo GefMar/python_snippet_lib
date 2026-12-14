@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - observability
   - validation
+tags: [time-series, baseline, pandas]
 tested_python:
   - "3.14"
 dependencies:
@@ -344,4 +345,6 @@ of a causal regression.
 - [Flag Groupwise Numeric Outliers with IQR Fences](flag-groupwise-numeric-outliers-with-iqr-fences.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

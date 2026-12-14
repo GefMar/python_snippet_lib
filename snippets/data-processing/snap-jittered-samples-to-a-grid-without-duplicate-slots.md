@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, resampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -85,4 +86,6 @@ for multiple ticks.
 <!-- catalog:related:start -->
 - [Report Missing Grid-Tick Runs Without Enumerating the Grid](report-missing-grid-tick-runs-without-enumerating-the-grid.md)
 - [Match Increasing Timestamps to the Nearest Right Timestamp Within a Tolerance](match-increasing-timestamps-to-the-nearest-right-timestamp-within-a-tolerance.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

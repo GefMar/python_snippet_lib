@@ -1,10 +1,11 @@
 ---
-title: "Decode One Bounded DNS Name with Strict Backward Compression Pointers"
+title: "Decode One DNS Name with Strict Backward Compression Pointers"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [network-packets, dns]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - read-and-write-size-capped-varint-frames.md
 ---
 
-# Decode One Bounded DNS Name with Strict Backward Compression Pointers
+# Decode One DNS Name with Strict Backward Compression Pointers
 
 ## Idea and Problem
 
-Decode one size-bounded DNS wire-format name into raw labels while guarding compressed-pointer traversal.
+Read a DNS name as raw labels while restricting compression pointers to earlier offsets.
 
 An ordinary label begins with a length from 1 through 63, and a zero length
 terminates the expanded name. A leading `11` bit pair instead introduces a
@@ -32,8 +33,8 @@ name is read from another location in the message.
 
 ## When to Use
 
-Use this recipe when a bounded binary parser needs one raw DNS name and its
-input profile permits only backward compression pointers. Keeping labels as
+Use this for packets whose compression pointers must point backward. Keep labels
+as bytes until the application decides how to display them. Keeping labels as
 bytes separates structural wire validation from later ASCII, escape, case, or
 internationalized-name policy.
 
@@ -179,6 +180,8 @@ or normalize label case.
 
 <!-- catalog:related:start -->
 - [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md)
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

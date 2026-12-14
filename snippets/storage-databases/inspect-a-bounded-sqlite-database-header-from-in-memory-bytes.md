@@ -1,10 +1,11 @@
 ---
-title: "Inspect a Bounded SQLite Database Header from In-Memory Bytes"
+title: "Inspect a SQLite Database Header from In-Memory Bytes"
 snippet_type: recipe
 use_cases:
   - parsing
   - persistence
   - validation
+tags: [sqlite-files, file-header]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md
 ---
 
-# Inspect a Bounded SQLite Database Header from In-Memory Bytes
+# Inspect a SQLite Database Header from In-Memory Bytes
 
 ## Idea and Problem
 
-Decode selected fields from an exact 100-byte SQLite database header after checking the cross-field rules needed to interpret those fields safely.
+Inspect the first 100 bytes of a SQLite database to read selected header fields and check their consistency.
 
 The result makes a future write-version requirement explicit, distinguishes a
 trusted in-header page count from an obsolete one, and preserves unsigned and
@@ -28,10 +29,7 @@ the caller and never opens a database or filesystem path.
 
 ## When to Use
 
-Use this parser when a bounded ingestion or diagnostic boundary needs a small,
-immutable summary before deciding whether a database deserves deeper
-inspection. It is useful for format triage, fixtures, and metadata displays
-where exactly the first 100 bytes have already been read.
+Inspect a captured header before deciding whether to open the full database.
 
 Use SQLite itself plus application-specific integrity checks before trusting
 database contents. A plausible header does not prove that later pages exist,
@@ -237,4 +235,6 @@ counters.
 - [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md)
 - [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md)
 - [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

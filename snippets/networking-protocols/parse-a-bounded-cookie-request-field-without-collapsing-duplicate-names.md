@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Cookie Request Field Without Collapsing Duplicate Names"
+title: "Parse a Cookie Request Field Without Collapsing Duplicate Names"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [http-headers, cookies]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md
 ---
 
-# Parse a Bounded Cookie Request Field Without Collapsing Duplicate Names
+# Parse a Cookie Request Field Without Collapsing Duplicate Names
 
 ## Idea and Problem
 
@@ -27,9 +28,8 @@ each component, and has one canonical `; ` rendering.
 
 ## When to Use
 
-Use this recipe after extracting one bounded `Cookie` request field when a
-service accepts unquoted RFC cookie-octet values and wants to preserve the
-wire-level pairs for a separate policy decision. Treat names as
+Pass one `Cookie` request field when the service accepts unquoted cookie values
+and needs to decide separately how to handle repeated names. Treat names as
 case-sensitive and values as opaque ASCII.
 
 Use a maintained HTTP framework for browser-compatible parsing and cookie-jar
@@ -166,7 +166,9 @@ cookies safe to log.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

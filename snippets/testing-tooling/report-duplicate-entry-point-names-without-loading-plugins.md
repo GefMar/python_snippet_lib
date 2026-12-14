@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - testing
   - validation
+tags: [runtime-introspection, entry-points]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,8 +27,8 @@ distribution discovery order.
 
 ## When to Use
 
-Use this for a startup check or a test of an installed plugin environment when
-the host expects a unique provider for every name in one group. Supply
+Check for duplicate entry point names before loading plugins when the host
+requires one provider per name in a group. Supply
 `importlib.metadata.distributions()` for the current environment or restrict
 the metadata search to known directories. Use valid distribution metadata.
 
@@ -122,6 +123,8 @@ environment for reproducible startup checks.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Load Bounded Trusted Extension Factories by One Entry Point](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
+- [Load a Named Factory from Each Trusted Module](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

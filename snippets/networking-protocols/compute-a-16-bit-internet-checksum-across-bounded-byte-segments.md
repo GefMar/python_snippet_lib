@@ -1,10 +1,11 @@
 ---
-title: "Compute a 16-Bit Internet Checksum Across Bounded Byte Segments"
+title: "Compute a 16-Bit Internet Checksum Across Byte Segments"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - networking
   - validation
+tags: [network-packets, checksum, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md
 ---
 
-# Compute a 16-Bit Internet Checksum Across Bounded Byte Segments
+# Compute a 16-Bit Internet Checksum Across Byte Segments
 
 ## Idea and Problem
 
-Compute the 16-bit one's-complement Internet checksum of bounded byte segments exactly as if they had first been concatenated.
+Compute the Internet checksum over separate byte segments without concatenating them.
 
 Bytes form big-endian 16-bit words. A segment ending after the high byte of a
 word therefore cannot be padded immediately: that byte must be paired with the
@@ -28,10 +29,9 @@ the sum is complemented.
 
 ## When to Use
 
-Use this function when a closed protocol field or packet image is already
-available as immutable byte segments and its Internet checksum must be computed
-without allocating their concatenation. Preserve the protocol's exact octet
-order, and zero an existing checksum field before computing its replacement.
+Pass header and payload fragments separately when the protocol checksum covers
+their concatenation. Preserve the protocol's exact octet order, and zero an
+existing checksum field before computing its replacement.
 
 For verification, place the returned two checksum octets in their aligned
 protocol field and checksum the complete word stream. Do not append them
@@ -180,5 +180,7 @@ authentication or protection against deliberate modification.
 <!-- catalog:related:start -->
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
 - [Combine zlib CRC-32 Values for Concatenated Byte Segments](../storage-databases/combine-zlib-crc-32-values-for-concatenated-byte-segments.md)
-- [Read a Bounded Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
+- [Read a Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

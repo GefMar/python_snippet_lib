@@ -1,10 +1,11 @@
 ---
-title: "Simplify a Bounded Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons"
+title: "Simplify an Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, polyline-simplification, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../data-processing/downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md
 ---
 
-# Simplify a Bounded Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons
+# Simplify an Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ threshold equality exactly, even when the perpendicular foot is fractional.
 
 ## When to Use
 
-Use this algorithm for a bounded open 2-D polyline with exact integer
+Use Ramer-Douglas-Peucker simplification for a bounded open 2-D polyline with exact integer
 coordinates when reproducible tolerance decisions matter more than preserving
 every sample. It fits review fixtures, compact plotting data, and deterministic
 preprocessing where input order already describes the path.
@@ -252,14 +253,16 @@ they do not make Ramer-Douglas-Peucker a minimum-vertex or globally optimal
 simplifier. Repeated points are valid, including a span whose endpoints
 coincide.
 
-The routine treats coordinates as a flat Cartesian plane. It does not preserve
-polygon topology, prevent new intersections, account for geographic
-projection, infer measurement error, or operate incrementally.
+The routine treats coordinates as a flat Cartesian plane. A shortcut can cross
+another segment. Recheck intersections before using the simplified line as a polygon
+boundary.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Classify the Exact Intersection of Two Closed Integer Line Segments](classify-the-exact-intersection-of-two-closed-integer-line-segments.md)
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
 - [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](../data-processing/downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

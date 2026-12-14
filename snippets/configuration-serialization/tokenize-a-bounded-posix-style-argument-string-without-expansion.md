@@ -1,10 +1,11 @@
 ---
-title: "Tokenize a Bounded POSIX-Style Argument String Without Expansion"
+title: "Tokenize a POSIX-Style Argument String Without Expansion"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [cli-and-paths, shlex]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../security-privacy/separate-executable-and-redacted-views-of-a-command-argument-vector.md
 ---
 
-# Tokenize a Bounded POSIX-Style Argument String Without Expansion
+# Tokenize a POSIX-Style Argument String Without Expansion
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ bounded before the tuple is returned.
 
 ## When to Use
 
-Use this recipe when a configuration format deliberately stores a short
-human-authored argument-like string and its consumer needs only quote removal
-and backslash handling. Treat the returned strings as untrusted configuration:
-the caller still owns the allowed vocabulary and the meaning of every token.
+Split a short, hand-written argument string when quotes and backslashes matter
+but shell expansion is unwanted. Treat the returned strings as untrusted
+configuration: the caller still owns the allowed vocabulary and the meaning of
+every token.
 
 Prefer a JSON array, TOML array, or another structured list when the format can
 represent tokens directly. Those formats avoid a second lexical language and
@@ -149,7 +150,9 @@ platform encoding policy is supplied.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Expand Bounded Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
-- [Parse a Bounded Component Options Expression](parse-a-bounded-component-options-expression.md)
+- [Expand Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
+- [Parse a Component Options Expression](parse-a-bounded-component-options-expression.md)
 - [Separate Executable and Redacted Views of a Command Argument Vector](../security-privacy/separate-executable-and-redacted-views-of-a-command-argument-vector.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [CLI and paths](README.md#cli-and-paths)
 <!-- catalog:related:end -->

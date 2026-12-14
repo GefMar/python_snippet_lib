@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - interoperability
+tags: [json, number-parsing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Use both numeric hooks on the standard decoder. They receive the original token 
 
 ## When to Use
 
-Use this when diagnosing a small export or testing a serializer whose number formatting matters. Supply trusted, shallow JSON text with unique object keys. The example caps the input at 4096 characters.
+Inspect a small export when a serializer must preserve distinctions such as
+`1`, `1.0` and `1e0`. Supply trusted, shallow JSON text with unique object
+keys. The example caps the input at 4096 characters.
 
 ## Implementation
 
@@ -67,6 +70,8 @@ This preserves numeric tokens, not document layout, duplicate names or string es
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
 - [Decode One JSON Prefix Before an Explicit Separator](decode-one-json-prefix-before-an-explicit-separator.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

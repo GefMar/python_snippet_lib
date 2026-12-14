@@ -1,11 +1,12 @@
 ---
-title: "Aggregate Bounded Sampled Stacks into Deterministic Collapsed Counts"
+title: "Aggregate Sampled Stacks into Deterministic Collapsed Counts"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
   - serialization
   - validation
+tags: [profiling, stack-sampling]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - count-values-in-fixed-upper-bound-bins.md
 ---
 
-# Aggregate Bounded Sampled Stacks into Deterministic Collapsed Counts
+# Aggregate Sampled Stacks into Deterministic Collapsed Counts
 
 ## Idea and Problem
 
-Aggregate bounded root-to-leaf stack samples into deterministic collapsed text without conflating a complete path with one of its prefixes.
+Count identical stack samples without folding shorter call paths into their descendants.
 
 Each input weight is a positive integer sample multiplicity. Identical frame
 tuples have their weights added, while `("worker",)` and
@@ -33,10 +34,9 @@ terminates every record, including the last.
 
 ## When to Use
 
-Use this algorithm after a profiler or diagnostic collector has already
-symbolized a bounded snapshot into complete root-to-leaf frame tuples. It fits
-reproducible fixtures, small profile diffs, and adapters that need one stable
-collapsed-count artifact rather than individual observations.
+Start with complete root-to-leaf frame tuples from a profiler that has already
+resolved frame names. Compare collapsed profiles when individual sample timestamps
+are not needed.
 
 Treat a weight only as the number of represented samples. Choose and document
 the sampling clock, interval, target threads, and frame naming upstream. Frame
@@ -261,7 +261,9 @@ interoperability with a different collapsed-stack dialect are required.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Project a Bounded asyncio Call Graph Without Retaining Live Frames](project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
-- [Compute Inclusive and Exclusive Durations for a Bounded Nested Span Forest](compute-inclusive-and-exclusive-durations-for-a-bounded-nested-span-forest.md)
+- [Project an asyncio Call Graph Without Retaining Live Frames](project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+- [Compute Inclusive and Exclusive Durations for a Nested Span Forest](compute-inclusive-and-exclusive-durations-for-a-bounded-nested-span-forest.md)
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

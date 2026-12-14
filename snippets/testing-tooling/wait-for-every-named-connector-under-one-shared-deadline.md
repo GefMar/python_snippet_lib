@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - testing
   - validation
+tags: [concurrency-tests, deadlines, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,11 +30,10 @@ also owns connector cleanup for the surrounding context.
 
 ## When to Use
 
-Use this testing technique when 1-32 independent adapters expose a blocking
-predicate wait and a test needs every participant to reach the same observable
-state. Each adapter must accept an absolute monotonic deadline, return one
-matching value or raise, and make `close()` safe to call while its wait is
-finishing.
+Wait for 1 to 32 independent connectors to observe the required state when
+each adapter exposes a blocking predicate wait. Each adapter must accept an
+absolute monotonic deadline, return one matching value or raise, and make
+`close()` safe to call while its wait is finishing.
 
 Use an async task group when the adapters are asynchronous. Use a process
 boundary when work must be forcibly terminated, and use a production
@@ -442,10 +442,8 @@ failure or process-control cleanup failure is preserved in an appropriately
 typed `ExceptionGroup` or `BaseExceptionGroup`, with every named close failure
 also available through the cleanup error.
 
-The implementation eagerly creates one thread per connector and is therefore
-limited to 32 distinct adapter objects. It provides no retries, predicate
-composition, event history, consensus, live networking, or forced
-cancellation.
+The executor accepts at most 32 distinct connectors. It can reuse idle
+workers, so two connectors need not run on different threads.
 
 ## Related Snippets
 
@@ -453,4 +451,6 @@ cancellation.
 - [Collect a Bounded Thread-Pool Batch Under One Deadline](../concurrency-lifecycle/collect-a-bounded-thread-pool-batch-under-one-deadline.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets"
+title: "Compute the Reflexive Transitive Closure of a Directed Graph with Integer Bitsets"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, transitive-closure]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md
 ---
 
-# Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets
+# Compute the Reflexive Transitive Closure of a Directed Graph with Integer Bitsets
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ OR adds everything currently reachable from `k` to row `i`.
 
 ## When to Use
 
-Use this function when a small static directed graph needs repeated
+Use bitset closure when a small static directed graph needs repeated
 reachability queries, such as validating dependency implications or building a
 closure fixture. Query whether `source` reaches `target` with
 `rows[source] & (1 << target) != 0` after computing the rows once.
@@ -167,7 +168,9 @@ incrementally, remove redundant edges, or compute a transitive reduction.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Compute All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

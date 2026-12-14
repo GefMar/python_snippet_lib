@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, permutation-test, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -154,15 +155,15 @@ different shapes or variances. Observations must also be independent in the
 way required by the study design; paired or clustered measurements need a
 different permutation scheme.
 
-The function provides no one-sided convention, studentization, stratification,
-Monte Carlo sampling, confidence interval, multiple-testing adjustment, alpha
-decision, covariate handling, or causal interpretation. Duplicate values are
-not collapsed because allocations concern labelled observation positions.
+Duplicate values are not collapsed because allocations concern labelled observation
+positions.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
-- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
-- [Adjust Bounded Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+- [Adjust Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

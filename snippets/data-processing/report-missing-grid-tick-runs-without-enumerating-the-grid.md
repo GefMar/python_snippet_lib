@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [time-series, gap-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -100,4 +101,6 @@ input is exhausted.
 <!-- catalog:related:start -->
 - [Overlay Aligned Time Series at the Finest Step](overlay-aligned-time-series-at-the-finest-step.md)
 - [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

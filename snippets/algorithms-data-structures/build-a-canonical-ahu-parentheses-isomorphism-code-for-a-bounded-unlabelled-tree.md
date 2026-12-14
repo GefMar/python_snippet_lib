@@ -1,10 +1,11 @@
 ---
-title: "Build a Canonical AHU Parentheses Isomorphism Code for a Bounded Unlabelled Tree"
+title: "Encode Unlabelled Trees for Isomorphism Checks with the AHU Algorithm"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [trees, tree-isomorphism]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-every-centroid-of-a-bounded-undirected-tree.md
 ---
 
-# Build a Canonical AHU Parentheses Isomorphism Code for a Bounded Unlabelled Tree
+# Encode Unlabelled Trees for Isomorphism Checks with the AHU Algorithm
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ reordering edges, or reversing endpoints cannot change the returned code.
 
 ## When to Use
 
-Use this function when small or medium unweighted trees need an exact equality
+Use AHU encoding when small or medium unweighted trees need an exact equality
 key for isomorphism grouping, fixture comparison, or independent structural
 checks. Comparing two returned strings decides whether the corresponding
 validated trees have the same unlabelled shape.
@@ -326,16 +327,16 @@ not independently encoded center halves. Ordinary string ordering makes the
 choice reproducible. The output is an opaque equality key rather than a
 canonical vertex order or a format with a decoder.
 
-Only simple, connected, unweighted, undirected trees are accepted. The
-function does not return an isomorphism mapping, preserve vertex identities,
-process forests or general graphs, handle vertex or edge labels, count
-automorphisms, update a dynamic tree, or promise compatibility with another
-AHU serialization convention.
+Only simple, connected, unweighted, undirected trees are accepted. Matching keys
+establish the same unlabeled tree shape. They do not tell you which vertices
+correspond or whether their attached labels match.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode and Decode Bounded Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
-- [Find a Canonical Diameter Path in a Bounded Undirected Tree](find-a-canonical-diameter-path-in-a-bounded-undirected-tree.md)
-- [Find Every Centroid of a Bounded Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
+- [Encode and Decode Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
+- [Find a Canonical Diameter Path in an Undirected Tree](find-a-canonical-diameter-path-in-a-bounded-undirected-tree.md)
+- [Find Every Centroid of an Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

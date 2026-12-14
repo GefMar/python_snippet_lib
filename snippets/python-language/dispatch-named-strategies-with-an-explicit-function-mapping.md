@@ -4,10 +4,13 @@ snippet_type: pattern
 use_cases:
   - configuration
   - interoperability
+tags: [function-dispatch, strategy-pattern]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - dispatch-on-an-exact-tuple-of-argument-types.md
+  - dispatch-on-first-argument-type-with-functools-singledispatch.md
 ---
 
 # Dispatch Named Strategies with an Explicit Function Mapping
@@ -23,11 +26,10 @@ a dedicated error when configuration names an unavailable strategy.
 
 ## When to Use
 
-Use this pattern when several small functions implement the same conceptual
-signature and a trusted configuration value chooses one of them. Construct the
-mapping at an explicit composition point where all strategies are imported.
-Prefer direct calls when there are only one or two fixed paths and no runtime
-selection is needed.
+Choose a function by name from trusted configuration when every candidate
+accepts the same arguments. Construct the mapping at an explicit composition
+point where all strategies are imported. Prefer direct calls when there are
+only one or two fixed paths and no runtime selection is needed.
 
 ## Implementation
 
@@ -125,5 +127,8 @@ trust policy rather than import-time registration side effects.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
+- [Dispatch on First-Argument Type with functools.singledispatch](dispatch-on-first-argument-type-with-functools-singledispatch.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, sparse-table]
 tested_python:
   - "3.14"
 dependencies: []
@@ -31,7 +32,7 @@ tie.
 
 ## When to Use
 
-Use this function when a fully materialized signed-integer sequence will not
+Use a sparse table when a fully materialized signed-integer sequence will not
 change and a bounded batch contains enough range-minimum queries to justify
 preprocessing. It is useful for offline analysis, immutable snapshots, and
 repeatable checks where equal minima need one stable position.
@@ -262,15 +263,15 @@ tree and only applies while the source tuple remains unchanged. The function
 rebuilds the table on every call; a reusable index object is a better interface
 when several query batches share the same values.
 
-Only non-empty half-open ranges are accepted. The implementation does not
-support updates, empty-range identities, generic comparison keys, range sums,
-two-dimensional queries, streaming values, compact native numeric storage, or
-concurrent mutation.
+Only non-empty half-open ranges are accepted. A replacement can invalidate many
+stored minima. Use a segment tree for interleaved replacements and queries.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
-- [Build a Canonical Min-Cartesian-Tree Parent Map for Bounded Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Build a Canonical Min-Cartesian-Tree Parent Map for Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

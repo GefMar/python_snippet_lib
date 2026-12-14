@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - resource-management
   - validation
+tags: [csv, stream-parsing]
 tested_python:
   - "3.13"
   - "3.14"
@@ -37,7 +38,7 @@ chunk is invalid.
 
 ## When to Use
 
-Use this pattern after bytes have already been decoded into trusted text
+Use the CSV reader after bytes have already been decoded into trusted text
 chunks and a bounded in-memory table is the desired result. It fits small
 imports, protocol fixtures, and batch responses whose chunk boundaries must
 not affect CSV semantics.
@@ -256,15 +257,16 @@ field as literal text. The implementation neither mutates the process-global
 externally lowered limit is rejected at entry, while a concurrent later change
 can still affect parsing.
 
-The function does not decode bytes, strip a BOM, sniff dialects, infer types,
-validate a schema, neutralize spreadsheet formulas, or recover after an invalid
-record. Preserving text is not the same as declaring it safe for a spreadsheet
-or command interpreter.
+Decode bytes and remove any unwanted byte-order mark before passing in the first
+chunk. Preserving text is not the same as declaring it safe for a spreadsheet or
+command interpreter.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode Bounded JSON Lines Across Arbitrary Text Chunks](decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+- [Parse JSON Lines Across Text Chunks with Size Limits](decode-bounded-json-lines-across-arbitrary-text-chunks.md)
 - [Limit Text Lines Across Arbitrary Chunks](limit-text-lines-across-arbitrary-chunks.md)
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

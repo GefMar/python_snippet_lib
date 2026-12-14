@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded Ordered Rule Pipeline from Closed JSON Configuration"
+title: "Build an Ordered Rule Pipeline from JSON Settings"
 snippet_type: pattern
 use_cases:
   - configuration
   - serialization
   - validation
+tags: [rules-and-schemas, rule-engine]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - migrate-one-bounded-json-record-to-a-current-version.md
 ---
 
-# Build a Bounded Ordered Rule Pipeline from Closed JSON Configuration
+# Build an Ordered Rule Pipeline from JSON Settings
 
 ## Idea and Problem
 
@@ -29,9 +30,9 @@ failed step without exposing state values.
 
 ## When to Use
 
-Use this pattern when an application owns a small closed tuple of trusted,
-pure, resource-free transformations. Each versioned rule identifier declares
-an exact scalar parameter schema, and every configured step has its own stable
+Let configuration choose among a small set of trusted, pure transformations
+that require no external resources. Each versioned rule identifier declares an
+exact scalar parameter schema, and every configured step has its own stable
 identifier. The state is a bounded tuple of unique key/value pairs containing
 only immutable JSON scalars.
 
@@ -493,6 +494,8 @@ pipeline when no customization is needed.
 
 <!-- catalog:related:start -->
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
-- [Load Bounded Trusted Extension Factories by One Entry Point](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Load a Named Factory from Each Trusted Module](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

@@ -6,6 +6,7 @@ use_cases:
   - networking
   - resource-management
   - validation
+tags: [clients-and-pagination, connection-pooling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Return a borrowed blocking connection to its pool only after a bounded consumer observes protocol-complete EOF and the adapter proves that the next cycle is reusable.
+Return a borrowed connection to its pool only after consuming a complete response and confirming that reuse is safe.
 
 The iterator owns one response lifecycle. It releases the connection after a
 positive-size read returns `b""`, protocol preparation succeeds, reuse is
@@ -28,11 +29,10 @@ discards the connection exactly once.
 
 ## When to Use
 
-Use this pattern inside a synchronous HTTP/1.x-like adapter whose body reader
-has blocking semantics and knows when the framed response is complete. The
-pool callbacks must perform synchronous, non-raising ownership transfer. Set
-conservative byte and chunk limits, and consume the iterator to exhaustion
-when reuse matters.
+The blocking body reader must distinguish the end of one framed response from the
+end of the underlying connection. The pool callbacks must perform synchronous,
+non-raising ownership transfer. Set conservative byte and chunk limits, and
+consume the iterator to exhaustion when reuse matters.
 
 Use the networking library's native response context manager when it already
 enforces equivalent pool rules. Do not wrap close-delimited responses, async
@@ -336,5 +336,7 @@ finalizer, so callers must use the context manager or call `close()`.
 <!-- catalog:related:start -->
 - [Resume a Bounded HTTP Byte Stream with Validated Range Responses](resume-a-bounded-http-byte-stream-with-validated-range-responses.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
-- [Drain Bounded Deferred Writes Outside the Queue Lock](../concurrency-lifecycle/drain-bounded-deferred-writes-outside-the-queue-lock.md)
+- [Drain Deferred Writes Outside the Queue Lock](../concurrency-lifecycle/drain-bounded-deferred-writes-outside-the-queue-lock.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

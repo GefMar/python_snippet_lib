@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - observability
+tags: [context-and-ordering, contextvars, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -87,4 +88,6 @@ as context managers requires Python 3.14.
 <!-- catalog:related:start -->
 - [Complete One asyncio Future from a Worker-Thread Callback](complete-one-asyncio-future-from-a-worker-thread-callback.md)
 - [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Context and ordering](README.md#context-and-ordering)
 <!-- catalog:related:end -->

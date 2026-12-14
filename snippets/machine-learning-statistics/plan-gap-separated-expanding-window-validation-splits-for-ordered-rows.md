@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [sampling-and-splits, expanding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -171,14 +172,16 @@ tail is only the suffix after the last emitted validation. The omission flag
 is true only when the split cap hides another whole gap-plus-validation block,
 not when the tail is merely too short.
 
-Exact built-in integers reject booleans and numeric subclasses. The planner
-does not inspect data, shuffle rows, train a model, create rolling windows, or
-prove that its positional gap prevents temporal, group, or label leakage.
+Exact built-in integers reject booleans and numeric subclasses. The gap counts rows,
+not elapsed time. Check that the last training label would actually have been
+available at the start of validation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Assemble Out-of-Fold Scores from Explicit Validation Splits](assemble-out-of-fold-scores-from-explicit-validation-splits.md)
-- [Assign Bounded Labelled Rows to Deterministic Stratified Folds](assign-bounded-labelled-rows-to-deterministic-stratified-folds.md)
+- [Assign Labelled Rows to Deterministic Stratified Folds](assign-bounded-labelled-rows-to-deterministic-stratified-folds.md)
 - [Encode Categories with Out-of-Fold Smoothed Target Means](encode-categories-with-out-of-fold-smoothed-target-means.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Sampling and splits](README.md#sampling-and-splits)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - networking
   - parsing
   - resource-management
+tags: [framing, length-prefix]
 tested_python:
   - "3.14"
 dependencies: []
@@ -113,4 +114,6 @@ A malformed tail cannot retract frames already delivered.
 <!-- catalog:related:start -->
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Framing](README.md#framing)
 <!-- catalog:related:end -->

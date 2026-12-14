@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - interoperability
   - validation
+tags: [data-model, rich-comparisons]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ arbitrary result.
 
 ## When to Use
 
-Use this idiom for a closed value type whose comparison domain is deliberately
-limited to instances of that exact runtime type. The example admits only exact
-integers from `-1_000_000` through `1_000_000` and defines only equality and
-less-than comparison.
+Limit comparisons to instances of the exact same type while giving the other
+operand a chance to handle unsupported comparisons. The example admits only
+exact integers from `-1_000_000` through `1_000_000` and defines only equality
+and less-than comparison.
 
 Return `False` directly when a supported same-type value is genuinely unequal.
 Return `NotImplemented` when the operand type is unsupported so Python retains
@@ -138,4 +139,6 @@ dispatch signal, not a Boolean comparison answer.
 - [Model a Quantity with One Canonical Unit](model-a-quantity-with-one-canonical-unit.md)
 - [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Encode Cyclic Positions with Sine and Cosine"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [features-and-scaling, cyclic-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,4 +116,6 @@ modulo reduction.
 <!-- catalog:related:start -->
 - [Map Points Between Rectangular Coordinate Spaces](../algorithms-data-structures/map-points-between-rectangular-coordinate-spaces.md)
 - [Model a Quantity with One Canonical Unit](../python-language/model-a-quantity-with-one-canonical-unit.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

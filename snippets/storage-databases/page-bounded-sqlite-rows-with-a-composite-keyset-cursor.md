@@ -5,6 +5,7 @@ use_cases:
   - performance-optimization
   - persistence
   - validation
+tags: [sqlite-queries, keyset-pagination, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Read a fixed SQLite catalog in stable composite-key order without making later pages scan and discard every preceding row.
+Page through a SQLite table by the last sort key and ID instead of skipping all previous rows.
 
 The first query starts at the beginning. Each subsequent query uses a row-value
 comparison against the last returned `(sort_key, item_id)` pair. Fetching one
@@ -31,10 +32,8 @@ lets SQLite seek near that position instead of applying a growing offset.
 
 ## When to Use
 
-Use this pattern for forward-only traversal of a trusted, fixed-schema table
-when rows are ordered by a possibly repeated signed-integer sort key and a
-unique signed-integer identifier. It suits bounded API pages and background
-scans that can carry an opaque application-level cursor between calls.
+For forward pagination, pair a possibly repeated integer sort key with a unique
+integer ID. Keep the last returned key pair as the cursor between calls.
 
 Keep one caller-owned read transaction open across the complete traversal when
 every page must observe the same database snapshot. SQLite otherwise permits
@@ -263,18 +262,17 @@ returned. This avoids partial output on malformed data. Cursor values are
 structural positions, not proof that a row exists, so an in-range forged cursor
 simply starts traversal after that key.
 
-The table contract requires non-null signed 64-bit sort keys, unique signed
-64-bit item identifiers, immutability of both ordering fields, and payloads of
-at most 4,096 UTF-8 bytes. This snippet does not build or migrate that schema,
-support dynamic filters,
-paginate backward, handle nullable keys or custom collations, sign cursors,
-manage connections or transactions, retry database errors, or coordinate
-pagination across different databases.
+The table contract requires non-null signed 64-bit sort keys, unique signed 64-bit
+item identifiers, immutability of both ordering fields, and payloads of at most
+4,096 UTF-8 bytes. Changing filters or sort order invalidates the cursor; restart
+pagination instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Plan Bounded Table Initialization and Ordered Row Batches](plan-bounded-table-initialization-and-ordered-row-batches.md)
-- [Plan Bounded Parameterized Backfill Statements by Date Window](plan-bounded-parameterized-backfill-statements-by-date-window.md)
+- [Plan Table Initialization and Ordered Row Batches](plan-bounded-table-initialization-and-ordered-row-batches.md)
+- [Plan Parameterized Backfill Statements by Date Window](plan-bounded-parameterized-backfill-statements-by-date-window.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

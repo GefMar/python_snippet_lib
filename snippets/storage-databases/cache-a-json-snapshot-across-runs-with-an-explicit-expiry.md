@@ -5,6 +5,7 @@ use_cases:
   - caching
   - persistence
   - validation
+tags: [snapshots-and-retention, caching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -159,4 +160,6 @@ the query or document schema changes.
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
 - [Decide Whether to Restore a Versioned Snapshot](decide-whether-to-restore-a-versioned-snapshot.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Run Bounded Thread Work by Priority and Submission Order"
+title: "Run Thread Work by Priority and Submission Order"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [worker-pools, priority-queues, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - stop-a-polling-worker-cooperatively-with-an-event.md
 ---
 
-# Run Bounded Thread Work by Priority and Submission Order
+# Run Thread Work by Priority and Submission Order
 
 ## Idea and Problem
 
-Run blocking callables on fixed worker threads while bounding queued work and ordering pending jobs by priority, then FIFO submission order.
+Order pending jobs by priority and break ties by submission order in a thread pool with a bounded queue.
 
 Each accepted job receives a `Future`. A monotonic sequence makes equal
 priorities stable without comparing functions or arguments, while Python
@@ -291,4 +292,6 @@ shutdown mode or automatic resource cleanup inside jobs.
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

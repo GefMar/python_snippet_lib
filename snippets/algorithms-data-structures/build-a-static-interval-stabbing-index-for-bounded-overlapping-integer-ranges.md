@@ -1,10 +1,11 @@
 ---
-title: "Build a Static Interval Stabbing Index for Bounded Overlapping Integer Ranges"
+title: "Build a Static Interval Stabbing Index for Overlapping Integer Ranges"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, point-queries]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - assign-bounded-half-open-integer-intervals-to-the-minimum-number-of-reusable-rooms.md
 ---
 
-# Build a Static Interval Stabbing Index for Bounded Overlapping Integer Ranges
+# Build a Static Interval Stabbing Index for Overlapping Integer Ranges
 
 ## Idea and Problem
 
@@ -212,14 +213,16 @@ indexes, for `O(log n + k log k)` time and `O(k)` output. An interval ending
 at a center belongs left, while one starting at the center is centered; this
 is what makes `start <= point < stop` hold at touching boundaries.
 
-Inputs are exact built-in tuples and integers within the signed 64-bit range.
-The index has no payload storage, updates, deletions, range-query API, or
-serialization format.
+Inputs are exact built-in tuples and integers within the signed 64-bit range. Keep
+the original payloads in the same order as the indexed intervals so that returned
+declaration indexes still identify the right records.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
-- [Assign Bounded Half-Open Integer Intervals to the Minimum Number of Reusable Rooms](assign-bounded-half-open-integer-intervals-to-the-minimum-number-of-reusable-rooms.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Assign Half-Open Integer Intervals to the Minimum Number of Reusable Rooms](assign-bounded-half-open-integer-intervals-to-the-minimum-number-of-reusable-rooms.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

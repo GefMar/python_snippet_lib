@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [grouping-and-ranking, ranking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -188,16 +189,15 @@ assert (
 
 ## Trade-offs and Limitations
 
-The function retains one record and one audit object per distinct identity, so
-it is not a bounded-memory solution for arbitrary streams. Records are returned
-by reference and are never copied or mutated. Integer tuples provide a total,
-portable ordering but cannot directly express missing or incomparable ranks;
-normalize those cases before selection. Equal ranks deliberately favor the
-first record, which makes input order part of the contract. Hashability does
-not guarantee that a mutable custom key keeps a stable hash or equality result.
-Callback errors propagate after any earlier callbacks have run, and the
-algorithm performs no fuzzy matching, conflict preservation, persistence, or
-transactional publication.
+The function retains one record and one audit object per distinct identity, so it is
+not a bounded-memory solution for arbitrary streams. Records are returned by
+reference and are never copied or mutated. Integer tuples provide a total, portable
+ordering but cannot directly express missing or incomparable ranks; normalize those
+cases before selection. Equal ranks deliberately favor the first record, which makes
+input order part of the contract. Hashability does not guarantee that a mutable
+custom key keeps a stable hash or equality result. If a callback fails, earlier
+callbacks may already have run. Keep callbacks free of side effects if the whole
+operation may be retried.
 
 ## Related Snippets
 
@@ -205,4 +205,6 @@ transactional publication.
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

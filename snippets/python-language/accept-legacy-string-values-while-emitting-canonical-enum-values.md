@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - configuration
   - interoperability
+tags: [data-model, enum]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ continues to fail instead of being silently normalized.
 
 ## When to Use
 
-Use this for a short migration list where case and spaces matter.
-Use the parser at a boundary that requires plain strings, then serialize
-the member's value, not its name or the input text.
+During a migration, accept a short list of old spellings without making all
+input case-insensitive or trimming spaces. Use the parser at a boundary that
+requires plain strings, then serialize the member's value, not its name or the
+input text.
 
 ## Implementation
 
@@ -83,4 +85,6 @@ the plain-string check belongs to the parser, not the enum constructor.
 <!-- catalog:related:start -->
 - [Enforce Unique Contiguous Ordered Codes with IntEnum](enforce-unique-contiguous-ordered-codes-with-intenum.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

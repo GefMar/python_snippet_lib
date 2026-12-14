@@ -1,10 +1,11 @@
 ---
-title: "Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot"
+title: "Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot"
 snippet_type: algorithm
 use_cases:
   - caching
   - networking
   - validation
+tags: [ip-addressing, cidr, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md
 ---
 
-# Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot
+# Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot
 
 ## Idea and Problem
 
-Classify one already-resolved IP literal by longest-prefix match against an immutable, topology-identified CIDR-to-zone snapshot.
+Find the zone for a resolved IP address by matching the most specific CIDR prefix.
 
 An exact, unexpired cache observation can supply the decision; every miss falls
 back to the same deterministic snapshot scan. The result distinguishes a single
@@ -27,10 +28,10 @@ a cache hit without resolving a hostname or choosing an endpoint.
 
 ## When to Use
 
-Use this algorithm after a trusted component has resolved an IPv4 or IPv6
-address and loaded one coherent routing, policy, or locality snapshot. Give each
-semantically distinct snapshot a new topology ID, and pass the current finite
-monotonic time from the same clock domain as the cache deadline.
+Resolve the address first. Use a single routing or locality snapshot for both IPv4
+and IPv6 lookups. Give each semantically distinct snapshot a new topology ID, and
+pass the current finite monotonic time from the same clock domain as the cache
+deadline.
 
 The cache observation is trusted input, not evidence that its payload is
 authentic. Accept it only from a source that protects the address, topology ID,
@@ -342,14 +343,13 @@ assert (
 ## Trade-offs and Limitations
 
 Classification reparses at most 256 canonical CIDR strings into short-lived
-standard-library network objects, so its time cost is linear in the snapshot
-size. No parsed network object is stored in or exposed by an assignment, so
-mutating some other parse cannot change the frozen string snapshot.
-More-specific CIDRs intentionally override broader ones. At one prefix length,
-two canonical CIDRs cannot overlap unless they name the same network; identical
-network-and-zone duplicates are rejected, while the same network assigned to
-different zones is retained and reported as `AMBIGUOUS` instead of being
-resolved by input order.
+standard-library network objects, so its time cost is linear in the snapshot size.
+No parsed network object is stored in or exposed by an assignment, so mutating
+some other parse cannot change the frozen string snapshot. More-specific CIDRs
+intentionally override broader ones. Two canonical CIDRs of equal prefix length
+overlap only if they name the same network. Repeating a network and zone is an
+error. Assigning the same network to different zones yields `AMBIGUOUS`; input
+order cannot break the tie.
 
 A cache hit trusts the stored base decision and does not compare it with the
 CIDR records. Exact normalized address and case-sensitive topology ID equality
@@ -370,7 +370,9 @@ remain separate responsibilities.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Choose Grouped Endpoints with Explicit Random Fairness](choose-grouped-endpoints-with-explicit-random-fairness.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [IP addressing](README.md#ip-addressing)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
+tags: [tables-and-columns, headers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -80,4 +81,6 @@ reject them instead of inventing new names.
 <!-- catalog:related:start -->
 - [Reject Ambiguous DictReader Headers and Ragged CSV Rows](reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md)
 - [Rename Record Keys Simultaneously Without Collisions](rename-record-keys-simultaneously-without-collisions.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

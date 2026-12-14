@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - serialization
+tags: [csv, byte-budget]
 tested_python:
   - "3.14"
 dependencies: []
@@ -84,4 +85,6 @@ Empty input produces no files. The ceiling applies to uncompressed UTF-8 bytes w
 <!-- catalog:related:start -->
 - [Batch Items by Estimated Byte Size](batch-items-by-estimated-byte-size.md)
 - [Track Physical Line Spans for Multiline CSV Records](track-physical-line-spans-for-multiline-csv-records.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

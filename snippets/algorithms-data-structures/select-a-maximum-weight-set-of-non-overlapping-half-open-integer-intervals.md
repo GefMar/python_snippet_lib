@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, weighted-scheduling, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ instead of relying on incidental loop order.
 
 ## When to Use
 
-Use this algorithm for one bounded, in-memory collection of weighted activities
+Use weighted interval scheduling for one bounded, in-memory collection of weighted activities
 when intervals on the same timeline may touch but must not overlap. It is useful
 when maximizing item count is wrong because some compatible selections have
 greater total value than larger selections.
@@ -173,17 +174,18 @@ selection order. Positive weights ensure that equally weighted predecessor
 plans cannot differ only by one being a proper prefix, so appending the same
 current index preserves their lexicographic order.
 
-Half-open intervals are compatible when the later start is greater than or
-equal to the earlier stop. Duplicate interval values remain distinct inputs,
-and declaration indexes are part of the tie policy. The contract excludes
-zero-width or closed intervals, zero or negative weights, floats, preemption,
-setup times, multiple resources, online updates, and requests for every
-optimum.
+Half-open intervals are compatible when the later start is greater than or equal to
+the earlier stop. Duplicate interval values remain distinct inputs, and declaration
+indexes are part of the tie policy. All activities have positive duration and
+weight. If changing jobs needs setup time, touching endpoints alone no longer imply
+compatibility.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

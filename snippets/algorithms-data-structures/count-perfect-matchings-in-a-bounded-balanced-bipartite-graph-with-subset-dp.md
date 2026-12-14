@@ -1,11 +1,12 @@
 ---
-title: "Count Perfect Matchings in a Bounded Balanced Bipartite Graph with Subset DP"
+title: "Count Perfect Matchings in a Balanced Bipartite Graph with Subset DP"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [flows-and-matching, subset-dp]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md
 ---
 
-# Count Perfect Matchings in a Bounded Balanced Bipartite Graph with Subset DP
+# Count Perfect Matchings in a Balanced Bipartite Graph with Subset DP
 
 ## Idea and Problem
 
@@ -186,15 +187,16 @@ no meaning, and duplicate declarations are rejected. The empty balanced graph
 has one empty perfect matching; a non-empty graph without a perfect assignment
 returns zero.
 
-The function returns no witness and does not enumerate matchings. It does not
-find a merely maximum-cardinality matching, minimize costs, accept rectangular
-sides, represent parallel edges or capacities, sample matchings, or update the
-graph incrementally.
+The function returns no witness and does not enumerate matchings. A zero count rules
+out a perfect assignment but does not tell you how many vertices a partial matching
+could cover.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
 - [Find a Lexicographically First Minimum-Cost Perfect Assignment by Bitmask DP](find-a-lexicographically-first-minimum-cost-perfect-assignment-by-bitmask-dp.md)
-- [Count Topological Orders of a Bounded Directed Graph with Subset DP](count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md)
+- [Count Topological Orders of a Directed Graph with Subset DP](count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

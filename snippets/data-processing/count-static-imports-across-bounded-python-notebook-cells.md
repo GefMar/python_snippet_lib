@@ -1,10 +1,11 @@
 ---
-title: "Count Static Imports Across Bounded Python Notebook Cells"
+title: "Count Static Imports Across Python Notebook Cells"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [parsing, notebooks, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/collect-decorated-methods-in-class-definition-order.md
 ---
 
-# Count Static Imports Across Bounded Python Notebook Cells
+# Count Static Imports Across Python Notebook Cells
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ than disappearing from the report.
 
 ## When to Use
 
-Use this algorithm for a conservative dependency inventory over already decoded
+Use static import analysis for a conservative dependency inventory over already decoded
 notebook JSON. The cell count, source size, AST size, and distinct module
 count must fit the hard limits. A declared non-Python notebook is classified
 without attempting Python parsing.
@@ -226,16 +227,18 @@ level depends on package context.
 
 Language metadata can be absent or inaccurate, and classifying any cell with a
 line-leading extension marker is conservative. The result measures cells that
-mention a module, not import execution frequency or dependency correctness.
-The parser can reject a deeply structured source before an AST is available;
-that case is reported as a complexity-limit failure rather than a syntax error.
-For full notebook compatibility, validate and normalize with the official
-format library before applying this smaller analysis boundary.
+mention a module, not import execution frequency or dependency correctness. The
+parser can reject a deeply structured source before an AST is available; that case
+is reported as a complexity-limit failure rather than a syntax error. For full
+notebook compatibility, validate and normalize the document with the notebook format
+library first.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
 - [Collect Decorated Methods in Class Definition Order](../python-language/collect-decorated-methods-in-class-definition-order.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

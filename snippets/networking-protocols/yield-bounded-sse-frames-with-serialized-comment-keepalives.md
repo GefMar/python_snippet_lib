@@ -6,6 +6,7 @@ use_cases:
   - networking
   - resource-management
   - serialization
+tags: [http-messages, server-sent-events, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Serialize bounded JSON events and idle comment keepalives through one async byte iterator so two tasks never write overlapping Server-Sent Event frames.
+Use one async iterator to serialize JSON events and idle keepalives without interleaving Server-Sent Event frames.
 
 One pending source read survives repeated idle timeouts. A completed event
 becomes one compact `data:` frame, while a timeout yields the protocol comment
@@ -29,14 +30,14 @@ the source is closed.
 
 ## When to Use
 
-Use this integration helper behind a framework response that accepts an async
-byte iterator and already sets the required event-stream headers. Events must
-be small flat JSON objects, and one idle interval plus the total keepalive
-budget must fit the connection policy. The source iterator must propagate
-`CancelledError` promptly from a pending `__anext__`; cooperative cancellation
-is part of this helper's lifecycle contract. A consumer that may stop early
-must call `aclose()` in `finally` or use `contextlib.aclosing`; `break` alone is
-not a lifecycle guarantee while the iterator remains referenced.
+Pass the iterator to a response API that accepts async byte streams and sets the
+event-stream headers. Events must be small flat JSON objects, and one idle
+interval plus the total keepalive budget must fit the connection policy. The
+source iterator must propagate `CancelledError` promptly from a pending
+`__anext__`; cooperative cancellation is part of this helper's lifecycle contract.
+A consumer that may stop early must call `aclose()` in `finally` or use
+`contextlib.aclosing`; `break` alone is not a lifecycle guarantee while the
+iterator remains referenced.
 
 Use a maintained framework primitive when it owns disconnect detection,
 backpressure, proxy behavior, or reconnection IDs. Use WebSockets or another
@@ -293,7 +294,9 @@ that every intermediary or client will keep a connection open.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
 - [Propagate a Monotonic Deadline with ContextVar](../reliability-resilience/propagate-a-monotonic-deadline-with-contextvar.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

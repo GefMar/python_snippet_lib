@@ -1,10 +1,11 @@
 ---
-title: "Drain Bounded asyncio Queue Work with Graceful Shutdown"
+title: "Drain an asyncio Queue with Graceful Shutdown"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [queues-and-scheduling, queue-shutdown, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - collect-a-bounded-async-generator-prefix-with-deterministic-closure.md
 ---
 
-# Drain Bounded asyncio Queue Work with Graceful Shutdown
+# Drain an asyncio Queue with Graceful Shutdown
 
 ## Idea and Problem
 
-Process one bounded async batch through a capacity-limited queue, drain every accepted item, and stop workers without sentinel values.
+Drain an asyncio queue with a fixed worker pool and shut it down without sentinel values.
 
 Python's graceful `asyncio.Queue.shutdown()` rejects later producers while
 allowing queued items to be received. Each worker pairs one successful `get()`
@@ -28,10 +29,10 @@ restore input order independently of worker scheduling.
 
 ## When to Use
 
-Use this pattern for one in-memory batch whose async handler may run safely on
-any of a fixed number of workers. Choose queue capacity as the maximum pending
-work and inspect every returned failure. The handler contract is one awaitable
-result or an ordinary `Exception` for each invocation.
+Choose the worker count according to how many handlers can run safely at once.
+Choose queue capacity as the maximum pending work and inspect every returned
+failure. The handler contract is one awaitable result or an ordinary `Exception`
+for each invocation.
 
 Use a durable work system for crash recovery, cross-process consumers,
 redelivery or transactional acknowledgement. Use streaming ownership instead
@@ -207,6 +208,8 @@ handler already started.
 
 <!-- catalog:related:start -->
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
-- [Collect a Bounded Async-Generator Prefix with Deterministic Closure](collect-a-bounded-async-generator-prefix-with-deterministic-closure.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Read an Async Generator Prefix and Close the Generator on Exit](collect-a-bounded-async-generator-prefix-with-deterministic-closure.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

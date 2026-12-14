@@ -1,10 +1,11 @@
 ---
-title: "Find a Deterministic Critical Path in a Bounded Vertex-Weighted DAG"
+title: "Find a Deterministic Critical Path in a Vertex-Weighted DAG"
 snippet_type: algorithm
 use_cases:
   - automation
   - resource-management
   - validation
+tags: [scheduling, critical-path, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - classify-bounded-dag-stages-as-ready-waiting-or-blocked.md
 ---
 
-# Find a Deterministic Critical Path in a Bounded Vertex-Weighted DAG
+# Find a Deterministic Critical Path in a Vertex-Weighted DAG
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ components or several sources and sinks.
 
 ## When to Use
 
-Use this algorithm for a small operation DAG whose non-negative integer vertex
+Use critical path analysis for a small operation DAG whose non-negative integer vertex
 weights represent declared durations, costs, or another additive quantity. It
 is useful for bounded plan inspection, deterministic fixtures, and identifying
 one chain that determines the largest serial total under unlimited parallel
@@ -234,7 +235,9 @@ is intentionally searched as one global candidate space.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Exact Source-to-Target Paths in a Bounded DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
-- [Classify Bounded DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
+- [Count Exact Source-to-Target Paths in a DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Classify DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

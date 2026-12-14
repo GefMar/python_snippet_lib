@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - observability
   - security
+tags: [logging, redaction]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Replace one explicit logging extra value only for the handler that must emit a redacted view.
+Redact a field for one log handler without changing what the other handlers see.
 
 Since Python 3.12, a handler filter may return a replacement `LogRecord`.
 Shallow-copying the record before replacing the complete field value keeps the
@@ -27,11 +28,11 @@ record.
 
 ## When to Use
 
-Use this pattern when one application-controlled handler may expose an
-explicit extra field less widely than another handler. Configure the filter on
-the handler, not on the logger, and choose a reserved marker that contains no
-original value. Apply an appropriate redaction policy independently to every
-handler or downstream sink that must not receive the original data.
+For example, a console handler may need to hide an identifier that an internal
+diagnostic handler can retain. Configure the filter on the handler, not on the
+logger, and choose a reserved marker that contains no original value. Apply an
+appropriate redaction policy independently to every handler or downstream sink
+that must not receive the original data.
 
 Use structured transformation before logging when secrets may be nested,
 embedded in text, spread across several fields, or hidden inside `msg`,
@@ -161,5 +162,7 @@ pattern does not silently drop malformed records.
 <!-- catalog:related:start -->
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
-- [Redact Explicit Paths in Bounded JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+- [Redact Explicit Paths in JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

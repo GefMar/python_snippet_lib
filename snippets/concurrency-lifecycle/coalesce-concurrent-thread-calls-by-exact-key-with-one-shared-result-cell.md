@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [thread-synchronization, singleflight, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Let overlapping thread calls for one key share a single in-progress computation without turning its result into a cache.
+Share one expensive call among threads requesting the same key, then discard its result when the call finishes.
 
 The first caller creates a result cell and executes the callback. Followers
 find that cell under a short state lock, release the lock, and wait on its
@@ -31,10 +32,9 @@ same time.
 
 ## When to Use
 
-Use this pattern when an idempotent or otherwise safely shared operation is
-expensive and concurrent duplicate requests should collapse only while the
-first request is active. Typical keys are bounded identifiers for reads,
-refreshes, or derivations whose callers accept the same object and failure.
+Share a call only when every caller with the same key can safely receive the same
+result or failure. Typical keys are bounded identifiers for reads, refreshes, or
+derivations whose callers accept the same object and failure.
 
 Use a real cache when completed values should be replayed. Use an executor,
 queue, or async primitive when execution ownership, scheduling, cancellation,
@@ -205,4 +205,6 @@ if the process itself terminates.
 - [Initialize One Shared Resource Lazily with Serialized Retries](initialize-one-shared-resource-lazily-with-serialized-retries.md)
 - [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

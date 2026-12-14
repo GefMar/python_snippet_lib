@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded Balanced 2D k-d Tree for Exact Nearest-Point Queries"
+title: "Build a Balanced 2D k-d Tree for Exact Nearest-Point Queries"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, kd-tree, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - map-points-between-rectangular-coordinate-spaces.md
 ---
 
-# Build a Bounded Balanced 2D k-d Tree for Exact Nearest-Point Queries
+# Build a Balanced 2D k-d Tree for Exact Nearest-Point Queries
 
 ## Idea and Problem
 
@@ -257,17 +258,18 @@ range because Python integers grow as needed. Bounding-box equality deliberately
 does not prune: a point at the same distance but a smaller declaration index
 can still replace the current answer.
 
-Only `KdTree2D` values returned by `build_kd_tree_2d` are supported query
-inputs; manually forged dataclass values are not validated. The tree exposes
-neither mutation nor its internal node type as a supported API. It does not
-rebalance after changes, return every tie, find multiple or
-radius-bounded neighbors, accept floats, normalize coordinates, or interpret a
-coordinate reference system.
+Only `KdTree2D` values returned by `build_kd_tree_2d` are supported query inputs;
+manually forged dataclass values are not validated. The tree exposes neither
+mutation nor its internal node type as a supported API. All coordinates must share a
+scale. For example, a distance computed directly on longitude and latitude does not
+measure distance along the ground.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
+- [Find a Closest Pair of Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

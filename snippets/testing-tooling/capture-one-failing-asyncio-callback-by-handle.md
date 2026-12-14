@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - concurrency-control
   - testing
+tags: [concurrency-tests, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,9 @@ previous handler or to the default one.
 
 ## When to Use
 
-Use this in an isolated async test on a loop that reports the original
-handle and exception in its error context, such as the standard CPython
-3.14 loop. The callback should finish promptly and raise an ordinary
-exception.
+Test a failing callback in isolation on a loop that includes the original
+handle and exception in its error context, such as CPython 3.14's standard
+loop. The callback should finish promptly and raise an ordinary exception.
 
 ## Implementation
 
@@ -107,4 +107,6 @@ Await actual tasks directly instead.
 <!-- catalog:related:start -->
 - [Capture Uncaught Worker Errors with a Scoped Thread Hook](capture-uncaught-worker-errors-with-a-scoped-thread-hook.md)
 - [Isolate asyncio Completion Callbacks from Request Context](../concurrency-lifecycle/isolate-asyncio-completion-callbacks-from-request-context.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

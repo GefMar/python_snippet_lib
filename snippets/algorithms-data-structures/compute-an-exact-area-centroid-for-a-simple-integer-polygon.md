@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, centroid, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -100,6 +101,8 @@ algorithm if an annotation must stay inside the filled area.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute the Signed Shoelace Double Area of a Bounded Integer Vertex Walk](compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md)
-- [Classify a Bounded Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
+- [Compute the Signed Shoelace Double Area of an Integer Vertex Walk](compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md)
+- [Classify an Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

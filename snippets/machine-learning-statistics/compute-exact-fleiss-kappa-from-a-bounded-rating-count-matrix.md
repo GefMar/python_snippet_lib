@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Fleiss' Kappa from a Bounded Rating-Count Matrix"
+title: "Compute Exact Fleiss' Kappa from a Rating-Count Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [agreement-and-correlation, fleiss-kappa, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md
 ---
 
-# Compute Exact Fleiss' Kappa from a Bounded Rating-Count Matrix
+# Compute Exact Fleiss' Kappa from a Rating-Count Matrix
 
 ## Idea and Problem
 
@@ -34,7 +35,7 @@ from this representation.
 
 ## When to Use
 
-Use this calculation when every subject receives the same fixed number of
+Use Fleiss' kappa when every subject receives the same fixed number of
 nominal ratings, the raters are treated as interchangeable, and a transparent
 chance-adjusted agreement summary is useful. A rating-count matrix is often a
 natural aggregate when different members of a larger rater pool may evaluate
@@ -255,16 +256,15 @@ with exactly two ratings per subject, that is not generally Cohen's kappa for
 two named raters with separate marginals. A zero chance-adjustment denominator
 returns `None`, while a valid negative result is retained rather than clipped.
 
-Kappa does not explain disagreements, establish rater accuracy, choose a
-category, or imply that the subjects challenged the raters meaningfully. This
-bounded calculation provides no weighting, missing-data policy, uncertainty,
-significance test, confidence interval, sampling correction, or qualitative
-interpretation threshold.
+Agreement does not imply accuracy. Raters can agree on the wrong category for every
+subject.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
-- [Compute Exact Pearson Chi-Square and Cramer's V Squared from a Bounded Contingency Table](compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Compute Exact Pearson Chi-Square and Cramer's V Squared from a Contingency Table](compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

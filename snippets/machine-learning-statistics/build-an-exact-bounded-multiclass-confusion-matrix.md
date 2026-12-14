@@ -1,9 +1,10 @@
 ---
-title: "Build an Exact Bounded Multiclass Confusion Matrix"
+title: "Build an Exact Multiclass Confusion Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, confusion-matrix]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - measure-drift-between-two-fixed-bin-count-distributions-with-psi.md
 ---
 
-# Build an Exact Bounded Multiclass Confusion Matrix
+# Build an Exact Multiclass Confusion Matrix
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ their totals remain auditable.
 
 ## When to Use
 
-Use this algorithm to evaluate a bounded batch of hard multiclass predictions
+Use a confusion matrix to evaluate a bounded batch of hard multiclass predictions
 when the complete label vocabulary is known and a dense matrix is small enough.
 Keep the caller's label order stable across runs when matrices will be compared
 or rendered together.
@@ -208,11 +209,10 @@ Validation and counting take `O(N + K^2)` time for `N` observations and `K`
 labels. The dense immutable matrix and per-label summaries require `O(K^2)`
 result memory, with another dense mutable matrix retained during construction.
 
-Labels are matched as exact Unicode strings without case folding or
-normalization, and their caller-defined order determines every row and column.
-The per-label values use a one-versus-rest interpretation. This implementation
-does not infer labels or calculate probabilities, weights, multilabel outcomes,
-abstentions, normalization, precision, recall, F1, or macro/micro averages.
+Labels are matched as exact Unicode strings without case folding or normalization,
+and their caller-defined order determines every row and column. The per-label values
+use a one-versus-rest interpretation. The entries are counts. Normalizing by actual
+class size and normalizing by predicted class size answer different questions.
 
 ## Related Snippets
 
@@ -220,4 +220,6 @@ abstentions, normalization, precision, recall, F1, or macro/micro averages.
 - [Assemble Out-of-Fold Scores from Explicit Validation Splits](assemble-out-of-fold-scores-from-explicit-validation-splits.md)
 - [Select a Forecast Vector Only When It Beats a Frozen Baseline](select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

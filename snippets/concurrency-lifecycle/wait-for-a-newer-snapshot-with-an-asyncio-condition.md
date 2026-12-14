@@ -3,6 +3,7 @@ title: "Wait for a Newer Snapshot with an asyncio Condition"
 snippet_type: recipe
 use_cases:
   - concurrency-control
+tags: [async-tasks, conditions, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,6 +96,8 @@ per item, use a queue; for replay, keep a history instead.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Drain Bounded asyncio Queue Work with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+- [Drain an asyncio Queue with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
 - [Refresh an Async Value Within a Bounded Stale Window](refresh-an-async-value-within-a-bounded-stale-window.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

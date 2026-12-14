@@ -1,10 +1,11 @@
 ---
-title: "Build and Verify a Bounded HMAC-SHA-256 Record Chain"
+title: "Build and Verify an HMAC-SHA-256 Record Chain"
 snippet_type: pattern
 use_cases:
   - security
   - serialization
   - validation
+tags: [integrity-and-keys, hmac]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - verify-a-bounded-byte-stream-before-returning-its-payload.md
 ---
 
-# Build and Verify a Bounded HMAC-SHA-256 Record Chain
+# Build and Verify an HMAC-SHA-256 Record Chain
 
 ## Idea and Problem
 
-Authenticate an ordered segment of byte records by making every HMAC depend on the preceding trusted tag and its absolute record index.
+Chain record HMACs to detect changes to the contents or order of a segment of records.
 
 The fixed binary frame also covers a versioned profile domain, chain ID,
 segment record count and payload length. This separates chains and purposes,
@@ -30,11 +31,9 @@ cannot silently pass as the complete expected segment.
 
 ## When to Use
 
-Use this closed profile when one serialized writer and its verifier share a
-secret key, records are already represented as bounded immutable bytes, and a
-trusted store can retain both the starting and expected terminal checkpoints.
-It is useful for detecting accidental or unauthorized changes to a bounded
-ordered export or append segment before consuming its records.
+A single writer and verifier must share a secret key. Keep the starting and
+expected final checkpoints in trusted storage separate from the records. Verify
+the segment before consuming its records.
 
 Use an established authenticated container or protocol when data crosses
 independent systems. Use authenticated encryption when payload secrecy is also
@@ -390,7 +389,9 @@ are deliberately outside this focused primitive.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
-- [Build and Verify a Bounded SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Build and Verify a SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md)
 - [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Audit a Bounded Bytes Codec Against Canonical Round-Trip Cases"
+title: "Audit a Bytes Codec Against Canonical Round-Trip Cases"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, round-trip]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../configuration-serialization/encode-and-decode-canonical-bencode-under-structural-limits.md
 ---
 
-# Audit a Bounded Bytes Codec Against Canonical Round-Trip Cases
+# Audit a Bytes Codec Against Canonical Round-Trip Cases
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ in the diagnostic result.
 
 ## When to Use
 
-Use this audit for small deterministic codecs whose input and decoded value are
-bytes, such as compact framing, escaping, or canonical serialization layers.
-Keep cases representative and independently derived from the format contract,
-including empty, boundary, and structurally distinct values.
+Test a deterministic bytes-to-bytes codec against known outputs, for example
+when a framing or escaping rule permits only one encoding. Keep cases
+representative and independently derived from the format contract, including
+empty, boundary, and structurally distinct values.
 
 Use a dedicated conformance suite when aliases must be rejected by the decoder,
 streams are involved, or a formal specification supplies a larger corpus. Add
@@ -470,7 +471,9 @@ implementation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
-- [Generate a Bounded One-Edit Byte Mutation Corpus](generate-a-bounded-one-edit-byte-mutation-corpus.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Generate a One-Edit Byte Mutation Corpus](generate-a-bounded-one-edit-byte-mutation-corpus.md)
 - [Encode and Decode Canonical Bencode Under Structural Limits](../configuration-serialization/encode-and-decode-canonical-bencode-under-structural-limits.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

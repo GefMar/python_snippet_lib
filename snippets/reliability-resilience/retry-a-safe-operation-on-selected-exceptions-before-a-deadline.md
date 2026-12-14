@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - retry-recovery
   - testing
+tags: [retry-and-backoff, deadlines]
 tested_python:
   - "3.14"
 dependencies: []
@@ -165,4 +166,6 @@ services and avoid stacking this loop on top of existing client retries.
 <!-- catalog:related:start -->
 - [Poll with Deterministic Capped Backoff Under One Monotonic Deadline](poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md)
 - [Plan Full-Jitter Exponential Retry Delays Under a Cumulative Wait Budget](plan-full-jitter-exponential-retry-delays-under-a-cumulative-wait-budget.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

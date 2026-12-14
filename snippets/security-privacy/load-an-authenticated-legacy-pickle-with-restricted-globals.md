@@ -6,6 +6,7 @@ use_cases:
   - security
   - serialization
   - validation
+tags: [integrity-and-keys, pickle, hmac]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Never unpickle untrusted or attacker-modifiable data; for an unavoidable authenticated legacy channel, verify a bounded envelope before restricting every global lookup to an immutable exact allowlist.
+Never unpickle untrusted data. For a trusted legacy format, authenticate the message before loading and allow only explicitly approved globals.
 
 The loader authenticates a domain-separated context and payload before it
 constructs an `Unpickler`. It rejects extension opcodes, persistent references,
@@ -28,11 +29,10 @@ preloaded `(module, name)` entries without importing anything.
 
 ## When to Use
 
-Use this defense-in-depth recipe only while migrating a legacy format whose
-producer and symmetric key are trusted, whose messages are protected against
-tampering, and whose allowed object graph has been audited. Give each schema
-or purpose a different context and key, keep the allowlist minimal, and
-validate the loaded value against its expected type and schema afterward.
+Limit this to migration from a trusted producer. The symmetric key must be
+protected and the permitted object graph must have been audited. Give each schema
+or purpose a different context and key, keep the allowlist minimal, and validate
+the loaded value against its expected type and schema afterward.
 
 Prefer JSON, MessagePack with a fixed schema, Protocol Buffers, or another
 non-executable format for new interfaces. Authentication proves that a sender
@@ -342,7 +342,9 @@ sign arbitrary bytes merely to make them loadable.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
-- [Parse a Bounded Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Parse a Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

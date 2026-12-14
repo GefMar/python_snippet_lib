@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [fixtures, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ the report points directly to the input that needs attention.
 
 ## When to Use
 
-Use this for independent, cheap cases that share the same setup and teardown
-and differ only in inputs and expected results. The example uses an incomplete
-label normalizer to demonstrate that two failing cases are reported while
-the other rows still run.
+Group inexpensive, independent cases that differ only in inputs and expected
+results and can share setup and teardown. The example uses an incomplete label
+normalizer to demonstrate that two failing cases are reported while the other
+rows still run.
 
 ## Implementation
 
@@ -89,4 +90,6 @@ labels small and descriptive because they can be displayed in test reports.
 <!-- catalog:related:start -->
 - [Generate a Deterministic Pairwise-Covering Matrix from Closed String Parameters](generate-a-deterministic-pairwise-covering-matrix-from-closed-string-parameters.md)
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, hysteresis]
 tested_python:
   - "3.14"
 dependencies: []
@@ -79,4 +80,6 @@ indices if global positions matter.
 <!-- catalog:related:start -->
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Measure Time Above a Threshold Between Linear Samples](measure-time-above-a-threshold-between-linear-samples.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

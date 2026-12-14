@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, runs-test, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -35,7 +36,7 @@ smaller tail, need not agree.
 
 ## When to Use
 
-Use this test when an ordered sequence contains exactly two encoded outcomes,
+Use a runs test when an ordered sequence contains exactly two encoded outcomes,
 the observed numbers of each outcome should be held fixed, and uniform order
 under that fixed-count null is a defensible model. Exact `Fraction` evidence is
 useful for small reference analyses and deterministic statistical tests.
@@ -267,18 +268,17 @@ mass one, and p-value one. Reversing a sequence preserves the complete result.
 Complementing every symbol swaps the reported zero and one counts while
 preserving the run-count distribution and p-value.
 
-The p-value is exact only for the conditional uniform-arrangement null. It
-orders run-count point masses, includes all probability ties, and is neither a
-doubled smaller tail nor a normal approximation. It does not estimate a
-Bernoulli probability, prove independence, locate a change point, report an
-effect size or confidence interval, choose a significance threshold, or adjust
-multiple tests. Inputs cannot contain other labels, booleans, missing values,
-weights, floats, or streaming observations.
+The p-value is exact only for the conditional uniform-arrangement null. It orders
+run-count point masses, includes all probability ties, and is neither a doubled
+smaller tail nor a normal approximation. An unusual number of runs can signal
+clustering or alternation, but it does not identify where the sequence changed.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Fisher's Exact Test with a Probability-Ordered Two-Sided P-Value](compute-fishers-exact-test-with-a-probability-ordered-two-sided-p-value.md)
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
-- [Find an Exact Single Change Point in a Bounded Integer Sequence](find-an-exact-single-change-point-in-a-bounded-integer-sequence.md)
+- [Find an Exact Single Change Point in an Integer Sequence](find-an-exact-single-change-point-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

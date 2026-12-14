@@ -1,9 +1,10 @@
 ---
-title: "Adjust Bounded Exact P-Values with Holm's Step-Down Method"
+title: "Adjust Exact P-Values with Holm's Step-Down Method"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [hypothesis-tests, holm, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - calculate-a-symmetrically-trimmed-mean.md
 ---
 
-# Adjust Bounded Exact P-Values with Holm's Step-Down Method
+# Adjust Exact P-Values with Holm's Step-Down Method
 
 ## Idea and Problem
 
@@ -26,7 +27,7 @@ restoring original positions keeps each adjusted value aligned with its input.
 
 ## When to Use
 
-Use this algorithm after defining one finite hypothesis family and obtaining a
+Use Holm's correction after defining one finite hypothesis family and obtaining a
 valid exact `Fraction` p-value for every member. Holm's method controls the
 family-wise error rate without requiring independence among the tests, and the
 adjusted values can be compared directly with a chosen significance level.
@@ -109,16 +110,17 @@ constant-cost: its work depends on numerator and denominator sizes. Input
 component bit limits and the family-size cap bound that cost, while the
 rank-scaled intermediate values remain small extensions of admitted inputs.
 
-Stable value-and-position sorting makes tied inputs deterministic. The function
-returns adjusted values only; it does not choose an alpha level, accept or
-reject hypotheses, compute raw p-values, estimate effect sizes, or interpret
-scientific importance. Family-wise error control still depends on valid raw
+Stable value-and-position sorting makes tied inputs deterministic. Compare the
+adjusted values with one chosen significance level. Do not divide that level by the
+number of tests a second time. Family-wise error control still depends on valid raw
 p-values and a family defined independently of the observed results.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute a Wilson Score Interval for a Binomial Proportion](compute-a-wilson-score-interval-for-a-binomial-proportion.md)
-- [Score Feature Importances Against Bounded Null Runs](score-feature-importances-against-bounded-null-runs.md)
+- [Score Feature Importances Against Null Runs](score-feature-importances-against-bounded-null-runs.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

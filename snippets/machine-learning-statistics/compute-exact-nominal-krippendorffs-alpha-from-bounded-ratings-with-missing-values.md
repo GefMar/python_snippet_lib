@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Nominal Krippendorff's Alpha from Bounded Ratings with Missing Values"
+title: "Compute Exact Nominal Krippendorff's Alpha from Ratings with Missing Values"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [agreement-and-correlation, krippendorff-alpha, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-exact-raw-cronbachs-alpha-from-a-bounded-integer-item-score-matrix.md
 ---
 
-# Compute Exact Nominal Krippendorff's Alpha from Bounded Ratings with Missing Values
+# Compute Exact Nominal Krippendorff's Alpha from Ratings with Missing Values
 
 ## Idea and Problem
 
@@ -263,14 +264,15 @@ has no pairwise evidence and is rejected. If every usable rating has one
 category, expected disagreement is zero and `alpha` is `None`; negative values
 are retained rather than clamped.
 
-This is nominal alpha only. It does not assign distances between categories,
-impute missing cells, estimate uncertainty, test hypotheses, diagnose rater
-bias, or show that the rating construct is valid.
+This is nominal alpha only. Every pair of different categories counts as a
+disagreement. A near miss has the same cost as a much larger ordinal difference.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Fleiss' Kappa from a Bounded Rating-Count Matrix](compute-exact-fleiss-kappa-from-a-bounded-rating-count-matrix.md)
+- [Compute Exact Fleiss' Kappa from a Rating-Count Matrix](compute-exact-fleiss-kappa-from-a-bounded-rating-count-matrix.md)
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
-- [Compute Exact Raw Cronbach's Alpha from a Bounded Integer Item-Score Matrix](compute-exact-raw-cronbachs-alpha-from-a-bounded-integer-item-score-matrix.md)
+- [Compute Exact Raw Cronbach's Alpha from an Integer Item-Score Matrix](compute-exact-raw-cronbachs-alpha-from-a-bounded-integer-item-score-matrix.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

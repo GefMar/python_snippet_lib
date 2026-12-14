@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [identifiers-and-versions, uuid]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,10 @@ as a UUIDv4.
 
 ## When to Use
 
-Use this layout when an opaque identifier must remain a valid UUID and a tiny,
-non-secret hint can avoid an initial routing lookup. Every producer and
-consumer must agree on the hint width and meaning. Keep the width small and
-stable, and preserve the full UUID as the actual identifier.
+Embed a small, non-secret routing hint in a UUID when it can save an initial
+lookup. Every producer and consumer must agree on the hint width and meaning.
+Keep the width small and stable, and preserve the full UUID as the actual
+identifier.
 
 The hint is attacker-controlled metadata once an identifier crosses a trust
 boundary. Validate routing through authoritative state and authorize the
@@ -118,6 +119,8 @@ passes every custom block explicitly from `secrets` instead.
 
 <!-- catalog:related:start -->
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

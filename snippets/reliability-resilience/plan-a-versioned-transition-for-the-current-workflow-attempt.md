@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - validation
+tags: [checkpointing, state-machine, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Plan one workflow state change only when an immutable snapshot still describes the current attempt and expected revision.
+Reject workflow changes based on a different attempt or an outdated revision.
 
 An explicit closed transition table defines every state and allowed directed
 edge. The planner validates that bounded table, rejects stale snapshots, and
@@ -29,10 +30,9 @@ how to make that check and write indivisible.
 
 ## When to Use
 
-Use this pattern after reading a workflow snapshot when another writer could
-replace the attempt or advance its revision before a proposed state change is
-stored. It separates a deterministic transition decision from the mechanism
-that applies it.
+Use optimistic checks when another writer can replace the attempt or change its
+revision between reading and storing the update. It separates a deterministic
+transition decision from the mechanism that applies it.
 
 The state vocabulary and edges should be a small, reviewed lifecycle. Use a
 richer state machine when guards require additional data or when a transition
@@ -308,4 +308,6 @@ retrying. Never reuse an attempt token for a different run.
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](../storage-databases/compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Plan Remaining Stages from a Validated Completed Prefix](plan-remaining-stages-from-a-validated-completed-prefix.md)
 - [Guard an Async Resource with Explicit Lifecycle States](../concurrency-lifecycle/guard-an-async-resource-with-explicit-lifecycle-states.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

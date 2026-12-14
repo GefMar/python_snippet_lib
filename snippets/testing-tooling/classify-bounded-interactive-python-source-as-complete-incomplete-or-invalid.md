@@ -1,10 +1,11 @@
 ---
-title: "Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid"
+title: "Classify Interactive Python Source as Complete, Incomplete, or Invalid"
 snippet_type: testing-technique
 use_cases:
   - testing
   - parsing
   - validation
+tags: [source-analysis, interactive-input]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - index-bounded-python-scope-bindings-with-symtable-without-execution.md
 ---
 
-# Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid
+# Classify Interactive Python Source as Complete, Incomplete, or Invalid
 
 ## Idea and Problem
 
@@ -27,10 +28,9 @@ creates bytecode but does not run it.
 
 ## When to Use
 
-Use this at a bounded interactive-input boundary for a console, notebook-like
-cell editor, debugger prompt, or test of incremental source collection. It is
-appropriate when matching the current CPython interactive grammar matters and
-the caller needs a small status rather than a reusable code object.
+Decide whether an interactive Python prompt should request another line,
+accept a complete input or report an error. This checks the running
+interpreter's grammar and returns a status rather than a reusable code object.
 
 Do not use it to authorize code, validate imports, inspect side effects, or
 predict runtime success. Use `ast`, `symtable`, or a dedicated parser when the
@@ -179,7 +179,9 @@ change.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Python Source for Tab-Width-Independent Indentation](audit-bounded-python-source-for-tab-width-independent-indentation.md)
-- [Compare Bounded Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
-- [Index Bounded Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+- [Audit Python Source for Tab-Width-Independent Indentation](audit-bounded-python-source-for-tab-width-independent-indentation.md)
+- [Compare Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
+- [Index Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

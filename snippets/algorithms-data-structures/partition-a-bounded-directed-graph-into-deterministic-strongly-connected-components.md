@@ -1,9 +1,10 @@
 ---
-title: "Partition a Bounded Directed Graph into Deterministic Strongly Connected Components"
+title: "Partition a Directed Graph into Deterministic Strongly Connected Components"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, strongly-connected-components]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Partition a Bounded Directed Graph into Deterministic Strongly Connected Components
+# Partition a Directed Graph into Deterministic Strongly Connected Components
 
 ## Idea and Problem
 
@@ -307,7 +308,9 @@ result is returned.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Classify Bounded DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
+- [Classify DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

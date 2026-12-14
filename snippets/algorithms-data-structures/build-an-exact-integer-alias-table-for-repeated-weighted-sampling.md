@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - testing
+tags: [sorting-and-selection, alias-method, weighted-sampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -186,15 +187,16 @@ bounds. A uniform flattened draw is essential: biased draws produce biased
 choices. The table does not own, seed, validate, or make security claims about
 the caller's random source.
 
-The weights and table are immutable snapshots. This implementation does not
-accept floating-point weights, update a distribution in place, coordinate
-concurrent mutation, sample without replacement, or preserve an external
-identity beyond each weight's tuple index.
+The weights and table are immutable snapshots. Draws are with replacement. Rebuild
+the table after changing any weight, and keep the original item order when mapping
+indexes back to labels.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Sample a Weighted Stream with a Fixed-Size Reservoir](../data-processing/sample-a-weighted-stream-with-a-fixed-size-reservoir.md)
-- [Select the Lower Weighted Median of Bounded Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
+- [Select the Lower Weighted Median of Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

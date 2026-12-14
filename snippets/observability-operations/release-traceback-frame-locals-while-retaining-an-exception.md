@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - resource-management
+tags: [exceptions, traceback, weakref]
 tested_python:
   - "3.14"
 dependencies: []
@@ -96,4 +97,6 @@ CPython run, not a general memory or timing guarantee.
 <!-- catalog:related:start -->
 - [Capture a Bounded Pickle-Friendly Exception Report](capture-a-bounded-pickle-friendly-exception-report.md)
 - [Locate the Innermost Failing Expression as UTF-8 Byte Columns](../testing-tooling/locate-the-innermost-failing-expression-as-utf-8-byte-columns.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Exceptions](README.md#exceptions)
 <!-- catalog:related:end -->

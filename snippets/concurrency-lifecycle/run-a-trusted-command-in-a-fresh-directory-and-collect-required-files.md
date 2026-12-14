@@ -5,6 +5,7 @@ use_cases:
   - automation
   - lifecycle-management
   - resource-management
+tags: [processes, temporary-directory]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,10 @@ the directory.
 
 ## When to Use
 
-Use this for a short-lived, trusted generator that accepts an absolute
-executable path, writes small files directly in its working directory and
-leaves no background writers. Require distinct simple basenames. Do not pass
-secrets in arguments: the operating system and process exceptions can expose
-the command line.
+Supply an absolute path to a trusted POSIX tool that writes small files directly
+in its working directory and leaves no background writers. Require distinct simple
+basenames. Do not pass secrets in arguments: the operating system and process
+exceptions can expose the command line.
 
 ## Implementation
 
@@ -150,4 +150,6 @@ The directory context attempts cleanup on every exit and reports failures.
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
 - [Read One Descriptor-Relative Regular File Without Following Its Final Symlink](../security-privacy/read-one-descriptor-relative-regular-file-without-following-its-final-symlink.md)
 - [Separate Executable and Redacted Views of a Command Argument Vector](../security-privacy/separate-executable-and-redacted-views-of-a-command-argument-vector.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

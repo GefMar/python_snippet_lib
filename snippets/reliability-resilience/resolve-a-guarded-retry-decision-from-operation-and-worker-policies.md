@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - retry-recovery
   - validation
+tags: [retry-and-backoff, retry-policy]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Resolve retry advice from a closed failure vocabulary while keeping operation policy, worker fallback, ambiguity, and idempotency as separate gates.
+Consult a worker's retry policy only when the operation explicitly defers the decision.
 
 An operation table chooses `RETRY`, `STOP`, or `ABSTAIN` for a known failure.
 Only an explicit `ABSTAIN` consults the worker table; an absent operation rule
@@ -27,10 +28,9 @@ before either policy is read, and an otherwise selected retry is downgraded to
 
 ## When to Use
 
-Use this algorithm after an adapter has classified one completed outcome into
-the closed `FailureKind` enum. Keep exception inspection and protocol-specific
-classification at that adapter boundary rather than building a registry of
-exception classes into retry policy.
+First translate the completed operation into a known `FailureKind`. Keep exception
+inspection and protocol-specific classification at that adapter boundary rather
+than building a registry of exception classes into retry policy.
 
 Each policy is a finite immutable tuple of exact rules. Missing or unrecognized
 failure input, missing rules, and an abstaining worker all fail closed. Attempt
@@ -313,8 +313,8 @@ exception text.
 Unknown and missing classifications stop before policy, and ambiguous outcomes
 replan before policy. A missing operation rule stops without consulting the
 worker; the worker is consulted only for operation `ABSTAIN`, and its missing
-or abstaining result stops. This conservative resolver contains no exception-
-class registry, callback, attempt loop, execution, sleep, clock access,
+or abstaining result stops. This conservative resolver contains no
+exception-class registry, callback, attempt loop, execution, sleep, clock access,
 persistence, or ownership mechanism. The caller must enforce attempt and
 deadline budgets and must perform any retry or replanning itself.
 
@@ -322,6 +322,8 @@ deadline budgets and must perform any retry or replanning itself.
 
 <!-- catalog:related:start -->
 - [Plan an Idempotent Retry from an Allowlisted Target Hint](plan-an-idempotent-retry-from-an-allowlisted-target-hint.md)
-- [Decide Whether a Bounded Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
+- [Decide Whether a Work Snapshot Permits a New Attempt](decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

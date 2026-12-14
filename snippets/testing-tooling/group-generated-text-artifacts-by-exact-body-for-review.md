@@ -1,10 +1,11 @@
 ---
-title: "Group Generated Text Artifacts by Exact Body for Review"
+title: "Group Text Artifacts by Normalized Body for Review"
 snippet_type: "testing-technique"
 use_cases:
   - "automation"
   - "testing"
   - "validation"
+tags: [build-artifacts, deduplication]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - "../storage-databases/store-bytes-by-their-content-digest.md"
 ---
 
-# Group Generated Text Artifacts by Exact Body for Review
+# Group Text Artifacts by Normalized Body for Review
 
 ## Idea and Problem
 
@@ -24,7 +25,9 @@ Use a digest only as domain-separated report metadata. Full bytes remain the equ
 
 ## When to Use
 
-Use this after deterministic rendering has produced a bounded in-memory tuple of logical POSIX-style names and text bodies. It is useful for compact test reports, preview tools, and generation-plan reviews where byte-for-byte equality is the intended definition of sameness.
+Group generated files by exact text to review one representative of each
+repeated body. Supply a small tuple of logical POSIX names and rendered
+strings, not paths to read.
 
 Do not use it as a filesystem writer, a rendering pipeline, or a substitute for content-aware comparison.
 
@@ -180,7 +183,9 @@ assert all(len(group.report_id) == 71 for group in groups)
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](../data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

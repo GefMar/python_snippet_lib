@@ -1,9 +1,10 @@
 ---
-title: "Partition a Bounded Undirected Graph into Deterministic Components with Union-Find"
+title: "Partition an Undirected Graph into Deterministic Components with Union-Find"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, union-find]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - partition-tagged-items-into-minimum-stable-conflict-free-groups.md
 ---
 
-# Partition a Bounded Undirected Graph into Deterministic Components with Union-Find
+# Partition an Undirected Graph into Deterministic Components with Union-Find
 
 ## Idea and Problem
 
@@ -153,14 +154,16 @@ complete snapshot and its validation work bounded.
 
 Self-edges and repeated undirected edges are accepted as harmless redundancy. The
 returned component and member order is deterministic, but internal parent roots are
-deliberately not part of the API and may depend on edge order. The function models
-only closed, undirected connectivity: it does not provide paths, weights, directed
-components, deletion, rollback, or a persistent incremental index.
+deliberately not part of the API and may depend on edge order. Joining components is
+straightforward; deleting an edge can split one. Rebuild the components after
+removals.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
 - [Partition Tagged Items into Minimum Stable Conflict-Free Groups](partition-tagged-items-into-minimum-stable-conflict-free-groups.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

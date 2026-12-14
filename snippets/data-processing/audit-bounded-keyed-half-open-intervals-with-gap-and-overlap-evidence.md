@@ -1,9 +1,10 @@
 ---
-title: "Audit Bounded Keyed Half-Open Intervals with Gap and Overlap Evidence"
+title: "Audit Keyed Half-Open Intervals with Gap and Overlap Evidence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [intervals-and-windows, gap-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md
 ---
 
-# Audit Bounded Keyed Half-Open Intervals with Gap and Overlap Evidence
+# Audit Keyed Half-Open Intervals with Gap and Overlap Evidence
 
 ## Idea and Problem
 
@@ -305,16 +306,17 @@ position references. Input, event state, and output use `O(R + E)` memory, and
 the explicit evidence cap prevents deeply nested spans from producing an
 unbounded quadratic report.
 
-Evidence positions intentionally depend on input order even though gap and
-overlap geometry does not. Half-open touching boundaries are not overlaps.
-The audit reports structural coverage only; it does not compare record values,
-infer whether a gap is acceptable, or make the result safe against changes
-that occur after the supplied snapshot.
+Evidence positions intentionally depend on input order even though gap and overlap
+geometry does not. Half-open touching boundaries are not overlaps. A clean audit
+proves that the supplied ranges cover the domain exactly once. It says nothing about
+the values assigned to those ranges.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Join Non-Overlapping Half-Open Validity Intervals by Exact Overlap](join-non-overlapping-half-open-validity-intervals-by-exact-overlap.md)
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](../algorithms-data-structures/find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](../algorithms-data-structures/find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

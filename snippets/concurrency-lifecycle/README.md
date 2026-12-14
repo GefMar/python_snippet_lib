@@ -1,69 +1,118 @@
 # Concurrency and Lifecycle
 
-Scheduling, synchronization, cancellation, task ownership or
-thread/process/resource lifecycle is the primary invariant.
+[All categories](../../README.md)
+
+Coordinate tasks and threads, bound work in flight and release resources on failure.
 
 ## Snippets
 
 <!-- catalog:category:start -->
-| Snippet | Type | Use Cases | Problem |
+[Async tasks](README.md#async-tasks) (13) · [Context and ordering](README.md#context-and-ordering) (4) · [Processes](README.md#processes) (6) · [Queues and scheduling](README.md#queues-and-scheduling) (9) · [Resource lifetimes](README.md#resource-lifetimes) (9) · [Thread synchronization](README.md#thread-synchronization) (8) · [Worker pools](README.md#worker-pools) (9)
+
+### Async tasks
+
+| Snippet | Type | Problem | Tags |
 | --- | --- | --- | --- |
-| [Abort a Threading Barrier When One Participant Fails Preparation](abort-a-threading-barrier-when-one-participant-fails-preparation.md) | pattern | concurrency-control, lifecycle-management | Release the rest of a fixed group of threads when one participant cannot reach their shared barrier. |
-| [Acquire a Fixed Set of Keyed Thread Locks in Canonical Order](acquire-a-fixed-set-of-keyed-thread-locks-in-canonical-order.md) | pattern | concurrency-control, resource-management, validation | Acquire every lock for one multi-key critical section in a shared canonical order so competing threads cannot form a lock-order cycle. |
-| [Coalesce Concurrent Thread Calls by Exact Key with One Shared Result Cell](coalesce-concurrent-thread-calls-by-exact-key-with-one-shared-result-cell.md) | pattern | concurrency-control, lifecycle-management, resource-management | Let overlapping thread calls for one key share a single in-progress computation without turning its result into a cache. |
-| [Collect a Bounded Async-Generator Prefix with Deterministic Closure](collect-a-bounded-async-generator-prefix-with-deterministic-closure.md) | pattern | concurrency-control, lifecycle-management, resource-management | Take ownership of one exact async generator, collect no more than a declared prefix, and close the generator on every exit path. |
-| [Collect a Bounded Thread-Pool Batch Under One Deadline](collect-a-bounded-thread-pool-batch-under-one-deadline.md) | pattern | concurrency-control, lifecycle-management, resource-management | Observe a bounded batch of thread-pool calls under one cumulative deadline while preserving input-ordered successes, failures, and unfinished work. |
-| [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md) | recipe | concurrency-control, resource-management | Run independent blocking calls in a thread pool while retaining both successful values and item-specific failures as each future finishes. |
-| [Complete One asyncio Future from a Worker-Thread Callback](complete-one-asyncio-future-from-a-worker-thread-callback.md) | pattern | concurrency-control, interoperability | Turn a callback from a worker thread into one awaitable result on the event loop that owns the future. |
-| [Coordinate Versioned Bytes with Compare-and-Set and Waiting](coordinate-versioned-bytes-with-compare-and-set-and-waiting.md) | pattern | concurrency-control, resource-management, validation | Publish immutable process-local state only from the revision a writer actually observed, while letting threads wait for any strictly newer snapshot without a lost-wakeup race. |
-| [Correlate Bounded Async Results by Original Task as They Complete](correlate-bounded-async-results-by-original-task-as-they-complete.md) | pattern | concurrency-control, lifecycle-management, resource-management | Collect a bounded set of already-started tasks in completion order while retaining each original task's stable label and cleaning up every owned task on all exits. |
-| [Drain Bounded asyncio Queue Work with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md) | pattern | concurrency-control, lifecycle-management, resource-management | Process one bounded async batch through a capacity-limited queue, drain every accepted item, and stop workers without sentinel values. |
-| [Drain Bounded Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md) | pattern | concurrency-control, networking, resource-management | Queue response bytes under a short lock, then perform potentially blocking writes without holding that queue lock. |
-| [Elect One Final Releaser from Bounded Named Leases](elect-one-final-releaser-from-bounded-named-leases.md) | pattern | concurrency-control, lifecycle-management, resource-management | Elect exactly one caller to perform final cleanup after every named lease has been released once. |
-| [Exchange One Framed JSON RPC over a Duplex Pipe](exchange-one-framed-json-rpc-over-a-duplex-pipe.md) | integration | interoperability, lifecycle-management, serialization | Send one request and one reply over a duplex pipe using bounded UTF-8 JSON messages instead of serialized Python objects. |
-| [Fan Out Periodic Keyed Jobs Without Overlapping In-Flight Work](fan-out-periodic-keyed-jobs-without-overlapping-in-flight-work.md) | pattern | automation, concurrency-control, lifecycle-management | Own one persistent thread pool that submits each periodic key at most once until its current future reaches a terminal state. |
-| [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md) | recipe | concurrency-control, resource-management | Apply an asynchronous worker to a finite iterable while limiting active calls and preserving input order in the returned results. |
-| [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md) | pattern | concurrency-control, lifecycle-management, resource-management | Serialize asynchronous start and stop transitions so callers can observe and enforce one explicit resource lifecycle. |
-| [Guard Readers with a Writer-Priority Read-Write Lock](guard-readers-with-a-writer-priority-read-write-lock.md) | pattern | concurrency-control, resource-management | Allow several threads to read shared state concurrently while ensuring that later readers cannot continually bypass a writer that is already waiting. |
-| [Hand a Bounded Upload Snapshot to an Application Task Group](hand-a-bounded-upload-snapshot-to-an-application-task-group.md) | pattern | concurrency-control, lifecycle-management, resource-management | Start a background upload that can finish after the request closes its stream and clears its context. |
-| [Initialize One Shared Resource Lazily with Serialized Retries](initialize-one-shared-resource-lazily-with-serialized-retries.md) | pattern | concurrency-control, lifecycle-management, retry-recovery | Serialize first access to a shared synchronous resource, retry only approved creation failures, and publish the value only after construction succeeds. |
-| [Isolate asyncio Completion Callbacks from Request Context](isolate-asyncio-completion-callbacks-from-request-context.md) | recipe | concurrency-control, observability | Stop a background completion callback from inheriting the request label active when it was registered. |
-| [Keep Expected Item Failures Local in an asyncio TaskGroup](keep-expected-item-failures-local-in-an-asyncio-taskgroup.md) | pattern | concurrency-control, lifecycle-management | Let an expected missing item become a result while keeping fail-fast behavior for unexpected errors in an asynchronous batch. |
-| [Map a Large Iterable with a Bounded Thread-Pool Submission Buffer](map-a-large-iterable-with-a-bounded-thread-pool-submission-buffer.md) | recipe | concurrency-control, resource-management | Use Python 3.14's thread-pool map buffer to consume a large iterable gradually while yielding results in input order and raising worker failures at their input positions. |
-| [Own One External Mount Lease with Exception-Safe Cleanup](own-one-external-mount-lease-with-exception-safe-cleanup.md) | pattern | lifecycle-management, resource-management | Own one externally acquired mount lease through a single-use context manager without embedding subprocess, network, or filesystem operations. |
-| [Plan a Keyed Worker-Set Reload from a Coalesced SIGHUP Request](plan-a-keyed-worker-set-reload-from-a-coalesced-sighup-request.md) | pattern | automation, concurrency-control, lifecycle-management | Turn one level-triggered reload request and two bounded worker-name snapshots into a frozen plan without reading configuration or touching any worker. |
-| [Plan Bounded Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md) | algorithm | concurrency-control, lifecycle-management, retry-recovery, validation | Reconcile bounded immutable desired and observed worker snapshots into exactly one deterministic advisory outcome per target. |
-| [Plan Priority Batches with an Age-Gated Tail](plan-priority-batches-with-an-age-gated-tail.md) | algorithm | concurrency-control, lifecycle-management, resource-management | Partition a bounded queue snapshot into priority-ordered ready batches and an exact immutable remainder without executing any work. |
-| [Poll an Owned Source Until a Monotonic Idle Deadline](poll-an-owned-source-until-a-monotonic-idle-deadline.md) | pattern | concurrency-control, lifecycle-management, resource-management | Eagerly poll one owned source through explicit item, idle, and end outcomes while one absolute monotonic deadline bounds each uninterrupted idle period. |
-| [Prevent Overlapping POSIX Jobs with a Nonblocking File Lock](prevent-overlapping-posix-jobs-with-a-nonblocking-file-lock.md) | recipe | automation, concurrency-control | Hold a nonblocking advisory lock for one job run so a concurrent local invocation can fail immediately instead of overlapping it. |
-| [Race a Preferred Async Read Against Bounded Alternatives](race-a-preferred-async-read-against-bounded-alternatives.md) | pattern | concurrency-control, lifecycle-management, resource-management | Give one preferred asynchronous read a short head start, then race it against bounded alternatives without abandoning the still-pending preferred read. |
-| [Refresh an Async Value Within a Bounded Stale Window](refresh-an-async-value-within-a-bounded-stale-window.md) | pattern | caching, concurrency-control, lifecycle-management, retry-recovery | Keep serving one immutable async-produced value while a single background task refreshes it, but never serve that stale value beyond an explicit monotonic age limit. |
-| [Refresh Bounded Named Targets at Their Nearest Monotonic Deadline](refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md) | pattern | caching, concurrency-control, lifecycle-management, retry-recovery | Own one non-daemon worker that refreshes several named targets at their nearest monotonic deadlines without polling or holding its state lock during callbacks. |
-| [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md) | algorithm | concurrency-control, resource-management, validation | Report when one participant owns more queues than the ceiling of an equal-share allocation over a validated immutable snapshot. |
-| [Request an Event Loop Result from a Worker Thread](request-an-event-loop-result-from-a-worker-thread.md) | recipe | concurrency-control | Let a synchronous worker wait for an asyncio queue item without blocking the loop that owns the queue. |
-| [Restore Thread-Local State Between Jobs on a Reused Worker](restore-thread-local-state-between-jobs-on-a-reused-worker.md) | recipe | concurrency-control, lifecycle-management | Keep one job's temporary thread-local value from leaking into the next job on the same worker. |
-| [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md) | pattern | concurrency-control, lifecycle-management, resource-management | Poll one owned future repeatedly without starting duplicate work when a bounded wait expires before the future finishes. |
-| [Reuse One Scratch Buffer per Thread Pool Worker](reuse-one-scratch-buffer-per-thread-pool-worker.md) | recipe | concurrency-control, resource-management | Give each pool thread a reusable byte buffer without letting old bytes contaminate the next checksum. |
-| [Run a Trusted Command in a Fresh Directory and Collect Required Files](run-a-trusted-command-in-a-fresh-directory-and-collect-required-files.md) | integration | automation, lifecycle-management, resource-management | Run a trusted POSIX tool in a temporary working directory and return its required files only after both the exit status and the files pass validation. |
-| [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md) | pattern | automation, concurrency-control, lifecycle-management | Run one asynchronous worker on shared wall-clock boundaries while skipping missed slots instead of replaying a burst after an overrun. |
-| [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md) | pattern | concurrency-control, lifecycle-management, resource-management | Run blocking callables on fixed worker threads while bounding queued work and ordering pending jobs by priority, then FIFO submission order. |
-| [Run Bounded Weighted Jobs Under Shared Process Capacity](run-bounded-weighted-jobs-under-shared-process-capacity.md) | pattern | concurrency-control, lifecycle-management, resource-management | Run a finite process batch while keeping the sum of declared costs for live children within one fixed capacity. |
-| [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md) | pattern | concurrency-control, lifecycle-management, resource-management | Enter a small declared set of asynchronous resources for exactly one operation, then release every entered resource in reverse order. |
-| [Run One Trusted Stateless Function in a Short-Lived Subinterpreter](run-one-trusted-stateless-function-in-a-short-lived-subinterpreter.md) | pattern | lifecycle-management, resource-management, testing | Run one closed, trusted function with bounded immutable values in a fresh interpreter and destroy that interpreter on every exit path. |
-| [Run Several Synchronous Entry Calls on One asyncio Runner](run-several-synchronous-entry-calls-on-one-asyncio-runner.md) | recipe | interoperability, lifecycle-management | Call several asynchronous stages from synchronous code while keeping one event loop. |
-| [Scope a Current Directory Change to One Synchronous Operation](scope-a-current-directory-change-to-one-synchronous-operation.md) | recipe | lifecycle-management, testing | Run a legacy operation from a temporary working directory and restore the previous directory on exit. |
-| [Select a Reusable Lease for an Explicit Remaining Horizon](select-a-reusable-lease-for-an-explicit-remaining-horizon.md) | algorithm | concurrency-control, lifecycle-management, resource-management, validation | Select one lease snapshot whose exact capabilities and inclusive remaining lifetime satisfy a caller-supplied horizon. |
-| [Select an Immediate Predecessor from a Bounded Contender Snapshot](select-an-immediate-predecessor-from-a-bounded-contender-snapshot.md) | algorithm | concurrency-control, lifecycle-management, validation | Select at most one immediate active predecessor from a complete, revisioned, bounded contender snapshot. |
-| [Send NDJSON in Bounded Waves with Per-Batch Outcomes](send-ndjson-in-bounded-waves-with-per-batch-outcomes.md) | recipe | concurrency-control, resource-management, serialization | Send a one-pass sequence of records as newline-delimited JSON without encoding the entire input or creating a task for every batch at once. |
-| [Share One In-Flight asyncio Task per Key Without Caching Results](share-one-in-flight-asyncio-task-per-key-without-caching-results.md) | pattern | concurrency-control, lifecycle-management | Let overlapping callers share one asynchronous read while each caller remains free to stop waiting. |
-| [Start One Thread with an Explicit ContextVar Inheritance Policy](start-one-thread-with-an-explicit-contextvar-inheritance-policy.md) | recipe | concurrency-control, observability, resource-management | Start one owned thread with either a snapshot of the caller's current context or a deliberately empty context, without depending on build-specific inheritance defaults. |
-| [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md) | pattern | concurrency-control, resource-management | Run a bounded polling operation until another thread requests shutdown through a shared event that also interrupts idle waiting. |
-| [Stream Bounded stdout and stderr Lines from a POSIX Process](stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md) | integration | automation, concurrency-control, lifecycle-management, resource-management | Drain stdout and stderr from one shell-free POSIX child without pipe deadlock while bounding runtime, raw bytes, line length, and emitted records. |
-| [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md) | recipe | concurrency-control, interoperability, observability | Capture the current context for each thread-pool submission so the worker sees the caller's context variables without custom globals or exception wrappers. |
-| [Supervise Heartbeats Against a Changing Monotonic Deadline](supervise-heartbeats-against-a-changing-monotonic-deadline.md) | pattern | concurrency-control, lifecycle-management, observability | Publish activity while an asynchronous operation runs, and stop accepting heartbeats once its current deadline expires. |
-| [Tighten One asyncio Deadline After Reading a Work Budget](tighten-one-asyncio-deadline-after-reading-a-work-budget.md) | pattern | concurrency-control, lifecycle-management | Start one asyncio timeout before reading a budget, then tighten its deadline before starting work. |
-| [Track Bounded Causal Order with Immutable Vector Clocks](track-bounded-causal-order-with-immutable-vector-clocks.md) | algorithm | concurrency-control, data-transformation, validation | Represent causal knowledge for a fixed participant set as one immutable counter per participant. |
-| [Track Current and Peak Scoped Work with a Synchronized Counter](track-current-and-peak-scoped-work-with-a-synchronized-counter.md) | pattern | concurrency-control, observability, resource-management | Count entered work scopes and retain their lifetime high-water mark without letting exceptions leave the current count inflated. |
-| [Transfer Bounded Synchronous Cleanup Ownership with ExitStack Pop All](transfer-bounded-synchronous-cleanup-ownership-with-exitstack-pop-all.md) | pattern | lifecycle-management, resource-management, validation | Acquire a small declared sequence of synchronous context managers, then transfer their registered exit callbacks to the caller without running cleanup. |
-| [Wait for a Newer Snapshot with an asyncio Condition](wait-for-a-newer-snapshot-with-an-asyncio-condition.md) | recipe | concurrency-control | Let several consumers wait for a newer snapshot without losing an update that arrived before they started waiting. |
+| [Complete One asyncio Future from a Worker-Thread Callback](complete-one-asyncio-future-from-a-worker-thread-callback.md) | pattern | Turn a callback from a worker thread into one awaitable result on the event loop that owns the future. | futures, asyncio |
+| [Correlate Async Results by Original Task as They Complete](correlate-bounded-async-results-by-original-task-as-they-complete.md) | pattern | Match tasks to labels as they finish and clean up outstanding tasks if collection stops early. | as-completed, asyncio |
+| [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md) | recipe | Apply an asynchronous worker to a finite iterable while limiting active calls and preserving input order in the returned results. | taskgroup, asyncio |
+| [Hand a Bounded Upload Snapshot to an Application Task Group](hand-a-bounded-upload-snapshot-to-an-application-task-group.md) | pattern | Start a background upload that can finish after the request closes its stream and clears its context. | taskgroup, asyncio |
+| [Keep Expected Item Failures Local in an asyncio TaskGroup](keep-expected-item-failures-local-in-an-asyncio-taskgroup.md) | pattern | Let an expected missing item become a result while keeping fail-fast behavior for unexpected errors in an asynchronous batch. | taskgroup, asyncio |
+| [Race a Preferred Async Read Against Alternatives](race-a-preferred-async-read-against-bounded-alternatives.md) | pattern | Give the preferred async read a head start, then keep it in the race when alternatives start. | hedged-requests, asyncio |
+| [Read an Async Generator Prefix and Close the Generator on Exit](collect-a-bounded-async-generator-prefix-with-deterministic-closure.md) | pattern | Collect a prefix from a native async generator and close it even on cancellation or early exit. | async-generators, asyncio |
+| [Request an Event Loop Result from a Worker Thread](request-an-event-loop-result-from-a-worker-thread.md) | recipe | Let a synchronous worker wait for an asyncio queue item without blocking the loop that owns the queue. | event-loop, asyncio |
+| [Run Several Synchronous Entry Calls on One asyncio Runner](run-several-synchronous-entry-calls-on-one-asyncio-runner.md) | recipe | Call several asynchronous stages from synchronous code while keeping one event loop. | event-loop, asyncio |
+| [Send NDJSON in Waves with Per-Batch Outcomes](send-ndjson-in-bounded-waves-with-per-batch-outcomes.md) | recipe | Send a one-pass sequence of records as newline-delimited JSON without encoding the entire input or creating a task for every batch at once. | ndjson, asyncio |
+| [Share One In-Flight asyncio Task per Key Without Caching Results](share-one-in-flight-asyncio-task-per-key-without-caching-results.md) | pattern | Let overlapping callers share one asynchronous read while each caller remains free to stop waiting. | singleflight, asyncio |
+| [Tighten One asyncio Deadline After Reading a Work Budget](tighten-one-asyncio-deadline-after-reading-a-work-budget.md) | pattern | Start one asyncio timeout before reading a budget, then tighten its deadline before starting work. | deadlines, asyncio |
+| [Wait for a Newer Snapshot with an asyncio Condition](wait-for-a-newer-snapshot-with-an-asyncio-condition.md) | recipe | Let several consumers wait for a newer snapshot without losing an update that arrived before they started waiting. | conditions, asyncio |
+
+[Back to topics](README.md#snippets)
+
+### Context and ordering
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Isolate asyncio Completion Callbacks from Request Context](isolate-asyncio-completion-callbacks-from-request-context.md) | recipe | Stop a background completion callback from inheriting the request label active when it was registered. | contextvars, asyncio |
+| [Start One Thread with an Explicit ContextVar Inheritance Policy](start-one-thread-with-an-explicit-contextvar-inheritance-policy.md) | recipe | Choose whether a new thread inherits the caller's context variables or starts with an empty context. | contextvars, threading |
+| [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md) | recipe | Copy the caller's context at submission time so each thread-pool job sees the right context variables. | contextvars |
+| [Track Causal Order with Immutable Vector Clocks](track-bounded-causal-order-with-immutable-vector-clocks.md) | algorithm | Represent causal knowledge for a fixed participant set as one immutable counter per participant. | vector-clocks |
+
+[Back to topics](README.md#snippets)
+
+### Processes
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Exchange a Framed RPC Request and Response over a Duplex Pipe Using JSON](exchange-one-framed-json-rpc-over-a-duplex-pipe.md) | integration | Send one request and one reply over a duplex pipe using bounded UTF-8 JSON messages instead of serialized Python objects. | rpc, json |
+| [Plan a Keyed Worker-Set Reload from a Coalesced SIGHUP Request](plan-a-keyed-worker-set-reload-from-a-coalesced-sighup-request.md) | pattern | Compare worker names before and after a reload request to plan membership changes without stopping any workers. | sighup |
+| [Plan Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md) | algorithm | Decide which workers need replacement by comparing their desired and observed generations and restart state. | supervision |
+| [Prevent Overlapping POSIX Jobs with a Nonblocking File Lock](prevent-overlapping-posix-jobs-with-a-nonblocking-file-lock.md) | recipe | Hold a nonblocking advisory lock for one job run so a concurrent local invocation can fail immediately instead of overlapping it. | file-locking |
+| [Run a Trusted Command in a Fresh Directory and Collect Required Files](run-a-trusted-command-in-a-fresh-directory-and-collect-required-files.md) | integration | Run a trusted POSIX tool in a temporary working directory and return its required files only after both the exit status and the files pass validation. | temporary-directory |
+| [Stream Bounded stdout and stderr Lines from a POSIX Process](stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md) | integration | Drain stdout and stderr from one shell-free POSIX child without pipe deadlock while bounding runtime, raw bytes, line length, and emitted records. | subprocess |
+
+[Back to topics](README.md#snippets)
+
+### Queues and scheduling
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Drain an asyncio Queue with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md) | pattern | Drain an asyncio queue with a fixed worker pool and shut it down without sentinel values. | queue-shutdown, asyncio |
+| [Drain Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md) | pattern | Queue response bytes under a short lock, then perform potentially blocking writes without holding that queue lock. | deferred-writes, threading |
+| [Fan Out Periodic Keyed Jobs Without Overlapping In-Flight Work](fan-out-periodic-keyed-jobs-without-overlapping-in-flight-work.md) | pattern | Skip a periodic job if its previous run is still queued or running in the thread pool. | periodic-jobs, threading |
+| [Plan Priority Batches with an Age-Gated Tail](plan-priority-batches-with-an-age-gated-tail.md) | algorithm | Split a queue into ready batches ordered by priority and a remainder to reconsider later. | priority-queues, itertools |
+| [Poll an Owned Source Until a Monotonic Idle Deadline](poll-an-owned-source-until-a-monotonic-idle-deadline.md) | pattern | Reset an idle deadline when an item arrives, but not when the source reports another empty poll. | idle-timeout |
+| [Refresh an Async Value Within a Bounded Stale Window](refresh-an-async-value-within-a-bounded-stale-window.md) | pattern | Serve a stale snapshot during one background refresh, but stop serving it at the age limit. | stale-while-revalidate, asyncio |
+| [Refresh Named Targets at Their Nearest Monotonic Deadline](refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md) | pattern | Schedule several refresh callbacks on one thread that sleeps until the next deadline and releases its lock before each call. | deadlines, threading |
+| [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md) | pattern | Align an async worker to wall-clock boundaries and skip missed ticks after a slow run. | periodic-jobs, asyncio |
+| [Supervise Heartbeats Against a Changing Monotonic Deadline](supervise-heartbeats-against-a-changing-monotonic-deadline.md) | pattern | Publish activity while an asynchronous operation runs, and stop accepting heartbeats once its current deadline expires. | heartbeats, asyncio |
+
+[Back to topics](README.md#snippets)
+
+### Resource lifetimes
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Elect One Final Releaser from Named Leases](elect-one-final-releaser-from-bounded-named-leases.md) | pattern | Choose one thread to run cleanup when the last named lease is released. | leases, threading |
+| [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md) | pattern | Serialize async starts and stops so two callers cannot initialize or close the same resource at once. | state-machine, asyncio |
+| [Own One External Mount Lease with Exception-Safe Cleanup](own-one-external-mount-lease-with-exception-safe-cleanup.md) | pattern | Release a mount lease when its context exits, using an adapter for the actual mount operations. | leases |
+| [Report Equal-Share Lease Ownership Excess from a Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md) | algorithm | Check whether a participant holds more than its equal share of queues, rounded up. | leases |
+| [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md) | pattern | Acquire async resources for one operation and release them in reverse order, even if a later acquisition fails. | async-exit-stack, asyncio |
+| [Scope a Current Directory Change to One Synchronous Operation](scope-a-current-directory-change-to-one-synchronous-operation.md) | recipe | Run a legacy operation from a temporary working directory and restore the previous directory on exit. | working-directory |
+| [Select a Reusable Lease for an Explicit Remaining Horizon](select-a-reusable-lease-for-an-explicit-remaining-horizon.md) | algorithm | Choose a lease whose capabilities match exactly and whose expiry reaches the end of the required interval. | leases |
+| [Select an Immediate Predecessor from a Contender Snapshot](select-an-immediate-predecessor-from-a-bounded-contender-snapshot.md) | algorithm | Find the active contender immediately ahead of a participant in a revisioned queue snapshot. | leader-election |
+| [Transfer Cleanup Callbacks to a New ExitStack](transfer-bounded-synchronous-cleanup-ownership-with-exitstack-pop-all.md) | pattern | Acquire several resources now and transfer cleanup to the caller without closing them on return. | exit-stack |
+
+[Back to topics](README.md#snippets)
+
+### Thread synchronization
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Abort a Threading Barrier When One Participant Fails Preparation](abort-a-threading-barrier-when-one-participant-fails-preparation.md) | pattern | Release the rest of a fixed group of threads when one participant cannot reach their shared barrier. | barrier, threading |
+| [Acquire a Fixed Set of Keyed Thread Locks in Canonical Order](acquire-a-fixed-set-of-keyed-thread-locks-in-canonical-order.md) | pattern | Acquire keyed locks in the same order in every thread to avoid lock-order deadlocks. | lock-ordering, threading |
+| [Coalesce Concurrent Thread Calls by Exact Key with One Shared Result Cell](coalesce-concurrent-thread-calls-by-exact-key-with-one-shared-result-cell.md) | pattern | Share one expensive call among threads requesting the same key, then discard its result when the call finishes. | singleflight, threading |
+| [Coordinate Versioned Bytes with Compare-and-Set and Waiting](coordinate-versioned-bytes-with-compare-and-set-and-waiting.md) | pattern | Reject stale writes to a shared snapshot and let readers wait for a newer revision without missing a notification. | compare-and-set, threading |
+| [Guard Readers with a Writer-Priority Read-Write Lock](guard-readers-with-a-writer-priority-read-write-lock.md) | pattern | Allow concurrent readers but make new readers wait behind a queued writer. | read-write-lock, threading |
+| [Initialize One Shared Resource Lazily with Serialized Retries](initialize-one-shared-resource-lazily-with-serialized-retries.md) | pattern | Let the first thread initialize a shared resource and retry only selected construction failures. | lazy-initialization, threading |
+| [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md) | pattern | Use the same event to stop a polling worker and wake it from an idle wait. | cooperative-cancellation, threading |
+| [Track Current and Peak Scoped Work with a Synchronized Counter](track-current-and-peak-scoped-work-with-a-synchronized-counter.md) | pattern | Track the current and peak number of operations in progress, decrementing the active count even if work raises. | counters, threading |
+
+[Back to topics](README.md#snippets)
+
+### Worker pools
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Collect a Bounded Thread-Pool Batch Under One Deadline](collect-a-bounded-thread-pool-batch-under-one-deadline.md) | pattern | Report successes, failures and unfinished thread-pool jobs in input order when a shared deadline expires. | deadlines |
+| [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md) | recipe | Run independent blocking calls in a thread pool while retaining both successful values and item-specific failures as each future finishes. | futures |
+| [Limit Weighted Jobs by Available Process Capacity](run-bounded-weighted-jobs-under-shared-process-capacity.md) | pattern | Run a finite process batch while keeping the sum of declared costs for live children within one fixed capacity. | capacity-planning, multiprocessing |
+| [Map a Large Iterable with a Bounded Thread-Pool Submission Buffer](map-a-large-iterable-with-a-bounded-thread-pool-submission-buffer.md) | recipe | Use the Python 3.14 thread-pool map buffer to limit lookahead while keeping results and errors in input order. | backpressure |
+| [Restore Thread-Local State Between Jobs on a Reused Worker](restore-thread-local-state-between-jobs-on-a-reused-worker.md) | recipe | Keep one job's temporary thread-local value from leaking into the next job on the same worker. | thread-local, threading |
+| [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md) | pattern | Keep polling the same future after a wait times out instead of submitting duplicate work. | futures, threading |
+| [Reuse One Scratch Buffer per Thread Pool Worker](reuse-one-scratch-buffer-per-thread-pool-worker.md) | recipe | Give each pool thread a reusable byte buffer without letting old bytes contaminate the next checksum. | thread-local, threading |
+| [Run One Trusted Stateless Function in a Short-Lived Subinterpreter](run-one-trusted-stateless-function-in-a-short-lived-subinterpreter.md) | pattern | Run a trusted function in a fresh Python interpreter and destroy the interpreter afterward. | subinterpreters |
+| [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md) | pattern | Order pending jobs by priority and break ties by submission order in a thread pool with a bounded queue. | priority-queues, threading |
+
+[Back to topics](README.md#snippets)
 <!-- catalog:category:end -->

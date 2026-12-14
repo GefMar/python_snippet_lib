@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, interval-subtraction]
 tested_python:
   - "3.14"
 dependencies: []
@@ -235,7 +236,9 @@ an explicit domain policy before subtraction.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

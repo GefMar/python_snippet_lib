@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, combinations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -169,7 +170,9 @@ but the complete space can still be far too large to traverse or store.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](../testing-tooling/audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
-- [Expand a Bounded Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](../testing-tooling/audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Expand a Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
 - [Cover a Half-Open Integer Range with Dyadic Intervals](cover-a-half-open-integer-range-with-dyadic-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

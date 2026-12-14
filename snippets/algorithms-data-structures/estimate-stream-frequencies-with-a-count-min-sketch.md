@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [hashing-and-sketches, count-min-sketch]
 tested_python:
   - "3.14"
 dependencies: []
@@ -145,17 +146,17 @@ assert (
 ## Trade-offs and Limitations
 
 Estimates may be larger than the true count, and insufficient width or an
-adversarial key distribution can make that error large. This implementation
-does not derive dimensions from an error target, discover heavy-hitter
-candidates, delete keys, accept negative updates, compress counters, or protect
-concurrent mutation. Memory is `O(width * depth)`, and callers must cap
-dimensions before allocating from untrusted configuration. Treat the fixed
-hash domain and namespace as compatibility data when sketches are persisted or
-exchanged.
+adversarial key distribution can make that error large. Queries require a known key.
+Keep a separate candidate list if you need to discover frequent keys. Memory is
+`O(width * depth)`, and callers must cap dimensions before allocating from untrusted
+configuration. Treat the fixed hash domain and namespace as compatibility data when
+sketches are persisted or exchanged.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build a Capacity-Sized Bloom Filter](build-a-capacity-sized-bloom-filter.md)
 - [Sample a Stream with a Fixed-Size Reservoir](../data-processing/sample-a-stream-with-a-fixed-size-reservoir.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

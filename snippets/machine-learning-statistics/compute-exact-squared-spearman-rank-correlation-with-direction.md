@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, spearman, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ integer cross-deviation and squared-deviation sums, so rho-squared is a
 
 ## When to Use
 
-Use this calculation for a bounded, completely observed set of paired ordinal
+Use Spearman rank correlation for a bounded, completely observed set of paired ordinal
 or integer measurements when monotonic association matters more than the
 original value spacing. It is useful when ties are meaningful and an exact,
 reproducible squared coefficient is preferable to a floating-point estimate.
@@ -249,17 +250,17 @@ rank variance is zero and both fields are `None`. Average ranks give every
 member of a tied group the same doubled midrank without disturbing pair
 alignment.
 
-Rank correlation ignores numeric distance and describes monotonic association,
-not causation or calibration. Squaring discards signed magnitude, so direction
-is reported separately. The function does not return signed irrational rho,
-accept floats, missing values or weights, calculate p-values or confidence
-intervals, choose another tie policy, or compute Pearson or Kendall
-correlation.
+Rank correlation ignores numeric distance and describes monotonic association, not
+causation or calibration. Squaring discards signed magnitude, so direction is
+reported separately. A strictly increasing transformation preserves ranks, but
+rounding can introduce ties and change the result.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
-- [Estimate an Exact Theil-Sen Slope from Bounded Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
+- [Estimate an Exact Theil-Sen Slope from Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

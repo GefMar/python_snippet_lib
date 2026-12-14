@@ -3,6 +3,7 @@ title: "Select unittest Methods by Pattern and Reject Empty Runs"
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [fixtures, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,8 +24,8 @@ fallback `runTest` method cannot hide an empty selection.
 
 ## When to Use
 
-Use this for one trusted TestCase class with ordinary method-based tests.
-The full name includes the module and qualified class name. To match a
+Filter ordinary test methods on one trusted `TestCase` class by their full
+names. The full name includes the module and qualified class name. To match a
 method prefix across modules, include a leading wildcard and an explicit
 trailing wildcard.
 
@@ -89,4 +90,6 @@ new suite for each run because executed tests may be released.
 <!-- catalog:related:start -->
 - [Report Independent Table Cases with unittest subTest](report-independent-table-cases-with-unittest-subtest.md)
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

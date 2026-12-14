@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - resource-management
   - validation
+tags: [thread-synchronization, compare-and-set, threading]
 tested_python:
   - "3.13"
   - "3.14"
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Publish immutable process-local state only from the revision a writer actually observed, while letting threads wait for any strictly newer snapshot without a lost-wakeup race.
+Reject stale writes to a shared snapshot and let readers wait for a newer revision without missing a notification.
 
 One `threading.Condition` owns the `(revision, value)` pair. Compare-and-set
 checks and replaces that pair under the condition lock, then notifies every
@@ -35,10 +36,9 @@ ambiguity for callers.
 
 ## When to Use
 
-Use this cell when a bounded number of threads in one process share a latest
-configuration blob, serialized state, or checkpoint and writers must reject
-work based on a stale snapshot. Readers that only need the latest state can
-wait on its revision instead of polling.
+A configuration writer can read a revision, prepare a replacement outside the lock
+and reject its own work if the revision changed. Readers that only need the latest
+state can wait on its revision instead of polling.
 
 Use a queue when every intermediate update must be delivered. Use a database,
 file protocol, or distributed coordination service when state must survive a
@@ -246,4 +246,6 @@ never while the condition lock is held.
 - [Coalesce Concurrent Thread Calls by Exact Key with One Shared Result Cell](coalesce-concurrent-thread-calls-by-exact-key-with-one-shared-result-cell.md)
 - [Track Current and Peak Scoped Work with a Synchronized Counter](track-current-and-peak-scoped-work-with-a-synchronized-counter.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

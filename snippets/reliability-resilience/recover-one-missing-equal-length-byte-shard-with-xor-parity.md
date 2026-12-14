@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [ordering-and-recovery, xor-parity, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -193,7 +194,9 @@ responsibility.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers](../algorithms-data-structures/build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
+- [Build a Canonical Reduced XOR Basis for Unsigned Integers](../algorithms-data-structures/build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](../configuration-serialization/append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
-- [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
+- [Validate a Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Ordering and recovery](README.md#ordering-and-recovery)
 <!-- catalog:related:end -->

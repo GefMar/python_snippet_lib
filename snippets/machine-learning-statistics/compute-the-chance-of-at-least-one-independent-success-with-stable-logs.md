@@ -3,6 +3,7 @@ title: "Compute the Chance of At Least One Independent Success with Stable Logs"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [distributions, independent-events]
 tested_python:
   - "3.14"
 dependencies: []
@@ -67,5 +68,7 @@ Independence is essential; marginals do not determine this probability for corre
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+- [Compute a Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

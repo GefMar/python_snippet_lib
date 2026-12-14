@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, f1-score, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -251,17 +252,18 @@ complete single-label matrix, weighted recall and all three micro metrics equal
 the diagonal count divided by the total, while weighted precision and weighted
 F1 need not do so.
 
-This function consumes counts only. It does not associate indices with labels,
-build a confusion matrix from observations, normalize counts, process class or
-sample weights, evaluate probabilities, or support multilabel outcomes. The
-zero-for-undefined convention can conceal why a class has no actual or
-predicted observations, so retain the reported support and predicted counts
-when presenting the scores.
+This function consumes counts only. Keep the original class order alongside the
+result. Swapping two class labels changes how the per-class counts are interpreted.
+The zero-for-undefined convention can conceal why a class has no actual or predicted
+observations, so retain the reported support and predicted counts when presenting
+the scores.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
 - [Build an Exact Precision-Recall Curve from Tied Integer Scores](build-an-exact-precision-recall-curve-from-tied-integer-scores.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Compare a Bounded Text Capture Against a Golden Fixture"
+title: "Compare a Text Capture Against a Golden Fixture"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [fixtures, golden-files, difflib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md
 ---
 
-# Compare a Bounded Text Capture Against a Golden Fixture
+# Compare a Text Capture Against a Golden Fixture
 
 ## Idea and Problem
 
@@ -26,10 +27,10 @@ mismatch values instead of updating a fixture or raising an opaque assertion.
 
 ## When to Use
 
-Use this technique when a small CLI, compiler, formatter, or native adapter has
-a stable human-readable output contract whose complete shape matters. Capture
-the process separately with explicit time, byte, environment, and working
-directory limits, then review and store the small expected record as text.
+Compare a tool's entire text output against a reviewed fixture when ordering
+and layout are part of the interface. Capture the process separately with
+explicit time, byte, environment, and working directory limits, then review
+and store the small expected record as text.
 
 Prefer focused assertions for critical semantics and for values that change
 frequently. Normalize timestamps, paths, ordering, or platform details before
@@ -247,7 +248,9 @@ explicit responsibility of the capture contract.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
+- [Extract Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
 - [Render a Stable Unified Diff for Nested JSON Values](../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md)
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

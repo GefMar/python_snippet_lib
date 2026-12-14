@@ -3,6 +3,7 @@ title: "Test Short Reads with a Fragmented In-Memory Stream"
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [fixtures, fragmented-reads]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ an error.
 
 ## When to Use
 
-Use this to test a synchronous fixed-width reader with small byte strings.
-The fixture exposes a real raw stream interface so buffering, read-ahead
-and closure work without a mock call sequence.
+Check that a synchronous reader assembles a complete record even when a read
+returns fewer bytes than requested. The fixture exposes a real raw stream
+interface so buffering, read-ahead and closure work without a mock call
+sequence.
 
 ## Implementation
 
@@ -101,4 +103,6 @@ bytes fetched from the raw stream.
 <!-- catalog:related:start -->
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

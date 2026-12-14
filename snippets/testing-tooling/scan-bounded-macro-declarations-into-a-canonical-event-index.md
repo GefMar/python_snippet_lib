@@ -1,10 +1,11 @@
 ---
-title: "Scan Bounded Macro Declarations into a Canonical Event Index"
+title: "Scan Macro Declarations into a Canonical Event Index"
 snippet_type: algorithm
 use_cases:
   - parsing
   - testing
   - validation
+tags: [text-and-diffs, macros]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../configuration-serialization/parse-a-bounded-flat-placeholder-template.md
 ---
 
-# Scan Bounded Macro Declarations into a Canonical Event Index
+# Scan Macro Declarations into a Canonical Event Index
 
 ## Idea and Problem
 
@@ -27,10 +28,10 @@ the scanner's work predictable before it builds the canonical result.
 
 ## When to Use
 
-Use this algorithm when a controlled generator emits the exact full-line forms
-`EVENT_GROUP("name")` and `EVENT("name")`, with conservative lowercase ASCII
-names. The caller should already have decoded the bounded text and assigned a
-stable, unique name to every unit. Nonmatching lines are deliberately ignored.
+Index generated declarations only when each line matches `EVENT_GROUP("name")`
+or `EVENT("name")` and names use the supported lowercase ASCII grammar. The
+caller should already have decoded the bounded text and assigned a stable,
+unique name to every unit. Nonmatching lines are deliberately ignored.
 
 Use a real parser for any language-aware inventory. This scanner is suitable
 only when the tiny grammar is itself the producer-consumer contract and an
@@ -236,7 +237,9 @@ event declarations; sorting depends on the number of distinct indexed names.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
-- [Count Static Imports Across Bounded Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
-- [Parse a Bounded Flat Placeholder Template](../configuration-serialization/parse-a-bounded-flat-placeholder-template.md)
+- [Parse a Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
+- [Count Static Imports Across Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+- [Parse a Flat Placeholder Template](../configuration-serialization/parse-a-bounded-flat-placeholder-template.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Text and diffs](README.md#text-and-diffs)
 <!-- catalog:related:end -->

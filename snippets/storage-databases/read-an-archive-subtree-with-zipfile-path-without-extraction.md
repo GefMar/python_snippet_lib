@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [archives-and-checksums, zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -75,4 +76,6 @@ to disk. Use individual `ZipInfo` objects when member names can repeat.
 <!-- catalog:related:start -->
 - [Read Every Named ZIP Member by ZipInfo When Names Repeat](read-every-named-zip-member-by-zipinfo-when-names-repeat.md)
 - [Identify a Corrupted Member in an Owned In-Memory ZIP Fixture](../testing-tooling/identify-a-corrupted-member-in-an-owned-in-memory-zip-fixture.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

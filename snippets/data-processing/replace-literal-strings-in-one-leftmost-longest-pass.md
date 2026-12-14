@@ -3,6 +3,7 @@ title: "Replace Literal Strings in One Leftmost-Longest Pass"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [text-and-unicode, replacement]
 tested_python:
   - "3.14"
 dependencies: []
@@ -71,4 +72,6 @@ This matches substrings exactly, not words or Unicode-equivalent forms. It does 
 <!-- catalog:related:start -->
 - [Find All Exact Multi-Pattern Text Matches with Aho-Corasick](../algorithms-data-structures/find-all-exact-multi-pattern-text-matches-with-aho-corasick.md)
 - [Replace Selected Python NAME Tokens without Touching Strings or Comments](../testing-tooling/replace-selected-python-name-tokens-without-touching-strings-or-comments.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Answer Static K-th-Smallest Queries on Bounded Integer Ranges with a Persistent Segment Tree"
+title: "Find the K-th Smallest Value in a Range with a Persistent Segment Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, persistent-segment-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md
 ---
 
-# Answer Static K-th-Smallest Queries on Bounded Integer Ranges with a Persistent Segment Tree
+# Find the K-th Smallest Value in a Range with a Persistent Segment Tree
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ compressed coordinate, and answers retain query declaration order.
 
 ## When to Use
 
-Use this structure when one integer sequence is static and many arbitrary
+Use a persistent segment tree when one integer sequence is static and many arbitrary
 range order-statistic queries are known. It is useful when sorting every slice
 would repeat too much work and when the persistent prefix roots fit in memory.
 
@@ -230,15 +231,16 @@ update API. Duplicate occurrences contribute separate counts but return the
 same scalar value; no occurrence index is selected. Every range is non-empty,
 half-open, and uses a zero-based rank.
 
-The implementation accepts exact signed 64-bit integers only. It does not
-support replacements, insertions, occurrence indexes, interpolated quantiles,
-floating-point values, custom comparison keys, streaming inputs, or concurrent
-mutation.
+The implementation accepts exact signed 64-bit integers only. The result is a value,
+not an occurrence index. Equal values occupy separate ranks, and no interpolation
+takes place between ranks.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
+- [Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
-- [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+- [Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

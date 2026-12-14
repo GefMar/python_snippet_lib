@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [flow-control, cooldown]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Reduce one readiness observation into an acknowledged reset plan without turning a transient or repeated unready report into a reset storm.
+Plan a reset after a readiness failure without repeatedly resetting a service that is still recovering.
 
 A running target must remain continuously unready for a grace interval before
 one numbered request is planned. That request stays pending until a later
@@ -29,11 +30,10 @@ requests. Tokens are stable increasing counters carried in the returned state.
 
 ## When to Use
 
-Use this pattern one observation at a time when readiness and reset
-acknowledgements come from one non-decreasing monotonic clock. A separate owner
-must consume a returned request before feeding its acknowledged token into a
-later transition. The state must remain within the lifetime and epoch of that
-clock.
+Process observations one at a time. Readiness reports and reset acknowledgements
+must use the same nondecreasing clock. A separate owner must consume a returned
+request before feeding its acknowledged token into a later transition. The state
+must remain within the lifetime and epoch of that clock.
 
 This policy plans resets only for a target that is running but unready. A stopped
 target is treated as a break in readiness continuity; starting it or deciding
@@ -486,5 +486,7 @@ read, or other effect, and its requests are plans rather than success reports.
 <!-- catalog:related:start -->
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
-- [Reduce Bounded Acknowledgements into Exactly-Once Completions](reduce-bounded-acknowledgements-into-exactly-once-completions.md)
+- [Reduce Acknowledgements into Exactly-Once Completions](reduce-bounded-acknowledgements-into-exactly-once-completions.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

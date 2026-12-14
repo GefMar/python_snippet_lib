@@ -3,6 +3,7 @@ title: "Count Minimum Adjacent Swaps Between Equal Character Multisets"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [string-matching, adjacent-swaps]
 tested_python:
   - "3.14"
 dependencies: []
@@ -85,6 +86,8 @@ The count uses O(n log n) integer operations and O(n) storage. Matching is by co
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
 - [Find the Shortest Exact Repeating Unit of a String](find-the-shortest-exact-repeating-unit-of-a-string.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

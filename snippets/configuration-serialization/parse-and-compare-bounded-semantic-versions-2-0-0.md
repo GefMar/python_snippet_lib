@@ -1,5 +1,5 @@
 ---
-title: "Parse and Compare Bounded Semantic Versions 2.0.0"
+title: "Parse and Compare Semantic Versions 2.0.0"
 snippet_type: recipe
 use_cases:
   - configuration
@@ -7,6 +7,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [identifiers-and-versions, semver, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
   - match-a-client-against-a-bounded-platform-availability-rule.md
 ---
 
-# Parse and Compare Bounded Semantic Versions 2.0.0
+# Parse and Compare Semantic Versions 2.0.0
 
 ## Idea and Problem
 
@@ -33,9 +34,8 @@ result of zero.
 
 ## When to Use
 
-Use this parser at a closed configuration or interoperability boundary that
-requires exact SemVer 2.0.0 grammar, round-trip rendering, and precedence
-comparison under explicit resource limits.
+Compare release precedence and preserve the original SemVer 2.0.0 spelling
+under explicit input limits.
 
 Keep the original parsed value when build metadata matters for display,
 provenance, or artifact identity. Use the separate comparator only where
@@ -299,6 +299,8 @@ normalization that discards build metadata is supported.
 
 <!-- catalog:related:start -->
 - [Sort Dotted Release Labels with an Explicit Last Marker](../algorithms-data-structures/sort-dotted-release-labels-with-an-explicit-last-marker.md)
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
-- [Match a Client Against a Bounded Platform Availability Rule](match-a-client-against-a-bounded-platform-availability-rule.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Match a Client Against a Platform Availability Rule](match-a-client-against-a-bounded-platform-availability-rule.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Validate a Bounded Stage-Verify-Pointer-Switch Log"
+title: "Validate a Stage-Verify-Pointer-Switch Log"
 snippet_type: pattern
 use_cases:
   - persistence
   - validation
+tags: [snapshots-and-retention, state-machine]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - ../reliability-resilience/plan-remaining-stages-from-a-validated-completed-prefix.md
 ---
 
-# Validate a Bounded Stage-Verify-Pointer-Switch Log
+# Validate a Stage-Verify-Pointer-Switch Log
 
 ## Idea and Problem
 
-Reduce a bounded stage-verify-activate log only when every version follows the required order and every pointer expectation is current.
+Replay a publication log to reject out-of-order staging, verification or activation and stale pointer updates.
 
 Staging binds a version to one digest, verification records one explicit final
 outcome for that same digest, and activation changes the modeled pointer in one
@@ -26,11 +27,10 @@ state, while a frozen trace makes every accepted step reproducible.
 
 ## When to Use
 
-Use this pattern to validate an already collected finite transition log before
-another layer interprets its final state. Version IDs and lowercase SHA-256
-digests must already be available as trusted immutable values. The reducer is
-useful for checking order and optimistic pointer expectations independently of
-any storage engine.
+Validate the recorded transition sequence before relying on its final state.
+Version IDs and lowercase SHA-256 digests must already be available as trusted
+immutable values. The reducer is useful for checking order and optimistic pointer
+expectations independently of any storage engine.
 
 Keep data movement, persistent compare-and-swap, synchronization, and recovery
 in an execution layer with semantics appropriate to the actual storage system.
@@ -270,12 +270,9 @@ version cannot be restaged or reverified, and an activated version cannot be
 activated again; recovery or rollback requires a separately modeled version.
 
 Digest validation checks lowercase SHA-256 shape only; it neither hashes nor
-authenticates content. This pure reducer does not copy data, connect to SQL or
-SQLite, access providers, create tables or views, perform I/O, start a
-transaction, persist or synchronize the pointer, guarantee durability or
-storage atomicity, coordinate concurrent writers, clean up, retry, or roll
-back. Activation is one in-memory reducer step, not a claim about an external
-storage transition.
+authenticates content. Activation changes the modeled pointer in memory. An
+executor must verify the actual contents and persist the pointer conditionally to
+prevent concurrent writers from overwriting one another.
 
 ## Related Snippets
 
@@ -283,4 +280,6 @@ storage transition.
 - [Decide Whether to Restore a Versioned Snapshot](decide-whether-to-restore-a-versioned-snapshot.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Plan Remaining Stages from a Validated Completed Prefix](../reliability-resilience/plan-remaining-stages-from-a-validated-completed-prefix.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

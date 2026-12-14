@@ -1,11 +1,12 @@
 ---
-title: "Inspect a Bounded Native FLAC Metadata Prefix without Decoding Audio"
+title: "Inspect a Native FLAC Metadata Prefix without Decoding Audio"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - security
   - validation
+tags: [media-formats, flac]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - ../networking-protocols/parse-one-checksum-valid-bounded-ogg-page.md
 ---
 
-# Inspect a Bounded Native FLAC Metadata Prefix without Decoding Audio
+# Inspect a Native FLAC Metadata Prefix without Decoding Audio
 
 ## Idea and Problem
 
@@ -35,11 +36,9 @@ prefix that does not finish inside the caller's byte window fail closed.
 
 ## When to Use
 
-Use this recipe for bounded upload preflight, deterministic fixtures, metadata
-routing, or an adapter that needs to locate native FLAC audio before handing
-the stream to a maintained decoder. The input window may contain bytes after
-the metadata prefix; they are deliberately ignored once the last block is
-framed.
+Find where audio begins in a native FLAC stream before handing the stream to
+an audio decoder. The input window may contain bytes after the metadata
+prefix; they are deliberately ignored once the last block is framed.
 
 Use a FLAC library when metadata contents, frame checksums, decoded samples,
 or whole-stream validity matter. Use an Ogg demultiplexer for FLAC carried in
@@ -293,7 +292,9 @@ prefixes larger than the caller's bounded window require a different layer.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Uncompressed PCM Frames from an In-Memory WAV](extract-bounded-uncompressed-pcm-frames-from-an-in-memory-wav.md)
-- [Inspect Bounded PNG Critical-Chunk Structure without Decompressing Pixels](inspect-bounded-png-critical-chunk-structure-without-decompressing-pixels.md)
-- [Parse One Checksum-Valid Bounded Ogg Page](../networking-protocols/parse-one-checksum-valid-bounded-ogg-page.md)
+- [Extract Uncompressed PCM Frames from an In-Memory WAV](extract-bounded-uncompressed-pcm-frames-from-an-in-memory-wav.md)
+- [Inspect PNG Critical-Chunk Structure without Decompressing Pixels](inspect-bounded-png-critical-chunk-structure-without-decompressing-pixels.md)
+- [Parse One Checksum-Valid Ogg Page](../networking-protocols/parse-one-checksum-valid-bounded-ogg-page.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Media formats](README.md#media-formats)
 <!-- catalog:related:end -->

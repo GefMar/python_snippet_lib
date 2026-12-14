@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - observability
   - serialization
+tags: [exceptions, traceback]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Flatten one exception and its native cause or context chain into bounded immutable diagnostic data instead of trying to serialize live exception state.
+Capture an exception chain as diagnostic text for another process without retaining live tracebacks.
 
 `TracebackException` can format ordinary chains and exception groups without
 retaining frames. Capturing with locals disabled, bounding the combined public
@@ -27,11 +28,11 @@ trusted same-environment process boundary without custom exception pickling.
 
 ## When to Use
 
-Use this report immediately inside a worker or task exception boundary when a
-parent process needs readable diagnostics but cannot receive live traceback
-objects. Keep the transport trusted and short-lived, and apply a domain-specific
-redaction policy before wider publication. Use structured error codes or a
-JSON-compatible schema for untrusted, cross-language, or long-term storage.
+Capture the report inside the exception handler, before sending diagnostics to a
+parent that cannot use traceback objects. Keep the transport trusted and
+short-lived, and apply a domain-specific redaction policy before wider
+publication. Use structured error codes or a JSON-compatible schema for untrusted,
+cross-language, or long-term storage.
 
 ## Implementation
 
@@ -216,4 +217,6 @@ untrusted or tampered source because unpickling can execute code.
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Collect Thread-Pool Results and Errors as Futures Complete](../concurrency-lifecycle/collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Redact a Printable ASCII Secret with a Bounded Visible Tail](../security-privacy/redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Exceptions](README.md#exceptions)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Inspect Bounded Named Class Attributes Without Invoking Descriptors"
+title: "Inspect Named Class Attributes Without Invoking Descriptors"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
   - automation
+tags: [runtime-introspection, descriptors, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/collect-decorated-methods-in-class-definition-order.md
 ---
 
-# Inspect Bounded Named Class Attributes Without Invoking Descriptors
+# Inspect Named Class Attributes Without Invoking Descriptors
 
 ## Idea and Problem
 
@@ -28,10 +29,8 @@ metaclass.
 
 ## When to Use
 
-Use this for a trusted class in a documentation generator, plugin audit, test
-assertion, or static inventory that requests a small closed set of member
-names. It is suitable when the desired answer is descriptor shape rather than
-the value normal attribute access would produce.
+Inspect a fixed set of attributes on a trusted class when you need the
+descriptor itself, not the value that ordinary attribute access would return.
 
 Do not use it to inspect untrusted live objects, reproduce `getattr`, resolve a
 descriptor, or discover attributes synthesized dynamically. If bound values
@@ -296,7 +295,9 @@ graphs.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Index Bounded Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+- [Index Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
 - [Validate Reused Fields with a Data Descriptor](../python-language/validate-reused-fields-with-a-data-descriptor.md)
 - [Collect Decorated Methods in Class Definition Order](../python-language/collect-decorated-methods-in-class-definition-order.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

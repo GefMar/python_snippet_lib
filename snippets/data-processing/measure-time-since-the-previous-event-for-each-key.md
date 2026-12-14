@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, event-time]
 tested_python:
   - "3.14"
 dependencies: []
@@ -84,5 +85,7 @@ arrival order is unreliable.
 
 <!-- catalog:related:start -->
 - [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md)
-- [Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound](reorder-bounded-out-of-order-timestamped-records-under-a-declared-lateness-bound.md)
+- [Reorder Timestamped Records Within a Lateness Limit](reorder-bounded-out-of-order-timestamped-records-under-a-declared-lateness-bound.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

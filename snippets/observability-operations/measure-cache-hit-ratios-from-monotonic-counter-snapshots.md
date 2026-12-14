@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - observability
   - validation
+tags: [metrics, cache-hit-rate, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Derive one cache hit ratio from two immutable cumulative-counter snapshots without coupling the calculation to a cache or metrics system.
+Calculate the cache hit ratio for one interval from two snapshots of cumulative counters.
 
 Subtracting the earlier counters isolates activity during the observation
 interval. Hits and misses are attempted lookups, while skipped operations stay
@@ -26,11 +27,10 @@ with no attempted lookups has no meaningful ratio instead of an invented zero.
 
 ## When to Use
 
-Use this algorithm when a caller can capture coherent snapshots from the same
-set of monotonic counters before and after a bounded interval. Keeping capture
-outside the calculation makes recorded observations deterministic to test and
-lets the caller choose its own clock, labels, collection schedule, and export
-policy.
+Take both readings from the same monotonic counters and keep the hit and miss
+counts coherent within each reading. Keeping capture outside the calculation makes
+recorded observations deterministic to test and lets the caller choose its own
+clock, labels, collection schedule, and export policy.
 
 Treat any decrease as an incomparable reset rather than guessing whether a
 counter wrapped or the observed process restarted. Use epoch metadata or a
@@ -163,4 +163,6 @@ the caller's responsibility.
 - [Compute a Process CPU Rate from Two Linux procfs Samples](compute-a-process-cpu-rate-from-two-linux-procfs-samples.md)
 - [Report Partition Offsets Behind a Fixed Checkpoint](report-partition-offsets-behind-a-fixed-checkpoint.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

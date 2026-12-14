@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [flows-and-matching, stable-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ optimal for every member of the proposing side among all stable matchings.
 
 ## When to Use
 
-Use this algorithm when both sides are closed index sets of the same size,
+Use deferred acceptance when both sides are closed index sets of the same size,
 every participant supplies a strict permutation of the other side, and the
 required outcome is specifically the proposer-optimal stable matching. It fits
 small, fully materialized allocation problems where stability is the governing
@@ -297,16 +298,17 @@ different stable matching, and exchanging the proposing and receiving sides
 can change the result. Stability alone does not optimize total welfare,
 fairness, distance, weight, or any cross-participant score.
 
-This function does not support ties, incomplete lists, unacceptable partners,
-unequal side sizes, capacities, weighted objectives, or dynamic updates. Those
-variants need a different contract and sometimes a different algorithm. It
-also makes no strategy-proofness claim outside the stated one-sided complete
-strict-preference model.
+All partners must be acceptable. Appending an unacceptable partner to complete a
+ranking can result in that very match. Those variants need a different contract and
+sometimes a different algorithm. It also makes no strategy-proofness claim outside
+the stated one-sided complete strict-preference model.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

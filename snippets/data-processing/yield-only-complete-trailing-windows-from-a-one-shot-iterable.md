@@ -3,6 +3,7 @@ title: "Yield Only Complete Trailing Windows from a One-Shot Iterable"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [intervals-and-windows, sliding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -65,5 +66,7 @@ It retains at most the window width in internal state but allocates a new tuple 
 
 <!-- catalog:related:start -->
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
-- [Compute Exact Full-Window Trailing Medians for Bounded Integers](../machine-learning-statistics/compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+- [Compute Exact Full-Window Trailing Medians for Integers](../machine-learning-statistics/compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

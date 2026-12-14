@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - interoperability
+tags: [async-tasks, futures, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -98,4 +99,6 @@ reports failures, define an error-delivery policy on the loop.
 <!-- catalog:related:start -->
 - [Wait for a Cross-Thread Callback with ThreadingMock Instead of Sleeping](../testing-tooling/wait-for-a-cross-thread-callback-with-threadingmock-instead-of-sleeping.md)
 - [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

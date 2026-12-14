@@ -5,6 +5,7 @@ use_cases:
   - observability
   - security
   - validation
+tags: [redaction, command-line, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Build one immutable command plan that keeps the shell-free execution vector hidden from representation while exposing a separately rendered view with fixed secret placeholders.
+Build a command argument vector alongside a separate display string that masks arguments marked as secret.
 
 Structural secret markers avoid trying to rediscover sensitive substrings after
 the command is assembled. Public arguments must be printable and safe for one
@@ -27,10 +28,10 @@ passed to the display renderer.
 
 ## When to Use
 
-Use this pattern when a subprocess API unavoidably requires a credential in one
-argument and application logs still need a useful command shape. Construct the
-plan immediately before a trusted runner receives its immutable tuple, and log
-only the `display` field as a structured parameter.
+Use this only when the tool cannot accept a credential through a safer channel and
+logs still need a readable command. Construct the plan immediately before a
+trusted runner receives its immutable tuple, and log only the `display` field as a
+structured parameter.
 
 Prefer standard input, a protected file descriptor, an inherited credential
 store, or the program's documented secret channel. Keep all ordinary arguments
@@ -166,4 +167,6 @@ process-launch syntax.
 - [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md)
 - [Format Log Records as JSON with Explicit Extra Fields](../observability-operations/format-log-records-as-json-with-explicit-extra-fields.md)
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

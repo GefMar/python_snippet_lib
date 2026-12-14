@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Full-Window Trailing Medians for Bounded Integers"
+title: "Compute Exact Full-Window Trailing Medians for Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [time-series, rolling-median, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - calculate-a-symmetrically-trimmed-mean.md
 ---
 
-# Compute Exact Full-Window Trailing Medians for Bounded Integers
+# Compute Exact Full-Window Trailing Medians for Integers
 
 ## Idea and Problem
 
@@ -142,12 +143,12 @@ therefore `O(n * width)`, not logarithmic per window. Working state uses
 `O(width)` memory, while the materialized result uses `O(n - width + 1)`
 `Fraction` objects.
 
-Only complete trailing windows are returned; there are no partial leading
-results. Inputs are exact signed 64-bit integers, while Python's unbounded
-integer arithmetic keeps the sum for an even median exact. Fractions may need
-an explicit conversion policy at serialization boundaries. The function has
-no float, decimal, weighted, centered, time-based, approximate, missing-value,
-incremental-update, or unbounded-stream behavior.
+Only complete trailing windows are returned; there are no partial leading results.
+Inputs are exact signed 64-bit integers, while Python's unbounded integer arithmetic
+keeps the sum for an even median exact. Fractions may need an explicit conversion
+policy at serialization boundaries. Windows count observations rather than elapsed
+time. With irregular sampling, adjacent windows can represent very different
+durations.
 
 ## Related Snippets
 
@@ -155,4 +156,6 @@ incremental-update, or unbounded-stream behavior.
 - [Create Past-Only pandas Lag and Rolling-Mean Columns](create-past-only-pandas-lag-and-rolling-mean-columns.md)
 - [Compute a Row-Wise Maximum of Rolling Minima](compute-a-row-wise-maximum-of-rolling-minima.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

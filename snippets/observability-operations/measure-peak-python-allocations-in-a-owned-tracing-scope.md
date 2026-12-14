@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - observability
   - testing
+tags: [profiling, tracemalloc]
 tested_python:
   - "3.14"
 dependencies: []
@@ -99,4 +100,6 @@ tracing settings alone. Use snapshot comparisons to identify allocation sites.
 <!-- catalog:related:start -->
 - [Report a Bounded Positive Allocation Delta from Filtered tracemalloc Snapshots](report-a-bounded-positive-allocation-delta-from-filtered-tracemalloc-snapshots.md)
 - [Capture Executed Lines for One Code Object with sys.monitoring](../testing-tooling/capture-executed-lines-for-one-code-object-with-sys-monitoring.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

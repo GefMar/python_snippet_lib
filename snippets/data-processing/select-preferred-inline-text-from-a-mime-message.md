@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - interoperability
+tags: [parsing, mime]
 tested_python:
   - "3.14"
 dependencies: []
@@ -67,5 +68,7 @@ This parses the entire object and does not validate arbitrary mail, authenticate
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Mailbox List with email.headerregistry](../networking-protocols/parse-a-bounded-ascii-mailbox-list-with-email-headerregistry.md)
+- [Parse an ASCII Mailbox List with email.headerregistry](../networking-protocols/parse-a-bounded-ascii-mailbox-list-with-email-headerregistry.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

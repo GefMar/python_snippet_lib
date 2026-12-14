@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - security
   - validation
+tags: [integrity-and-keys, ed25519]
 tested_python:
   - "3.13"
   - "3.14"
@@ -20,7 +21,7 @@ related:
 
 ## Idea and Problem
 
-Parse one canonical OpenSSH Ed25519 public-key line, validate its SSH wire strings, and compute the familiar unpadded SHA-256 fingerprint.
+Validate the wire fields of an OpenSSH Ed25519 public key and compute its unpadded SHA-256 fingerprint.
 
 The outer line identifies the algorithm and carries a standard-Base64 blob.
 Inside that blob, RFC SSH strings use four-byte unsigned big-endian lengths;
@@ -30,11 +31,9 @@ different or malformed wire key.
 
 ## When to Use
 
-Use this parser after isolating one public-key line from a controlled input when
-a strict, reproducible representation and OpenSSH-style SHA-256 fingerprint are
-needed for display, inventory, comparison, or test fixtures. The optional
-comment remains data and is returned verbatim rather than interpreted as an
-identity.
+Inspect one public-key line at a time when comparing an inventory with OpenSSH
+fingerprints. The optional comment remains data and is returned verbatim rather
+than interpreted as an identity.
 
 Use OpenSSH or a maintained SSH library when reading `authorized_keys`,
 `known_hosts`, certificates, private keys, multiple algorithms, or tolerant
@@ -198,5 +197,7 @@ it.
 <!-- catalog:related:start -->
 - [Encode and Decode a Canonical Size-Capped RFC 7468 Textual Block Under a Closed Profile](../configuration-serialization/encode-and-decode-a-canonical-size-capped-rfc-7468-textual-block-under-a-closed-profile.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](../configuration-serialization/encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Verify One RFC 9530 SHA-256 Content-Digest Under a Closed Profile](../networking-protocols/verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md)
+- [Verify a SHA-256 HTTP Content-Digest](../networking-protocols/verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers"
+title: "Build a Canonical Reduced XOR Basis for Unsigned Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [bitwise-operations, xor-basis]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md
 ---
 
-# Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers
+# Build a Canonical Reduced XOR Basis for Unsigned Integers
 
 ## Idea and Problem
 
@@ -270,16 +271,16 @@ positions. The canonical tuple describes a span, not a multiset or provenance
 record. Building all attainable XOR values can still require exponential
 2**rank space even though the basis itself has at most 64 vectors.
 
-This function does not solve arithmetic over other finite fields, accept
-negative integers, retain vectors wider than the declared bit width, provide a
-cryptographic digest, count representations, or perform incremental deletion.
-A mutable online basis can make insertion cheaper to expose, but it must be
-fully reduced again before its representation is canonical.
+A vector can have several representations in the original inputs. The reduced basis
+alone cannot recover them. A mutable online basis can make insertion cheaper to
+expose, but it must be fully reduced again before its representation is canonical.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
+- [Decide Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Bitwise operations](README.md#bitwise-operations)
 <!-- catalog:related:end -->

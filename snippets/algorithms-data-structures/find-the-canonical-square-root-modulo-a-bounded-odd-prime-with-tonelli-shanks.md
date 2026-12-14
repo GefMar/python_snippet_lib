@@ -1,9 +1,10 @@
 ---
-title: "Find the Canonical Square Root Modulo a Bounded Odd Prime with Tonelli-Shanks"
+title: "Find the Canonical Square Root Modulo an Odd Prime with Tonelli-Shanks"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, tonelli-shanks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md
 ---
 
-# Find the Canonical Square Root Modulo a Bounded Odd Prime with Tonelli-Shanks
+# Find the Canonical Square Root Modulo an Odd Prime with Tonelli-Shanks
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ otherwise arbitrary sign choice.
 
 ## When to Use
 
-Use this algorithm for bounded prime-field calculations that need the same
+Use Tonelli-Shanks for bounded prime-field calculations that need the same
 representative every time and already have a known quadratic non-residue for
 the modulus. Validating both the prime and witness keeps a malformed arithmetic
 precondition from silently producing a plausible value.
@@ -211,14 +212,16 @@ a bounded number of `O(log P)` modular-exponentiation steps. Integer operation
 costs still grow with the bit length of `P`.
 
 The modulus must be an odd prime in `3..2**64 - 1`, the residue must already be
-canonical, and the caller must supply a canonical non-residue. The function
-does not find that witness, factor composite moduli, return both roots, or
-provide constant-time behavior, proof certificates, or cryptographic safety.
+canonical, and the caller must supply a canonical non-residue. The caller supplies
+the witness. The arithmetic is not constant-time, so do not use this implementation
+with secrets.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md)
-- [Find the Least Bounded Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step](find-the-least-bounded-discrete-logarithm-for-a-coprime-base-with-baby-step-giant-step.md)
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Find the Least Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step](find-the-least-bounded-discrete-logarithm-for-a-coprime-base-with-baby-step-giant-step.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

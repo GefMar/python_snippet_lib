@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [metrics, histogram, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -112,4 +113,6 @@ before merging when a collector reports cumulative snapshots.
 <!-- catalog:related:start -->
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

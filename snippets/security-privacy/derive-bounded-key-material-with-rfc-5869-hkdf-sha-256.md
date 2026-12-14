@@ -1,10 +1,11 @@
 ---
-title: "Derive Bounded Key Material with RFC 5869 HKDF-SHA-256"
+title: "Derive Key Material with RFC 5869 HKDF-SHA-256"
 snippet_type: recipe
 use_cases:
   - interoperability
   - security
   - validation
+tags: [integrity-and-keys, hkdf]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md
 ---
 
-# Derive Bounded Key Material with RFC 5869 HKDF-SHA-256
+# Derive Key Material with RFC 5869 HKDF-SHA-256
 
 ## Idea and Problem
 
-Derive a bounded amount of domain-separated key material with the RFC 5869 extract-then-expand construction.
+Derive separate keys for different purposes from the same input material using HKDF-SHA-256.
 
 [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html) first extracts a
 fixed-size pseudorandom key with HMAC-SHA-256. Expansion then chains HMAC
@@ -31,10 +32,9 @@ length before performing any HMAC work.
 
 ## When to Use
 
-Use this closed SHA-256 profile when a protocol already supplies suitable
-input-key material and specifies how derived keys are separated. Give distinct
-logical keys distinct, unambiguous `info` values so their derivations cannot
-collide accidentally.
+Use this SHA-256 variant only when the protocol specifies suitable key material
+and how to distinguish each derived key. Give distinct logical keys distinct,
+unambiguous `info` values so their derivations cannot collide accidentally.
 
 Salt and `info` are not secret. Salt strengthens extraction when it is
 available, while `info` binds output to non-secret protocol context. Use the
@@ -232,7 +232,9 @@ Calling expand directly is safe only with a suitable, correctly established
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Create and Verify a Short-Lived HMAC Download URL](create-and-verify-a-short-lived-hmac-download-url.md)
-- [Build and Verify a Bounded SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md)
+- [Build and Verify a SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

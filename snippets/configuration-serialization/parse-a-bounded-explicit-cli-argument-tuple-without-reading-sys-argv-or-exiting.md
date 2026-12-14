@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Explicit CLI Argument Tuple Without Reading sys.argv or Exiting"
+title: "Parse CLI Arguments Without Reading sys.argv or Exiting"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [cli-and-paths, argparse]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - reject-unknown-options-with-conservative-typo-suggestions.md
 ---
 
-# Parse a Bounded Explicit CLI Argument Tuple Without Reading sys.argv or Exiting
+# Parse CLI Arguments Without Reading sys.argv or Exiting
 
 ## Idea and Problem
 
@@ -28,9 +29,9 @@ parse failure into one value-free domain exception.
 
 ## When to Use
 
-Use this when a test harness, dispatcher, notebook, or larger application
-already owns an exact tuple of arguments and needs one narrow reusable parser.
-The fixed schema accepts only output format, result limit, and verbosity.
+Parse a tuple of arguments supplied by a test, notebook or dispatcher without
+touching the host application's command line. The fixed schema accepts only
+output format, result limit, and verbosity.
 
 Use a normal command-line entry point when users need generated help, rich
 diagnostics, subcommands, shell completion, or process exit codes. Tokenize a
@@ -205,7 +206,9 @@ make later file, network, or output operations safe.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Tokenize a Bounded POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Tokenize a POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [CLI and paths](README.md#cli-and-paths)
 <!-- catalog:related:end -->

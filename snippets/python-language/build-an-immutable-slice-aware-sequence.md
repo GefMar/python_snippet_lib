@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
+tags: [data-model, slicing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ preserve its public abstraction while retaining normal Python slice semantics.
 
 ## When to Use
 
-Use this form for a small immutable or snapshot-like collection that needs a
-domain-specific type after slicing. The constructor eagerly captures any
-iterable, so later mutation of a source list cannot change the sequence. Use a
-plain tuple when the custom type adds no meaningful behavior or vocabulary,
-and define a different policy for mutable views.
+Preserve a collection's domain type across slices, for example when a slice of
+a snapshot must support the same operations as the original. The constructor
+eagerly captures any iterable, so later mutation of a source list cannot
+change the sequence. Use a plain tuple when the custom type adds no meaningful
+behavior or vocabulary, and define a different policy for mutable views.
 
 ## Implementation
 
@@ -115,4 +116,6 @@ can make inherited operations slow.
 
 <!-- catalog:related:start -->
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, rolling-minimum, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -136,18 +137,18 @@ windows are more expensive than a deque-based rolling minimum. Row, period,
 element, and explicit comparison limits reject excessive work before creating
 the view.
 
-The result preserves the input dtype and the implementation never writes to
-the input, but concurrent mutation by another thread can still make a read
-inconsistent. Exact non-negative finite inputs exclude missing-value and
-signed-signal conventions. The statistic discards the winning window's
-position and every other temporal detail; it does not normalize values, fit a
-model, test several windows, or decide whether the result should become a
-feature.
+The result preserves the input dtype and the implementation never writes to the
+input, but concurrent mutation by another thread can still make a read inconsistent.
+Exact non-negative finite inputs exclude missing-value and signed-signal
+conventions. Only the winning value survives. Retain the window index too if the
+timing of the change matters.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Detect a Recent Drop Against a Disjoint pandas Baseline Window](detect-a-recent-drop-against-a-disjoint-pandas-baseline-window.md)
 - [Fit PCA with NumPy and Report Cumulative Explained Variance](fit-pca-with-numpy-and-report-cumulative-explained-variance.md)
-- [Fan Out Events into Bounded Lookback Windows](../data-processing/fan-out-events-into-bounded-lookback-windows.md)
+- [Fan Out Events into Lookback Windows](../data-processing/fan-out-events-into-bounded-lookback-windows.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

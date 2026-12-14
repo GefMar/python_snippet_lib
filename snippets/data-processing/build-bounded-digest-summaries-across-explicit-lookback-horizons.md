@@ -1,10 +1,11 @@
 ---
-title: "Build Bounded Digest Summaries Across Explicit Lookback Horizons"
+title: "Build Digest Summaries Across Explicit Lookback Horizons"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [intervals-and-windows, lookback-windows]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - aggregate-consecutive-values-into-weighted-runs.md
 ---
 
-# Build Bounded Digest Summaries Across Explicit Lookback Horizons
+# Build Digest Summaries Across Explicit Lookback Horizons
 
 ## Idea and Problem
 
@@ -295,17 +296,17 @@ memory independent of favourable input values. Runtime is
 `O(events log events + events * horizons)` and storage is bounded by the input,
 actual contributions, summaries, and samples.
 
-Samples are deterministic diagnostics, not random or statistically
-representative samples. Text uses exact Unicode code points without
-normalization, and group keys use Python's stable lexicographic order. The
-reducer does not parse timestamps, deduplicate by payload, read a clock, manage
-TTL or locks, destructively drain input, persist results, schedule work, or
-deliver notifications.
+Samples are deterministic diagnostics, not random or statistically representative
+samples. Text uses exact Unicode code points without normalization, and group keys
+use Python's stable lexicographic order. Successive reports may cover the same
+event. Do not treat overlapping horizon counts as disjoint totals.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Fan Out Events into Bounded Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
+- [Fan Out Events into Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

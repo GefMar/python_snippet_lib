@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, strict-zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,6 +96,8 @@ The optional column is a prefix of integer scores, not a sparse sequence. Put th
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
-- [Assemble Fixed-Width Feature Slots from Bounded Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Assemble Fixed-Width Feature Slots from Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

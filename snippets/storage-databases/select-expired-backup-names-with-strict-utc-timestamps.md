@@ -5,6 +5,7 @@ use_cases:
   - automation
   - parsing
   - validation
+tags: [snapshots-and-retention, backup, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Classify bounded backup names by a strict embedded UTC timestamp without reading metadata or changing anything on the filesystem.
+Classify backups by the UTC timestamp in each filename without consulting filesystem metadata.
 
 Only names in the ASCII form `backup-YYYYMMDDTHHMMSSZ` are eligible. A valid
 name expires when its timestamp is at or before the exact UTC cutoff. Malformed
@@ -27,12 +28,11 @@ reported explicitly so a caller cannot mistake them for safe deletion targets.
 
 ## When to Use
 
-Use this recipe after a trusted component has supplied a finite collection of
-candidate names and retention is based solely on the timestamp encoded in each
-name. Supply an aware UTC clock value and a non-negative age no greater than
-the fixed retention ceiling. A timestamp exactly on the cutoff is expired; a
-valid timestamp after the cutoff and no later than `now` is retained and does
-not appear in either returned tuple.
+Choose this when the timestamp in each name, rather than file age, determines
+retention. Supply an aware UTC clock value and a non-negative age no greater than
+the fixed retention ceiling. A timestamp exactly on the cutoff is expired; a valid
+timestamp after the cutoff and no later than `now` is retained and does not appear
+in either returned tuple.
 
 Use storage-native lifecycle rules when they are available. If file identity,
 ownership, type, or modification metadata affects the policy, verify those
@@ -200,10 +200,9 @@ subdirectories, extensions, alternate prefixes, fractional seconds, offsets,
 and leap-second spellings.
 
 This is name selection, not a deletion routine. It never stats paths, follows
-links, opens files, or removes data. A privileged caller must separately bind a
-selected name to an authorized storage location, reject unsafe file types and
-links, handle concurrent replacement between checking and deletion, and apply
-the required authentication, authorization, audit, and recovery policy. Those
+links, opens files, or removes data. Before deleting a selected name, check its
+location, file type and authorization. Guard against links and concurrent
+replacement. Apply the storage system's audit and recovery policy. Those
 filesystem checks still have time-of-check/time-of-use risks unless the storage
 API provides an atomic identity-aware operation.
 
@@ -212,5 +211,7 @@ API provides an atomic identity-aware operation.
 <!-- catalog:related:start -->
 - [Select Snapshot Representatives by UTC Calendar Buckets](select-snapshot-representatives-by-utc-calendar-buckets.md)
 - [Check Whether a Generated File Is Older Than Its Inputs](check-whether-a-generated-file-is-older-than-its-inputs.md)
-- [Audit Symlinks in a Bounded Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
+- [Audit Symlinks in a Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

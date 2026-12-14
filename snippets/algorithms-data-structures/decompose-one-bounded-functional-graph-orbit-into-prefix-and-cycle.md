@@ -1,9 +1,10 @@
 ---
-title: "Decompose One Bounded Functional-Graph Orbit into Prefix and Cycle"
+title: "Decompose One Functional-Graph Orbit into Prefix and Cycle"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, functional-graphs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md
 ---
 
-# Decompose One Bounded Functional-Graph Orbit into Prefix and Cycle
+# Decompose One Functional-Graph Orbit into Prefix and Cycle
 
 ## Idea and Problem
 
@@ -115,17 +116,16 @@ orbit is short. Walking takes `O(prefix length + cycle length)` time and memory;
 the visited-position mapping makes the split direct and avoids dependence on
 recursion limits. The returned tuples are independent immutable containers.
 
-The cycle is always non-empty and begins at the first node encountered twice;
-a self-loop therefore has an empty prefix and a one-node cycle. Unreachable
-nodes are validated but omitted. Node identities are tuple indexes, and the
-function does not partition every component, combine multiple starts, accept a
-partial successor relation, update the graph, or provide constant-memory cycle
-detection.
+The cycle is always non-empty and begins at the first node encountered twice; a
+self-loop therefore has an empty prefix and a one-node cycle. Unreachable nodes are
+validated but omitted. Other components can contain cycles of different lengths.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

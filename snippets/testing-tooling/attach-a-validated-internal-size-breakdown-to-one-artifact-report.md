@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - testing
   - validation
+tags: [build-artifacts, artifact-size]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,9 @@ its immediate children's inclusive sizes is constrained by its size.
 
 ## When to Use
 
-Use this recipe after a trusted parser or measurement stage has already
-produced one immutable artifact report and one immutable in-memory hierarchy.
-It fits test reports and build summaries that need to add explanatory structure
-while retaining a separately measured outer total as the authority.
+Explain the size of a built artifact in a test report without replacing the
+measured total with a sum of estimates. Supply the immutable measurement and
+the hierarchy of parts after parsing.
 
 Names must be non-empty, stripped, printable UTF-8 text. Sibling uniqueness is
 defined by `unicodedata.normalize("NFKC", name).casefold()`; the display name is
@@ -233,30 +233,23 @@ assert result.hierarchy.children[0] is not parsed.children[0]
 
 ## Trade-offs and Limitations
 
-Inclusive accounting is an explicit reporting policy, not an inference about
-binary layout. A parent can include padding, headers, shared regions, or an
-unclassified remainder, and summing every node across levels would double
-count bytes. The implementation therefore calls only the root attributed and
-uses the authoritative outer total for the outer residual; it never derives
-that total from the tree.
+A parent's size includes its children. Adding every node across all levels
+would count some bytes twice. Subtract the root's size from the independently
+measured artifact size to find the outer remainder. Within a node, unassigned
+bytes can represent padding, headers or areas the analyzer did not classify.
 
-The fixed depth, node, fan-out, UTF-8, integer, and aggregate-work limits reject
-some legitimate large reports. NFKC casefolding deliberately treats sibling
-spellings such as `Core` and `core` as duplicates but leaves equal names in
-different parents independent. Recursion is safe only because depth is capped.
-The helper reads no filesystem data, parses no binary, runs no analyzer, build
-hook, or subprocess, records no provenance, and mutates neither input.
-
-Tests should cover empty child tuples, zero-sized nodes, exact parent and root
-fills, local remainders, each boundary and one value past it, boolean and
-oversized integers, normalized sibling collisions, root overflow, cycles, and
-the same node reused at two paths. Also assert that every returned node is a
-distinct object with the same accepted scalar values.
+The checks reject cycles and reuse of the same node at multiple paths. Sibling
+names such as `Core` and `core` collide after normalization; names under
+different parents do not. Depth, fan-out and size limits can reject a
+legitimate large report. The helper checks the supplied measurements for
+consistency, not whether they match the actual file.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Directive Tree with Isolated Inherited Context](audit-a-bounded-directive-tree-with-isolated-inherited-context.md)
+- [Audit a Directive Tree with Isolated Inherited Context](audit-a-bounded-directive-tree-with-isolated-inherited-context.md)
 - [Derive an Other Bucket from Exact pandas Totals](../data-processing/derive-an-other-bucket-from-exact-pandas-totals.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dynamic-programming, increasing-subsequence]
 tested_python:
   - "3.14"
 dependencies: []
@@ -140,14 +141,17 @@ smallest complete index tuple. This policy is not a value-tuple tie: in the
 example it chooses the earlier value `4` before a later value `3`.
 
 The function accepts only a non-empty fixed tuple of signed 64-bit integers and
-returns one strict, non-contiguous subsequence. It does not enumerate other
-optima, admit equal consecutive values, process a stream, support updates, or
-claim the asymptotic performance of an `O(n log n)` variant.
+returns one strictly increasing subsequence whose elements need not be adjacent.
+Equality cannot extend a strictly increasing run of selected values. For larger
+inputs, a tails array with predecessor links can recover an optimum in `O(n log n)`
+time, but may break ties differently.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Maximum-Sum Non-Empty Contiguous Integer Subarray with Explicit Ties](find-a-maximum-sum-non-empty-contiguous-integer-subarray-with-explicit-ties.md)
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Rank Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

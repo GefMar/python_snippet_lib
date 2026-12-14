@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [hypothesis-tests, sign-test, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ two-sided convention without converting large integer counts to floats.
 
 ## When to Use
 
-Use this test for bounded before-and-after observations when direction is
+Use the paired sign test for bounded before-and-after observations when direction is
 meaningful but difference magnitudes are unavailable, unreliable, or
 deliberately ignored. Pairs must be independent of one another, and the null
 model must make an increase and a decrease equally likely among non-tied pairs.
@@ -141,15 +142,16 @@ discrete and can be conservative. An all-tied sample returns p-value one as an
 explicit no-evidence result.
 
 An exact p-value is exact only for this finite binomial calculation under its
-assumptions. It is not the probability that the null hypothesis is true, an
-effect size, or a confidence interval. This function does not choose an alpha
-level, adjust a family of tests, support one-sided or mid-p variants, apply a
-Wilcoxon procedure, or analyze independent samples.
+assumptions. It is not the probability that the null hypothesis is true, an effect
+size, or a confidence interval. A tiny positive difference counts as much as a large
+one. Choose a paired method that uses magnitudes if this distinction matters.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Adjust Bounded Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+- [Adjust Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
 - [Compute a Wilson Score Interval for a Binomial Proportion](compute-a-wilson-score-interval-for-a-binomial-proportion.md)
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

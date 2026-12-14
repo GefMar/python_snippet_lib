@@ -1,9 +1,10 @@
 ---
-title: "Expand Bounded Nested Brace Alternatives"
+title: "Expand Nested Brace Alternatives"
 snippet_type: algorithm
 use_cases:
   - parsing
   - validation
+tags: [expressions-and-templates, brace-expansion]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - parse-compact-durations-into-timedelta.md
 ---
 
-# Expand Bounded Nested Brace Alternatives
+# Expand Nested Brace Alternatives
 
 ## Idea and Problem
 
@@ -25,11 +26,12 @@ growth from allocating an unbounded list.
 
 ## When to Use
 
-Use this algorithm when trusted configuration needs compact, ordered choices
-such as `node-{api,worker{1,2}}-{blue,green}`. Define both a nesting limit and
-an output limit appropriate for the caller before accepting external input.
-Use a dedicated shell-compatible library when ranges, quoting, or escaping are
-required; this deliberately small grammar never executes anything.
+Expand nested alternatives such as `node-{api,worker{1,2}}-{blue,green}` in a
+trusted configuration where output order matters. Define both a nesting limit
+and an output limit appropriate for the caller before accepting external
+input. Use a dedicated shell-compatible library when ranges, quoting, or
+escaping are required; this deliberately small grammar never executes
+anything.
 
 ## Implementation
 
@@ -186,4 +188,6 @@ data.
 <!-- catalog:related:start -->
 - [Get Nested Values with a Validated Dot Path](get-nested-values-with-a-validated-dot-path.md)
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

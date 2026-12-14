@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [worker-pools, deadlines]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Observe a bounded batch of thread-pool calls under one cumulative deadline while preserving input-ordered successes, failures, and unfinished work.
+Report successes, failures and unfinished thread-pool jobs in input order when a shared deadline expires.
 
 The caller supplies and retains ownership of the executor. The helper starts
 one monotonic deadline before submission, waits only for its remaining budget,
@@ -28,11 +29,10 @@ attempted before they are reported.
 
 ## When to Use
 
-Use this pattern when 1-64 independent, in-process calls may complete or fail
-at different times and a partial report is more useful than discarding the
-whole batch at a shared deadline. Each call needs a unique stable name, must be
-safe to run concurrently, and should arrange its own cooperative stopping
-mechanism if it may continue beyond the collection budget.
+Submit 1 to 64 independent calls when partial results are useful even if a few
+calls run late. Each call needs a unique stable name, must be safe to run
+concurrently, and should arrange its own cooperative stopping mechanism if it may
+continue beyond the collection budget.
 
 The executor must have a lifecycle longer than this helper call. Use a process
 boundary when work must be terminated independently, or another concurrency
@@ -240,4 +240,6 @@ that lifecycle deliberately.
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

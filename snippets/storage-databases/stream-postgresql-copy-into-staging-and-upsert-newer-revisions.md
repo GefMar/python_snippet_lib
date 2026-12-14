@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - persistence
   - data-transformation
+tags: [database-writes, postgresql, psycopg]
 tested_python:
   - "3.14"
 dependencies:
@@ -98,4 +99,6 @@ The COPY loop consumes the input once. PostgreSQL still needs temporary storage,
 <!-- catalog:related:start -->
 - [Skip Unchanged SQLite Upserts with a Null-Safe WHERE Clause](skip-unchanged-sqlite-upserts-with-a-null-safe-where-clause.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Database writes](README.md#database-writes)
 <!-- catalog:related:end -->

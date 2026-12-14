@@ -1,9 +1,10 @@
 ---
-title: "Extract Bounded Features with an Explicit Abstention Outcome"
+title: "Extract a Complete Feature Vector or Return a Reason for Skipping the Record"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, feature-extraction]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - validate-parsed-csv-rows-with-bounded-structured-problems.md
 ---
 
-# Extract Bounded Features with an Explicit Abstention Outcome
+# Extract a Complete Feature Vector or Return a Reason for Skipping the Record
 
 ## Idea and Problem
 
@@ -298,16 +299,17 @@ numbers are malformed input, not abstentions, and returned data contains only
 new immutable tuples and frozen values.
 
 Abstention precedence is missing facts, then unrepresented categories, then
-feature-range coverage. Each code intentionally omits fact names and values.
-The schema and ranges are local and require a new version when their meaning or
-declaration order changes. This extraction performs no model inference or
-scoring, makes no security or approval decision, performs no external lookup,
-and triggers no human-review side effect.
+feature-range coverage. Each code intentionally omits fact names and values. The
+schema and ranges are local and require a new version when their meaning or
+declaration order changes. An abstention means the feature vector is unavailable.
+Replacing it with zeros would make unavailable features look like measured zeros.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Assemble Fixed-Width Feature Slots from Bounded Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
-- [Project Bounded Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Assemble Fixed-Width Feature Slots from Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
+- [Project Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

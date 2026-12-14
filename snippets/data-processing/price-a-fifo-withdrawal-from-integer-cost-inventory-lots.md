@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [precision-and-rounding, fifo]
 tested_python:
   - "3.14"
 dependencies: []
@@ -114,4 +115,6 @@ verify that the snapshot is still current when applying the withdrawal.
 <!-- catalog:related:start -->
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
 - [Stream Count Deltas Between Two Sorted Inventories](stream-count-deltas-between-two-sorted-inventories.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

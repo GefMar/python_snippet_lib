@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - testing
+tags: [typing-and-introspection, generics]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,9 +27,8 @@ arguments.
 
 ## When to Use
 
-Use this in a developer diagnostic or a test for trusted classes you own,
-when a class directly declares the generic specialization you want to
-report. Do not use it to check the contents of an instance.
+Inspect a generic specialization declared directly on a trusted class for a
+test or diagnostic. Do not use it to check the contents of an instance.
 
 ## Implementation
 
@@ -81,6 +81,8 @@ on instances.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute C3 Linearizations for a Bounded Indexed Class Hierarchy](compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md)
+- [Compute C3 Linearizations for an Indexed Class Hierarchy](compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md)
 - [Inspect Trusted Runtime Annotations while Preserving Unresolved Names](inspect-trusted-runtime-annotations-while-preserving-unresolved-names.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

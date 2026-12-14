@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - interoperability
   - testing
+tags: [dataclasses-and-copying, pattern-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ positional match slots.
 
 ## When to Use
 
-Use this when a dataclass already has positional callers or patterns and
-you want to add settings they can opt into by name. Preserve the original
-position, name, and meaning of the existing fields.
+Add optional settings to a dataclass without changing the order of its
+existing positional arguments or positional match patterns. Preserve the
+original position, name, and meaning of the existing fields.
 
 ## Implementation
 
@@ -98,4 +99,6 @@ contracts separately when extending the class.
 <!-- catalog:related:start -->
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

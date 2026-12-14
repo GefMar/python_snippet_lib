@@ -1,10 +1,11 @@
 ---
-title: "Realize a Bounded Simple Graph from a Degree Sequence with Havel-Hakimi"
+title: "Realize a Simple Graph from a Degree Sequence with Havel-Hakimi"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [graph-structure, havel-hakimi]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md
 ---
 
-# Realize a Bounded Simple Graph from a Degree Sequence with Havel-Hakimi
+# Realize a Simple Graph from a Degree Sequence with Havel-Hakimi
 
 ## Idea and Problem
 
@@ -29,7 +30,7 @@ chosen realization reproducible.
 
 ## When to Use
 
-Use this algorithm to build bounded graph fixtures, validate degree summaries,
+Use Havel-Hakimi to build bounded graph fixtures, validate degree summaries,
 or turn a known degree specification into one concrete adjacency structure.
 Tuple position is the vertex label, so repeated degree values remain distinct.
 
@@ -155,13 +156,15 @@ The small fixed vertex bound favors an auditable implementation over a more
 complex bucketed priority structure.
 
 Malformed inputs raise, while a well-formed but nongraphical sequence returns
-`None`. The result is simple and degree-correct but has no connectedness,
-randomness, planarity, coloring, or optimization guarantee.
+`None`. The degree sequence need not determine a unique graph. Check connectivity
+separately if all vertices must be reachable.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode and Decode Bounded Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
-- [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
-- [Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
+- [Encode and Decode Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
+- [Two-Color an Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+- [Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

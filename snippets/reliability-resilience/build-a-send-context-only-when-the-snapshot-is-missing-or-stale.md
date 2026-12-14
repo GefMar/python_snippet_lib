@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - caching
   - lifecycle-management
+tags: [caching-and-fallbacks, freshness]
 tested_python:
   - "3.14"
 dependencies: []
@@ -116,4 +117,6 @@ a context does not prevent duplicate delivery.
 <!-- catalog:related:start -->
 - [Decide Whether to Restore a Versioned Snapshot](../storage-databases/decide-whether-to-restore-a-versioned-snapshot.md)
 - [Invalidate a Cached Property When Replacing Its Source Data](../python-language/invalidate-a-cached-property-when-replacing-its-source-data.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Caching and fallbacks](README.md#caching-and-fallbacks)
 <!-- catalog:related:end -->

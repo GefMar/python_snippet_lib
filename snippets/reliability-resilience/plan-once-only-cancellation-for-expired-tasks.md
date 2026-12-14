@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - concurrency-control
   - retry-recovery
+tags: [deadlines-and-scheduling, cancellation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,8 +27,7 @@ to retry from durable `cancel_pending` state without repeating a logical request
 
 ## When to Use
 
-Use this pattern for a bounded maintenance pass over task snapshots when several
-workers may discover the same expiry and the remote cancellation endpoint accepts
+Several workers may observe the same expiry. The cancellation endpoint must accept
 an idempotency key. Each task is handled independently, so a claim or remote error
 does not prevent later snapshots from being considered.
 
@@ -415,4 +415,6 @@ state.
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](../storage-databases/compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

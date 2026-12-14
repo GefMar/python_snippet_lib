@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, median, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,17 +116,17 @@ Two sorts take `O(n log n)` time, and the ordered values plus deviations use
 subtraction and midpoint arithmetic remain exact even when a deviation or
 intermediate numerator exceeds the signed 64-bit input range.
 
-The reported MAD is raw and unscaled: no normal-consistency factor is applied.
-A zero raw MAD means that at least half the absolute deviations concentrate at
-zero under the median rule; it does not prove that every observation is equal.
-The function defines no modified z-score, outlier threshold, float conversion,
-serialization, missing-value, weighting, rolling-window, streaming, or mutable
-update policy.
+The reported MAD is raw and unscaled: no normal-consistency factor is applied. A
+zero raw MAD means that at least half the absolute deviations concentrate at zero
+under the median rule; it does not prove that every observation is equal. Check for
+zero before using the MAD as a divisor. For example, `[1, 1, 9]` has a MAD of zero.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Full-Window Trailing Medians for Bounded Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+- [Compute Exact Full-Window Trailing Medians for Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Flag Groupwise Numeric Outliers with IQR Fences](flag-groupwise-numeric-outliers-with-iqr-fences.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

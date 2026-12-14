@@ -1,9 +1,10 @@
 ---
-title: "Audit Bounded Boolean Test Rows for Unique-Cause MC/DC Coverage"
+title: "Audit Boolean Test Rows for Unique-Cause MC/DC Coverage"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, mcdc]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/build-and-evaluate-a-bounded-binary-assignment-constraint-system.md
 ---
 
-# Audit Bounded Boolean Test Rows for Unique-Cause MC/DC Coverage
+# Audit Boolean Test Rows for Unique-Cause MC/DC Coverage
 
 ## Idea and Problem
 
@@ -32,10 +33,9 @@ and resolves multiple valid witnesses with one explicit lexicographic rule.
 
 ## When to Use
 
-Use this audit after a test harness has already recorded the atomic Boolean
-condition values and final decision for each case. It is useful for checking a
-small decision table, a generated truth-table subset, or exported coverage
-evidence without evaluating the decision again.
+Check whether a set of recorded Boolean cases demonstrates the independent
+effect of each condition on the decision. Supply the observed values of every
+condition and the final outcome; the audit does not rerun the decision.
 
 Use source-aware coverage tooling when expression occurrences, short-circuit
 execution, instrumentation, or traceability to program locations matters. Use
@@ -270,23 +270,26 @@ assert (
 
 For `R` rows and `C` conditions, validation, mask construction, and neighbor
 lookups take expected `O(R * C)` time and retain `O(U + C)` state for `U`
-unique valuations. The direct quadratic search in the Example is deliberately
-an independent tiny-input oracle, not the production path.
+unique valuations. The example cross-checks the result with a quadratic search
+suited only to small cases.
 
 Witness indices are canonical relative to declared row order. Identical rows
-are allowed and only their earliest occurrence can win a witness tie. Conflicting
-decisions for one condition valuation are rejected because the recorded
-decision is then not a function of the supplied conditions.
+are allowed and only their earliest occurrence can win a witness tie.
+Conflicting decisions for one condition valuation are rejected because the
+recorded decision is then not a function of the supplied conditions.
 
-This page audits unique-cause MC/DC for already observed atomic Boolean values.
-It does not establish condition controllability, masking MC/DC, short-circuit
-execution, repeated source-expression semantics, statement or path coverage,
-instrumentation correctness, or a globally minimum covering test subset.
+This page audits unique-cause MC/DC for already observed atomic Boolean
+values. It does not establish condition controllability, masking MC/DC,
+short-circuit execution, repeated source-expression semantics, statement or
+path coverage, instrumentation correctness, or a globally minimum covering
+test subset.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
 - [Generate a Deterministic Pairwise-Covering Matrix from Closed String Parameters](generate-a-deterministic-pairwise-covering-matrix-from-closed-string-parameters.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](../algorithms-data-structures/build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Build and Evaluate a Binary Assignment Constraint System](../algorithms-data-structures/build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

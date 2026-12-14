@@ -1,9 +1,10 @@
 ---
-title: "Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats"
+title: "Compute a Numerically Stable Log-Sum-Exp for Finite Floats"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [distributions, log-sum-exp]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - adjust-bounded-exact-p-values-with-holms-step-down-method.md
 ---
 
-# Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats
+# Compute a Numerically Stable Log-Sum-Exp for Finite Floats
 
 ## Idea and Problem
 
@@ -26,7 +27,7 @@ bounded shifted contributions before the peak is restored.
 
 ## When to Use
 
-Use this algorithm when a small in-memory tuple already contains finite
+Use log-sum-exp when a small in-memory tuple already contains finite
 binary-floating-point log values, such as log probabilities or unnormalized
 log weights, and only their log-domain sum is required. The complete tuple must
 be available for validation before calculation.
@@ -103,19 +104,20 @@ materialized; the generator avoids another Python list of contributions, while
 `math.fsum` maintains implementation-owned partial sums. The 10,000-value cap
 bounds both passes and that internal work.
 
-The peak shift prevents exponent overflow for admitted inputs, but it does not
-make the answer exact. Subtracting two finite extremes can produce negative
-infinity, and exponentiating that shifted value correctly contributes zero.
-Less extreme contributions can also underflow or round away. Input permutation,
-platform `libm`, Python build, and intermediate rounding can change final bits.
-The function rejects every non-finite input and provides no weights, axes,
-softmax values, gradients, `Decimal` support, streaming state, or
-cross-platform bitwise-reproducibility promise.
+The peak shift prevents exponent overflow for admitted inputs, but it does not make
+the answer exact. Subtracting two finite extremes can produce negative infinity, and
+exponentiating that shifted value correctly contributes zero. Less extreme
+contributions can also underflow or round away. Input permutation, platform `libm`,
+Python build, and intermediate rounding can change final bits. Every input must be
+finite. If a log probability of negative infinity represents zero mass, handle those
+terms and the all-zero case separately.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Accumulate and Merge Finite Mean and Variance Statistics Under a Count Limit](accumulate-and-merge-finite-mean-and-variance-statistics-under-a-count-limit.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
-- [Adjust Bounded Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+- [Adjust Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

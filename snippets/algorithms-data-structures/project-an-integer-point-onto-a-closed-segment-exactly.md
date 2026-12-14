@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, projection, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -104,5 +105,7 @@ coordinates require a distance model appropriate to their projection.
 
 <!-- catalog:related:start -->
 - [Clip an Integer Segment to a Closed Rectangle Exactly](clip-an-integer-segment-to-a-closed-rectangle-exactly.md)
-- [Simplify a Bounded Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons](simplify-a-bounded-integer-polyline-with-exact-ramer-douglas-peucker-distance-comparisons.md)
+- [Simplify an Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons](simplify-a-bounded-integer-polyline-with-exact-ramer-douglas-peucker-distance-comparisons.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

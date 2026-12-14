@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, expiry, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -114,4 +115,6 @@ history, consider indexing the usable intervals or precomputing prefix sums.
 <!-- catalog:related:start -->
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](integrate-regular-rate-samples-across-explicit-time-buckets.md)
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

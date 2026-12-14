@@ -1,10 +1,11 @@
 ---
-title: "Find Each Next Strictly Greater Index in a Bounded Integer Sequence"
+title: "Find Each Next Strictly Greater Index in an Integer Sequence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, monotonic-stack]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - count-strict-inversions-in-a-bounded-integer-sequence.md
 ---
 
-# Find Each Next Strictly Greater Index in a Bounded Integer Sequence
+# Find Each Next Strictly Greater Index in an Integer Sequence
 
 ## Idea and Problem
 
@@ -179,14 +180,15 @@ signed-64-bit integers, including the empty tuple. Equal values do not resolve
 one another, and every answer is the earliest qualifying later index rather
 than merely an arbitrary greater value.
 
-The input is one immutable snapshot. The implementation does not provide
-greater-or-equal semantics, circular wraparound, value sentinels, streaming
-finalization, mutable updates, custom keys, or a choice among later matches.
+The input is one immutable snapshot. An equal value does not resolve a pending
+position. For a greater-or-equal query, revisit how equal elements leave the stack.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
-- [Find the Canonical Largest Rectangle Under a Bounded Integer Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Find the Largest Rectangle in a Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

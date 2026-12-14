@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - parsing
   - validation
+tags: [cli-and-paths, file-uri]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,10 @@ rejects ambiguous percent escapes and other aliases.
 
 ## When to Use
 
-Use this recipe at a small interoperability boundary that receives a local file
-URI rather than a filesystem path. The accepted form starts with exactly
-`file:///`, carries no authority, query, fragment, control character, parent
-segment, or double-root spelling, and occupies at most 2,048 UTF-8 bytes.
+Convert a local file URI supplied by another application to a native path. The
+accepted form starts with exactly `file:///`, carries no authority, query,
+fragment, control character, parent segment, or double-root spelling, and
+occupies at most 2,048 UTF-8 bytes.
 
 Use a URL library for non-file resources. Apply a separate trusted-root and
 symlink policy before opening the returned path when the caller must be confined
@@ -155,6 +156,8 @@ separate containment policy appropriate to the platform and threat model.
 
 <!-- catalog:related:start -->
 - [Map a Namespaced POSIX Path Beneath a Logical Local Root](../storage-databases/map-a-namespaced-posix-path-beneath-a-logical-local-root.md)
-- [Plan a Bounded Missing POSIX Path Beneath a Trusted Root with Allow Missing](../security-privacy/plan-a-bounded-missing-posix-path-beneath-a-trusted-root-with-allow-missing.md)
+- [Resolve a Missing POSIX Path Beneath a Trusted Root](../security-privacy/plan-a-bounded-missing-posix-path-beneath-a-trusted-root-with-allow-missing.md)
 - [Resolve Declared Input Paths from an Explicit Execution Mode](resolve-declared-input-paths-from-an-explicit-execution-mode.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [CLI and paths](README.md#cli-and-paths)
 <!-- catalog:related:end -->

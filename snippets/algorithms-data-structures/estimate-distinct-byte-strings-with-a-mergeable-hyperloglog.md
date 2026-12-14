@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [hashing-and-sketches, hyperloglog]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ empty.
 
 ## When to Use
 
-Use this algorithm when exact distinct values would consume too much memory
+Use HyperLogLog when exact distinct values would consume too much memory
 and a reproducible approximate count is acceptable. All producers must use the
 same precision and exact byte serialization. Pick a precision from 4 through
 16 based on the memory/error trade-off; the approximate standard error of the
@@ -171,4 +172,6 @@ require a keyed or otherwise threat-modelled hashing strategy.
 - [Estimate Stream Frequencies with a Count-Min Sketch](estimate-stream-frequencies-with-a-count-min-sketch.md)
 - [Map Keys with an Immutable Consistent Hash Ring](map-keys-with-an-immutable-consistent-hash-ring.md)
 - [Sample a Stream with a Fixed-Size Reservoir](../data-processing/sample-a-stream-with-a-fixed-size-reservoir.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

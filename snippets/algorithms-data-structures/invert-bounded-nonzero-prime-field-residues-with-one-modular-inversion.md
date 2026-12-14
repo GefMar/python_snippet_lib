@@ -1,10 +1,11 @@
 ---
-title: "Invert Bounded Nonzero Prime-Field Residues with One Modular Inversion"
+title: "Invert Nonzero Prime-Field Residues with One Modular Inversion"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, modular-inverse]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-a-monic-gcd-of-two-bounded-prime-field-polynomials.md
 ---
 
-# Invert Bounded Nonzero Prime-Field Residues with One Modular Inversion
+# Invert Nonzero Prime-Field Residues with One Modular Inversion
 
 ## Idea and Problem
 
@@ -192,7 +193,9 @@ moduli, partial invertibility, mutable cached products, or incremental updates.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
-- [Compute a Monic GCD of Two Bounded Prime-Field Polynomials](compute-a-monic-gcd-of-two-bounded-prime-field-polynomials.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Compute a Monic GCD of Two Prime-Field Polynomials](compute-a-monic-gcd-of-two-bounded-prime-field-polynomials.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

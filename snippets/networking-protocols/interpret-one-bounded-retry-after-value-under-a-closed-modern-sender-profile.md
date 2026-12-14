@@ -1,5 +1,5 @@
 ---
-title: "Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile"
+title: "Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate"
 snippet_type: recipe
 use_cases:
   - interoperability
@@ -7,6 +7,7 @@ use_cases:
   - parsing
   - retry-recovery
   - validation
+tags: [http-headers, retry-after]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,11 +17,11 @@ related:
   - ../reliability-resilience/poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md
 ---
 
-# Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile
+# Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate
 
 ## Idea and Problem
 
-Interpret one already-isolated bounded ASCII Retry-After value as a nonnegative integer delay under a deliberately closed modern-sender profile.
+Convert a Retry-After value to a nonnegative delay, accepting decimal seconds or an IMF-fixdate.
 
 The value is either decimal delay-seconds or one exact canonical IMF-fixdate.
 An explicit UTC receipt time anchors the date form. Parsing and reformatting the
@@ -31,10 +32,8 @@ them.
 
 ## When to Use
 
-Use this recipe after a trusted HTTP layer has isolated exactly one field value
-and the sender contract permits only decimal delay-seconds or canonical
-IMF-fixdate. It fits retry planning that needs a plain integer delay before a
-separate policy decides whether and how to schedule another attempt.
+Select exactly one field value first. Older HTTP date forms are outside this
+parser's profile. The caller decides whether to retry at all.
 
 Capture `received_at` when the field is received and pass an exact aware
 `datetime` whose `tzinfo` is `datetime.UTC`. Choose the maximum delay from the
@@ -240,7 +239,9 @@ The function performs no scheduling, sleeping, I/O, or mutation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
 - [Parse a Closed RFC 3339 Timestamp Subset into an Aware Datetime](../configuration-serialization/parse-a-closed-rfc-3339-timestamp-subset-into-an-aware-datetime.md)
 - [Poll with Deterministic Capped Backoff Under One Monotonic Deadline](../reliability-resilience/poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

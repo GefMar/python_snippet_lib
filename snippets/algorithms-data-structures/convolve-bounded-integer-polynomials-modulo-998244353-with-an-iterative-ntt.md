@@ -1,10 +1,11 @@
 ---
-title: "Convolve Bounded Integer Polynomials Modulo 998244353 with an Iterative NTT"
+title: "Convolve Integer Polynomials Modulo 998244353 with an Iterative NTT"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, number-theoretic-transform]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md
 ---
 
-# Convolve Bounded Integer Polynomials Modulo 998244353 with an Iterative NTT
+# Convolve Integer Polynomials Modulo 998244353 with an Iterative NTT
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ polynomial multiplication. Padding to a power of two avoids cyclic wraparound.
 
 ## When to Use
 
-Use this algorithm when dense coefficient sequences are large enough for
+Use a number-theoretic transform when dense coefficient sequences are large enough for
 quadratic multiplication to be costly and residues modulo `998_244_353` are the
 required result. Signed input coefficients are accepted and normalized, which
 is convenient for recurrence, generating-function, and combinatorial work over
@@ -236,6 +237,8 @@ The fixed modulus and primitive root are part of the contract, not parameters.
 
 <!-- catalog:related:start -->
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

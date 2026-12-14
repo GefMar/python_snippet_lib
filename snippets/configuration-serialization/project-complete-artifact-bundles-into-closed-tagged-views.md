@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [rules-and-schemas, enum]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ projection-key collisions before any view objects are constructed.
 
 ## When to Use
 
-Use this recipe when a trusted caller has already assembled a small in-memory
-collection of companion artifacts and downstream code needs deterministic
-tag-specific views. Bundle order is retained, and the filtering pass preserves
-the declaration order of artifacts within each bundle.
+Split complete bundles of companion files into views by tag, for example when
+separate consumers need different parts of each bundle. Bundle order is
+retained, and the filtering pass preserves the declaration order of artifacts
+within each bundle.
 
 The payload model is exact `bytes`, not a recursively frozen object graph.
 Text identities use a deliberately narrow ASCII grammar so joining them into a
@@ -231,6 +232,8 @@ assert [(view.tag, [artifact.artifact_id for artifact in view.artifacts]) for vi
 
 <!-- catalog:related:start -->
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
-- [Project Bounded Records into Multiple Closed Output Schemas](../data-processing/project-bounded-records-into-multiple-closed-output-schemas.md)
-- [Group Generated Text Artifacts by Exact Body for Review](../testing-tooling/group-generated-text-artifacts-by-exact-body-for-review.md)
+- [Project Records into Multiple Closed Output Schemas](../data-processing/project-bounded-records-into-multiple-closed-output-schemas.md)
+- [Group Text Artifacts by Normalized Body for Review](../testing-tooling/group-generated-text-artifacts-by-exact-body-for-review.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

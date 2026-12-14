@@ -6,6 +6,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [protobuf, field-options]
 tested_python:
   - "3.14"
 dependencies:
@@ -32,11 +33,10 @@ is detected and rejected.
 
 ## When to Use
 
-Use this integration after a trusted descriptor graph, including
-`google/protobuf/descriptor.proto` and one proto2 custom option file, has
-already been registered in an isolated `DescriptorPool`. The caller should
-own an immutable allowlist of adapter keys and resolve those keys against a
-separate closed adapter registry only after planning succeeds.
+Register the trusted descriptors, including `google/protobuf/descriptor.proto`
+and the proto2 custom option file, in a private `DescriptorPool` first. Allow
+only known adapter keys and look up their implementations after the entire
+plan passes validation.
 
 Do not use descriptor options as Python import paths or as authority to run
 code. Descriptor acquisition, signature verification, pool construction,
@@ -387,7 +387,9 @@ preserved by the wire round trip but otherwise ignored.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Load a Bounded Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
-- [Resolve Bounded Configuration Through Dependent Adapters](resolve-bounded-configuration-through-dependent-adapters.md)
+- [Load a Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
+- [Load Settings in Dependency Order](resolve-bounded-configuration-through-dependent-adapters.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Protobuf](README.md#protobuf)
 <!-- catalog:related:end -->

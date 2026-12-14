@@ -1,10 +1,11 @@
 ---
-title: "Apply a Bounded RFC 7396 JSON Merge Patch without Mutating Inputs"
+title: "Apply an RFC 7396 JSON Merge Patch without Mutating Inputs"
 snippet_type: pattern
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [json, merge-patch]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md
 ---
 
-# Apply a Bounded RFC 7396 JSON Merge Patch without Mutating Inputs
+# Apply an RFC 7396 JSON Merge Patch without Mutating Inputs
 
 ## Idea and Problem
 
@@ -31,11 +32,10 @@ mutable containers, non-finite numbers, and values outside the closed model.
 
 ## When to Use
 
-Use this helper after strict JSON parsing when an API or configuration boundary
-has explicitly selected [JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html)
-semantics. It works well for small documents where object-member updates and
-deletions are sufficient and a detached result prevents accidental mutation of
-either input.
+Choose [JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396.html) for
+small, strictly parsed documents where callers update or delete object
+members. The returned document can be edited without changing the original or
+the patch.
 
 Use a different protocol when individual array elements must be addressed,
 operations need ordering or preconditions, or deletion must be distinguishable
@@ -213,6 +213,8 @@ writers.
 
 <!-- catalog:related:start -->
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
-- [Normalize a Bounded JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Normalize a JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

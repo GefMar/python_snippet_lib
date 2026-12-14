@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - testing
   - validation
+tags: [runtime-introspection, importlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ result.
 
 ## When to Use
 
-Use this in a controlled test or a packaging diagnostic when you have
-trusted search roots and want to check which one takes precedence. Pass
-absolute directories in the order you want to test. Supply one top-level
-identifier, such as `toolkit`, without a package prefix.
+Check which trusted import root wins when multiple directories could supply
+the same top-level module. Pass absolute directories in the order you want to
+test. Supply one top-level identifier, such as `toolkit`, without a package
+prefix.
 
 ## Implementation
 
@@ -109,5 +110,7 @@ directory listings before interpreting a missing result.
 
 <!-- catalog:related:start -->
 - [Report Duplicate Entry Point Names Without Loading Plugins](report-duplicate-entry-point-names-without-loading-plugins.md)
-- [Load Bounded Trusted Extension Factories by One Entry Point](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
+- [Load a Named Factory from Each Trusted Module](../python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

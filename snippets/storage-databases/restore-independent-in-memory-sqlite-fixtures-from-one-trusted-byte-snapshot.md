@@ -5,6 +5,7 @@ use_cases:
   - persistence
   - resource-management
   - testing
+tags: [sqlite-files, fixtures, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -85,6 +86,8 @@ your test needs to observe a commit; this scope only manages closure.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Clone a Bounded In-Memory SQLite Fixture with Connection.backup](clone-a-bounded-in-memory-sqlite-fixture-with-connection-backup.md)
+- [Clone an In-Memory SQLite Fixture with Connection.backup](clone-a-bounded-in-memory-sqlite-fixture-with-connection-backup.md)
 - [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

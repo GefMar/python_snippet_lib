@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - configuration
   - resource-management
+tags: [function-dispatch, lazy-loading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ so that an empty mapping still counts as a successful load.
 
 ## When to Use
 
-Use this for a single-threaded tool that sometimes exits without
-running a command. Supply a trusted loader that returns a finite
-mapping of names to text transformations. Normal attribute lookup
-still raises `AttributeError` for missing attributes. An unknown
-command passed to `run` raises `UnknownCommand` instead.
+Defer discovery in a single-threaded tool that may exit after printing help
+without running a command. Supply a trusted loader that returns a finite
+mapping of names to text transformations. Normal attribute lookup still raises
+`AttributeError` for missing attributes. An unknown command passed to `run`
+raises `UnknownCommand` instead.
 
 ## Implementation
 
@@ -119,5 +120,7 @@ Callable checks cannot verify signatures. The loader must not reenter
 
 <!-- catalog:related:start -->
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
-- [Inspect Bounded Named Class Attributes Without Invoking Descriptors](../testing-tooling/inspect-bounded-named-class-attributes-without-invoking-descriptors.md)
+- [Inspect Named Class Attributes Without Invoking Descriptors](../testing-tooling/inspect-bounded-named-class-attributes-without-invoking-descriptors.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

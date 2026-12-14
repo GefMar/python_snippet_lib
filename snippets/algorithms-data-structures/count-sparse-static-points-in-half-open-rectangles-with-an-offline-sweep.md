@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, sweep-line, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -111,6 +112,8 @@ update operation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Maintain Bounded 2D Point Additions and Half-Open Rectangle Sums with a Fenwick Tree](maintain-bounded-2d-point-additions-and-half-open-rectangle-sums-with-a-fenwick-tree.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Update Points and Query Rectangle Sums with a 2D Fenwick Tree](maintain-bounded-2d-point-additions-and-half-open-rectangle-sums-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

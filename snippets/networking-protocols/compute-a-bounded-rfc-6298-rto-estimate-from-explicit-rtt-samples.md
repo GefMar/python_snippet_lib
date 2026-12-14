@@ -1,11 +1,12 @@
 ---
-title: "Compute a Bounded RFC 6298 RTO Estimate from Explicit RTT Samples"
+title: "Compute an RFC 6298 RTO Estimate from Explicit RTT Samples"
 snippet_type: algorithm
 use_cases:
   - interoperability
   - networking
   - retry-recovery
   - validation
+tags: [network-packets, retransmission, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md
 ---
 
-# Compute a Bounded RFC 6298 RTO Estimate from Explicit RTT Samples
+# Compute an RFC 6298 RTO Estimate from Explicit RTT Samples
 
 ## Idea and Problem
 
-Apply the RFC 6298 smoothing equations to a bounded sequence of positive round-trip-time samples without losing intermediate precision.
+Track the smoothed round-trip time and its variation with the RFC 6298 equations and exact arithmetic.
 
 The first sample initializes the smoothed RTT to `R` and its variation to
 `R / 2`. Each later sample updates the variation against the previous smoothed
@@ -31,11 +32,9 @@ an integer microsecond and clamped to this profile's one-to-sixty-second range.
 
 ## When to Use
 
-Use this estimator kernel when a small protocol implementation or test oracle
-already has trustworthy RTT observations expressed as whole microseconds and
-needs a reproducible view of the RFC 6298 state. It is useful for checking
-another estimator, replaying a fixed trace, or separating numerical estimation
-from timer and retransmission policy.
+Use trustworthy RTT samples in whole microseconds to compare a timer
+implementation against a reproducible reference. Replay the same trace to compare
+estimators independently of retransmission policy.
 
 Pass the effective clock granularity explicitly. Keep sample acquisition,
 connection state, and retransmission decisions outside the function. The local
@@ -175,4 +174,6 @@ units, or standards may require other bounds and update rules.
 - [Measure and Freeze Elapsed Time in a Context](../observability-operations/measure-and-freeze-elapsed-time-in-a-context.md)
 - [Poll with Deterministic Capped Backoff Under One Monotonic Deadline](../reliability-resilience/poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md)
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [streams-and-batching, routing, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -193,10 +194,9 @@ identifiers per rule. The materialized rule tuple and returned decision are
 immutable, but the function does not infer whether an estimate is accurate.
 The maximum is inclusive, so a value equal to `max_estimate` matches.
 
-Rule order is executable policy. An early wildcard or unbounded rule can
-shadow later rules, and this small recipe intentionally does not attempt a
-general shadowing analysis. It makes no claims about payload validity, queue
-capacity, enqueue success, fairness, persistence, or eventual execution.
+Rule order is executable policy. An early wildcard or unbounded rule can shadow
+later rules. Choosing a destination does not reserve queue capacity. Handle a full
+queue when submitting the item.
 
 ## Related Snippets
 
@@ -204,4 +204,6 @@ capacity, enqueue success, fairness, persistence, or eventual execution.
 - [Route Items by Ordered Text Prefixes](route-items-by-ordered-text-prefixes.md)
 - [Batch Items by Estimated Byte Size](batch-items-by-estimated-byte-size.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

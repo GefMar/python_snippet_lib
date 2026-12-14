@@ -1,11 +1,12 @@
 ---
-title: "Find a Canonical Minimum-Cost Hamiltonian Cycle with Held-Karp DP"
+title: "Find a Minimum-Cost Hamiltonian Cycle with Held-Karp"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [dynamic-programming, held-karp, functools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md
 ---
 
-# Find a Canonical Minimum-Cost Hamiltonian Cycle with Held-Karp DP
+# Find a Minimum-Cost Hamiltonian Cycle with Held-Karp
 
 ## Idea and Problem
 
@@ -35,7 +36,7 @@ lexicographically smallest open tour among all minimum-cost cycles.
 
 ## When to Use
 
-Use this algorithm for one small, fully materialized directed cost matrix when
+Use Held-Karp for one small, fully materialized directed cost matrix when
 every vertex must be visited, unavailable transitions matter, and an exact
 reproducible optimum is more important than polynomial scaling. It is useful
 for bounded route or sequencing references, exhaustive-test oracles, and
@@ -241,17 +242,18 @@ back to zero. Rotation is therefore fixed, while directed reversal remains a
 different tour. Scanning feasible next vertices in ascending order makes the
 result lexicographically smallest after total cost.
 
-Each available edge cost is a signed-64 integer, but a complete Python-integer
-total may exceed that range. Negative costs need no special cycle handling
-because every state removes one unvisited vertex and every tour contains
-exactly `n` edges. The function does not choose another start, revisit
-vertices, attach capacities or time windows, approximate large instances,
-return lower bounds, or update a stored problem incrementally.
+Each available edge cost is a signed-64 integer, but a complete Python-integer total
+may exceed that range. Negative costs need no special cycle handling because every
+state removes one unvisited vertex and every tour contains exactly `n` edges. Every
+vertex must be visited exactly once before returning to the start. Time windows
+would require tracking arrival times as well as visited vertices.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Lexicographically First Minimum-Cost Perfect Assignment by Bitmask DP](find-a-lexicographically-first-minimum-cost-perfect-assignment-by-bitmask-dp.md)
-- [Find the Canonical Shortest Cycle in a Bounded Directed Graph](find-the-canonical-shortest-cycle-in-a-bounded-directed-graph.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find the Shortest Cycle in a Directed Graph](find-the-canonical-shortest-cycle-in-a-bounded-directed-graph.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

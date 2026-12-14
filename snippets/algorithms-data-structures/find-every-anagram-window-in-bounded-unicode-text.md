@@ -1,10 +1,11 @@
 ---
-title: "Find Every Anagram Window in Bounded Unicode Text"
+title: "Find Every Anagram Window in Unicode Text"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, anagrams]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-exact-heavy-hitters-with-verified-misra-gries-candidates.md
 ---
 
-# Find Every Anagram Window in Bounded Unicode Text
+# Find Every Anagram Window in Unicode Text
 
 ## Idea and Problem
 
@@ -192,16 +193,16 @@ but a large diverse alphabet can still make the map proportional to the input.
 Highly repetitive text can produce a match at almost every start, so output
 materialization can dominate the working state even though the scan is linear.
 
-Matching uses exact Python string code points. It does not normalize Unicode,
-case-fold text, combine grapheme clusters, honor locale-specific equivalence,
-accept wildcards, tolerate substitutions, or find variable-width
-rearrangements. It also does not retain state across streamed chunks or support
-changing the pattern during a scan.
+Matching uses exact Python string code points. An anagram requires equal code-point
+counts, not simply the same set of characters. When scanning chunks independently,
+you can miss a match that crosses a chunk boundary.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
 - [Find Exact Heavy Hitters with Verified Misra-Gries Candidates](find-exact-heavy-hitters-with-verified-misra-gries-candidates.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

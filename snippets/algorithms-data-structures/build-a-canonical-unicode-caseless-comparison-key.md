@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - interoperability
   - validation
+tags: [string-matching, casefold]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - ../data-processing/report-unicode-nfc-collisions-before-importing-keys.md
+  - ../python-language/build-a-read-only-mapping-with-canonical-text-keys.md
 ---
 
 # Build a Canonical Unicode Caseless Comparison Key
@@ -78,5 +81,8 @@ function as sufficient validation for security-sensitive identifiers.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Report Unicode NFC Collisions Before Importing Keys](../data-processing/report-unicode-nfc-collisions-before-importing-keys.md)
+- [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

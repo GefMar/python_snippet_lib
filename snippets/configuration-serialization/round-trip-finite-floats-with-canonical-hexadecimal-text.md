@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - serialization
   - interoperability
+tags: [numbers-and-units, floating-point]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Use the built-in encoder and decoder. After parsing, require the received token 
 
 ## When to Use
 
-Use this when small text fixtures or diagnostic snapshots must preserve the binary float exactly and both ends agree on Python-style hexadecimal notation. In a decimal interchange format, use that format's numeric representation instead.
+Write exact floating-point values to a test fixture or diagnostic snapshot
+when the reader accepts Python's hexadecimal notation. In a decimal
+interchange format, use that format's numeric representation instead.
 
 ## Implementation
 
@@ -81,4 +84,6 @@ This preserves the stored binary value, not the decimal input that originally pr
 <!-- catalog:related:start -->
 - [Render a Finite Decimal in Canonical Plain Notation](render-a-finite-decimal-in-canonical-plain-notation.md)
 - [Generate Binary64 Boundary Probes with math.nextafter](../testing-tooling/generate-binary64-boundary-probes-with-math-nextafter.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Numbers and units](README.md#numbers-and-units)
 <!-- catalog:related:end -->

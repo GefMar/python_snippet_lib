@@ -3,6 +3,7 @@ title: "Dispatch Instance Methods on the First Payload Argument"
 snippet_type: idiom
 use_cases:
   - data-transformation
+tags: [function-dispatch, singledispatchmethod, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,10 +24,9 @@ and register separate rules for integers and booleans.
 
 ## When to Use
 
-Use this for a family of conversions that share instance settings and can
-grow independently by input type. Pass the payload positionally. If the
-decision depends on a value or several parameters, use an explicit branch
-or a dispatch table.
+Dispatch conversions by payload type while keeping settings on the converter
+instance. Pass the payload positionally. If the decision depends on a value or
+several parameters, use an explicit branch or a dispatch table.
 
 ## Implementation
 
@@ -83,4 +83,6 @@ type validation. For two fixed cases, an ordinary conditional may be clearer.
 <!-- catalog:related:start -->
 - [Dispatch on First-Argument Type with functools.singledispatch](dispatch-on-first-argument-type-with-functools-singledispatch.md)
 - [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

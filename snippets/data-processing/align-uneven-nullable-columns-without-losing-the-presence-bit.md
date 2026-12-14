@@ -3,6 +3,7 @@ title: "Align Uneven Nullable Columns Without Losing the Presence Bit"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [tables-and-columns, missing-values, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -62,6 +63,8 @@ Rows are aligned by position rather than key and extra rows are exposed, not rej
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
 - [Build Named Rows from Columns with Strict Zip](build-named-rows-from-columns-with-strict-zip.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

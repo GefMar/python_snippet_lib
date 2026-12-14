@@ -1,10 +1,11 @@
 ---
-title: "Check a Bounded Abstract Call Shape Against a Signature Without Invocation"
+title: "Check an Abstract Call Shape Against a Signature Without Invocation"
 snippet_type: recipe
 use_cases:
   - automation
   - testing
   - validation
+tags: [function-dispatch, signature, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../security-privacy/authorize-a-handler-through-explicit-request-extractors.md
 ---
 
-# Check a Bounded Abstract Call Shape Against a Signature Without Invocation
+# Check an Abstract Call Shape Against a Signature Without Invocation
 
 ## Idea and Problem
 
@@ -27,10 +28,9 @@ binds.
 
 ## When to Use
 
-Use this for a call planner, adapter, test generator, or declarative dispatcher
-that knows how many positional arguments and which keyword names a later call
-would contain. Construct the signature explicitly in trusted configuration and
-choose limits that match the supported interface.
+Check whether a planned call will bind when you know only the positional count
+and keyword names, not the argument values. Construct the signature explicitly
+in trusted configuration and choose limits that match the supported interface.
 
 Do not derive a signature from an arbitrary live callable at this boundary:
 callable introspection can consult hooks. Binding also says nothing about
@@ -198,6 +198,8 @@ does not predict a successful or side-effect-free invocation.
 
 <!-- catalog:related:start -->
 - [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
-- [Normalize Bounded Named Options with Explicit Default Semantics](../configuration-serialization/normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Normalize Named Options with Explicit Default Semantics](../configuration-serialization/normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Authorize a Handler Through Explicit Request Extractors](../security-privacy/authorize-a-handler-through-explicit-request-extractors.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

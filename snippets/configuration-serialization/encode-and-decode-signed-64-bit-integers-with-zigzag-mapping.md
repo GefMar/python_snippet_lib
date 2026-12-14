@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [binary-formats, zigzag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,9 @@ recovers the magnitude without a lookup table.
 
 ## When to Use
 
-Use this mapping at a serialization boundary that accepts only unsigned
-integers but must represent signed 64-bit values reversibly. It is especially
-useful before a separate variable-length integer encoder because small values
-of either sign then have small unsigned codes.
+Apply ZigZag before an unsigned variable-length encoder when signed 64-bit
+values tend to cluster around zero. Small negative numbers then cost about as
+much space as small positive ones.
 
 Keep the mapping separate from its byte representation. A protocol must still
 specify its own integer framing, byte order or varint rules, and the decoder
@@ -84,8 +84,8 @@ assert tuple(decode_zigzag_int64(code) for _, code in known_pairs) == tuple(
 
 Both operations use `O(1)` time and memory because every admitted value has a
 fixed 64-bit domain. Python performs the shifts with exact integers, while the
-explicit bounds make the result identical to the mathematical signed-to-
-unsigned mapping without relying on machine overflow or masking.
+explicit bounds make the result identical to the mathematical
+signed-to-unsigned mapping without relying on machine overflow or masking.
 
 ZigZag is a bijection, not compression by itself, and it does not preserve
 ordinary signed numeric order. It deliberately rejects arbitrary-precision
@@ -99,4 +99,6 @@ format.
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
 - [Build a Canonical Binary Prefix Codebook from Declared Byte Code Lengths](build-a-canonical-binary-prefix-codebook-from-declared-byte-code-lengths.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

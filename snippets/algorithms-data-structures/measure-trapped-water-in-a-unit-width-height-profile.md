@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [sequences-and-windows, two-pointers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -73,6 +74,8 @@ would not give the right answer.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Canonical Largest Rectangle Under a Bounded Integer Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Find the Largest Rectangle in a Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

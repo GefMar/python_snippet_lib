@@ -3,6 +3,7 @@ title: "Restore a Shared Mapping After a Failing Test with patch.dict"
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [mocking, patch-dict, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,8 +25,8 @@ keys that the operation deleted.
 
 ## When to Use
 
-Use this when a synchronous consumer already holds a reference to a small
-shared dictionary. If you control how the consumer receives its configuration,
+Patch a small dictionary in place when a synchronous consumer already holds a
+reference to it. If you control how the consumer receives its configuration,
 passing a fresh dictionary per test is simpler.
 
 ## Implementation
@@ -78,4 +79,6 @@ original number of entries.
 <!-- catalog:related:start -->
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
 - [Patch a Real Property with PropertyMock and Restore It on Error](patch-a-real-property-with-propertymock-and-restore-it-on-error.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

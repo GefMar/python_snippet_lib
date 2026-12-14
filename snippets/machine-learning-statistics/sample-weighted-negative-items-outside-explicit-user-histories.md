@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [sampling-and-splits, negative-sampling, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -242,12 +243,12 @@ Eligibility construction costs `O(users * items)`, and drawing costs
 memory. Histories and the universe must be complete and internally consistent;
 an unknown history item is rejected instead of being silently ignored.
 
-Sampling is with replacement, so duplicate negatives are expected and no
-uniqueness guarantee is made. Zero-weight items are never drawn. Integer
-weights avoid cumulative floating-point drift but limit the accepted weight
-representation, and exact seeded output is tied to the tested Python random
-generator. This function does not fit popularity, retry failed draws, update
-weights, secure the random stream, or coordinate sampling across processes.
+Sampling is with replacement, so duplicate negatives are expected and no uniqueness
+guarantee is made. Zero-weight items are never drawn. Integer weights avoid
+cumulative floating-point drift but limit the accepted weight representation, and
+exact seeded output is tied to the tested Python random generator. A missing
+interaction is not necessarily a negative preference. The item may never have been
+shown to the user.
 
 ## Related Snippets
 
@@ -255,4 +256,6 @@ weights, secure the random stream, or coordinate sampling across processes.
 - [Sample a Weighted Stream with a Fixed-Size Reservoir](../data-processing/sample-a-weighted-stream-with-a-fixed-size-reservoir.md)
 - [Sample Stream Items Independently with a Fixed Probability](../data-processing/sample-stream-items-independently-with-a-fixed-probability.md)
 - [Fit and Apply an Exact Categorical Frequency Encoder](fit-and-apply-an-exact-categorical-frequency-encoder.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Sampling and splits](README.md#sampling-and-splits)
 <!-- catalog:related:end -->

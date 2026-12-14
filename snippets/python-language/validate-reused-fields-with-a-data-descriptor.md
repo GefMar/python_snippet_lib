@@ -3,6 +3,7 @@ title: "Validate Reused Fields with a Data Descriptor"
 snippet_type: pattern
 use_cases:
   - validation
+tags: [data-model, descriptors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,11 +24,11 @@ property for every managed attribute.
 
 ## When to Use
 
-Use a data descriptor when the same compact validation and normalization rule
-is reused across several attributes or classes and must run on reassignment as
-well as construction. A single `property` is usually clearer for one field.
-Instantiate a separate descriptor for every managed class attribute, and keep
-rules with cross-field or external dependencies in the owning class instead.
+Share one validation rule across several attributes or classes when it must
+run on reassignment as well as construction. A single `property` is usually
+clearer for one field. Instantiate a separate descriptor for every managed
+class attribute, and keep rules with cross-field or external dependencies in
+the owning class instead.
 
 ## Implementation
 
@@ -123,4 +124,6 @@ different descriptor type.
 
 <!-- catalog:related:start -->
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

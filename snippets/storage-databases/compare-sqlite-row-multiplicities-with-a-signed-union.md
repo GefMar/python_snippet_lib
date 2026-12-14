@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - persistence
+tags: [sqlite-queries, multiset-difference, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -75,4 +76,6 @@ This compares row multiplicity, not order, lineage, or which physical copy chang
 <!-- catalog:related:start -->
 - [Stream Count Deltas Between Two Sorted Inventories](../data-processing/stream-count-deltas-between-two-sorted-inventories.md)
 - [Compare Direct and Triggered SQLite Row Changes for One Write](compare-direct-and-triggered-sqlite-row-changes-for-one-write.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

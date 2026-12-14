@@ -5,6 +5,7 @@ use_cases:
   - serialization
   - testing
   - validation
+tags: [json, difflib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,10 @@ Unicode line separators.
 
 ## When to Use
 
-Use this renderer in tests, review reports, or diagnostics where an ordinary
-pretty-printed JSON diff produces noisy indentation changes. It works best for
-bounded documents whose arrays are ordered. Use JSON Patch or a domain-aware
-comparison when another program must apply the result or align entities by
-identity.
+Compare small JSON documents in tests or reviews when indentation changes
+obscure the actual edits. It works best for bounded documents whose arrays are
+ordered. Use JSON Patch or a domain-aware comparison when another program must
+apply the result or align entities by identity.
 
 ## Implementation
 
@@ -196,4 +196,6 @@ appear in the diff, so redact secrets before calling the renderer.
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Get Nested Values with a Validated Dot Path](get-nested-values-with-a-validated-dot-path.md)
 - [Project Nested Records with Explicit Field Paths](../data-processing/project-nested-records-with-explicit-field-paths.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

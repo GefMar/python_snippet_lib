@@ -1,10 +1,11 @@
 ---
-title: "Fingerprint a Bounded Flat File Set with Framed SHA-256"
+title: "Fingerprint a Flat File Set with Framed SHA-256"
 snippet_type: recipe
 use_cases:
   - caching
   - persistence
   - validation
+tags: [archives-and-checksums, sha256]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../configuration-serialization/fingerprint-a-set-like-json-array-deterministically.md
 ---
 
-# Fingerprint a Bounded Flat File Set with Framed SHA-256
+# Fingerprint a Flat File Set with Framed SHA-256
 
 ## Idea and Problem
 
-Hash a stable flat directory deterministically by sorting file names and framing every name, size, and streamed content before updating SHA-256.
+Fingerprint a flat directory with SHA-256 using a stable order and explicit boundaries between names and contents.
 
 Including names detects renames, while explicit lengths keep different file
 boundaries unambiguous. The scan accepts direct regular files only, enforces
@@ -27,10 +28,10 @@ metadata observed during discovery.
 
 ## When to Use
 
-Use this recipe as a local change fingerprint for a small, quiescent bundle of
-direct files, such as deciding whether a generated artifact is stale. Define
-the directory membership and file-name encoding as part of the format, and
-keep the versioned domain marker unchanged for every producer that must agree.
+For example, check whether a small bundle of local files changed since the last
+build. Keep the directory stable during hashing. Define the directory membership
+and file-name encoding as part of the format, and keep the versioned domain marker
+unchanged for every producer that must agree.
 
 Use a recursive manifest when subdirectories are meaningful. Use a keyed MAC
 or digital signature when an attacker can choose the files or fingerprint;
@@ -253,6 +254,8 @@ domain marker creates a different fingerprint format.
 
 <!-- catalog:related:start -->
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
 - [Fingerprint a Set-Like JSON Array Deterministically](../configuration-serialization/fingerprint-a-set-like-json-array-deterministically.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

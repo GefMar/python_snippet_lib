@@ -1,10 +1,11 @@
 ---
-title: "Compare Bounded Python Expressions Structurally without Execution"
+title: "Compare Python Expressions Structurally without Execution"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [source-analysis, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/count-static-imports-across-bounded-python-notebook-cells.md
 ---
 
-# Compare Bounded Python Expressions Structurally without Execution
+# Compare Python Expressions Structurally without Execution
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ limits keep the admitted comparison small before the recursive comparison.
 
 ## When to Use
 
-Use this helper in codemod tests, generated-code checks, or developer tools
-that need to decide whether two standalone expressions have the same AST
-shape. Both strings must be trusted as data to the Python parser, and a syntax
-error is deliberately left visible to the caller.
+Check whether two standalone Python expressions have the same parse tree, for
+example after a source rewrite. Both strings must be trusted as data to the
+Python parser, and a syntax error is deliberately left visible to the caller.
 
 This is structural equality only. It does not prove runtime or algebraic
 equivalence, resolve names, fold constants, compare inferred types, or account
@@ -147,7 +147,9 @@ the parsed trees.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
-- [Count Static Imports Across Bounded Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Count Static Imports Across Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

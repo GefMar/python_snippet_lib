@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
+tags: [text-and-unicode, digit-normalization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -60,4 +61,6 @@ This is not a number parser, locale-aware normalization, or an identifier-safety
 <!-- catalog:related:start -->
 - [Report Unicode NFC Collisions Before Importing Keys](report-unicode-nfc-collisions-before-importing-keys.md)
 - [Sort Text by Literal Text Runs and ASCII Digit Runs](../algorithms-data-structures/sort-text-by-literal-text-runs-and-ascii-digit-runs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

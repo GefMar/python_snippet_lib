@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, cohen-kappa, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -139,14 +140,16 @@ and `kappa=None` is returned. Negative kappa values remain meaningful outputs
 under this definition rather than validation failures.
 
 Kappa is sensitive to category prevalence and rater marginals; it is not a
-standalone measure of practical importance or rater quality. This function does
-not support ordinal weights, more than two raters, missing ratings, confidence
-intervals, hypothesis tests, alpha decisions, or causal interpretation.
+standalone measure of practical importance or rater quality. Every disagreement has
+the same cost. For ordered categories, use a weighted kappa if adjacent ratings
+should receive partial credit.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

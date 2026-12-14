@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, floating-point, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,9 @@ center and two ordered tuples preserves duplicates and the sign bit of zero.
 
 ## When to Use
 
-Use these probes in tests for numeric thresholds, interval endpoints,
-serialization boundaries, and rounding behavior on a known IEEE-754 binary64
-runtime. The result immediately exposes the first through `radius`-th values
-toward negative and positive infinity.
+Test threshold comparisons and rounding near a boundary on an IEEE 754
+binary64 runtime. The result immediately exposes the first through `radius`-th
+values toward negative and positive infinity.
 
 These are representation-level probes, not application tolerances. Do not use
 them as an approximate-equality policy or assume that one representable step is
@@ -169,6 +169,8 @@ at each boundary.
 
 <!-- catalog:related:start -->
 - [Generate Integer Boundary Probes Around Closed Cut Points](generate-integer-boundary-probes-around-closed-cut-points.md)
-- [Evaluate a Bounded Float Polynomial with Fused Horner Steps](../algorithms-data-structures/evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
-- [Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats](../machine-learning-statistics/compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+- [Evaluate a Float Polynomial with Fused Horner Steps](../algorithms-data-structures/evaluate-a-bounded-float-polynomial-with-fused-horner-steps.md)
+- [Compute a Numerically Stable Log-Sum-Exp for Finite Floats](../machine-learning-statistics/compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

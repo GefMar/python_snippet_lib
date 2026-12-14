@@ -1,10 +1,11 @@
 ---
-title: "Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text"
+title: "Build a Unicode Suffix Array and Longest Common Prefix Table"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, suffix-array]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-the-leftmost-longest-common-substring-of-two-bounded-texts.md
 ---
 
-# Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text
+# Build a Unicode Suffix Array and Longest Common Prefix Table
 
 ## Idea and Problem
 
@@ -219,15 +220,15 @@ normalization-insensitive, case-insensitive, grapheme-aware, or based on UTF-8
 byte offsets. The function rejects surrogate code points and does not retain a
 copy of the source text, so callers must keep that text to interpret indexes.
 
-The result is a static index for one bounded string. It does not search a
-pattern by itself, build a suffix tree, support incremental edits, compress the
-index, combine multiple documents, or provide the stronger asymptotic and
-memory guarantees of specialized suffix-array construction algorithms.
+The result is a static index for one bounded string. An edit can reorder many
+suffixes. Rebuild the index before searching modified text.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
-- [Find the Leftmost Longest Common Substring of Two Bounded Texts](find-the-leftmost-longest-common-substring-of-two-bounded-texts.md)
+- [Find the Leftmost Longest Common Substring of Two Texts](find-the-leftmost-longest-common-substring-of-two-bounded-texts.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

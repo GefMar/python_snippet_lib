@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
+tags: [intervals, sweep-line]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,6 +96,8 @@ must identify which ones produced each total.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
-- [Maintain Bounded Range Additions and Leftmost Minima with a Lazy Segment Tree](maintain-bounded-range-additions-and-leftmost-minima-with-a-lazy-segment-tree.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Maintain Range Additions and Leftmost Minima with a Lazy Segment Tree](maintain-bounded-range-additions-and-leftmost-minima-with-a-lazy-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

@@ -4,10 +4,13 @@ snippet_type: idiom
 use_cases:
   - parsing
   - validation
+tags: [exceptions-and-warnings, try-else]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - add-bounded-stage-context-without-replacing-an-exception.md
+  - suppress-only-expected-leaves-of-a-nested-exception-group.md
 ---
 
 # Keep Exception Handlers Narrow with try/else
@@ -23,16 +26,15 @@ preceding `except` clauses.
 
 ## When to Use
 
-Use `try/else` when one small operation has a known failure that should be
-translated or recovered from, while subsequent work has a different error
-contract. Keep both the `try` suite and the caught exception type narrow. Plain
-straight-line code after `except` may be clearer when the success path is very
-short or the team is unfamiliar with this form.
+Put success-only work in `else` when it might raise the same exception as the
+operation you want to recover from. Keep both the `try` suite and the caught
+exception type narrow. If the handler always returns or raises, you can put
+the success path after the `except` block instead.
 
 When a synchronous operation has an acceptable fallback, keep the same
-boundary: catch only selected failures from the call itself. Notify a
-required error handler before returning the fallback. If the handler
-fails, its caller needs to know.
+boundary: catch only selected failures from the call itself. Notify a required
+error handler before returning the fallback. If the handler fails, its caller
+needs to know.
 
 ## Implementation
 
@@ -149,23 +151,22 @@ assert isinstance(original, InvalidProbability)
 
 ## Trade-offs and Limitations
 
-The construct can be unfamiliar, and it does not replace careful exception
-design. Catching `Exception` or wrapping a large parsing operation still hides
-unrelated defects. An `else` clause also does not run after `return`, `break`,
-or `continue` leaves the `try` suite. If the success-only work does not benefit
-from a visually explicit branch, placing it after the complete `try/except`
-statement provides the same narrow-handler boundary.
+`else` runs only if the `try` suite reaches its end normally. A `return`,
+`break` or `continue` skips it. Moving that work after `except` is equivalent
+only if the handler cannot fall through. For example, a handler that logs an
+error and continues would also run the following statements.
 
-`with_fallback` accepts specific exception classes and also matches
-their subclasses. Unlisted failures propagate without notifying the
-handler. An exception raised by the handler escapes even if it matches
-the same tuple. The fallback is a precomputed value, not a factory;
-it cannot distinguish recovery from a genuine result of equal value.
-The helper does not await coroutines or catch errors deferred until
-iteration.
+`with_fallback` catches subclasses of the selected exceptions. Other failures
+bypass the handler. If the handler itself raises, its exception escapes even
+if it matches the same tuple. The fallback is computed before the call and can
+equal a genuine result. The helper does not await coroutines or catch errors
+deferred until iteration.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Add Bounded Stage Context Without Replacing an Exception](add-bounded-stage-context-without-replacing-an-exception.md)
+- [Suppress Only Expected Leaves of a Nested Exception Group](suppress-only-expected-leaves-of-a-nested-exception-group.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Evaluate a Bounded Gaussian Kernel Density on an Explicit Grid"
+title: "Evaluate a Gaussian Kernel Density on an Explicit Grid"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [distributions, kernel-density]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md
 ---
 
-# Evaluate a Bounded Gaussian Kernel Density on an Explicit Grid
+# Evaluate a Gaussian Kernel Density on an Explicit Grid
 
 ## Idea and Problem
 
@@ -171,15 +172,16 @@ rejects non-finite or negative derived densities but does not quantify
 floating-point error.
 
 The bandwidth controls smoothing and is not selected or validated against the
-scientific purpose of the sample. The function fixes a Gaussian kernel, returns
-a PDF estimate rather than a CDF or sampler, and does not provide weights,
-multivariate support, boundary correction, uncertainty estimates, or a claim
-that the estimate is the data-generating distribution.
+scientific purpose of the sample. A Gaussian kernel can assign positive density
+outside the range of possible observations. For a quantity that cannot be negative,
+inspect the estimate near zero.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
-- [Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+- [Compute a Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

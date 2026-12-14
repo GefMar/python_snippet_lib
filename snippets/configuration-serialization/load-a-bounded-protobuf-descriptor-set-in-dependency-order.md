@@ -1,10 +1,11 @@
 ---
-title: "Load a Bounded Protobuf Descriptor Set in Dependency Order"
+title: "Load a Protobuf Descriptor Set in Dependency Order"
 snippet_type: integration
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [protobuf, descriptors, heapq]
 tested_python:
   - "3.14"
 dependencies:
@@ -15,7 +16,7 @@ related:
   - build-a-deterministic-size-capped-ustar-archive-from-bytes.md
 ---
 
-# Load a Bounded Protobuf Descriptor Set in Dependency Order
+# Load a Protobuf Descriptor Set in Dependency Order
 
 ## Idea and Problem
 
@@ -28,11 +29,10 @@ and prevents any partially loaded pool from escaping after a failure.
 
 ## When to Use
 
-Use this integration for trusted descriptor-set bytes whose complete import
-closure is included in the same payload. The caller should need descriptor
-metadata and isolated symbol lookup without modifying a process-wide pool.
-File names and imports must follow the deliberately narrow ASCII grammar used
-here.
+Inspect a trusted descriptor set without changing the process-wide Protobuf
+pool. Include every imported file, including transitive dependencies, in the
+same payload. File names and imports must follow the deliberately narrow ASCII
+grammar used here.
 
 Keep trust decisions and signature checks outside this function. Fetching
 remote schemas, importing application-generated schema modules, constructing
@@ -305,4 +305,6 @@ classes, parse payloads, or perform `Any`, JSON, or text conversion.
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Protobuf](README.md#protobuf)
 <!-- catalog:related:end -->

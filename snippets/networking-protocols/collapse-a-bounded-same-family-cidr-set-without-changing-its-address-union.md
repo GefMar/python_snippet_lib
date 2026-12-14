@@ -1,10 +1,11 @@
 ---
-title: "Collapse a Bounded Same-Family CIDR Set Without Changing Its Address Union"
+title: "Collapse a Same-Family CIDR Set Without Changing Its Address Union"
 snippet_type: algorithm
 use_cases:
   - networking
   - data-transformation
   - validation
+tags: [ip-addressing, cidr, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md
 ---
 
-# Collapse a Bounded Same-Family CIDR Set Without Changing Its Address Union
+# Collapse a Same-Family CIDR Set Without Changing Its Address Union
 
 ## Idea and Problem
 
-A collection of CIDR networks can contain duplicates, covered entries, and mergeable siblings; collapse a bounded collection into a canonical tuple that preserves exactly the represented address union.
+Collapse duplicate, nested and adjacent CIDR blocks without adding or removing any addresses.
 
 The input contract matters: every item is a canonical, aligned network string, and
 all items use the same IP version. The result describes only an address union. It
@@ -26,10 +27,9 @@ does not preserve input labels, ordering, policy, or provenance.
 
 ## When to Use
 
-Use this at a bounded configuration or serialization boundary when downstream code
-needs a minimal deterministic representation of an IPv4-only or IPv6-only address
-set. It is suitable when duplicates and mergeable CIDR blocks are semantically
-interchangeable with their collapsed form.
+For example, compact a single-family address list before serializing it for a
+configuration comparison. It is suitable when duplicates and mergeable CIDR blocks
+are semantically interchangeable with their collapsed form.
 
 Do not use it where entries carry route priority, firewall actions, exclusions, or
 other per-network meaning. Those semantics cannot be recovered after collapsing.
@@ -139,7 +139,9 @@ precedence, or any metadata attached to the original ranges.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [IP addressing](README.md#ip-addressing)
 <!-- catalog:related:end -->

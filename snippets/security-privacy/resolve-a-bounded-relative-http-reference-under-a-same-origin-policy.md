@@ -1,10 +1,11 @@
 ---
-title: "Resolve a Bounded Relative HTTP Reference under a Same-Origin Policy"
+title: "Resolve a Relative HTTP Reference under a Same-Origin Policy"
 snippet_type: recipe
 use_cases:
   - networking
   - security
   - validation
+tags: [authorization, same-origin, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../networking-protocols/parse-a-bounded-host-and-port-with-bracketed-ipv6.md
 ---
 
-# Resolve a Bounded Relative HTTP Reference under a Same-Origin Policy
+# Resolve a Relative HTTP Reference under a Same-Origin Policy
 
 ## Idea and Problem
 
-Resolve one bounded relative HTTP reference only after excluding authority-changing forms, then verify the resulting origin again.
+Resolve relative HTTP references while checking that the final URL stays on the original origin.
 
 `urllib.parse.urljoin` deliberately accepts absolute and scheme-relative
 references. That general behavior is unsafe when an untrusted value is
@@ -28,10 +29,10 @@ after it, so both assumptions are executable.
 
 ## When to Use
 
-Use this recipe when a protocol accepts an ASCII relative reference beside one
-already validated HTTP or HTTPS base URL. It permits empty, query-only,
-root-relative, and ordinary relative-path references, including dot-segment
-resolution, while keeping the base scheme, host, and effective port.
+Supply a validated HTTP or HTTPS base URL and a relative reference containing
+ASCII characters only. It permits empty, query-only, root-relative, and ordinary
+relative-path references, including dot-segment resolution, while keeping the base
+scheme, host, and effective port.
 
 Apply a separate resource-authorization rule to the resulting path and query.
 Use a maintained URL/security layer when browser-equivalent URL parsing,
@@ -269,6 +270,8 @@ change the meaning of otherwise same-origin text.
 
 <!-- catalog:related:start -->
 - [Build a Canonical HTTP Origin Key](../networking-protocols/build-a-canonical-http-origin-key.md)
-- [Build a Bounded HTTP Request Target from Typed Segments](../networking-protocols/build-a-bounded-http-request-target-from-typed-segments.md)
-- [Parse a Bounded Host and Port with Bracketed IPv6](../networking-protocols/parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Build an HTTP Request Target from Typed Segments](../networking-protocols/build-a-bounded-http-request-target-from-typed-segments.md)
+- [Parse a Host and Port with Bracketed IPv6](../networking-protocols/parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authorization](README.md#authorization)
 <!-- catalog:related:end -->

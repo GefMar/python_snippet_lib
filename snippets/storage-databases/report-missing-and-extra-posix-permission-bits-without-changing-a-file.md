@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - observability
+tags: [files-and-paths, permissions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -58,5 +59,7 @@ The input is a snapshot, not proof of current access for a particular identity. 
 
 <!-- catalog:related:start -->
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
-- [Audit Symlinks in a Bounded Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
+- [Audit Symlinks in a Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - lifecycle-management
   - resource-management
+tags: [resource-lifetimes, leases]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Own one externally acquired mount lease through a single-use context manager without embedding subprocess, network, or filesystem operations.
+Release a mount lease when its context exits, using an adapter for the actual mount operations.
 
 The owner derives one logical mount path from an absolute `PurePosixPath` root
 and one validated child name. An injected acquisition callback returns an
@@ -26,10 +27,10 @@ owner retains unresolved ownership and permits an explicit retry.
 
 ## When to Use
 
-Use this pattern around a trusted adapter that already knows how to claim and
-release one external mount. The adapter must reject a pre-existing claim
-atomically, make acquisition failure-atomic, and make release retry-safe for
-the same lease after an ambiguous cleanup failure.
+Supply an adapter that already knows how to claim and release the external mount.
+The adapter must reject a pre-existing claim atomically, make acquisition
+failure-atomic, and make release retry-safe for the same lease after an ambiguous
+cleanup failure.
 
 Use the external system's native context manager when it already provides the
 same ownership and error semantics. Use a transaction or durable reconciler
@@ -342,6 +343,8 @@ adapter and its separately tested operational boundary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Elect One Final Releaser from Bounded Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
-- [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Elect One Final Releaser from Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
+- [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

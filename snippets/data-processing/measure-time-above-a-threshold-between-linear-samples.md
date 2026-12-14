@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, interpolation, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,4 +103,6 @@ when each recorded value stays in effect until the next change.
 - [Interpolate Increasing Integer Time-Series Points Exactly](interpolate-increasing-integer-time-series-points-exactly.md)
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Summarize an Irregular Integer Gauge with Expiry](summarize-an-irregular-integer-gauge-with-expiry.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

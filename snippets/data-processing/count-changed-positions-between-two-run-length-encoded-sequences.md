@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, run-length-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -100,4 +101,6 @@ shift should cost less than mismatching each later position.
 <!-- catalog:related:start -->
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
 - [Join Non-Overlapping Half-Open Validity Intervals by Exact Overlap](join-non-overlapping-half-open-validity-intervals-by-exact-overlap.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Build a Canonical Min-Cartesian-Tree Parent Map for Bounded Integers"
+title: "Build a Canonical Min-Cartesian-Tree Parent Map for Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, cartesian-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md
 ---
 
-# Build a Canonical Min-Cartesian-Tree Parent Map for Bounded Integers
+# Build a Canonical Min-Cartesian-Tree Parent Map for Integers
 
 ## Idea and Problem
 
@@ -227,14 +228,15 @@ The parent map and fixed inorder indexes uniquely describe the binary tree,
 but they do not provide constant-time children, ancestor, or range-minimum
 queries without another representation or preprocessing step.
 
-The function handles one immutable integer snapshot. It does not accept custom
-keys or generic objects, build a max-Cartesian tree, support insertion or
-replacement, serialize the tree, construct an LCA/RMQ index, or enumerate
-alternative trees under another equality policy.
+The function handles one immutable integer snapshot. The tree records the minimum of
+each subtree. Fast queries for arbitrary ranges still need an index for lowest
+common ancestors.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Canonical Largest Rectangle Under a Bounded Integer Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
+- [Find the Largest Rectangle in a Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

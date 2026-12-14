@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [binary-formats, bencode]
 tested_python:
   - "3.14"
 dependencies: []
@@ -32,9 +33,9 @@ duplicate keys or active container cycles.
 
 ## When to Use
 
-Use this codec for a closed interoperability boundary that needs exact bytes,
-signed integers, immutable lists, and byte-key dictionaries. The explicit
-model avoids silently guessing whether application bytes contain text.
+Keep strings as raw bytes when decoding bencode: the codec cannot tell text
+from arbitrary binary data. The other supported values are signed integers,
+immutable lists and dictionaries with byte keys.
 
 Use a maintained protocol library when streaming, large values, extension
 types, schema validation, or protocol-specific metadata is required. Use JSON,
@@ -339,16 +340,16 @@ dictionary key token consumes one node; a shared acyclic subtree therefore
 counts again at each occurrence. Cycle detection follows only the active
 container recursion stack, so ordinary sharing is allowed.
 
-This closed model intentionally narrows bencode integers to signed 64-bit and
-all byte strings to 65,536 bytes. It provides no Unicode conversion, floats,
-mutable list/dictionary output, streaming, recovery from malformed input,
-arbitrary recursion, extension types, or interpretation of higher-level
-protocol metadata.
+Integers must fit in signed 64 bits and each byte string is limited to 65,536
+bytes. Decode text only after identifying which fields actually contain text.
+A malformed record stops the decoder; it cannot resynchronize within a stream.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
-- [Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

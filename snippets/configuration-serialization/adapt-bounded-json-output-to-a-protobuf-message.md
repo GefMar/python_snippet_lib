@@ -1,10 +1,11 @@
 ---
-title: "Adapt Bounded JSON Output to a Protobuf Message"
+title: "Adapt JSON Output to a Protobuf Message"
 snippet_type: integration
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [protobuf, json]
 tested_python:
   - "3.14"
 dependencies:
@@ -15,7 +16,7 @@ related:
   - migrate-one-bounded-json-record-to-a-current-version.md
 ---
 
-# Adapt Bounded JSON Output to a Protobuf Message
+# Adapt JSON Output to a Protobuf Message
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ so a rejected conversion cannot partially mutate a caller-owned destination.
 
 ## When to Use
 
-Use this integration when another component has already captured a small JSON
-result and downstream code needs a generated Protobuf message. The message
-schema and factory must be trusted and local, while the captured bytes may be
-malformed or schema-incompatible.
+Convert a small JSON result to a generated Protobuf message before passing it
+to a typed consumer. The message schema and factory must be trusted and local,
+while the captured bytes may be malformed or schema-incompatible.
 
 Keep process execution, environment lookup, credential handling, transport,
 and output capture outside this function. Use binary Protobuf parsing when the
@@ -382,6 +382,8 @@ destination is accessed.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Load a Bounded Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Load a Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Protobuf](README.md#protobuf)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute the Floor Nth Root of a Bounded Non-Negative Integer"
+title: "Compute the Floor Nth Root of a Non-Negative Integer"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, integer-roots]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - approximate-a-bounded-fraction-under-a-denominator-limit-with-exact-error.md
 ---
 
-# Compute the Floor Nth Root of a Bounded Non-Negative Integer
+# Compute the Floor Nth Root of a Non-Negative Integer
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ rounding near very large perfect powers.
 
 ## When to Use
 
-Use this function when a non-negative Python integer needs an exact floor root
+Use an integer root when a non-negative Python integer needs an exact floor root
 for validation, integer-only scaling, or perfect-power boundary checks. The
 explicit bit cap makes the cost of every exponentiation and intermediate
 integer predictable enough for bounded in-memory work.
@@ -149,16 +150,17 @@ arbitrary-precision multiplication and the temporary power are not
 constant-cost. The admitted bit and degree caps also bound those intermediate
 values.
 
-The result is a floor, so a non-perfect power has an unreported remainder.
-The function accepts neither negative values nor zero or negative degrees. It
-does not return rational or approximate roots, test whether the value is a
-perfect power, decompose powers, expose intermediate bounds, or specialize the
-square-root case.
+The result is a floor, so a non-perfect power has an unreported remainder. The
+function accepts neither negative values nor zero or negative degrees. For the
+square-root case, `math.isqrt` already gives the exact floor. To test a perfect
+power, raise the floor root back to the requested exponent and compare.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Factor a Bounded Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
+- [Factor a Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
 - [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md)
-- [Approximate a Bounded Fraction under a Denominator Limit with Exact Error](approximate-a-bounded-fraction-under-a-denominator-limit-with-exact-error.md)
+- [Limit a Fraction’s Denominator and Measure the Exact Error](approximate-a-bounded-fraction-under-a-denominator-limit-with-exact-error.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

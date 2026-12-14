@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, interpolation, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ exceed the signed 64-bit input range.
 
 ## When to Use
 
-Use this algorithm for one already sorted, in-memory series when ticks and
+Use linear interpolation for one already sorted, in-memory series when ticks and
 values are exact integers, query ticks are known in advance, and reproducible
 linear interpolation matters. Irregular source spacing is allowed, and a query
 on a source tick returns the declared value with denominator one.
@@ -212,16 +213,17 @@ and denominator with bigint greatest-common-divisor work, so bit complexity
 depends on the declared magnitudes and tick gaps even though item counts are
 linearly bounded.
 
-The function accepts only complete integer snapshots and exact increasing
-queries inside the source range. It does not sort, deduplicate, extrapolate,
-fill missing values, accept floats, infer a regular grid, preserve a requested
-global monotonic shape, evaluate splines, or attach timezone or calendar
-semantics to integer ticks.
+The function accepts only complete integer snapshots and exact increasing queries
+inside the source range. Interpolation assumes a straight line between neighboring
+samples. For values that remain fixed until the next event, use the previous
+observation instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Overlay Aligned Time Series at the Finest Step](overlay-aligned-time-series-at-the-finest-step.md)
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](integrate-regular-rate-samples-across-explicit-time-buckets.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

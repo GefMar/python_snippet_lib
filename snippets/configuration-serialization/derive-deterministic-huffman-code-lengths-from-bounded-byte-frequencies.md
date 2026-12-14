@@ -1,10 +1,11 @@
 ---
-title: "Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies"
+title: "Derive Deterministic Huffman Code Lengths from Byte Frequencies"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, huffman, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/estimate-stream-frequencies-with-a-count-min-sketch.md
 ---
 
-# Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies
+# Derive Deterministic Huffman Code Lengths from Byte Frequencies
 
 ## Idea and Problem
 
@@ -27,11 +28,10 @@ step.
 
 ## When to Use
 
-Use this algorithm when a small, complete byte-frequency table is already
-available and a reproducible optimal set of prefix-code lengths is required.
-The exact integer weights may be counts or any other positive relative costs;
-multiplying every weight by the same positive factor does not change the
-optimization problem.
+Derive reproducible, optimal prefix-code lengths from a complete
+byte-frequency table. The exact integer weights may be counts or any other
+positive relative costs; multiplying every weight by the same positive factor
+does not change the optimization problem.
 
 Use a length-limited Huffman algorithm when a format imposes a smaller maximum
 code length. Use a format-specific codec when headers, symbol ordering, bit
@@ -257,4 +257,6 @@ payload, add an end marker, serialize a frequency table, or define framing.
 <!-- catalog:related:start -->
 - [Build a Canonical Binary Prefix Codebook from Declared Byte Code Lengths](build-a-canonical-binary-prefix-codebook-from-declared-byte-code-lengths.md)
 - [Estimate Stream Frequencies with a Count-Min Sketch](../algorithms-data-structures/estimate-stream-frequencies-with-a-count-min-sketch.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

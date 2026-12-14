@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, knuth-morris-pratt]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ the same prefix table preserves a suffix that can begin an overlapping match.
 
 ## When to Use
 
-Use this algorithm when one bounded pattern must be matched exactly, every
+Use Knuth-Morris-Pratt when one bounded pattern must be matched exactly, every
 overlap matters, and a visible `O(n + m)` scanning guarantee is more important
 than delegating the search to a runtime-specific implementation. Returned
 positions are Python string indexes, so they identify Unicode code points.
@@ -164,7 +165,9 @@ and chunked streams are outside this function's contract.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
+- [Build an Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
 - [Build a Canonical Unicode Caseless Comparison Key](build-a-canonical-unicode-caseless-comparison-key.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

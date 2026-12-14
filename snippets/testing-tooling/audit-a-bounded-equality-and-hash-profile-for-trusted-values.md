@@ -1,9 +1,10 @@
 ---
-title: "Audit a Bounded Equality and Hash Profile for Trusted Values"
+title: "Audit an Equality and Hash Profile for Trusted Values"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, hashing]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../python-language/return-notimplemented-for-unsupported-rich-comparisons.md
 ---
 
-# Audit a Bounded Equality and Hash Profile for Trusted Values
+# Audit an Equality and Hash Profile for Trusted Values
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ the report never retains values, representations, exceptions, or type names.
 
 ## When to Use
 
-Use this helper when testing a bounded collection of trusted domain values that
-are intended to behave like conventional immutable value keys. It can expose a
-forgotten `__hash__`, state-dependent methods, an asymmetric equality rule, or
-equal objects whose hashes disagree.
+Run this check on a small sample of trusted values before using them as
+dictionary keys or set members. It can expose a forgotten `__hash__`,
+state-dependent methods, an asymmetric equality rule, or equal objects whose
+hashes disagree.
 
 This is deliberately stricter than Python's general rich-comparison protocol.
 Comparison methods may return non-Boolean objects, and values such as NaNs are
@@ -284,7 +285,9 @@ hash collisions between unequal values remain valid.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Less-Than Relation for Strict Weak Ordering](audit-a-bounded-less-than-relation-for-strict-weak-ordering.md)
-- [Compare Bounded Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
+- [Audit a Less-Than Relation for Strict Weak Ordering](audit-a-bounded-less-than-relation-for-strict-weak-ordering.md)
+- [Compare Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
 - [Return NotImplemented for Unsupported Rich Comparisons](../python-language/return-notimplemented-for-unsupported-rich-comparisons.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

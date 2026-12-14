@@ -1,9 +1,10 @@
 ---
-title: "Estimate an Exact One-Sample Hodges-Lehmann Pseudomedian from Bounded Integers"
+title: "Estimate an Exact One-Sample Hodges-Lehmann Pseudomedian from Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, hodges-lehmann, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - compute-an-exact-two-sided-wilcoxon-signed-rank-randomization-test-for-bounded-integer-pairs.md
 ---
 
-# Estimate an Exact One-Sample Hodges-Lehmann Pseudomedian from Bounded Integers
+# Estimate an Exact One-Sample Hodges-Lehmann Pseudomedian from Integers
 
 ## Idea and Problem
 
@@ -145,16 +146,17 @@ the explicit sample cap prevents the quadratic evidence set from growing
 silently. Selection algorithms can avoid fully sorting the sums, but are much
 more involved.
 
-Exact `Fraction` output avoids binary floating-point rounding, but does not
-make the estimator an inference result. The pseudomedian need not equal the
-sample median or a population median, and no confidence level, p-value,
-distributional assumption, missing-value policy, weighting, streaming update,
-or two-sample interpretation is provided.
+Exact `Fraction` output avoids binary floating-point rounding, but does not make the
+estimator an inference result. The pseudomedian need not equal the sample median.
+For `[0, 0, 6]`, the six pair averages are `0, 0, 0, 3, 3, 6` in order, giving a
+pseudomedian of `3/2`.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
-- [Estimate an Exact Theil-Sen Slope from Bounded Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
-- [Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Bounded Integer Pairs](compute-an-exact-two-sided-wilcoxon-signed-rank-randomization-test-for-bounded-integer-pairs.md)
+- [Estimate an Exact Theil-Sen Slope from Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
+- [Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Integer Pairs](compute-an-exact-two-sided-wilcoxon-signed-rank-randomization-test-for-bounded-integer-pairs.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - serialization
   - validation
+tags: [archives-and-compression, tar]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ bytes with an exact upper bound.
 
 ## When to Use
 
-Use this builder for small generated bundles whose complete contents already
-exist in memory and must be reproducible across input order. Keep the strict
-ASCII path grammar if consumers need portable, predictable member names. Use a
-streaming archive API or a dedicated packaging format for large data,
-filesystem snapshots, compression, executable metadata, or Unicode paths.
+Build a small archive from in-memory files when the same files must produce
+identical bytes regardless of insertion order. Keep the strict ASCII path
+grammar if consumers need portable, predictable member names. Use a streaming
+archive API or a dedicated packaging format for large data, filesystem
+snapshots, compression, executable metadata, or Unicode paths.
 
 ## Implementation
 
@@ -205,4 +206,6 @@ reading data they do not fully trust.
 - [Validate a Conservative Unicode Filename Component](../security-privacy/validate-a-conservative-unicode-filename-component.md)
 - [Split a Binary Stream into Exclusively Created Numbered Parts](../storage-databases/split-a-binary-stream-into-exclusively-created-numbered-parts.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

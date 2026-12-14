@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [grouping-and-ranking, aggregation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,4 +116,6 @@ per accepted item and per group. Only the output matrix needs to be retained.
 <!-- catalog:related:start -->
 - [Infer Metric Column Types Across Sparse Rows](infer-metric-column-types-across-sparse-rows.md)
 - [Collect Validated Metric Specifications from Explicit Classes](../observability-operations/collect-validated-metric-specifications-from-explicit-classes.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

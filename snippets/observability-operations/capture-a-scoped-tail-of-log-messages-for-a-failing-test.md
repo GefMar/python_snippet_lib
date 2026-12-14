@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - observability
   - testing
+tags: [logging, test-diagnostics]
 tested_python:
   - "3.14"
 dependencies: []
@@ -131,4 +132,6 @@ the scope if you need an exact final tail.
 <!-- catalog:related:start -->
 - [Redact One LogRecord Field for One Handler Without Mutating Sibling Handlers](redact-one-logrecord-field-for-one-handler-without-mutating-sibling-handlers.md)
 - [Process Log Records in a Background Thread with QueueListener](process-log-records-in-a-background-thread-with-queuelistener.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

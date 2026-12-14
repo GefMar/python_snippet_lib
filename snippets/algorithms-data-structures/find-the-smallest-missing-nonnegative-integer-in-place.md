@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - performance-optimization
+tags: [sequences-and-windows, in-place]
 tested_python:
   - "3.14"
 dependencies: []
@@ -74,5 +75,7 @@ rely on the original list order.
 
 <!-- catalog:related:start -->
 - [Invert a Validated Index Permutation to Restore Parallel Records](invert-a-validated-index-permutation-to-restore-parallel-records.md)
-- [Sort Bounded Integers by Counting Under an Explicit Value-Span Cap](sort-bounded-integers-by-counting-under-an-explicit-value-span-cap.md)
+- [Sort Integers by Counting Under an Explicit Value-Span Cap](sort-bounded-integers-by-counting-under-an-explicit-value-span-cap.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

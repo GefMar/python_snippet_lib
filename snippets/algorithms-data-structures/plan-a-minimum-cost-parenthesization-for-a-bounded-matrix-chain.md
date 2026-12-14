@@ -1,10 +1,11 @@
 ---
-title: "Plan a Minimum-Cost Parenthesization for a Bounded Matrix Chain"
+title: "Plan a Minimum-Cost Parenthesization for a Matrix Chain"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, matrix-chain]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md
 ---
 
-# Plan a Minimum-Cost Parenthesization for a Bounded Matrix Chain
+# Plan a Minimum-Cost Parenthesization for a Matrix Chain
 
 ## Idea and Problem
 
@@ -128,15 +129,16 @@ deterministic structural convention, not a claim about lexicographic ordering
 of a rendered expression. The recursive reconstruction depth is at most 200
 under the admitted limit.
 
-This function plans but does not multiply matrices, estimate peak intermediate
-storage, inspect sparsity, choose kernels, reassociate floating-point results,
-or compare measured execution time. The cubic planner is inappropriate for
+A lower multiplication count can still require a larger temporary matrix. Check peak
+storage separately before executing the plan. The cubic planner is inappropriate for
 very long chains or for optimizers with richer cost and resource models.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Solve a Bounded Tridiagonal Integer System Exactly with Thomas Elimination](solve-a-bounded-tridiagonal-integer-system-exactly-with-thomas-elimination.md)
+- [Solve a Tridiagonal Integer System Exactly with Thomas Elimination](solve-a-bounded-tridiagonal-integer-system-exactly-with-thomas-elimination.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

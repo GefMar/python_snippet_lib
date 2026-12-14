@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [text-and-unicode, normalization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -103,5 +104,7 @@ the destination's complete equality rule.
 
 <!-- catalog:related:start -->
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
-- [Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows](project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md)
+- [Project a Document Snapshot into Collision-Audited Secondary Index Rows](project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

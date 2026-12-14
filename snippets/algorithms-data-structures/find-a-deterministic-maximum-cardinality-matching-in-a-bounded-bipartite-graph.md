@@ -1,10 +1,11 @@
 ---
-title: "Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph"
+title: "Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [flows-and-matching, bipartite-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md
 ---
 
-# Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph
+# Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph
 
 ## Idea and Problem
 
@@ -151,17 +152,18 @@ clearing an `R`-element array before every search. Adjacency, matching arrays,
 visitation state, and recursion use `O(L + R + E)` memory. The fixed side limit
 keeps augmenting-path recursion at no more than 256 nested calls.
 
-The result has maximum cardinality and is invariant to edge tuple order, but
-another deterministic traversal can select different pairs with the same
-cardinality. This implementation does not compute a globally lexicographically
-smallest maximum, attach weights or costs, solve stable or general-graph
-matching, update a graph incrementally, or guarantee that a perfect matching
-exists. Duplicate edges are rejected rather than silently coalesced.
+The result has maximum cardinality and is invariant to edge tuple order, but another
+deterministic traversal can select different pairs with the same cardinality. A
+maximum matching can leave vertices unmatched. Check the cardinality before using it
+as a complete assignment. Duplicate edges are rejected rather than silently
+coalesced.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

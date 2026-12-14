@@ -6,6 +6,7 @@ use_cases:
   - performance-optimization
   - resource-management
   - validation
+tags: [flows-and-matching, bitmask-dp]
 tested_python:
   - "3.14"
 dependencies: []
@@ -33,7 +34,7 @@ every dynamic-programming state.
 
 ## When to Use
 
-Use this algorithm for a complete square assignment problem of order at most
+Use bitmask dynamic programming for a complete square assignment problem of order at most
 18 when exact integer costs, a transparent implementation, and a specified tie
 rule matter more than polynomial scaling. Rows and columns must already have
 stable zero-based meanings, and every row-column pairing must be available.
@@ -158,7 +159,9 @@ production assignment problems even when their cost matrix is dense.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

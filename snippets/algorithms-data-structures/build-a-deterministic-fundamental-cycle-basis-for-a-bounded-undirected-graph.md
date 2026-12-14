@@ -1,10 +1,11 @@
 ---
-title: "Build a Deterministic Fundamental Cycle Basis for a Bounded Undirected Graph"
+title: "Build a Deterministic Fundamental Cycle Basis for an Undirected Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [graph-structure, cycle-basis]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - partition-the-edges-of-a-bounded-simple-undirected-graph-into-vertex-biconnected-blocks.md
 ---
 
-# Build a Deterministic Fundamental Cycle Basis for a Bounded Undirected Graph
+# Build a Deterministic Fundamental Cycle Basis for an Undirected Graph
 
 ## Idea and Problem
 
@@ -300,14 +301,16 @@ smaller chord endpoint to the larger one; they are not a vertex walk by
 themselves when normalization reverses an edge.
 
 The function accepts only one static simple undirected graph. It rejects loops,
-parallel edges, malformed endpoints, and out-of-profile sizes. It does not
-handle directed cycles, multigraphs, minimum-weight cycle bases, enumeration of
-every simple cycle, dynamic updates, or compact bit-matrix output.
+parallel edges, malformed endpoints, and out-of-profile sizes. A cycle basis spans
+the cycle space under symmetric difference. It need not minimize total cycle length
+or list every simple cycle.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
-- [Solve a Bounded Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis](solve-a-bounded-affine-gf-2-system-with-a-canonical-particular-solution-and-nullspace-basis.md)
-- [Partition the Edges of a Bounded Simple Undirected Graph into Vertex-Biconnected Blocks](partition-the-edges-of-a-bounded-simple-undirected-graph-into-vertex-biconnected-blocks.md)
+- [Solve an Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis](solve-a-bounded-affine-gf-2-system-with-a-canonical-particular-solution-and-nullspace-basis.md)
+- [Partition the Edges of a Simple Undirected Graph into Vertex-Biconnected Blocks](partition-the-edges-of-a-bounded-simple-undirected-graph-into-vertex-biconnected-blocks.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

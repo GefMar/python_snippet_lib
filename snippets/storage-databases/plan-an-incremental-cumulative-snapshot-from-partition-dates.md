@@ -6,6 +6,7 @@ use_cases:
   - caching
   - data-transformation
   - validation
+tags: [snapshots-and-retention, incremental-snapshots, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Build an immutable plan for advancing a cumulative snapshot from exact daily partition dates without reading or writing storage.
+Identify which daily partitions to apply after the latest cumulative snapshot.
 
 The latest daily date is the target, and the latest existing cumulative date is
 the optional base. The plan contains every available daily date strictly after
@@ -34,10 +35,10 @@ query succeeded but found nothing.
 
 ## When to Use
 
-Use this algorithm after a trusted discovery layer has converted partition
-names into finite `datetime.date` values. It is suitable when an executor can
-start from the latest cumulative snapshot, apply later daily partitions in
-date order, and publish a new snapshot for the returned target.
+Convert partition names to `datetime.date` values before comparing them. It is
+suitable when an executor can start from the latest cumulative snapshot, apply
+later daily partitions in date order, and publish a new snapshot for the returned
+target.
 
 Missing calendar days are accepted because this function knows availability,
 not the producer's completeness policy. Add a separate continuity check when
@@ -244,4 +245,6 @@ concurrent misses from running the same query twice.
 - [Select Snapshot Representatives by UTC Calendar Buckets](select-snapshot-representatives-by-utc-calendar-buckets.md)
 - [Split a Half-Open UTC Range Across Ordered Storage Tiers](split-a-half-open-utc-range-across-ordered-storage-tiers.md)
 - [Check Whether a Generated File Is Older Than Its Inputs](check-whether-a-generated-file-is-older-than-its-inputs.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

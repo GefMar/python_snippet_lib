@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - interoperability
   - validation
+tags: [function-dispatch, awaitables, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,9 @@ await it if necessary and validate the final value at the same boundary.
 
 ## When to Use
 
-Use this in an asynchronous caller that accepts both fast synchronous and
-asynchronous hooks. Require a string or one awaitable that resolves directly
-to a string. An empty string is valid, not a missing value.
+An async caller can support both a synchronous hook that returns immediately
+and a coroutine that suspends. Require a string or one awaitable that resolves
+directly to a string. An empty string is valid, not a missing value.
 
 ## Implementation
 
@@ -86,6 +87,8 @@ async contract if all providers are under your control.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Verify That an Async Collaborator Is Called and Awaited Exactly](../testing-tooling/verify-that-an-async-collaborator-is-called-and-awaited-exactly.md)
+- [Verify the Exact Call and Await Sequences of an AsyncMock](../testing-tooling/verify-that-an-async-collaborator-is-called-and-awaited-exactly.md)
 - [Keep Bound-Method Registrations without Retaining Their Owners](keep-bound-method-registrations-without-retaining-their-owners.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

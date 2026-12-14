@@ -5,6 +5,7 @@ use_cases:
   - automation
   - configuration
   - validation
+tags: [dates-and-times, placeholders]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ is referenced.
 
 ## When to Use
 
-Use this recipe for a small controlled filename, report label, or configuration
-value whose producers need only these calendar substitutions. Pass the anchor
-from the job boundary or test fixture, and pass range dates only when the
-template refers to them. Exact `date` checks prevent a `datetime` from silently
-discarding its time or time-zone information.
+Fill calendar placeholders in a filename, report label or setting without
+exposing a full template language. Pass the anchor from the job boundary or
+test fixture, and pass range dates only when the template refers to them.
+Exact `date` checks prevent a `datetime` from silently discarding its time or
+time-zone information.
 
 Use a real template engine for general presentation and a dedicated scheduling
 or calendar system for locale rules, business days, time zones, or recurring
@@ -272,7 +273,9 @@ field is rejected rather than delegated to Python's general formatting rules.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
+- [Parse a Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
 - [Load Text Templates from Package Resources](../python-language/load-text-templates-from-package-resources.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

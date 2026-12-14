@@ -1,9 +1,10 @@
 ---
-title: "Repair Selected Hierarchy Parents Through a Bounded Ancestor Map"
+title: "Repair Selected Hierarchy Parents Through an Ancestor Map"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [trees, ancestors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - rank-hierarchy-paths-with-bounded-weighted-edit-distance.md
 ---
 
-# Repair Selected Hierarchy Parents Through a Bounded Ancestor Map
+# Repair Selected Hierarchy Parents Through an Ancestor Map
 
 ## Idea and Problem
 
@@ -193,20 +194,21 @@ assert (
 
 ## Trade-offs and Limitations
 
-Validation and projection take `O(n)` time and `O(n)` additional memory for
-the parent, child, and ancestry maps. The function requires the complete
-bounded forest rather than fetching missing ancestors, and its exact-type and
-identifier-range rules are intentionally strict. A large selection can hit the
-combined work cap even when both tuple-size limits pass. The function preserves
-selected order but removes all unselected structure, so it is not suitable when
-skipped nodes or original depths must remain visible. The result is a
-transformation plan; it performs no mutation, persistence, SQL generation, or
-I/O.
+Validation and projection take `O(n)` time and `O(n)` additional memory for the
+parent, child, and ancestry maps. The function requires the complete bounded forest
+rather than fetching missing ancestors, and its exact-type and identifier-range
+rules are intentionally strict. A large selection can hit the combined work cap even
+when both tuple-size limits pass. The function preserves selected order but removes
+all unselected structure, so it is not suitable when skipped nodes or original
+depths must remain visible. The new links refer to the selected hierarchy. Keep the
+original links if omitted ancestors must be restored later.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Rank Hierarchy Paths with Bounded Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+- [Rank Hierarchy Paths with Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

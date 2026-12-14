@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [parsing, page-ranges]
 tested_python:
   - "3.14"
 dependencies: []
@@ -87,5 +88,7 @@ or when the user explicitly controls output order.
 
 <!-- catalog:related:start -->
 - [Report Missing Grid-Tick Runs Without Enumerating the Grid](report-missing-grid-tick-runs-without-enumerating-the-grid.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

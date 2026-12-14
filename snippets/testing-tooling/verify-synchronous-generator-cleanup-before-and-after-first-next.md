@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - lifecycle-management
   - testing
+tags: [behavioral-checks, generator-cleanup]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ suspended generator unwinds the block and executes its `finally` clause.
 
 ## When to Use
 
-Use this for a test of a generator that opens a resource inside its body and
-can be abandoned after a partial read. Observe both the generator state and
-a cleanup effect. A closed state by itself does not tell you whether any
+Test what happens when a caller closes a resource-owning generator before the
+first read or after consuming just one item. Observe both the generator state
+and a cleanup effect. A closed state by itself does not tell you whether any
 cleanup was needed or performed.
 
 ## Implementation
@@ -90,6 +91,8 @@ close raises `RuntimeError`. These checks apply to synchronous generators.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Collect a Bounded Async-Generator Prefix with Deterministic Closure](../concurrency-lifecycle/collect-a-bounded-async-generator-prefix-with-deterministic-closure.md)
+- [Read an Async Generator Prefix and Close the Generator on Exit](../concurrency-lifecycle/collect-a-bounded-async-generator-prefix-with-deterministic-closure.md)
 - [Capture Unraisable Exception Types in a Scoped Test](capture-unraisable-exception-types-in-a-scoped-test.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

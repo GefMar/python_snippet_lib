@@ -1,9 +1,10 @@
 ---
-title: "Count Index-Distinct Subsequence Matches of a Fixed Token Pattern"
+title: "Count Subsequence Matches of a Token Pattern"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dynamic-programming, subsequences]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md
 ---
 
-# Count Index-Distinct Subsequence Matches of a Fixed Token Pattern
+# Count Subsequence Matches of a Token Pattern
 
 ## Idea and Problem
 
@@ -84,4 +85,6 @@ a match stays inside one session.
 <!-- catalog:related:start -->
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

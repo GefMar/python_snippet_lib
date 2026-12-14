@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [csv, optional-columns]
 tested_python:
   - "3.14"
 dependencies: []
@@ -194,4 +195,6 @@ caller's source generator.
 
 <!-- catalog:related:start -->
 - [Prune Empty Values from JSON-Like Data](../configuration-serialization/prune-empty-values-from-json-like-data.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

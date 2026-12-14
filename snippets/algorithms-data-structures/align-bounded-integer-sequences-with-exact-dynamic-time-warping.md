@@ -1,9 +1,10 @@
 ---
-title: "Align Bounded Integer Sequences with Exact Dynamic Time Warping"
+title: "Align Integer Sequences with Exact Dynamic Time Warping"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dynamic-programming, dynamic-time-warping]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../data-processing/match-increasing-timestamps-to-the-nearest-right-timestamp-within-a-tolerance.md
 ---
 
-# Align Bounded Integer Sequences with Exact Dynamic Time Warping
+# Align Integer Sequences with Exact Dynamic Time Warping
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ advance-second whenever multiple optimal suffix continuations are available.
 
 ## When to Use
 
-Use this algorithm when two complete, bounded integer sequences may progress
+Use dynamic time warping when two complete, bounded integer sequences may progress
 at different rates and callers need both the exact accumulated cost and every
 coordinate in one deterministic alignment. The returned path is useful for
 auditing which values were paired or for building small reference fixtures.
@@ -198,15 +199,15 @@ that the optimum is unique. Changing that priority can change the returned
 path without changing its cost. Complete validation occurs before the table or
 result is built.
 
-This implementation has no warping window, normalization, multidimensional
-points, per-position weights, approximate arithmetic, or early abandonment.
-It does not stream either input, update an earlier alignment, enumerate every
-optimum, or infer semantic similarity beyond exact absolute integer distance.
+One position may match a long run in the other sequence. Constrain the path to a
+band if only small timing differences are plausible.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
-- [Rank Hierarchy Paths with Bounded Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+- [Reconstruct a Levenshtein Edit Script Between Unicode Strings](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+- [Rank Hierarchy Paths with Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
 - [Match Increasing Timestamps to the Nearest Right Timestamp Within a Tolerance](../data-processing/match-increasing-timestamps-to-the-nearest-right-timestamp-within-a-tolerance.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

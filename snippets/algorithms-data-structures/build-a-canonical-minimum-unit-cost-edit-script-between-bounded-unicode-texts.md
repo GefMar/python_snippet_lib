@@ -1,9 +1,10 @@
 ---
-title: "Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts"
+title: "Reconstruct a Levenshtein Edit Script Between Unicode Strings"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [string-matching, edit-distance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md
 ---
 
-# Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts
+# Reconstruct a Levenshtein Edit Script Between Unicode Strings
 
 ## Idea and Problem
 
@@ -30,7 +31,7 @@ canonical result.
 
 ## When to Use
 
-Use this algorithm when bounded text must be aligned reproducibly and callers
+Use an edit script when bounded text must be aligned reproducibly and callers
 need replayable operations, not just a similarity score. The fixed tie rule is
 useful in tests, review tools, and deterministic transformations where several
 minimum scripts may exist.
@@ -258,7 +259,9 @@ Visually identical text can therefore have a nonzero code-point distance.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Rank Hierarchy Paths with Bounded Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+- [Rank Hierarchy Paths with Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
 - [Render a Stable Unified Diff for Nested JSON Values](../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

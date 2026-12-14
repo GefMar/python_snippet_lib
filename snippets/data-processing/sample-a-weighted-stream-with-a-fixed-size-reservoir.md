@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - resource-management
+tags: [streams-and-batching, reservoir-sampling, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -148,20 +149,21 @@ assert (
 
 ## Trade-offs and Limitations
 
-Processing `n` items costs `O(n log k)` time, `O(k)` memory, one weight call,
-and one pseudorandom draw per item. The function must exhaust a finite stream
-before returning, and its output is source-ordered rather than randomly
-ordered. With `k > 1`, an item's inclusion probability is not simply its
-weight divided by the total weight. Extreme weight ratios and finite floating-
-point random values can collapse priorities into ties; earlier input wins an
-exact tie. Filter intentionally excluded items before calling because zero and
-negative weights are rejected. A seeded `Random` is reproducible, not
-cryptographically secure, and changing Python's generator or the priority
-formula changes exact seeded samples.
+Processing `n` items costs `O(n log k)` time, `O(k)` memory, one weight call, and
+one pseudorandom draw per item. The function must exhaust a finite stream before
+returning, and its output is source-ordered rather than randomly ordered. With
+`k > 1`, an item's inclusion probability is not simply its weight divided by the
+total weight. Extreme weight ratios and finite floating-point random values can
+collapse priorities into ties; earlier input wins an exact tie. Filter intentionally
+excluded items before calling because zero and negative weights are rejected. A
+seeded `Random` is reproducible, not cryptographically secure, and changing Python's
+generator or the priority formula changes exact seeded samples.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Sample a Stream with a Fixed-Size Reservoir](sample-a-stream-with-a-fixed-size-reservoir.md)
 - [Sample Stream Items Independently with a Fixed Probability](sample-stream-items-independently-with-a-fixed-probability.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

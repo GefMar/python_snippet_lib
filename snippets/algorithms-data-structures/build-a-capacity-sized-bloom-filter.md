@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - validation
+tags: [hashing-and-sketches, bloom-filter]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - estimate-distinct-byte-strings-with-a-mergeable-hyperloglog.md
+  - estimate-stream-frequencies-with-a-count-min-sketch.md
 ---
 
 # Build a Capacity-Sized Bloom Filter
@@ -154,5 +157,8 @@ for authorization decisions or adversarial denial-of-service boundaries.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Estimate Distinct Byte Strings with a Mergeable HyperLogLog](estimate-distinct-byte-strings-with-a-mergeable-hyperloglog.md)
+- [Estimate Stream Frequencies with a Count-Min Sketch](estimate-stream-frequencies-with-a-count-min-sketch.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Audit a Bounded ZIP Central Directory Without Decompressing Members"
+title: "Audit a ZIP Central Directory Without Decompressing Members"
 snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
   - security
   - validation
+tags: [archives, zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../configuration-serialization/build-a-deterministic-size-capped-ustar-archive-from-bytes.md
 ---
 
-# Audit a Bounded ZIP Central Directory Without Decompressing Members
+# Audit a ZIP Central Directory Without Decompressing Members
 
 ## Idea and Problem
 
-Audit the decoded central-directory metadata of one small in-memory ZIP while never opening, reading, testing, extracting, or decompressing a member.
+Inspect a ZIP central directory for unsafe names and suspicious sizes without decompressing any members.
 
 The audit applies a closed name, kind, compression, declared-size, ratio, tree,
 and local-header-offset policy to the records returned by
@@ -28,10 +29,10 @@ their CRC values remain unverified.
 
 ## When to Use
 
-Use this as an early format-aware filter when a workflow must inventory a
-captured ZIP before a separate stage decides whether and how to process it.
-Choose smaller limits when the expected package shape allows them, and keep
-the returned names private when archive metadata may itself be sensitive.
+Inspect the inventory before deciding whether an archive qualifies for a separate
+extraction step. Choose smaller limits when the expected package shape allows
+them, and keep the returned names private when archive metadata may itself be
+sensitive.
 
 Do not treat success as permission to extract. A trusted extraction design
 still needs destination isolation, race-resistant filesystem operations,
@@ -418,7 +419,9 @@ than replace, a destination-aware extraction policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy](audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
+- [Audit Relative POSIX Archive Member Names Under a Closed Policy](audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
 - [Decompress Exactly One Zlib Stream Under Input and Output Limits](decompress-exactly-one-zlib-stream-under-input-and-output-limits.md)
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](../configuration-serialization/build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Archives](README.md#archives)
 <!-- catalog:related:end -->

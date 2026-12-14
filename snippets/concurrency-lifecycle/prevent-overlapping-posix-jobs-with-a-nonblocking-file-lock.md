@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - automation
+tags: [processes, file-locking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -139,4 +140,6 @@ as contention; other open, lock, unlock, and close failures propagate.
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

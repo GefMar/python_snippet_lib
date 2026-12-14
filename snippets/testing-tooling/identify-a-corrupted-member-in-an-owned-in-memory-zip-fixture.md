@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [fixtures, zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,10 @@ the name of the first bad member, or `None` if the check passes.
 
 ## When to Use
 
-Use this with synthetic ZIP bytes created by your own tests. The example
-limits the archive to 64 KiB and accepts only stored members with unique
-names. This is useful when validating a generated fixture or testing how
-your code reports accidental damage to its bytes.
+Locate a damaged member in an in-memory ZIP fixture created by the test
+itself. The example limits the archive to 64 KiB and accepts only stored
+members with unique names. This is useful when validating a generated fixture
+or testing how your code reports accidental damage to its bytes.
 
 ## Implementation
 
@@ -97,6 +98,8 @@ paths safe for extraction. This recipe performs no extraction.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
+- [Audit a ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
 - [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](../storage-databases/recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

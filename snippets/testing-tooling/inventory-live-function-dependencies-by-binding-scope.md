@@ -5,6 +5,7 @@ use_cases:
   - automation
   - testing
   - validation
+tags: [runtime-introspection, closures, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ does not expose the bound values.
 
 ## When to Use
 
-Use this when refactoring a trusted callback or testing whether a factory
-keeps configuration in a closure rather than looking it up as a module
-global. Use a static scope analyzer when you only have source code.
+Check whether a trusted callback captures its settings in a closure or looks
+them up as module globals at call time. Use a static scope analyzer when you
+only have source code.
 
 ## Implementation
 
@@ -83,6 +84,8 @@ globals.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Index Bounded Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+- [Index Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
 - [Bind Call Arguments and Materialize Defaults from a Signature](../python-language/bind-call-arguments-and-materialize-defaults-from-a-signature.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

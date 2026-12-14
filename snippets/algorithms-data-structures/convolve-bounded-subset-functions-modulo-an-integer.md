@@ -1,10 +1,11 @@
 ---
-title: "Convolve Bounded Subset Functions Modulo an Integer"
+title: "Convolve Subset Functions Modulo an Integer"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, subset-convolution]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md
 ---
 
-# Convolve Bounded Subset Functions Modulo an Integer
+# Convolve Subset Functions Modulo an Integer
 
 ## Idea and Problem
 
@@ -36,7 +37,7 @@ subtraction, and multiplication but no division, so composite moduli are valid.
 
 ## When to Use
 
-Use this operation when two values attached to disjoint parts of a subset must
+Use subset convolution when two values attached to disjoint parts of a subset must
 be combined for every possible union. Examples include bounded subset dynamic
 programs, exact-set decompositions, and joining two families of local choices.
 
@@ -239,15 +240,16 @@ a substantial constant factor; benchmark maximum-size inputs in the target
 environment. Direct enumeration is `O(3**K)` for a complete output table and is
 best kept as a small-input oracle.
 
-Inputs and outputs are materialized exact tuples of canonical residues. The
-function does not normalize signed values, infer a modulus, choose a bit-to-set
-mapping, pad unequal tables, exploit sparsity, or compute XOR, AND, or OR
-convolution.
+Inputs and outputs are materialized exact tuples of canonical residues. The same bit
+must represent the same element on both sides. Two overlapping masks cannot form a
+disjoint partition of their union.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Apply Bounded Subset Zeta and Möbius Transforms Modulo an Integer](apply-bounded-subset-zeta-and-mobius-transforms-modulo-an-integer.md)
-- [Convolve Bounded Integer Vectors under XOR with the Fast Walsh-Hadamard Transform](convolve-bounded-integer-vectors-under-xor-with-the-fast-walsh-hadamard-transform.md)
-- [Count Perfect Matchings in a Bounded Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
+- [Apply Subset Zeta and Möbius Transforms Modulo an Integer](apply-bounded-subset-zeta-and-mobius-transforms-modulo-an-integer.md)
+- [Convolve Integer Vectors under XOR with the Fast Walsh-Hadamard Transform](convolve-bounded-integer-vectors-under-xor-with-the-fast-walsh-hadamard-transform.md)
+- [Count Perfect Matchings in a Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

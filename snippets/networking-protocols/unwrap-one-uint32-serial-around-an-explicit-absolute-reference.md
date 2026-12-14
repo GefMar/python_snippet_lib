@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - networking
   - validation
+tags: [network-packets, serial-numbers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Map one wrapping 32-bit serial to the unique congruent integer nearest an explicit absolute reference, while exposing the exact half-range ambiguity.
+Map a wrapping 32-bit serial to the nearest absolute position, returning None when two positions are equally close.
 
 A wire serial identifies a residue modulo `2**32`, not one absolute epoch. The
 reference supplies the missing epoch information. Reducing the forward modular
@@ -28,10 +29,9 @@ representatives are equally near.
 
 ## When to Use
 
-Use this calculation when a protocol exposes an unsigned 32-bit serial but the
-caller already has a trustworthy absolute reference less than half the serial
-space from the intended value. It is useful at a narrow wire-to-domain boundary
-before ordinary integer comparisons or storage.
+The absolute reference must be less than half the serial space away from the
+intended value. Unwrap the value before comparing or storing positions as ordinary
+integers.
 
 Keep history and acceptance policy outside this function. A stateful receiver
 must still decide how to handle reordering, replay, loss, resets, or a reference
@@ -122,4 +122,6 @@ epoch.
 - [Suppress Stale Keyed Events with Strictly Increasing Sequence Numbers](../reliability-resilience/suppress-stale-keyed-events-with-strictly-increasing-sequence-numbers.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](../configuration-serialization/encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

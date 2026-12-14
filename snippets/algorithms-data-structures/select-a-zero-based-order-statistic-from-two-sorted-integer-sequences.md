@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [sorting-and-selection, order-statistics]
 tested_python:
   - "3.14"
 dependencies: []
@@ -97,6 +98,8 @@ apply that averaging rule separately.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

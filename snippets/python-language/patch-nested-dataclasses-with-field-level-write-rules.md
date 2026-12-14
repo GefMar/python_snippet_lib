@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - data-transformation
   - validation
+tags: [dataclasses-and-copying, nested-updates]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ candidate rather than leaving earlier edits in the original object.
 
 ## When to Use
 
-Use this for validated snapshots and patches with the same model types.
-Here the nested destination and its containing plan are immutable.
-A label and retry count may change; a region may only be filled or
-repeated. A missing destination may be supplied as a whole. Permissions
-do not propagate from a container to its children.
+Apply a validated patch to a snapshot of the same model type. Here the nested
+destination and its containing plan are immutable. A label and retry count may
+change; a region may only be filled or repeated. A missing destination may be
+supplied as a whole. Permissions do not propagate from a container to its
+children.
 
 ## Implementation
 
@@ -104,4 +105,6 @@ from external changes.
 <!-- catalog:related:start -->
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

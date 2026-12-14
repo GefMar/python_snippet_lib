@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - automation
   - interoperability
+tags: [function-dispatch, singledispatch, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -32,10 +33,10 @@ the advertised bounds or replace the rendered value.
 
 ## When to Use
 
-Use this idiom when independently maintained handlers implement one operation,
-the first argument's runtime class is the complete selection key, and inherited
-fallback is desirable. Populate the closed registry at a visible composition
-point before concurrent calls begin.
+Prefer `singledispatch` when independently maintained handlers can choose an
+implementation from the first argument's class and should inherit a fallback.
+Populate the closed registry at a visible composition point before concurrent
+calls begin.
 
 Use an explicit mapping for named strategies, an ordinary conditional for a
 tiny permanently closed choice, or a multiple-dispatch design when later
@@ -213,4 +214,6 @@ for those subclasses.
 - [Dispatch on an Exact Tuple of Argument Types](dispatch-on-an-exact-tuple-of-argument-types.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Type a Narrow Structural Interface with Protocol](type-a-narrow-structural-interface-with-protocol.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

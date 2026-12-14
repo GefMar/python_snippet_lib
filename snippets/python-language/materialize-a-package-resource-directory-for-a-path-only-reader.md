@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - resource-management
+tags: [imports-and-packages, package-resources]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ files available together for the duration of the read.
 
 ## When to Use
 
-Use this when a trusted package supplies a small asset bundle and a
-synchronous reader accepts a real directory. A layout that references a
-neighboring stylesheet or a nested template is a good fit. If the consumer
-only needs text or bytes, read directly from the resource container.
+Bridge a small, trusted package asset bundle to a synchronous reader that
+requires a real directory. A layout that references a neighboring stylesheet
+or a nested template is a good fit. If the consumer only needs text or bytes,
+read directly from the resource container.
 
 ## Implementation
 
@@ -117,5 +118,7 @@ example keeps the observed paths only long enough to assert cleanup.
 
 <!-- catalog:related:start -->
 - [Load Text Templates from Package Resources](load-text-templates-from-package-resources.md)
-- [Hand Off Bounded Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+- [Hand Off Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Imports and packages](README.md#imports-and-packages)
 <!-- catalog:related:end -->

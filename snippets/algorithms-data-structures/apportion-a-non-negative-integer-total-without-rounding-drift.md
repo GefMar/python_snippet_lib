@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [scheduling, apportionment]
 tested_python:
   - "3.14"
 dependencies: []
@@ -83,17 +84,19 @@ assert (allocations, invariants_hold) == (
 
 ## Trade-offs and Limitations
 
-The first positions always receive the remainder, so repeated allocations can
-create systematic front-of-list bias unless callers rotate or randomize a
-separately governed order. The algorithm supports equal integer shares only;
-it has no weights, fractional output, negative totals, minimums, maximums, or
-cross-run fairness state. It materializes one integer per part, using `O(parts)`
-time and memory even when many shares are zero. The 10,000-part ceiling is an
-application safety bound, not a mathematical requirement.
+The first positions always receive the remainder, so repeated allocations can create
+systematic front-of-list bias unless callers rotate or randomize a separately
+governed order. Repeated splits in the same order favor the first recipients
+whenever there is a remainder. Rotate the order across runs if that bias matters. It
+materializes one integer per part, using `O(parts)` time and memory even when many
+shares are zero. The 10,000-part ceiling is an application safety bound, not a
+mathematical requirement.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

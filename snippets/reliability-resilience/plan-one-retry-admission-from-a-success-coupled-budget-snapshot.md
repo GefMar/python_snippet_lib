@@ -5,6 +5,7 @@ use_cases:
   - retry-recovery
   - resource-management
   - validation
+tags: [retry-and-backoff, retry-budget]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Limit retry amplification by admitting retries only from an allowance earned by successful original attempts in one explicit epoch.
+Limit retries to a budget earned by successful first attempts during the same accounting period.
 
 The policy adds a fixed base allowance to an exact rational fraction of primary
 successes. Retries already admitted are counted permanently within the epoch,
@@ -28,10 +29,10 @@ starts.
 
 ## When to Use
 
-Use this planner after another policy has already established that one failed
-operation is safe and useful to retry. The caller must read a coherent snapshot
-for one named epoch and compare-and-swap the returned successor against the
-expected revision before launching the retry.
+Check the retry budget only after confirming that the operation is safe and useful
+to repeat. The caller must read a coherent snapshot for one named epoch and
+compare-and-swap the returned successor against the expected revision before
+launching the retry.
 
 This budget answers only an aggregate amplification question. It does not
 classify failures, establish idempotency, limit attempts per operation, schedule
@@ -263,4 +264,6 @@ planner simply rejects further retries.
 - [Resolve a Guarded Retry Decision from Operation and Worker Policies](resolve-a-guarded-retry-decision-from-operation-and-worker-policies.md)
 - [Plan One Discrete Token-Bucket Admission from an Explicit Tick Snapshot](plan-one-discrete-token-bucket-admission-from-an-explicit-tick-snapshot.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](../storage-databases/compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

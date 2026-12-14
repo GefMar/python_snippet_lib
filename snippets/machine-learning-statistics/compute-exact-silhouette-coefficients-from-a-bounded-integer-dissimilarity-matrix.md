@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Silhouette Coefficients from a Bounded Integer Dissimilarity Matrix"
+title: "Compute Exact Silhouette Coefficients from an Integer Dissimilarity Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [clustering-and-similarity, silhouette, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-an-exact-normalized-one-dimensional-wasserstein-distance.md
 ---
 
-# Compute Exact Silhouette Coefficients from a Bounded Integer Dissimilarity Matrix
+# Compute Exact Silhouette Coefficients from an Integer Dissimilarity Matrix
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ the singleton and all-zero conventions explicitly.
 
 ## When to Use
 
-Use this calculation for a small, fully materialized, symmetric dissimilarity
+Use silhouette scores for a small, fully materialized, symmetric dissimilarity
 matrix when a partition already exists and exact per-sample diagnostics are
 useful for tests or review. Off-diagonal zero is allowed, so duplicate or
 indistinguishable samples remain representable.
@@ -237,14 +238,15 @@ cluster identifier. Labels need not be consecutive, and relabeling does not
 change scores.
 
 Symmetry, nonnegativity, and a zero diagonal are enforced, but the triangle
-inequality is not. This function evaluates one supplied partition; it does not
-build clusters, choose their count, approximate large data, or provide a
-sampling interpretation.
+inequality is not. A high score indicates separation under the supplied distances.
+Changing the distance measure can change which partition looks best.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute an Exact Adjusted Rand Index from Two Bounded Integer Partitions](compute-an-exact-adjusted-rand-index-from-two-bounded-integer-partitions.md)
+- [Compute an Exact Adjusted Rand Index from Two Integer Partitions](compute-an-exact-adjusted-rand-index-from-two-bounded-integer-partitions.md)
 - [Fit Exact One-Dimensional k-Means with Contiguous-Cluster DP](fit-exact-one-dimensional-k-means-with-contiguous-cluster-dp.md)
 - [Compute an Exact Normalized One-Dimensional Wasserstein Distance](compute-an-exact-normalized-one-dimensional-wasserstein-distance.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

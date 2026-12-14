@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Three-State JSON Response Envelope"
+title: "Parse a Three-State JSON Response Envelope"
 snippet_type: integration
 use_cases:
   - networking
   - parsing
   - validation
+tags: [clients-and-pagination, json]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md
 ---
 
-# Parse a Bounded Three-State JSON Response Envelope
+# Parse a Three-State JSON Response Envelope
 
 ## Idea and Problem
 
-Turn one strictly shaped success, fail, or error JSON mapping into a typed immutable result after validating and freezing its complete value tree.
+Convert a success, fail or error response into a typed result and freeze the nested values.
 
 The accepted key matrices are exact: `success` and `fail` contain only
 `status` and `data`; `error` contains `status` and `message`, with optional
@@ -28,8 +29,7 @@ budgets before exposing any nested data.
 
 ## When to Use
 
-Use this integration at the boundary after a trusted JSON decoder has produced
-one small response mapping and all peers have agreed on these three envelope
+Start with a decoded JSON mapping from a peer that uses the same three response
 shapes. Catch `EnvelopeProtocolError` as a malformed peer response, then apply
 application-specific handling to the returned outcome type.
 
@@ -305,7 +305,9 @@ versioned change rather than silently passing through extra members.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
 - [Fingerprint a Set-Like JSON Array Deterministically](../configuration-serialization/fingerprint-a-set-like-json-array-deterministically.md)
-- [Redact Explicit Paths in Bounded JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+- [Redact Explicit Paths in JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

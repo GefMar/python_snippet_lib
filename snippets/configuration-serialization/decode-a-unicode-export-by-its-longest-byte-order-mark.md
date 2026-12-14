@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - interoperability
+tags: [text-encoding, byte-order-mark]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ The little-endian UTF-32 signature starts with the entire little-endian UTF-16 s
 
 ## When to Use
 
-Use this for complete, size-limited exports whose format requires a signature and explicitly gives UTF-32 precedence. If the sender declares an encoding separately, validate that declaration instead of guessing.
+Check the longest byte-order mark first for small, complete exports that
+require a signature and give UTF-32 precedence. If the sender declares an
+encoding separately, validate that declaration instead of guessing.
 
 ## Implementation
 
@@ -62,6 +65,8 @@ The longest match is a format rule, not proof of the encoding. A UTF-16LE file b
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks](decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+- [Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks](decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
 - [Round Trip Mixed UTF-8 Bytes with surrogateescape](round-trip-mixed-utf-8-bytes-with-surrogateescape.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

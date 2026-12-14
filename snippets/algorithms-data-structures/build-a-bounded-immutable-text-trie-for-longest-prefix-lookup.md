@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded Immutable Text Trie for Longest-Prefix Lookup"
+title: "Build an Immutable Text Trie for Longest-Prefix Lookup"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, trie, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/build-a-read-only-mapping-with-canonical-text-keys.md
 ---
 
-# Build a Bounded Immutable Text Trie for Longest-Prefix Lookup
+# Build an Immutable Text Trie for Longest-Prefix Lookup
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ than declaration priority.
 
 ## When to Use
 
-Use this structure for repeated lookups against one fixed in-memory set of text
+Use a prefix trie for repeated lookups against one fixed in-memory set of text
 prefixes when the longest registered match is the complete decision rule. It
 fits bounded classification tables where exact, case-sensitive Unicode text is
 already the intended key representation and caller order must not affect the
@@ -257,16 +258,17 @@ but Python object immutability is not a security boundary. A lookup returns the
 original frozen binding, and an empty query returns `None` because empty
 prefixes are forbidden.
 
-Matching compares exact, case-sensitive Unicode code points without
-normalization. Canonically equivalent spellings may therefore differ. The trie
-does not implement caller-priority routing, updates, autocomplete, all-prefix
-enumeration, wildcards, fuzzy or radix matching, byte or path semantics,
-persistence, or thread-safety guarantees.
+Matching compares exact, case-sensitive Unicode code points without normalization.
+Canonically equivalent spellings may therefore differ. Prefixes are literal strings.
+A registered `/app` also matches `/apple`; use a component boundary if these are
+paths.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Route Items by Ordered Text Prefixes](../data-processing/route-items-by-ordered-text-prefixes.md)
-- [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](../networking-protocols/classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+- [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](../networking-protocols/classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

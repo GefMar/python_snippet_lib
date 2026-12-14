@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - retry-recovery
   - validation
+tags: [ordering-and-recovery, deduplication]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,20 +19,19 @@ related:
 
 ## Idea and Problem
 
-Accept a bounded batch of key and sequence markers only when each marker advances the latest known sequence for its key.
+Classify each event as new or stale by comparing its sequence number with the latest accepted number for that key.
 
-Validate the complete current snapshot and event batch before making any
-decisions. Then process events in supplied order: an unknown key or a strictly
-greater sequence advances the state, while an equal or lower sequence is
-stale. Return original event indexes so the decision remains inspectable
-without attaching payload semantics to the reducer.
+The function validates the whole batch before processing events in arrival
+order. It accepts the first event for an unknown key. After that, only a
+strictly higher number advances the key. A batch can contain both accepted
+and stale events; the result lists their original positions separately.
 
 ## When to Use
 
-Use this reducer when each key has one trustworthy non-negative sequence that
-must increase whenever its state advances. It fits a bounded, already
-materialized replay or reconciliation step where arrival order is authoritative
-and the caller needs only the latest sequence plus accepted and stale indexes.
+Use this reducer when each key has one trustworthy non-negative sequence that must
+increase whenever its state advances. Preserve arrival order when replaying a
+batch. The output tracks the latest sequences and indexes of accepted and stale
+entries.
 
 Use a durable compare-and-swap or transaction when several writers can update
 the same key. Choose a domain-specific reducer when payloads affect state, and
@@ -204,7 +204,9 @@ the caller owns every action based on that classification.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Resolve the Latest Status with an Explicit Mapping](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
+- [Find and Translate the Latest Status in Unordered Events](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Accept Sparse Observations That Preserve Strict Position-Time Order](../algorithms-data-structures/accept-sparse-observations-that-preserve-strict-position-time-order.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Ordering and recovery](README.md#ordering-and-recovery)
 <!-- catalog:related:end -->

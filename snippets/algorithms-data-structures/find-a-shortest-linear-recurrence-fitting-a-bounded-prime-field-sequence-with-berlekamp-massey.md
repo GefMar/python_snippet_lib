@@ -1,10 +1,11 @@
 ---
-title: "Find a Shortest Linear Recurrence Fitting a Bounded Prime-Field Sequence with Berlekamp-Massey"
+title: "Find a Shortest Linear Recurrence Fitting a Prime-Field Sequence with Berlekamp-Massey"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, berlekamp-massey, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md
 ---
 
-# Find a Shortest Linear Recurrence Fitting a Bounded Prime-Field Sequence with Berlekamp-Massey
+# Find a Shortest Linear Recurrence Fitting a Prime-Field Sequence with Berlekamp-Massey
 
 ## Idea and Problem
 
@@ -34,7 +35,7 @@ evaluation and avoids exposing the connection polynomial's opposite signs.
 
 ## When to Use
 
-Use this algorithm when a bounded sequence is known exactly modulo one prime
+Use Berlekamp-Massey when a bounded sequence is known exactly modulo one prime
 and a compact recurrence can replace the stored prefix, support a later-term
 calculation, or provide a reproducible structural check. Every input value must
 already be a canonical residue, and only agreement with the observed prefix is
@@ -218,14 +219,16 @@ member of that set. A short prefix can also support a relation that fails on
 the next unseen term, so this is recurrence fitting, not proof of an unknown
 generator or a forecasting guarantee.
 
-The function supports prime fields only. It does not handle composite rings,
-extension fields, missing samples, corrupt residues, multivariate sequences,
-confidence measures, or automatic distant-term evaluation.
+The function supports prime fields only. A recurrence can fit every supplied term
+and still fail on the next one. Check it against withheld terms before
+extrapolating.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
-- [Convolve Bounded Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Convolve Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

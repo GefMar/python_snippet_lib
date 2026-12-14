@@ -5,6 +5,7 @@ use_cases:
   - observability
   - resource-management
   - retry-recovery
+tags: [log-files, log-rotation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,14 +28,13 @@ budget covers the complete result.
 
 ## When to Use
 
-Use this recipe for a regular local log whose rotation policy renames the
-current file to one known path before creating a new current file. Persist the
-returned checkpoint only after the returned bytes have been delivered
-durably. Keep calls frequent enough that no second rotation can occur between
-successful checkpoints, and choose a byte limit above the expected delta. The
-filesystem must expose stable, meaningful `st_dev` and `st_ino` values plus
-compatible rename behavior; verify those assumptions before using a network,
-overlay, or unusual platform filesystem.
+The rotator must move the current log to a known path and then create a new file
+under the original name. Persist the returned checkpoint only after the returned
+bytes have been delivered durably. Keep calls frequent enough that no second
+rotation can occur between successful checkpoints, and choose a byte limit above
+the expected delta. The filesystem must expose stable, meaningful `st_dev` and
+`st_ino` values plus compatible rename behavior; verify those assumptions before
+using a network, overlay, or unusual platform filesystem.
 
 Use a logging agent with its own journal when you need compression,
 copy-truncate support, several retained generations, acknowledgements, or
@@ -292,4 +292,6 @@ after processing can intentionally produce at-least-once replay after a crash.
 <!-- catalog:related:start -->
 - [Read the Last Bounded Binary Lines with a Read-Only mmap](../storage-databases/read-the-last-bounded-binary-lines-with-a-read-only-mmap.md)
 - [Report Partition Offsets Behind a Fixed Checkpoint](report-partition-offsets-behind-a-fixed-checkpoint.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Log files](README.md#log-files)
 <!-- catalog:related:end -->

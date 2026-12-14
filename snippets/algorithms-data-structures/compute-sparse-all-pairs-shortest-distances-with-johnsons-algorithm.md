@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, johnson, heapq]
 tested_python:
   - "3.13"
   - "3.14"
@@ -33,7 +34,7 @@ even when no original vertex outside that component can reach it.
 
 ## When to Use
 
-Use this algorithm when all-pairs distances are needed from a static sparse
+Use Johnson's algorithm when all-pairs distances are needed from a static sparse
 directed graph, negative edge weights are valid, and negative cycles must
 invalidate the complete result. It is useful for bounded cost models and
 repeated exact distance lookups where a dense cubic scan would waste work.
@@ -316,15 +317,17 @@ edge declaration order. Self-loops are accepted, but directed endpoint pairs
 must be unique.
 
 Any negative cycle returns one frozen `NegativeCycle()` marker and discards all
-partial distances; the marker carries no cycle witness. The function does not
-return paths or predecessors, select among parallel edges, accept floats,
-reuse work across calls, handle graph updates, or provide a persistent index.
-For dense graphs, its heap overhead can make Floyd-Warshall a better choice.
+partial distances; the marker carries no cycle witness. Only distances are retained.
+For a route to one destination, keep predecessor information in the corresponding
+single-source search. For dense graphs, its heap overhead can make Floyd-Warshall a
+better choice.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Compute All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

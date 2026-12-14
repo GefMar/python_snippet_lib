@@ -1,10 +1,11 @@
 ---
-title: "Build and Evaluate a Bounded Binary Assignment Constraint System"
+title: "Build and Evaluate a Binary Assignment Constraint System"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [search-and-constraints, constraint-solving]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - partition-tagged-items-into-minimum-stable-conflict-free-groups.md
 ---
 
-# Build and Evaluate a Bounded Binary Assignment Constraint System
+# Build and Evaluate a Binary Assignment Constraint System
 
 ## Idea and Problem
 
@@ -366,16 +367,14 @@ It validates the complete assignment boundary and rejects relation values
 outside the closed enum, but it does not reinterpret arbitrary caller-built
 row graphs as another constraint language.
 
-This is a fixed model, not a generic constraint DSL. It has no objectives,
-solver invocation or adapters, callbacks, feasibility claims, NumPy use, or
-file, network, and subprocess behavior. Generated systems may be infeasible;
-the builder only represents and bounds them. Large cases need a separately
-owned sparse representation and solver adapter rather than these Python object
-rows.
+Valid constraints can still be infeasible. The evaluator checks a proposed
+assignment; finding one requires a separate solver.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Report Exact Capacity Deficits for Bounded Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+- [Report Exact Capacity Deficits for Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
 - [Partition Tagged Items into Minimum Stable Conflict-Free Groups](partition-tagged-items-into-minimum-stable-conflict-free-groups.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, variance, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -62,4 +63,6 @@ The sample correction divides the sum of squared deviations by `n - 1`, not by t
 <!-- catalog:related:start -->
 - [Pool Exact Within-Group Sample Variance from Summaries](pool-exact-within-group-sample-variance-from-summaries.md)
 - [Bound the Exact Mean from Finite Integer Histogram Bins](bound-the-exact-mean-from-finite-integer-histogram-bins.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

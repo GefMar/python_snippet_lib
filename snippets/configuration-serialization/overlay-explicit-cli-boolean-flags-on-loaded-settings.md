@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - parsing
+tags: [cli-and-paths, argparse]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ only the fields present in that namespace to preserve loaded values.
 
 ## When to Use
 
-Use this when a command loads and validates its settings before applying CLI
-overrides. Pass an argument sequence without the executable name. The parser
-handles ordinary CLI help and errors, and the overlay can be tested with
-explicit inputs independently of the command's entry point.
+Apply CLI flags after loading and validating the command's settings. Pass an
+argument sequence without the executable name. The parser handles ordinary CLI
+help and errors, and the overlay can be tested with explicit inputs
+independently of the command's entry point.
 
 ## Implementation
 
@@ -90,6 +91,8 @@ constraints, validate the merged settings before using them.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Explicit CLI Argument Tuple Without Reading sys.argv or Exiting](parse-a-bounded-explicit-cli-argument-tuple-without-reading-sys-argv-or-exiting.md)
-- [Resolve Bounded Configuration Layers with Winner Provenance](resolve-bounded-configuration-layers-with-winner-provenance.md)
+- [Parse CLI Arguments Without Reading sys.argv or Exiting](parse-a-bounded-explicit-cli-argument-tuple-without-reading-sys-argv-or-exiting.md)
+- [Resolve Configuration Layers with Winner Provenance](resolve-bounded-configuration-layers-with-winner-provenance.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [CLI and paths](README.md#cli-and-paths)
 <!-- catalog:related:end -->

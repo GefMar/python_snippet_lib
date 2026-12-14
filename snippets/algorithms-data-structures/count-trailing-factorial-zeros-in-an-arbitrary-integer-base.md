@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [number-theory, factorial]
 tested_python:
   - "3.14"
 dependencies: []
@@ -93,6 +94,8 @@ prime powers when answering many queries.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Factor a Bounded Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
+- [Factor a Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
 - [Compute a Huge Binomial Coefficient Modulo a Small Prime with Lucas's Theorem](compute-a-huge-binomial-coefficient-modulo-a-small-prime-with-lucass-theorem.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

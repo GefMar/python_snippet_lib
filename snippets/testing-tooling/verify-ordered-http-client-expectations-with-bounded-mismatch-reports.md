@@ -5,6 +5,7 @@ use_cases:
   - networking
   - testing
   - validation
+tags: [mocking, http]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ useful without copying credentials or payloads into an exception message.
 
 ## When to Use
 
-Use this technique for one single-threaded unit test when the code under test
-already accepts an injected send callable. Normalize the method, safe route,
-selected headers, and body through the same helper on both sides. Declare a
-finite FIFO of calls and predefined responses, then require final verification
-so missing calls cannot pass silently.
+Check the order of HTTP calls in a single-threaded test by supplying a fake
+send function. Normalize the method, safe route, selected headers, and body
+through the same helper on both sides. Declare a finite FIFO of calls and
+predefined responses, then require final verification so missing calls cannot
+pass silently.
 
 Use `unittest.mock` call assertions when simple call recording is enough. Use a
 real test server or protocol-specific transport when redirects, streaming,
@@ -355,4 +356,6 @@ model wire semantics or demonstrate interoperability with a real client stack.
 - [Render a Stable Unified Diff for Nested JSON Values](../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md)
 - [Build a Canonical HTTP Origin Key](../networking-protocols/build-a-canonical-http-origin-key.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

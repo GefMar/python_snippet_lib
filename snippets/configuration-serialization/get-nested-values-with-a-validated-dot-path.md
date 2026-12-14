@@ -4,10 +4,13 @@ snippet_type: recipe
 use_cases:
   - configuration
   - parsing
+tags: [settings, dot-paths]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - resolve-a-bounded-plain-json-pointer.md
+  - ../data-processing/project-nested-records-with-explicit-field-paths.md
 ---
 
 # Get Nested Values with a Validated Dot Path
@@ -24,12 +27,11 @@ and out-of-range indexes.
 
 ## When to Use
 
-Use this recipe for trusted, simple dot paths over data made only of mappings,
-lists, and scalar leaves. It fits configuration lookups when keys do not need
-escaped dots and callers need a clear distinction between missing data and an
-invalid path. Use a token sequence or a query library if keys can contain dots,
-negative indexes are meaningful, or the expression language needs filters and
-wildcards.
+Look up a setting by a trusted dot path through mappings and lists. Keys
+cannot contain literal dots. A malformed path and a valid path to a missing
+value are different errors. Use a token sequence or a query library if keys
+can contain dots, negative indexes are meaningful, or the expression language
+needs filters and wildcards.
 
 ## Implementation
 
@@ -143,5 +145,8 @@ caller that expects a particular value type must validate it separately.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Resolve a Plain JSON Pointer](resolve-a-bounded-plain-json-pointer.md)
+- [Project Nested Records with Explicit Field Paths](../data-processing/project-nested-records-with-explicit-field-paths.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - serialization
   - validation
+tags: [identifiers-and-versions, identity, hashing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,9 +28,9 @@ types or later normalization rules.
 
 ## When to Use
 
-Use this algorithm when several representations of one logical record need the
-same opaque upsert, deletion, or deduplication key. The caller must know which
-small fields define identity and must accept case-insensitive, whitespace-folded
+Derive the same opaque key for updates, deletions and deduplication even when
+different sources spell a record differently. The caller must know which small
+fields define identity and must accept case-insensitive, whitespace-folded
 text equality. All identity fields and their encoded bytes must fit the fixed
 bounds.
 
@@ -182,4 +183,6 @@ records, while including volatile metadata creates unnecessary new keys.
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

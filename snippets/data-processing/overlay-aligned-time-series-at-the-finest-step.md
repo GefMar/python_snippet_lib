@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, resampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -187,4 +188,6 @@ the output covers the union of both series rather than only their overlap.
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Find a Point in Disjoint Half-Open Intervals](../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md)
 - [Split a Half-Open UTC Range Across Ordered Storage Tiers](../storage-databases/split-a-half-open-utc-range-across-ordered-storage-tiers.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

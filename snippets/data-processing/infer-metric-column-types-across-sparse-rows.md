@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, type-inference]
 tested_python:
   - "3.14"
 dependencies: []
@@ -103,4 +104,6 @@ separately before writing data.
 <!-- catalog:related:start -->
 - [Profile Absent, Null and Populated Fields in Sparse Records](profile-absent-null-and-populated-fields-in-sparse-records.md)
 - [Plan an Additive SQLite Column Projection](../storage-databases/plan-an-additive-sqlite-column-projection.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

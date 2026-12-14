@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, permutations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -194,16 +195,16 @@ factorial multiplication, division, `divmod`, and addition grows with operand
 width. Direct access to one arrangement does not make the factorial-size space
 practical to enumerate.
 
-The functions rank positions, not arbitrary pool values. They reject missing,
-repeated, Boolean, and out-of-range indexes and do not support multiset
-permutations, custom comparison orders, random selection, mutation of the
-domain between operations, or enumeration of preceding and following
-arrangements.
+The functions rank positions, not arbitrary pool values. A rank refers to one fixed
+domain size. For repeated values, rank positions only if exchanging equal values
+should count as a distinct permutation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
-- [Return the Next Lexicographic Permutation of Bounded Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Return the Next Lexicographic Permutation of Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

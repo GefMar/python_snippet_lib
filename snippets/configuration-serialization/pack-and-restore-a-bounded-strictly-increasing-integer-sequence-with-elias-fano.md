@@ -1,10 +1,11 @@
 ---
-title: "Pack and Restore a Bounded Strictly Increasing Integer Sequence with Elias–Fano"
+title: "Pack and Restore Increasing Integers with Elias–Fano"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [binary-formats, elias-fano]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../algorithms-data-structures/rank-and-unrank-index-combinations-in-itertools-combinations-order.md
 ---
 
-# Pack and Restore a Bounded Strictly Increasing Integer Sequence with Elias–Fano
+# Pack and Restore Increasing Integers with Elias–Fano
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ of byte zero, making the in-memory layout deterministic and reversible.
 
 ## When to Use
 
-Use this layout when a bounded, sorted set of large non-negative integers needs
-a compact immutable representation that can later be restored in full. It is
-especially useful when the universe is substantially larger than the number of
-stored values and byte-level fixtures must be reproducible.
+Store a sorted set of nonnegative integers compactly when the range of
+possible values is much larger than the set itself. The encoded bytes are
+reproducible and support restoration of the entire set.
 
 Use a format-specific succinct data structure when rank, select, predecessor,
 random access, streaming, or interoperability is required. This snippet defines
@@ -311,25 +311,26 @@ assert exercise_elias_fano_examples() == (512, 17, 1_290_937_834_757_224_021)
 
 ## Trade-offs and Limitations
 
-For `N` values, lower width `L`, and
-`H = ((U - 1) >> L) + N`, packing and restoration use
-`O(N * L + H)` bit work. The two payloads occupy exactly
-`ceil(N * L / 8) + ceil(H / 8)` bytes; the choice of `L` guarantees
-`H < 3N`. Restoration additionally returns `O(N)` Python integer objects, and
-the record, tuple, byte arrays, and interpreter objects add overhead beyond the
+For `N` values, lower width `L`, and `H = ((U - 1) >> L) + N`, packing and
+restoration use `O(N * L + H)` bit work. The two payloads occupy exactly
+`ceil(N * L / 8) + ceil(H / 8)` bytes; the choice of `L` guarantees `H < 3N`.
+Restoration additionally returns `O(N)` Python integer objects, and the
+record, tuple, byte arrays, and interpreter objects add overhead beyond the
 packed payload sizes.
 
-The input is restricted to at most 65,536 exact integers in
-`0..2**63 - 1`. The layout stores `U` as one past the final value, validates
-exact byte lengths and zero padding, and rejects records that do not reproduce
-exactly after decoding and re-encoding. It provides no rank, select,
-predecessor, incremental update, compression container, checksum, or
-interoperability guarantee.
+The input is restricted to at most 65,536 exact integers in `0..2**63 - 1`.
+The layout stores `U` as one past the final value, validates exact byte
+lengths and zero padding, and rejects records that do not reproduce exactly
+after decoding and re-encoding. Restore the sequence before querying it. This
+layout has no index for rank, select or predecessor searches, and changing a
+value requires repacking.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
-- [Maintain a Bounded Integer Multiset with Fenwick Rank and Select](../algorithms-data-structures/maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
+- [Pack Boolean Values into Bytes and Preserve the Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
+- [Maintain an Integer Multiset with Fenwick Rank and Select](../algorithms-data-structures/maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](../algorithms-data-structures/rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

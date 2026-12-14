@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, covariance, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -98,5 +99,7 @@ a sample, use the population denominator `n` in the centered formula.
 
 <!-- catalog:related:start -->
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
-- [Compute Exact Full-Window Trailing Medians for Bounded Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+- [Compute Exact Full-Window Trailing Medians for Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

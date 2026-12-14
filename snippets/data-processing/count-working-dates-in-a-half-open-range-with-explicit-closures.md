@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dates-and-times, working-days]
 tested_python:
   - "3.14"
 dependencies: []
@@ -107,4 +108,6 @@ computed from jurisdiction-specific rules.
 <!-- catalog:related:start -->
 - [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md)
 - [Convert a Weekday Bitmask to a Canonical Cron Schedule](../configuration-serialization/convert-a-weekday-bitmask-to-a-canonical-cron-schedule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

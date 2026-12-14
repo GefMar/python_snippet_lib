@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - lifecycle-management
+tags: [async-tasks, event-loop, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -81,6 +82,8 @@ passed to `asyncio.run()` is simpler.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
 - [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

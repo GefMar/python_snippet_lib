@@ -1,10 +1,11 @@
 ---
-title: "Maintain a Bounded Integer Multiset with Fenwick Rank and Select"
+title: "Maintain an Integer Multiset with Fenwick Rank and Select"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, fenwick-tree, bisect]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - answer-static-k-th-smallest-queries-on-bounded-integer-ranges-with-a-persistent-segment-tree.md
 ---
 
-# Maintain a Bounded Integer Multiset with Fenwick Rank and Select
+# Maintain an Integer Multiset with Fenwick Rank and Select
 
 ## Idea and Problem
 
-Own counts over a fixed sorted integer universe so duplicate-aware insertion, removal, rank, and selection remain bounded and logarithmic.
+Track duplicate counts over a fixed set of integers and support insertion, removal, rank and selection in logarithmic time.
 
 A coordinate map resolves mutations and exact-count queries, while a Fenwick
 tree stores prefix occurrence totals. `rank(value)` sums the coordinates below
@@ -29,7 +30,7 @@ occurrence without expanding duplicates into a list.
 
 ## When to Use
 
-Use this structure when the complete coordinate universe is known in advance,
+Use a Fenwick tree when the complete coordinate universe is known in advance,
 duplicates matter, and a bounded mutable population needs frequent rank or
 order-statistic queries. Typical uses include compact simulation state,
 bounded frequency indexes, and deterministic test or scheduling models.
@@ -289,7 +290,9 @@ unchanged because all coordinate and total checks precede mutation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
-- [Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
-- [Answer Static K-th-Smallest Queries on Bounded Integer Ranges with a Persistent Segment Tree](answer-static-k-th-smallest-queries-on-bounded-integer-ranges-with-a-persistent-segment-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
+- [Find the K-th Smallest Value in a Range with a Persistent Segment Tree](answer-static-k-th-smallest-queries-on-bounded-integer-ranges-with-a-persistent-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

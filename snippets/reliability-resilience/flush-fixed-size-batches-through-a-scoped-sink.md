@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - retry-recovery
+tags: [flow-control, batching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Collect pushed items into fixed-size immutable batches and flush the final partial batch only when the surrounding operation exits successfully.
+Batch pushed items by count and flush the last partial batch only on a successful exit.
 
 A one-use context manager makes the lifecycle explicit: items are accepted only
 while its scope is active, full batches are sent immediately, and a clean exit
@@ -28,10 +29,9 @@ enters a terminal failed state instead of guessing whether a retry is safe.
 
 ## When to Use
 
-Use this pattern when a synchronous operation naturally pushes items one at a
-time, the sink accepts a complete tuple, and batching by item count is the
-correct boundary. Treat a normal sink return as acknowledgement, and choose a
-batch size that keeps both the tuple and the sink operation comfortably
+Choose count-based batching when a synchronous producer emits one item at a time
+and the sink accepts tuples. Treat a normal sink return as acknowledgement, and
+choose a batch size that keeps both the tuple and the sink operation comfortably
 bounded.
 
 Use a transaction, durable queue, or idempotency protocol when acceptance must
@@ -301,4 +301,6 @@ even if the callback catches the immediate rejection.
 - [Commit a Source Checkpoint Only After the Sink Accepts a Batch](commit-a-source-checkpoint-only-after-the-sink-accepts-a-batch.md)
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

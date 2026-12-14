@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, mobius-transform]
 tested_python:
   - "3.13"
   - "3.14"
@@ -264,15 +265,15 @@ sentinel entry for zero. Unlike subset transforms, the tuple length need not
 be a power of two. Inputs must already be canonical residues, and results are
 always reduced to the same canonical range.
 
-The functions materialize a complete dense prefix. They do not compute or
-return the number-theoretic Möbius function itself, infer a modulus, normalize
-signed inputs, exploit sparsity, extend a previous table, or evaluate other
-forms of convolution.
+The functions materialize a complete dense prefix. If only one divisor sum is
+needed, enumerating that number's divisors avoids building the whole prefix.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Apply Bounded Subset Zeta and Möbius Transforms Modulo an Integer](apply-bounded-subset-zeta-and-mobius-transforms-modulo-an-integer.md)
-- [Compute Euler's Totient Function Through a Bounded Limit with a Linear Sieve](compute-eulers-totient-function-through-a-bounded-limit-with-a-linear-sieve.md)
-- [Convolve Bounded Subset Functions Modulo an Integer](convolve-bounded-subset-functions-modulo-an-integer.md)
+- [Apply Subset Zeta and Möbius Transforms Modulo an Integer](apply-bounded-subset-zeta-and-mobius-transforms-modulo-an-integer.md)
+- [Compute Euler's Totient Function Through a Limit with a Linear Sieve](compute-eulers-totient-function-through-a-bounded-limit-with-a-linear-sieve.md)
+- [Convolve Subset Functions Modulo an Integer](convolve-bounded-subset-functions-modulo-an-integer.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

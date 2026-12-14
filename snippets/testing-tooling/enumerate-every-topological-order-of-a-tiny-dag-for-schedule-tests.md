@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, topological-sort]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,9 @@ rechecking every precedence edge from scratch at each recursive prefix.
 
 ## When to Use
 
-Use this technique for a fixed test fixture with no more than eight named steps
-when code should behave correctly under every serial order permitted by its
-dependencies. It is useful for testing planners, hooks, migrations, or staged
-workflows that might accidentally rely on one incidental topological order.
+Try every dependency-compatible serial order for up to eight named steps. This
+exposes migrations, hooks and planners that happen to work only because one
+ready step usually runs first.
 
 The node declaration order is only a reproducible result-order policy; it does
 not add precedence. Use an ordinary topological sort when one valid production
@@ -261,4 +261,6 @@ space, or scale beyond eight nodes.
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Generate a Deterministic Pairwise-Covering Matrix from Closed String Parameters](generate-a-deterministic-pairwise-covering-matrix-from-closed-string-parameters.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Find the Nth Weekday in a Calendar Month"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [dates-and-times, calendar]
 tested_python:
   - "3.14"
 dependencies: []
@@ -53,11 +54,15 @@ assert (
 
 ## Trade-offs and Limitations
 
-This returns a date, not a timezone-aware execution time. It does not skip holidays, move missing occurrences forward, or implement a recurrence calendar. Years must fit the supported range of date.
+This returns a date, not a timezone-aware execution time. It does not skip holidays,
+move missing occurrences forward, or implement a recurrence calendar. The year must
+be within the range supported by `datetime.date`.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md)
 - [Split a Half-Open Date Range into Clipped ISO Weeks](split-a-half-open-date-range-into-clipped-iso-weeks.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

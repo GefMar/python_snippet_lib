@@ -1,9 +1,10 @@
 ---
-title: "Compute the Transitive Reduction of a Bounded Directed Acyclic Graph"
+title: "Compute the Transitive Reduction of a Directed Acyclic Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, transitive-reduction, dag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - classify-bounded-dag-stages-as-ready-waiting-or-blocked.md
 ---
 
-# Compute the Transitive Reduction of a Bounded Directed Acyclic Graph
+# Compute the Transitive Reduction of a Directed Acyclic Graph
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ order.
 
 ## When to Use
 
-Use this algorithm for a complete, small DAG whose edges express dependency or
+Use transitive reduction for a complete, small DAG whose edges express dependency or
 precedence and whose direct view should omit relationships already implied by
 longer paths. It is useful before rendering a dependency diagram or presenting
 the smallest direct edge set with the same reachability.
@@ -244,17 +245,18 @@ with edges takes `O(E(V + E))` total time; an edgeless graph takes `O(V)`.
 Adjacency, traversal state, and the returned edge tuple use `O(V + E)` memory,
 while one omission check uses `O(V)` temporary state.
 
-The result is unique only because the accepted graph is a DAG. The function
-does not compute a cyclic minimum equivalent graph, transitive closure, paths,
-weights, edge history, or every redundant-path witness. It also excludes
-incremental updates and does not mutate either input tuple. The repeated
-reachability scans favor a small auditable implementation over asymptotically
-faster bit-set or matrix methods for larger graphs.
+The result is unique only because the accepted graph is a DAG. Removing a redundant
+edge can change shortest-path lengths even though reachability stays the same. It
+also excludes incremental updates and does not mutate either input tuple. The
+repeated reachability scans favor a small auditable implementation over
+asymptotically faster bit-set or matrix methods for larger graphs.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
-- [Classify Bounded DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Classify DAG Stages as Ready, Waiting, or Blocked](classify-bounded-dag-stages-as-ready-waiting-or-blocked.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

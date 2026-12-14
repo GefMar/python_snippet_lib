@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, gap-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -81,4 +82,6 @@ instead of sample counts for irregular observations.
 <!-- catalog:related:start -->
 - [Extract State Transitions with Two-Threshold Hysteresis](extract-state-transitions-with-two-threshold-hysteresis.md)
 - [Forward Fill Only Short Missing Runs](forward-fill-only-short-missing-runs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

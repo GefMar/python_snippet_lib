@@ -1,9 +1,10 @@
 ---
-title: "Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy"
+title: "Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [intervals, interval-merging]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - read-a-bounded-range-from-non-overlapping-byte-segments.md
 ---
 
-# Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy
+# Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ result.
 
 ## When to Use
 
-Use this algorithm to normalize an in-memory collection of signed 64-bit
+Use interval coalescing to normalize an in-memory collection of signed 64-bit
 integer ranges before coverage checks, indexing, or storage. It handles
 duplicates and intervals contained inside larger intervals, accepts an empty
 tuple, and never mutates the input.
@@ -199,5 +200,7 @@ policy.
 <!-- catalog:related:start -->
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
 - [Cover a Half-Open Integer Range with Dyadic Intervals](cover-a-half-open-integer-range-with-dyadic-intervals.md)
-- [Read a Bounded Range from Non-Overlapping Byte Segments](read-a-bounded-range-from-non-overlapping-byte-segments.md)
+- [Read a Range from Non-Overlapping Byte Segments](read-a-bounded-range-from-non-overlapping-byte-segments.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

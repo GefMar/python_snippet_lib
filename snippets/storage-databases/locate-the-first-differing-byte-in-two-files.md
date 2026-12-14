@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - data-transformation
+tags: [files-and-paths, file-comparison]
 tested_python:
   - "3.14"
 dependencies: []
@@ -71,6 +72,8 @@ Memory use is bounded by the block size, but identical files must be read in ful
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

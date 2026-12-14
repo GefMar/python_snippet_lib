@@ -5,10 +5,13 @@ use_cases:
   - security
   - validation
   - interoperability
+tags: [authentication, pkce]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - ../configuration-serialization/decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md
+  - match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md
 ---
 
 # Verify an RFC 7636 S256 PKCE Challenge
@@ -25,12 +28,11 @@ normalized method names, or other accidental protocol variants.
 
 ## When to Use
 
-Use this recipe inside the token-exchange boundary of an OAuth authorization
-server that has already recorded `S256` for the authorization request. The
-stored challenge, authorization code, client, redirect URI, and user session
-must already be bound by the surrounding protocol state. Use a maintained
-OAuth implementation when you need the complete authorization flow rather
-than this isolated comparison primitive.
+At token exchange, use this only for an authorization request that recorded
+`S256`. The stored challenge, authorization code, client, redirect URI, and user
+session must already be bound by the surrounding protocol state. Use a maintained
+OAuth implementation when you need the complete authorization flow rather than
+this isolated comparison primitive.
 
 ## Implementation
 
@@ -108,18 +110,21 @@ assert (
 
 ## Trade-offs and Limitations
 
-This implements only the `S256` transformation and comparison defined by RFC
-7636. It intentionally excludes `plain`, method negotiation, absent-PKCE
-policy, padding tolerance, and downgrade behavior. Constant-time comparison
-does not protect an otherwise incorrect OAuth flow: the caller still needs
-TLS, high-entropy verifier generation, one-time authorization codes, secure
-challenge storage, transaction binding, expiry, replay prevention, and
-careful error responses. The function raises for malformed protocol values but
-returns `False` for a well-formed mismatch so the surrounding endpoint can map
-both outcomes to its own non-revealing response policy.
+This implements only the `S256` transformation and comparison defined by RFC 7636.
+It intentionally excludes `plain`, method negotiation, absent-PKCE policy, padding
+tolerance, and downgrade behavior. Constant-time comparison protects only the
+comparison. The caller still needs TLS, high-entropy verifiers, one-time
+authorization codes and secure challenge storage. Bind each challenge to its
+transaction, enforce expiry and prevent replay without leaking details in errors.
+The function raises for malformed protocol values but returns `False` for a
+well-formed mismatch so the surrounding endpoint can map both outcomes to its own
+non-revealing response policy.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](../configuration-serialization/decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md)
+- [Match RFC 6238 SHA-256 TOTP Codes over a Counter Window](match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authentication](README.md#authentication)
 <!-- catalog:related:end -->

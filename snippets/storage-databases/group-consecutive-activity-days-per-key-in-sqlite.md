@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - persistence
+tags: [sqlite-queries, window-functions, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -73,4 +74,6 @@ The final count measures distinct active days, not event volume. A missing day a
 <!-- catalog:related:start -->
 - [Compare SQLite Row Multiplicities with a Signed Union](compare-sqlite-row-multiplicities-with-a-signed-union.md)
 - [Aggregate Consecutive Values into Weighted Runs](../data-processing/aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

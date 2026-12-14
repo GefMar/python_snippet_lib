@@ -1,9 +1,10 @@
 ---
-title: "Scan Bounded Table Cells Without Retaining Matched Secrets"
+title: "Scan Table Cells Without Retaining Matched Secrets"
 snippet_type: recipe
 use_cases:
   - security
   - validation
+tags: [redaction, secret-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,27 +14,25 @@ related:
   - redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md
 ---
 
-# Scan Bounded Table Cells Without Retaining Matched Secrets
+# Scan Table Cells Without Retaining Matched Secrets
 
 ## Idea and Problem
 
-Scan a small immutable table with one closed assignment-token heuristic while returning only bounded, value-free finding coordinates.
+Scan table cells for possible credential assignments and return locations instead of candidate values.
 
 The function validates the complete rectangular input before scanning. It then
 walks rows in tuple order, columns in schema order, and matches from left to
-right. Every frozen finding carries only a conservative row identifier, a
-column name, the closed rule kind, and a one-based occurrence ordinal within
-that cell; it never carries the match, surrounding text, a masked suffix,
-entropy, or a secret-derived fingerprint.
+right. Each finding identifies the row, column, rule and one-based match number
+within the cell. It contains neither the matched text nor a fingerprint derived
+from it.
 
 ## When to Use
 
-Use this recipe after a trusted parser has already materialized a small table
-as exact strings and a caller needs passive triage without preserving candidate
-values in the result. Row identifiers and column names must be unique and use
-the narrow grammars below. The fixed detector recognizes several common
-credential-like labels followed by `=`, `:=`, or `:` and an 8-96 character
-ASCII token shape. Callers cannot supply regular expressions or callbacks.
+Use this for preliminary review of a small table of strings when the report must
+not include any matching values. Row identifiers and column names must be unique
+and use the narrow grammars below. The fixed detector recognizes several common
+credential-like labels followed by `=`, `:=`, or `:` and an 8-96 character ASCII
+token shape. Callers cannot supply regular expressions or callbacks.
 
 Keep parsing, authorization, remediation, and display outside this boundary.
 Pass only the required columns, keep the returned coordinates access-controlled,
@@ -234,7 +233,9 @@ controlled-memory design when memory erasure is a requirement.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate Parsed CSV Rows with Bounded Structured Problems](../data-processing/validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](../data-processing/validate-parsed-csv-rows-with-bounded-structured-problems.md)
 - [Separate Executable and Redacted Views of a Command Argument Vector](separate-executable-and-redacted-views-of-a-command-argument-vector.md)
 - [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

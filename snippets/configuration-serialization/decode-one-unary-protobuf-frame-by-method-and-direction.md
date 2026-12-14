@@ -1,10 +1,11 @@
 ---
-title: "Decode One Unary Protobuf Frame by Method and Direction"
+title: "Decode a Unary gRPC Message by Method and Direction"
 snippet_type: integration
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [protobuf, grpc, framing]
 tested_python:
   - "3.14"
 dependencies:
@@ -15,7 +16,7 @@ related:
   - adapt-bounded-json-output-to-a-protobuf-message.md
 ---
 
-# Decode One Unary Protobuf Frame by Method and Direction
+# Decode a Unary gRPC Message by Method and Direction
 
 ## Idea and Problem
 
@@ -23,7 +24,9 @@ Choose the request or response message type from a unary method descriptor and d
 
 ## When to Use
 
-Use this when you already have the complete envelope, a trusted descriptor pool, the exact case-sensitive method path and a known direction. Request and response schemas can differ even when the path is identical.
+Start with one complete envelope, a trusted descriptor pool, the exact
+case-sensitive method path and a known direction. Request and response schemas
+can differ even when the path is identical.
 
 ## Implementation
 
@@ -128,6 +131,8 @@ The five-byte prefix carries a compression flag and a big-endian payload length.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Load a Bounded Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
-- [Adapt Bounded JSON Output to a Protobuf Message](adapt-bounded-json-output-to-a-protobuf-message.md)
+- [Load a Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
+- [Adapt JSON Output to a Protobuf Message](adapt-bounded-json-output-to-a-protobuf-message.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Protobuf](README.md#protobuf)
 <!-- catalog:related:end -->

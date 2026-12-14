@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [build-artifacts, pathlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,9 @@ when reusing a multi-predicate classifier.
 
 ## When to Use
 
-Use this on Python 3.14 or later when a test keeps a path from an initial
-directory listing and then replaces the named file or directory. Reuse
-cached information while the tree is stable. Refresh after a known change
-in the test-owned tree.
+On Python 3.14 or later, refresh a path obtained from a directory listing when
+a test replaces the file or directory at that name. Reuse cached information
+while the tree is stable. Refresh after a known change in the test-owned tree.
 
 ## Implementation
 
@@ -91,5 +91,7 @@ changes between inspection and later use.
 
 <!-- catalog:related:start -->
 - [Copy a Test Fixture Tree with an Explicit Symlink Policy](copy-a-test-fixture-tree-with-an-explicit-symlink-policy.md)
-- [Build a Bounded File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Build a File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

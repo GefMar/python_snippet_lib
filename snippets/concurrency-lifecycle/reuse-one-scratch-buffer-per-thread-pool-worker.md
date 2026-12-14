@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - resource-management
+tags: [worker-pools, thread-local, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,4 +90,6 @@ deliberate tampering.
 <!-- catalog:related:start -->
 - [Restore Thread-Local State Between Jobs on a Reused Worker](restore-thread-local-state-between-jobs-on-a-reused-worker.md)
 - [Map a Large Iterable with a Bounded Thread-Pool Submission Buffer](map-a-large-iterable-with-a-bounded-thread-pool-submission-buffer.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

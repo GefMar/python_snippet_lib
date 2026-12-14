@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - serialization
+tags: [dates-and-times, iso-week]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Check the exact lexical form first, then use the date type to validate the week 
 
 ## When to Use
 
-Use this for interchange fields that require the single extended ISO week-date spelling with a four-digit year. It is not a general parser for ISO date variants.
+Require an extended ISO week date such as `2020-W53-5` when a field must
+identify a week and weekday rather than a month and day. The year must have
+four digits.
 
 ## Implementation
 
@@ -74,4 +77,6 @@ The supported dates are limited by the Python date type. The result is a day rat
 <!-- catalog:related:start -->
 - [Split a Half-Open Date Range into Clipped ISO Weeks](../data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md)
 - [Convert Aware Datetimes to Exact Unix Microseconds](../data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

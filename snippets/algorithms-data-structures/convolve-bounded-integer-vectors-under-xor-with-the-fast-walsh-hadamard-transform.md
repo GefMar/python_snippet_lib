@@ -1,10 +1,11 @@
 ---
-title: "Convolve Bounded Integer Vectors under XOR with the Fast Walsh-Hadamard Transform"
+title: "Convolve Integer Vectors under XOR with the Fast Walsh-Hadamard Transform"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, walsh-hadamard, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-the-earliest-maximum-xor-index-pair-in-bounded-unsigned-64-bit-integers-with-a-binary-trie.md
 ---
 
-# Convolve Bounded Integer Vectors under XOR with the Fast Walsh-Hadamard Transform
+# Convolve Integer Vectors under XOR with the Fast Walsh-Hadamard Transform
 
 ## Idea and Problem
 
@@ -159,15 +160,15 @@ than the signed-32-bit inputs, but Python integers retain them exactly. The
 explicit length and input bounds keep that growth finite.
 
 The transform requires equal power-of-two lengths and returns one complete
-materialized vector. It does not compute ordinary, cyclic, AND, or OR
-convolution; it has no floating-point normalization, finite-field modulus,
-streaming mode, sparse representation, multidimensional layout, or automatic
-padding policy.
+materialized vector. The index operation is XOR, not addition. Contributing to mask
+zero requires equal input masks, even when both are nonzero.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Convolve Bounded Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
-- [Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
-- [Find the Earliest Maximum-XOR Index Pair in Bounded Unsigned 64-Bit Integers with a Binary Trie](find-the-earliest-maximum-xor-index-pair-in-bounded-unsigned-64-bit-integers-with-a-binary-trie.md)
+- [Convolve Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
+- [Build a Canonical Reduced XOR Basis for Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
+- [Find the Maximum XOR Pair with a Binary Trie and Break Ties by Index](find-the-earliest-maximum-xor-index-pair-in-bounded-unsigned-64-bit-integers-with-a-binary-trie.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Find the Earliest Maximum-XOR Index Pair in Bounded Unsigned 64-Bit Integers with a Binary Trie"
+title: "Find the Maximum XOR Pair with a Binary Trie and Break Ties by Index"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [bitwise-operations, binary-trie]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md
 ---
 
-# Find the Earliest Maximum-XOR Index Pair in Bounded Unsigned 64-Bit Integers with a Binary Trie
+# Find the Maximum XOR Pair with a Binary Trie and Break Ties by Index
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ lexicographically resolves ties across different queries.
 
 ## When to Use
 
-Use this function for a bounded materialized tuple of unsigned 64-bit integers
+Use a binary trie for a bounded materialized tuple of unsigned 64-bit integers
 when the most bitwise-different pair is required and a quadratic all-pairs scan
 would be wasteful. Index-based output preserves duplicate occurrences and
 makes the tie rule directly usable in deterministic checks.
@@ -212,14 +213,15 @@ distinct tuple positions even when their values are equal. Equal maximum XORs
 choose the lexicographically smallest index pair, and retaining only the first
 index at a duplicate-value leaf is sufficient for that rule.
 
-The input contract rejects signed values, booleans, and integers wider than 64
-bits. The function does not optimize XOR over arbitrary subsets or more than
-two values, enumerate every maximizing pair, accept custom bit widths, expose
-the trie, or support insertions and removals after the call.
+The input contract rejects signed values, booleans, and integers wider than 64 bits.
+Only pairs qualify. A linear XOR basis can combine three or more inputs and may
+return an unattainable pair score.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
-- [Find the Canonical Farthest Pair of Bounded Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+- [Build a Canonical Reduced XOR Basis for Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
+- [Find the Canonical Farthest Pair of Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Bitwise operations](README.md#bitwise-operations)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound"
+title: "Reorder Timestamped Records Within a Lateness Limit"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [time-series, event-time, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - join-two-strictly-increasing-streams-by-exact-timestamp.md
 ---
 
-# Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound
+# Reorder Timestamped Records Within a Lateness Limit
 
 ## Idea and Problem
 
@@ -147,14 +148,15 @@ released until the frontier advances or input ends. Changing either comparison
 would create a different lateness policy.
 
 The result contains indexes rather than record objects and discards no payload
-itself. It does not derive lateness from wall-clock time, verify the disorder
-assumption, limit memory independently of input size, merge partitions, persist
-state, or revise a result when a late record appears.
+itself. The lateness bound is a promise from the producer. Once an earlier position
+is emitted, a record arriving beyond that bound cannot repair the order.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Fan Out Events into Bounded Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
+- [Fan Out Events into Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
 - [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md)
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

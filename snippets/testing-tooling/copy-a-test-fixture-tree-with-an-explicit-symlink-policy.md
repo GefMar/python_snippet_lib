@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - resource-management
   - testing
+tags: [fixtures, symlinks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ target gives the alias path its own file.
 
 ## When to Use
 
-Use this in Python 3.14 or later for small, trusted fixture trees that contain
-relative links to entries within the tree. Use a system that supports
-symlink creation. The temporary destination must be outside the source tree.
-Choose to keep the links if the test needs to preserve the alias behavior.
+Copy a small, trusted fixture tree containing relative links to its own
+entries on Python 3.14 or later. Use a system that supports symlink creation.
+The temporary destination must be outside the source tree. Choose to keep the
+links if the test needs to preserve the alias behavior.
 
 ## Implementation
 
@@ -97,5 +98,7 @@ the test needs filesystem attributes.
 
 <!-- catalog:related:start -->
 - [Build a Collision-Audited Artifact Copy Plan](build-a-collision-audited-artifact-copy-plan.md)
-- [Build a Bounded File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Build a File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

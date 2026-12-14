@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - retry-recovery
+tags: [thread-synchronization, lazy-initialization, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Serialize first access to a shared synchronous resource, retry only approved creation failures, and publish the value only after construction succeeds.
+Let the first thread initialize a shared resource and retry only selected construction failures.
 
 The factory and any configured backoff run under one lock. Concurrent callers
 therefore observe the same successfully created object, while an exhausted or
@@ -26,12 +27,11 @@ unapproved failure remains uncached so a later call can try again.
 
 ## When to Use
 
-Use this pattern when construction must be delayed until first access, only one
-thread may construct at a time, and a small fixed retry schedule is acceptable.
-Supply a narrow `retry_if` predicate for known transient creation exceptions
-and inject the sleeper when tests must avoid wall-clock delays. Ensure the
-factory does not call `get()` on the same wrapper and cleans up every partially
-allocated resource before an attempt raises.
+Delay expensive construction until first access when one thread can handle
+initialization and a short retry schedule. Supply a narrow `retry_if` predicate
+for known transient creation exceptions and inject the sleeper when tests must
+avoid wall-clock delays. Ensure the factory does not call `get()` on the same
+wrapper and cleans up every partially allocated resource before an attempt raises.
 
 Initialize eagerly when startup should fail fast, construction is cheap, or
 holding a lock during connection setup would create unacceptable contention.
@@ -220,4 +220,6 @@ value, establish that lifecycle separately and do not let callers outlive it.
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](../python-language/cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

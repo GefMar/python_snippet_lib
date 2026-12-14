@@ -5,6 +5,7 @@ use_cases:
   - "caching"
   - "concurrency-control"
   - "retry-recovery"
+tags: [caching-and-fallbacks, replay, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Cache one immutable outcome from an idempotent provider for an exact access budget while a per-key lock preserves call cadence without blocking unrelated keys.
+Refresh a cached result after a fixed number of accesses without serializing calls for unrelated keys.
 
 Freeze successful values as `bytes` and reduce provider exceptions to small immutable records. Each failed access raises a new wrapper, so the cache never retains an exception, traceback, or frame from provider code.
 
@@ -222,4 +223,6 @@ assert all("private provider detail" not in str(error) for error in failures)
 - [Cache Values with a Monotonic TTL and Early Jitter](cache-values-with-a-monotonic-ttl-and-early-jitter.md)
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](../python-language/cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Initialize One Shared Resource Lazily with Serialized Retries](../concurrency-lifecycle/initialize-one-shared-resource-lazily-with-serialized-retries.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Caching and fallbacks](README.md#caching-and-fallbacks)
 <!-- catalog:related:end -->

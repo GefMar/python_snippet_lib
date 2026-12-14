@@ -1,10 +1,11 @@
 ---
-title: "Find the Lexicographically First Target Position in a Bounded Row-and-Column-Sorted Integer Matrix"
+title: "Find the Lexicographically First Target Position in a Row-and-Column-Sorted Integer Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [search-and-constraints, matrix-search]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-a-point-in-disjoint-half-open-intervals.md
 ---
 
-# Find the Lexicographically First Target Position in a Bounded Row-and-Column-Sorted Integer Matrix
+# Find the Lexicographically First Target Position in a Row-and-Column-Sorted Integer Matrix
 
 ## Idea and Problem
 
@@ -214,14 +215,15 @@ the first equality selects the smallest column in the earliest possible row.
 Empty and rectangular zero-width inputs have no target position.
 
 The function rejects ragged, descending, partially sorted, non-integer and
-out-of-range matrices. It does not return every occurrence, find a nearest
-value, repair ordering, mutate the matrix, accelerate a batch of queries, or
-provide NumPy-specific behavior.
+out-of-range matrices. The first match is enough for a lookup. Reporting all matches
+can require visiting every cell in a constant matrix.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect](select-a-zero-based-order-statistic-from-bounded-integers-with-three-way-quickselect.md)
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage"
+title: "Co-Group Sorted Integer Keys with Full-Outer Coverage"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, outer-join]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md
 ---
 
-# Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage
+# Co-Group Sorted Integer Keys with Full-Outer Coverage
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ complete inputs have passed the same bounded signed-integer contract.
 
 ## When to Use
 
-Use this algorithm when two finite inputs are already sorted, duplicate keys
+Use a full outer co-group when two finite inputs are already sorted, duplicate keys
 must stay grouped, unmatched keys must remain visible, and callers can use
 indexes to access the original records. It is a compact preparation step for
 full-outer reconciliation, aggregate comparison, or deciding later how each
@@ -144,11 +145,9 @@ uses `O(g)` space for `g` distinct keys across both inputs. Because each input
 contains at most 50,000 values, the union can contain at most 100,000 groups;
 there is no separate or partial output budget.
 
-The spans address the caller-owned input tuples and do not copy or combine
-payloads. They remain meaningful only for those exact tuples. The function
-does not sort, coerce booleans or other integer-like objects, repair invalid
-order, stream results, compare attached records, or choose a policy for pairing
-members of duplicate runs.
+The spans address the caller-owned input tuples and do not copy or combine payloads.
+They remain meaningful only for those exact tuples. Within a duplicate run, deciding
+which records correspond requires a second key or a pairing rule.
 
 This is a full-outer co-group, not a join: it emits unmatched keys but never
 expands equal-key runs into individual pairs. Both inputs are validated in full
@@ -158,7 +157,9 @@ leave a caller-visible partial result.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Merge-Join Bounded Sorted Records with Duplicate-Key Cartesian Matches](merge-join-bounded-sorted-records-with-duplicate-key-cartesian-matches.md)
-- [Audit Bounded Keyed Half-Open Intervals with Gap and Overlap Evidence](audit-bounded-keyed-half-open-intervals-with-gap-and-overlap-evidence.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Merge-Join Sorted Records with Duplicate-Key Cartesian Matches](merge-join-bounded-sorted-records-with-duplicate-key-cartesian-matches.md)
+- [Audit Keyed Half-Open Intervals with Gap and Overlap Evidence](audit-bounded-keyed-half-open-intervals-with-gap-and-overlap-evidence.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

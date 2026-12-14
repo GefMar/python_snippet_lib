@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Host and Port with Bracketed IPv6"
+title: "Parse a Host and Port with Bracketed IPv6"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [ip-addressing, ipv6, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md
 ---
 
-# Parse a Bounded Host and Port with Bracketed IPv6
+# Parse a Host and Port with Bracketed IPv6
 
 ## Idea and Problem
 
@@ -27,11 +28,11 @@ that serializes back to one unambiguous bracketed form.
 
 ## When to Use
 
-Use this parser for bounded configuration that deliberately accepts only a
-host and TCP/UDP-style numeric port, not a URL. Keep destination authorization,
-DNS, transport, and connection policy outside the parser. Use a URI library and
-a scheme-specific validator when credentials, paths, query strings, Unicode
-hostnames, service names, or other authority components are part of the input.
+Parse a host and numeric port from a configuration field, not a full URL. Keep
+destination authorization, DNS, transport, and connection policy outside the
+parser. Use a URI library and a scheme-specific validator when credentials, paths,
+query strings, Unicode hostnames, service names, or other authority components are
+part of the input.
 
 ## Implementation
 
@@ -221,7 +222,9 @@ decisions and must never be inferred from this value.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [IP addressing](README.md#ip-addressing)
 <!-- catalog:related:end -->

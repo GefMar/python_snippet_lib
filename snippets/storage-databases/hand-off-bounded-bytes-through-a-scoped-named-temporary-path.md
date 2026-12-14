@@ -1,10 +1,11 @@
 ---
-title: "Hand Off Bounded Bytes Through a Scoped Named Temporary Path"
+title: "Hand Off Bytes Through a Scoped Named Temporary Path"
 snippet_type: recipe
 use_cases:
   - interoperability
   - persistence
   - resource-management
+tags: [streams-and-buffers, temporary-files]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md
 ---
 
-# Hand Off Bounded Bytes Through a Scoped Named Temporary Path
+# Hand Off Bytes Through a Scoped Named Temporary Path
 
 ## Idea and Problem
 
-Give a path-only local consumer bounded bytes while retaining deterministic cleanup ownership in the surrounding context manager.
+Give a path-only library a temporary file containing in-memory bytes and remove it when the call finishes.
 
 `NamedTemporaryFile(delete=True, delete_on_close=False)` separates closing the
 primary handle from deleting its name. Writing and closing before `yield`
@@ -28,10 +29,10 @@ context removes the file after the consumer finishes or raises.
 
 ## When to Use
 
-Use this recipe when a trusted synchronous library accepts only a filesystem
-path and the data is needed for one local call. Keep the payload between 1 and
-1,048,576 bytes, use only a small lowercase extension when the consumer needs
-one, and close every secondary handle before leaving the `with` block.
+Choose this when a trusted synchronous library needs the path only for the
+duration of a call. Keep the payload between 1 and 1,048,576 bytes, use only a
+small lowercase extension when the consumer needs one, and close every secondary
+handle before leaving the `with` block.
 
 Pass an open handle when the consumer supports file objects. Use a durable
 caller-owned path for later reuse, and use a same-directory atomic publication
@@ -129,4 +130,6 @@ temporary directory has a particular filesystem or capacity.
 - [Spool a Bounded Byte Iterable into a Scoped Seekable Temporary File](spool-a-bounded-byte-iterable-into-a-scoped-seekable-temporary-file.md)
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Publish a New POSIX File Without Replacement and Sync Directory Entries](publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - performance-optimization
+tags: [scheduling, job-ordering, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -80,5 +81,7 @@ multiple workers require a different scheduling model.
 
 <!-- catalog:related:start -->
 - [Schedule Jobs by Earliest Due Date to Minimize Maximum Lateness](schedule-jobs-by-earliest-due-date-to-minimize-maximum-lateness.md)
-- [Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+- [Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Find Articulation Points and Bridges in a Bounded Undirected Graph"
+title: "Find Articulation Points and Bridges in an Undirected Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, articulation-points]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md
 ---
 
-# Find Articulation Points and Bridges in a Bounded Undirected Graph
+# Find Articulation Points and Bridges in an Undirected Graph
 
 ## Idea and Problem
 
@@ -263,15 +264,16 @@ is an articulation point only when it has more than one tree child.
 Disconnected and isolated components are traversed independently and do not
 require special output entries.
 
-The function models a static simple undirected graph. It rejects self-edges,
-parallel endpoint pairs, unknown nodes, directed or weighted semantics, and
-does not return biconnected components, a block-cut tree, paths, dynamic
-updates, or an incremental connectivity index.
+The function models a static simple undirected graph. Parallel edges are rejected.
+Two links between the same endpoints can keep either one from being a bridge, so
+dropping duplicates would change the answer.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Two-Color an Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

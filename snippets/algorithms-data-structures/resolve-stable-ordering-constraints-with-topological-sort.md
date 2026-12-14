@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - validation
   - data-transformation
+tags: [scheduling, topological-sort, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,7 +26,7 @@ dependencies.
 
 ## When to Use
 
-Use this algorithm for finite plugin, pipeline, build-step, or registry names
+Use a topological sort for finite plugin, pipeline, build-step, or registry names
 whose configuration provides ordinary precedence constraints. Item names must
 be unique and every constraint endpoint must be declared. Use a different
 model when adjacency, groups, weights, or mutually exclusive choices are part
@@ -159,4 +160,6 @@ constraints instead of post-processing this result.
 <!-- catalog:related:start -->
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

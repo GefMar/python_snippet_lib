@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - configuration
+tags: [exceptions-and-warnings, exception-groups]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Build a small error for each bad option in schema order. Raise an exception grou
 
 ## When to Use
 
-Use this for a finite set of independent required integer options, where each option has a known positive upper bound. Missing values and values outside the bound are reported together, while unknown keys remain outside this check.
+Report independent errors together when several required options must be
+integers with known positive upper limits. Missing values and values outside
+the bound are reported together, while unknown keys remain outside this check.
 
 ## Implementation
 
@@ -67,6 +70,8 @@ The checks are independent. Rules that depend on other fields need a separate po
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Split a Bounded ExceptionGroup by Closed Exception Types](split-a-bounded-exceptiongroup-by-closed-exception-types.md)
+- [Split an ExceptionGroup by Exception Type After Checking Its Structure](split-a-bounded-exceptiongroup-by-closed-exception-types.md)
 - [Add Bounded Stage Context Without Replacing an Exception](add-bounded-stage-context-without-replacing-an-exception.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - validation
+tags: [sqlite-schema, user-defined-functions, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,4 +116,6 @@ existing rows already collide under the chosen rule.
 <!-- catalog:related:start -->
 - [Enforce One Active SQLite Row per Key with a Partial Unique Index](enforce-one-active-sqlite-row-per-key-with-a-partial-unique-index.md)
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

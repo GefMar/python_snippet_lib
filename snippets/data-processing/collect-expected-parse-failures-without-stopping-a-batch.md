@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - parsing
   - validation
+tags: [streams-and-batching, error-collection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -151,4 +152,6 @@ automatic error recovery.
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Parse Pipe-Delimited Tables with Continuation Rows](parse-pipe-delimited-tables-with-continuation-rows.md)
 - [Keep Exception Handlers Narrow with try/else](../python-language/keep-exception-handlers-narrow-with-try-else.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

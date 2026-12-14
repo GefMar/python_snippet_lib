@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - retry-recovery
+tags: [deadlines-and-scheduling, contextvars]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Carry one process-local monotonic deadline through nested calls so every outgoing operation consumes the same remaining time budget.
+Share a monotonic deadline across nested calls instead of restarting the timeout at each layer.
 
 Each scope stores an absolute deadline in a `ContextVar`. A nested scope may
 shorten its parent but cannot extend it, and an operation receives the smaller
@@ -27,11 +28,10 @@ detected before the operation is invoked.
 
 ## When to Use
 
-Use this pattern when several framework-neutral adapters participate in one
-bounded operation and each already accepts a relative timeout. It works well
+Pass the remaining budget to each adapter as a relative timeout. It works well
 with asynchronous tasks created inside the scope because tasks capture their
-creation context. Keep one `DeadlineContext` instance at the application
-boundary and inject a monotonic clock for deterministic tests.
+creation context. Keep one `DeadlineContext` instance at the application boundary
+and inject a monotonic clock for deterministic tests.
 
 Pass explicit timeout arguments when call graphs are small or context would
 hide an important API dependency. Use the framework's native cancellation or
@@ -239,4 +239,6 @@ cleanup, or per-operation cancellation policy.
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Submit a Callable with a Snapshot of the Current Context](../concurrency-lifecycle/submit-a-callable-with-a-snapshot-of-the-current-context.md)
 - [Parse Compact Durations into timedelta](../configuration-serialization/parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - retry-recovery
   - validation
+tags: [ordering-and-recovery, hamming-code, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -227,5 +228,7 @@ compatibility claim for another Hamming layout.
 <!-- catalog:related:start -->
 - [Recover One Missing Equal-Length Byte Shard with XOR Parity](recover-one-missing-equal-length-byte-shard-with-xor-parity.md)
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](../configuration-serialization/append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
-- [Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length](../configuration-serialization/pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
+- [Pack Boolean Values into Bytes and Preserve the Bit Length](../configuration-serialization/pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Ordering and recovery](README.md#ordering-and-recovery)
 <!-- catalog:related:end -->

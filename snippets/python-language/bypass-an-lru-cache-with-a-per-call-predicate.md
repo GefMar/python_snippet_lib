@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - caching
   - performance-optimization
+tags: [caching-and-weakrefs, lru-cache, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,10 @@ preserving its name, documentation, and `__wrapped__` reference.
 
 ## When to Use
 
-Use this decorator for a synchronous, deterministic function when most calls
-benefit from ordinary bounded memoization but a documented flag or input class
-must bypass both cache reads and writes. Cached calls still require hashable
-arguments. Prefer an explicit cache object when callers need TTLs, per-key
-invalidation, distributed state, or more than one cache policy.
+Allow selected calls to a deterministic synchronous function to skip both
+reading and populating its usual LRU cache. Cached calls still require
+hashable arguments. Prefer an explicit cache object when callers need TTLs,
+per-key invalidation, distributed state, or more than one cache policy.
 
 ## Implementation
 
@@ -156,4 +156,6 @@ functions, or calls that must produce a distinct object every time.
 <!-- catalog:related:start -->
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

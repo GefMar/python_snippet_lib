@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [dates-and-times, midnight]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ Equal readings mean no elapsed time. Missing entire days or a late event that re
 <!-- catalog:related:start -->
 - [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md)
 - [Convert Aware Datetimes to Exact Unix Microseconds](convert-aware-datetimes-to-exact-unix-microseconds.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

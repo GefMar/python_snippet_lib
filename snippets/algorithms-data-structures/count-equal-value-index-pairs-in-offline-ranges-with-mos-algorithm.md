@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, mo-algorithm]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,7 +30,7 @@ preserving the original answer order.
 
 ## When to Use
 
-Use this algorithm when one immutable sequence has a large batch of known
+Use Mo's algorithm when one immutable sequence has a large batch of known
 half-open range queries and each answer must count pairs of distinct positions
 `i < j` whose values are equal. It is especially useful when a frequency-based
 window aggregate is easy to update but has no simple invertible prefix form.
@@ -186,17 +187,18 @@ actual movement depends on the query distribution. Frequencies, ordering and
 answers require `O(n + q)` memory in the worst case. The alternating block
 order is deterministic but is not guaranteed to minimize movement.
 
-Counts describe unordered pairs of indexes, not distinct values or distinct
-value pairs. A value appearing `c` times contributes `c * (c - 1) // 2`, so
-the result can be quadratic in range length even though Python integers do not
-overflow. Inputs are limited to exact signed 64-bit integers and validated
-half-open ranges; arbitrary hashable values, online queries, point updates and
-subarray materialization are outside this focused contract.
+Counts describe unordered pairs of indexes, not distinct values or distinct value
+pairs. A value appearing `c` times contributes `c * (c - 1) // 2`, so the result can
+be quadratic in range length even though Python integers do not overflow. Queries
+must be known up front. Reordering the batch is what makes it possible to reuse the
+current window.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+- [Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

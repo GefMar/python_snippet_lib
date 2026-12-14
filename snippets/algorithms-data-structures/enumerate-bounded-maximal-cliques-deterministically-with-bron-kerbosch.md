@@ -1,10 +1,11 @@
 ---
-title: "Enumerate Bounded Maximal Cliques Deterministically with Bron-Kerbosch"
+title: "Enumerate Maximal Cliques Deterministically with Bron-Kerbosch"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, bron-kerbosch]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md
 ---
 
-# Enumerate Bounded Maximal Cliques Deterministically with Bron-Kerbosch
+# Enumerate Maximal Cliques Deterministically with Bron-Kerbosch
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ the public result independent of internal recursion order.
 
 ## When to Use
 
-Use this algorithm when a graph has at most 21 vertices and every maximal
+Use Bron-Kerbosch when a graph has at most 21 vertices and every maximal
 fully connected group is itself the required output. Examples include bounded
 compatibility analysis, exhaustive fixture generation, and structural audits
 where singleton cliques for isolated vertices are meaningful.
@@ -153,15 +154,16 @@ sets. Final sorting provides a canonical tuple but adds work proportional to
 the number and size of returned cliques. Integer vertex numbering is part of
 the deterministic contract; the function does not preserve external labels.
 
-This implementation accepts only a fully materialized simple undirected graph.
-It does not repair asymmetric input, admit self-loops or parallel edges,
-stream partial results, compute a maximum-weight clique, or make the search
-practical for unbounded graphs.
+This implementation accepts only a fully materialized simple undirected graph. A
+maximal clique cannot grow by adding a vertex, but another maximal clique may be
+larger.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
-- [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+- [Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Two-Color an Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

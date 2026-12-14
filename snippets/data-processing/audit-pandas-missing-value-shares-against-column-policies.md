@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - data-transformation
   - validation
+tags: [pandas, missing-values, itertools]
 tested_python:
   - "3.14"
 dependencies:
@@ -283,4 +284,6 @@ repairs or alerts separately.
 - [Enforce a Many-to-One pandas Left-Merge Contract](enforce-a-many-to-one-pandas-left-merge-contract.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
 - [Flag Groupwise Numeric Outliers with IQR Fences](../machine-learning-statistics/flag-groupwise-numeric-outliers-with-iqr-fences.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

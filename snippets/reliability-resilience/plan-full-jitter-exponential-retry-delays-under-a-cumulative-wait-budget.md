@@ -6,6 +6,7 @@ use_cases:
   - retry-recovery
   - testing
   - validation
+tags: [retry-and-backoff, exponential-backoff]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Choose bounded discrete full-jitter delays without allowing their cumulative wait to exceed one explicit budget.
+Plan randomized retry delays that cannot add up to more than the total waiting budget.
 
 Each zero-based retry starts with an exponentially growing ceiling capped by
 policy. The remaining cumulative budget caps it again, and one injected
@@ -30,9 +31,8 @@ execution.
 ## When to Use
 
 Use this planner after an operation has already been classified as safe and
-eligible to retry. It suits bounded clients, workers, and tests that need
-per-retry jitter, an auditable total wait allowance, and deterministic random
-injection.
+eligible to retry. Inject a predictable random source to reproduce the schedule in
+tests.
 
 Use a deadline-aware retry library when attempts have variable duration or
 must be cancelled. Apply server hints, rate-limit policy, idempotency checks,
@@ -239,4 +239,6 @@ coordination.
 - [Poll with Deterministic Capped Backoff Under One Monotonic Deadline](poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md)
 - [Plan One Retry Admission from a Success-Coupled Budget Snapshot](plan-one-retry-admission-from-a-success-coupled-budget-snapshot.md)
 - [Resolve a Guarded Retry Decision from Operation and Worker Policies](resolve-a-guarded-retry-decision-from-operation-and-worker-policies.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

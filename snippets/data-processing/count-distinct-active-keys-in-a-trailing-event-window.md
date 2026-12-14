@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
+tags: [intervals-and-windows, distinct-count, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -108,6 +109,8 @@ the producer cannot guarantee timestamp order.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Fan Out Events into Bounded Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
-- [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](../algorithms-data-structures/count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+- [Fan Out Events into Lookback Windows](fan-out-events-into-bounded-lookback-windows.md)
+- [Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree](../algorithms-data-structures/count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

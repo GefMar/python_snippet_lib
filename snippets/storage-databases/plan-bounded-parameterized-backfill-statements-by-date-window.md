@@ -1,10 +1,11 @@
 ---
-title: "Plan Bounded Parameterized Backfill Statements by Date Window"
+title: "Plan Parameterized Backfill Statements by Date Window"
 snippet_type: pattern
 use_cases:
   - automation
   - persistence
   - validation
+tags: [database-writes, backfill]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - split-a-half-open-utc-range-across-ordered-storage-tiers.md
 ---
 
-# Plan Bounded Parameterized Backfill Statements by Date Window
+# Plan Parameterized Backfill Statements by Date Window
 
 ## Idea and Problem
 
-Turn a finite half-open date range and a closed set of reviewed statements into immutable, date-major execution inputs without changing any SQL text.
+Prepare named SQL parameters for each day of a backfill without rewriting the statements.
 
 The important boundary is between SQL and data. Each statement's text remains
 exactly as supplied, while its fixed bound values are copied and combined with
@@ -28,10 +29,9 @@ Cartesian product fit explicit limits, then allocates the result.
 
 ## When to Use
 
-Use this pattern after statement owners have fixed and reviewed the SQL and
-chosen named DB-API parameters for one backfill operation. It is useful when a
-separate executor needs deterministic `[start, end)` slices in caller-supplied
-statement order, but must never receive SQL with values rendered into it.
+Choose the SQL statements and named DB-API parameters before planning a date
+range. The executor receives `[start, end)` slices and bound values in the
+original statement order.
 
 This planner deliberately does not discover SQL or identifiers. Keep statement
 files, query generation, database access, transaction policy, retries, and
@@ -367,4 +367,6 @@ those properties belong to the executor and the reviewed statements.
 - [Plan an Additive SQLite Column Projection](plan-an-additive-sqlite-column-projection.md)
 - [Project a Dataclass into a Validated Insert Row](project-a-dataclass-into-a-validated-insert-row.md)
 - [Split a Half-Open UTC Range Across Ordered Storage Tiers](split-a-half-open-utc-range-across-ordered-storage-tiers.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Database writes](README.md#database-writes)
 <!-- catalog:related:end -->

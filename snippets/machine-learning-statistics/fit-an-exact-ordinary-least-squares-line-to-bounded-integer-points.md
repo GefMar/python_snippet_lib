@@ -1,9 +1,10 @@
 ---
-title: "Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points"
+title: "Fit an Exact Ordinary Least-Squares Line to Integer Points"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [regression, least-squares, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md
 ---
 
-# Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points
+# Fit an Exact Ordinary Least-Squares Line to Integer Points
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ the mean residual zero. `Fraction` keeps both coefficients exact.
 
 ## When to Use
 
-Use this calculation for a completely observed collection of bounded integer
+Use least squares for a completely observed collection of bounded integer
 points when an exact, reproducible descriptive straight-line fit is useful.
 Input order is irrelevant, while duplicate points and repeated `x` values keep
 their multiplicity, so repeated observations intentionally influence the fit.
@@ -212,16 +213,16 @@ not establish predictive validity, causal meaning, unbiasedness, uncertainty,
 or any other inferential conclusion; those require an appropriate error model
 and separate analysis.
 
-This intentionally excludes weights, missing or floating-point values,
-multivariate and robust fitting, regularization, diagnostics, fitted or residual
-output, hypothesis tests, and confidence or prediction intervals. Outliers,
-nonlinearity, dependence, and measurement error in `x` can still make the
-descriptive line misleading.
+Every point receives the same weight, so a single extreme residual can dominate the
+fit. Outliers, nonlinearity, dependence, and measurement error in `x` can still make
+the descriptive line misleading.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Estimate an Exact Theil-Sen Slope from Bounded Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
+- [Estimate an Exact Theil-Sen Slope from Integer Points](estimate-an-exact-theil-sen-slope-from-bounded-integer-points.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Fit an Exact Unweighted Isotonic Regression with Pool-Adjacent Violators](fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Regression](README.md#regression)
 <!-- catalog:related:end -->

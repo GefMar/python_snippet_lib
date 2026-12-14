@@ -1,10 +1,11 @@
 ---
-title: "Write Bounded Byte Segments Exactly with os.writev"
+title: "Write Byte Segments Exactly with os.writev"
 snippet_type: recipe
 use_cases:
   - performance-optimization
   - resource-management
   - validation
+tags: [streams-and-buffers, writev, unittest]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - ../networking-protocols/read-and-write-size-capped-varint-frames.md
 ---
 
-# Write Bounded Byte Segments Exactly with os.writev
+# Write Byte Segments Exactly with os.writev
 
 ## Idea and Problem
 
-Write a small byte-vector completely while preserving partial-write progress across segment boundaries and never joining the payload.
+Finish a vectored write after short writes, even when the last write stopped in the middle of a segment.
 
 One `os.writev()` call can consume fewer bytes than requested. Keeping an
 explicit segment index and intra-segment offset lets each retry expose only the
@@ -29,11 +30,10 @@ side effect for an all-or-nothing operation.
 
 ## When to Use
 
-Use this recipe on POSIX with Python 3.13 or later for one caller-owned blocking
-file descriptor and 1 through 16 immutable byte segments. Keep every segment
-non-empty and the aggregate payload at or below 1,048,576 bytes. It is useful
-when headers and bodies already exist separately and copying them into one
-temporary buffer would add avoidable work.
+On POSIX with Python 3.13 or later, pass a blocking descriptor and 1 to 16
+immutable byte segments. Keep every segment non-empty and the aggregate payload at
+or below 1,048,576 bytes. For example, send a header and body without assembling a
+contiguous buffer.
 
 Use an ordinary `write()` loop for one segment, a buffered file object when
 vectored I/O is not material, and an event-loop or readiness API for
@@ -206,4 +206,6 @@ surface as ordinary wrapped I/O errors.
 - [Fill a Preallocated Bytearray Exactly with os.readinto](fill-a-preallocated-bytearray-exactly-with-os-readinto.md)
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load"
+title: "Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - resource-management
   - validation
+tags: [dynamic-programming, linear-partition]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - report-exact-capacity-deficits-for-bounded-resource-profiles.md
 ---
 
-# Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load
+# Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load
 
 ## Idea and Problem
 
@@ -284,14 +285,15 @@ latest stop preserves feasibility and yields the lexicographically largest
 stop tuple.
 
 Weights must be non-negative because both the greedy feasibility test and its
-monotonicity rely on that property. The algorithm does not reorder items,
-allow empty groups, optimize variance or total deviation, enforce unequal
-capacities, or enumerate every optimal partition.
+monotonicity rely on that property. The objective controls only the largest group
+total. Two optimal splits can have different loads in all the smaller groups.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
-- [Report Exact Capacity Deficits for Bounded Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+- [Report Exact Capacity Deficits for Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

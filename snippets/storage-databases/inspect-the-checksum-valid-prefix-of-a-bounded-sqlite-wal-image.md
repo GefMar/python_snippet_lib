@@ -1,10 +1,11 @@
 ---
-title: "Inspect the Checksum-Valid Prefix of a Bounded SQLite WAL Image"
+title: "Inspect the Checksum-Valid Prefix of a SQLite WAL Image"
 snippet_type: recipe
 use_cases:
   - parsing
   - persistence
   - validation
+tags: [sqlite-files, wal]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md
 ---
 
-# Inspect the Checksum-Valid Prefix of a Bounded SQLite WAL Image
+# Inspect the Checksum-Valid Prefix of a SQLite WAL Image
 
 ## Idea and Problem
 
-Locate the consecutive checksum-valid and last committed prefixes of one bounded immutable SQLite write-ahead-log image without retaining page bodies.
+Find where the valid checksum chain ends in a SQLite WAL and where the last committed transaction ends.
 
 A WAL can contain valid committed frames followed by valid uncommitted work, a
 partially written tail, or complete stale slots left after an invalid frame.
@@ -29,10 +30,8 @@ and the last commit boundary.
 
 ## When to Use
 
-Use this recipe for offline diagnostics, fixtures, and bounded ingestion after
-capturing an immutable WAL image while no writer can change it. It is useful
-when callers need frame locations and prefix lengths without copying database
-pages into a second representation.
+Start with a stable WAL image captured while no writer could modify it. The report
+uses frame locations and prefix lengths rather than a second copy of the pages.
 
 Use SQLite itself for recovery and for reading a live database. A WAL image
 must be captured together with the database under an application-appropriate
@@ -407,7 +406,9 @@ to a live changing file.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Inspect a Bounded SQLite Database Header from In-Memory Bytes](inspect-a-bounded-sqlite-database-header-from-in-memory-bytes.md)
+- [Inspect a SQLite Database Header from In-Memory Bytes](inspect-a-bounded-sqlite-database-header-from-in-memory-bytes.md)
 - [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md)
 - [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

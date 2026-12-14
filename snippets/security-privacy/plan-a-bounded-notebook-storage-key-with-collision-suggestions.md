@@ -1,10 +1,11 @@
 ---
-title: "Plan a Bounded Notebook Storage Key with Collision Suggestions"
+title: "Plan a Notebook Storage Key with Collision Suggestions"
 snippet_type: recipe
 use_cases:
   - security
   - validation
   - persistence
+tags: [files-and-paths, collision-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../storage-databases/split-a-binary-stream-into-exclusively-created-numbered-parts.md
 ---
 
-# Plan a Bounded Notebook Storage Key with Collision Suggestions
+# Plan a Notebook Storage Key with Collision Suggestions
 
 ## Idea and Problem
 
-Validate one raw relative POSIX notebook path and plan a namespaced storage key against an immutable snapshot of occupied keys.
+Choose a namespaced storage key for a notebook upload after checking its relative path and existing keys.
 
 The planner accepts only an exact lowercase `.ipynb` suffix and rejects
 absolute paths, traversal, dot components, repeated separators, backslashes,
@@ -31,11 +32,10 @@ at the numeric ceiling has no generated successor.
 
 ## When to Use
 
-Use this recipe after a caller has taken a bounded immutable snapshot of logical
-`PurePosixPath` storage keys and needs a deterministic advisory name for a
-bounded notebook upload. It is suitable for user-facing collision feedback
-before a separate storage operation. A namespace is exactly one validated key
-component, while the supplied path is relative to that namespace.
+Take a snapshot of occupied `PurePosixPath` keys before proposing a name for the
+upload. It is suitable for user-facing collision feedback before a separate
+storage operation. A namespace is exactly one validated key component, while the
+supplied path is relative to that namespace.
 
 This is not an authorization check or a reservation. Validate the caller's
 permission and notebook content elsewhere, and use a conditional object-store
@@ -327,4 +327,6 @@ never treat a suggestion as proof that a later write is safe.
 - [Validate a Conservative Unicode Filename Component](validate-a-conservative-unicode-filename-component.md)
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Split a Binary Stream into Exclusively Created Numbered Parts](../storage-databases/split-a-binary-stream-into-exclusively-created-numbered-parts.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - observability
   - resource-management
+tags: [thread-synchronization, counters, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Count entered work scopes and retain their lifetime high-water mark without letting exceptions leave the current count inflated.
+Track the current and peak number of operations in progress, decrementing the active count even if work raises.
 
 A plain increment followed by a distant decrement is easy to get wrong. An
 exception, early return, or control-flow signal can skip the decrement, while
@@ -29,10 +30,8 @@ scopes and `peak` never decreases during the counter's lifetime.
 
 ## When to Use
 
-Use this pattern when threads in one process enter a clearly defined unit of
-work and you need a cheap current/peak diagnostic. It fits bounded worker
-pools, callback adapters, and other synchronous code where every operation can
-be wrapped in a `with` statement.
+Count active work in one process when threads need a lightweight high-water mark.
+For example, wrap the work performed by a thread-pool job in a `with` statement.
 
 Choose an explicit `maximum_active` that represents a defensive accounting
 bound. This counter observes scopes; it is not a semaphore and does not wait
@@ -146,7 +145,9 @@ cannot recover ownership after arbitrary process termination.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
 - [Measure and Freeze Elapsed Time in a Context](../observability-operations/measure-and-freeze-elapsed-time-in-a-context.md)
 - [Process Log Records in a Background Thread with QueueListener](../observability-operations/process-log-records-in-a-background-thread-with-queuelistener.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

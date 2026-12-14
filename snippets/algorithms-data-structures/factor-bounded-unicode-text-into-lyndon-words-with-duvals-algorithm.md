@@ -1,10 +1,11 @@
 ---
-title: "Factor Bounded Unicode Text into Lyndon Words with Duval's Algorithm"
+title: "Factor Unicode Text into Lyndon Words with Duval's Algorithm"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, lyndon-factorization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md
 ---
 
-# Factor Bounded Unicode Text into Lyndon Words with Duval's Algorithm
+# Factor Unicode Text into Lyndon Words with Duval's Algorithm
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ one member of the unique factorization.
 
 ## When to Use
 
-Use this function when a fully materialized string needs a canonical
+Use Duval's algorithm when a fully materialized string needs a canonical
 combinatorial decomposition for text-algorithm experiments, periodicity
 analysis, or deterministic fixtures. Ordering follows Python's exact Unicode
 code-point comparison, and the spans cover the original text from left to
@@ -211,7 +212,9 @@ minimal primitive words, not linguistic words or delimiter-separated tokens.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
-- [Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Build a Unicode Suffix Array and Longest Common Prefix Table](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute Bounded All-Pairs Minimum Walk Costs for Exactly K Edges with Min-Plus Matrix Powers"
+title: "Compute All-Pairs Minimum Walk Costs for Exactly K Edges with Min-Plus Matrix Powers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, min-plus]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md
 ---
 
-# Compute Bounded All-Pairs Minimum Walk Costs for Exactly K Edges with Min-Plus Matrix Powers
+# Compute All-Pairs Minimum Walk Costs for Exactly K Edges with Min-Plus Matrix Powers
 
 ## Idea and Problem
 
@@ -34,7 +35,7 @@ matrix merely because source and destination are equal.
 
 ## When to Use
 
-Use this operation when the edge count is part of the constraint, the graph is
+Use min-plus matrix powers when the edge count is part of the constraint, the graph is
 dense and small, and `K` may be too large for layer-by-layer dynamic
 programming. Negative and zero edge costs are supported because every answer
 uses a fixed finite number of edges.
@@ -275,7 +276,9 @@ edge count permits. The function does not support incremental edge updates.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
-- [Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets](compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
-- [Plan a Minimum-Cost Parenthesization for a Bounded Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
+- [Compute All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+- [Compute the Reflexive Transitive Closure of a Directed Graph with Integer Bitsets](compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
+- [Plan a Minimum-Cost Parenthesization for a Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

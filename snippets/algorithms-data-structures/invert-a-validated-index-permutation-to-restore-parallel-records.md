@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [sorting-and-selection, permutations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -84,5 +85,7 @@ a different mapping.
 
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Permutations in itertools.permutations Order](rank-and-unrank-index-permutations-in-itertools-permutations-order.md)
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Rank Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

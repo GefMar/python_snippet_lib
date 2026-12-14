@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - testing
   - validation
+tags: [mocking, threading-mock, unittest]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,11 @@ contract asserted, so a late second call cannot race with verification.
 
 ## When to Use
 
-Use this technique on Python 3.13 or later in a unit test for exactly one owned,
-non-daemon worker whose operation is guaranteed to finish. Give the mock a
-finite per-instance timeout from 0.001 through 5 seconds, define one exact
-expected positional and keyword call, and return a meaningful worker result.
+Wait for a specific callback from one non-daemon worker in a Python 3.13 or
+later test. The test must own the worker and know that it will finish. Give
+the mock a finite per-instance timeout from 0.001 through 5 seconds, define
+one exact expected positional and keyword call, and return a meaningful worker
+result.
 
 Use an `Event`, `Condition`, queue, future, or application protocol for
 production synchronization. Use async test primitives for coroutine code and
@@ -197,4 +199,6 @@ using a delay to make a race less likely.
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
 - [Stop a Polling Worker Cooperatively with an Event](../concurrency-lifecycle/stop-a-polling-worker-cooperatively-with-an-event.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

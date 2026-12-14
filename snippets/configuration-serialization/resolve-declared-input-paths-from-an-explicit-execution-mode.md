@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, paths]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ returned.
 
 ## When to Use
 
-Use this pattern at a small in-memory configuration boundary where an upstream
-managed runner or local launcher has already collected all declared input
-paths. Snapshot entries may arrive in any order, while the expected-name tuple
-defines stable output order. Paths use a canonical lexical POSIX grammar and
-may be absolute or relative without being resolved against a working directory.
+Combine paths collected by a local launcher or managed runner when a task
+expects the same named inputs in either mode. Snapshot entries may arrive in
+any order, while the expected-name tuple defines stable output order. Paths
+use a canonical lexical POSIX grammar and may be absolute or relative without
+being resolved against a working directory.
 
 The function accepts exact immutable records and tuples. It does not coerce raw
 strings into modes, booleans into flags, path-like objects into strings, or
@@ -257,7 +258,9 @@ interpretation, loading, and lifecycle ownership remain with the caller.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

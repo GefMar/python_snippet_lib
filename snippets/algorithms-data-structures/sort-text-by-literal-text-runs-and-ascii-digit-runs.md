@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [sorting-and-selection, natural-sort]
 tested_python:
   - "3.14"
 dependencies: []
@@ -83,6 +84,8 @@ collation or version precedence, use a parser or comparator for that grammar.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse and Compare Bounded Semantic Versions 2.0.0](../configuration-serialization/parse-and-compare-bounded-semantic-versions-2-0-0.md)
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Parse and Compare Semantic Versions 2.0.0](../configuration-serialization/parse-and-compare-bounded-semantic-versions-2-0-0.md)
+- [Rank Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

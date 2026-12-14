@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [pandas, dtypes, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -258,23 +259,23 @@ assert tuple(field.name for field in schema) == tuple(frame.columns)
 
 ## Trade-offs and Limitations
 
-This is a dtype mapper, not schema inference. It never inspects values, so it
-does not calculate observed nullability, text lengths, numeric ranges, decimal
-precision, uniqueness, or key constraints. For example, every supported
-floating-point dtype is marked as missing-capable even if its current values
-are all finite, while a native integer dtype is not.
+This is a dtype mapper, not schema inference. The dtype can permit nulls even if
+this batch has none. Observed null counts and value ranges require scanning the
+data. For example, every supported floating-point dtype is marked as missing-capable
+even if its current values are all finite, while a native integer dtype is not.
 
 The neutral names deliberately omit provider-specific encodings and limits.
-Translate them in a separate storage adapter and define overflow, timestamp,
-and missing-value behavior there. The function neither casts nor copies column
-values and does not mutate the input. Its strict dtype and array checks trade
-automatic coverage for predictable behavior; unsupported dtypes need an
-explicitly reviewed extension rather than a fallback through `str(dtype)`.
+Translate them in a separate storage adapter and define overflow, timestamp, and
+missing-value behavior there. The function neither casts nor copies column values
+and does not mutate the input. Rejecting an unknown dtype prevents a change in its
+printed representation from silently changing the selected storage type.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build a Bounded Structural Profile of a pandas DataFrame](build-a-bounded-structural-profile-of-a-pandas-dataframe.md)
 - [Audit Candidate pandas Downcasts Before Applying Them](audit-candidate-pandas-downcasts-before-applying-them.md)
-- [Read Bounded CSV Text into pandas Under an Explicit Schema](read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
+- [Read CSV Text into pandas Under an Explicit Schema](read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

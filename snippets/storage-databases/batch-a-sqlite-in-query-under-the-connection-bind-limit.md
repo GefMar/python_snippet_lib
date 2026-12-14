@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - resource-management
+tags: [sqlite-queries, bind-parameters, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,6 +116,8 @@ results need to describe one database state.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compile a Bounded T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+- [Compile a T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
 - [Hold One SQLite WAL Read Snapshot Across Multiple Queries](hold-one-sqlite-wal-read-snapshot-across-multiple-queries.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Sort Bounded Integers by Counting Under an Explicit Value-Span Cap"
+title: "Sort Integers by Counting Under an Explicit Value-Span Cap"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, counting-sort]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - sort-newline-terminated-binary-records-with-bounded-merge-passes.md
 ---
 
-# Sort Bounded Integers by Counting Under an Explicit Value-Span Cap
+# Sort Integers by Counting Under an Explicit Value-Span Cap
 
 ## Idea and Problem
 
@@ -149,15 +150,17 @@ and rejects a non-empty span above 4,096. Python integer subtraction safely
 computes the span even when the endpoints are far apart, so rejection does not
 depend on fixed-width overflow behavior.
 
-Counting equal scalar integers has no observable stability property: the
-result contains values, not records retaining input identities. This function
-does not accept key callbacks, sparse or unbounded ranges, external data,
-in-place mutation, or a request for descending order.
+Counting equal scalar integers has no observable stability property: the result
+contains values, not records retaining input identities. Memory depends on the width
+of the value range, not just the input length. A single extreme value can make
+comparison sorting cheaper.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
-- [Sort Newline-Terminated Binary Records with Bounded Merge Passes](sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Sort Newline-Terminated Binary Records with Merge Passes](sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

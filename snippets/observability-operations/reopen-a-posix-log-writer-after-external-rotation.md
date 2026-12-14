@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - resource-management
+tags: [log-files, log-rotation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -97,4 +98,6 @@ reliable device and inode identities.
 <!-- catalog:related:start -->
 - [Process Log Records in a Background Thread with QueueListener](process-log-records-in-a-background-thread-with-queuelistener.md)
 - [Read a Bounded Log Delta Across One Rename-Based Rotation](read-a-bounded-log-delta-across-one-rename-based-rotation.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Log files](README.md#log-files)
 <!-- catalog:related:end -->

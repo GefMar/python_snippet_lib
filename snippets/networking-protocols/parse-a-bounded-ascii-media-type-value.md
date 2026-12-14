@@ -1,11 +1,12 @@
 ---
-title: "Parse a Bounded ASCII Media Type Value"
+title: "Parse an ASCII Media Type Value"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - serialization
   - validation
+tags: [http-headers, media-type]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../data-processing/split-quoted-and-bracketed-log-fields.md
 ---
 
-# Parse a Bounded ASCII Media Type Value
+# Parse an ASCII Media Type Value
 
 ## Idea and Problem
 
-Parse one strict media type and its parameters into an immutable value instead of passing an ambiguous raw header string through an application.
+Parse a media type and its parameters once so callers do not have to reinterpret the raw header.
 
 The parser accepts a deliberately small ASCII grammar: one token-based
 `type/subtype`, followed by unique token-named parameters whose values are
@@ -28,12 +29,10 @@ sorts parameters by normalized name, and emits one deterministic representation.
 
 ## When to Use
 
-Use this value object at a boundary that intentionally requires a strict,
-bounded media type rather than tolerant MIME recovery. It fits configuration,
-protocol fixtures, and APIs where malformed or combined values must be rejected
-explicitly. Use a standards-complete library when RFC 8187 extended parameters,
-obsolete syntax, comments, negotiation lists, or application-specific media
-semantics are required.
+Prefer strict rejection when a malformed media type should stop processing instead
+of triggering MIME recovery. Use a standards-complete library when RFC 8187
+extended parameters, obsolete syntax, comments, negotiation lists, or
+application-specific media semantics are required.
 
 ## Implementation
 
@@ -277,7 +276,9 @@ message signature.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md)
 - [Split Quoted and Bracketed Log Fields](../data-processing/split-quoted-and-bracketed-log-fields.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Build Canonical CSR Arrays from Bounded Integer Coordinate Entries"
+title: "Build Canonical CSR Arrays from Integer Coordinate Entries"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [tables-and-columns, sparse-matrix]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../algorithms-data-structures/compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md
 ---
 
-# Build Canonical CSR Arrays from Bounded Integer Coordinate Entries
+# Build Canonical CSR Arrays from Integer Coordinate Entries
 
 ## Idea and Problem
 
@@ -313,15 +314,16 @@ whose exact total is zero is absent from the result. Sorting and exact addition
 make the output independent of input order, while the declared dimensions
 preserve trailing empty rows and columns.
 
-The output is a frozen Python representation, not a SciPy sparse matrix or a
-wire format. It does not retain input positions, duplicate multiplicity, or
-explicit zeros; multiply matrices; transpose them; choose an index dtype;
-convert values to floating point; or optimize repeated incremental updates.
+The output is a frozen Python representation, not a SciPy sparse matrix or a wire
+format. Coalescing duplicates and dropping zeros loses the original row positions.
+Keep the input triples if you need to trace a cell back to its sources.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](../algorithms-data-structures/build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Compute Exact Rational Reduced Row-Echelon Form and Rank for a Bounded Integer Matrix](../algorithms-data-structures/compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
+- [Pivot Coordinates into a Table and Report Cell Collisions](pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](../algorithms-data-structures/build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Compute Exact Rational Reduced Row-Echelon Form and Rank for an Integer Matrix](../algorithms-data-structures/compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

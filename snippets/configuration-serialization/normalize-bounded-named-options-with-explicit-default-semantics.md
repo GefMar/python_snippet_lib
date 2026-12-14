@@ -1,10 +1,11 @@
 ---
-title: "Normalize Bounded Named Options with Explicit Default Semantics"
+title: "Normalize Named Options with Explicit Default Semantics"
 snippet_type: recipe
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, defaults]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - reject-unknown-options-with-conservative-typo-suggestions.md
 ---
 
-# Normalize Bounded Named Options with Explicit Default Semantics
+# Normalize Named Options with Explicit Default Semantics
 
 ## Idea and Problem
 
@@ -27,10 +28,9 @@ Exact runtime type checks keep booleans from satisfying integer rules.
 
 ## When to Use
 
-Use this recipe at a small in-memory configuration boundary where callers
-already provide Python scalar values and schema order must determine the result
-order. The ordinary pure function fits one closed option set without wrapping a
-callable, changing a signature, or introducing decorator lifecycle concerns.
+Resolve options in schema order even when callers supply Python scalar values
+in a different order. A plain function can validate a fixed set of options
+without changing the signature of the function that consumes them.
 
 Use a schema library when inputs need parsing, aliases, nested structures,
 constraints beyond exact scalar types, or accumulated diagnostics. Parse text
@@ -221,4 +221,6 @@ option changes a complete closed schema and should be versioned accordingly.
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

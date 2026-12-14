@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, interval-join]
 tested_python:
   - "3.14"
 dependencies: []
@@ -221,15 +222,16 @@ each side is internally non-overlapping, `K` is also linear in the input sizes;
 the algorithm never forms a Cartesian product.
 
 The function requires canonical order instead of sorting or coalescing on the
-caller's behalf. It preserves labels by value but has no parsing, timezone,
-priority, tolerance, open-ended-interval, payload-merging, or streaming
-semantics. A gap on either side produces no row, and an interval that only
-touches another interval at one endpoint is deliberately absent from output.
+caller's behalf. Convert both timelines to the same units first. A gap on either
+side produces no row, and an interval that only touches another interval at one
+endpoint is deliberately absent from output.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Find a Point in Disjoint Half-Open Intervals](../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md)
 - [Subtract One Canonical Half-Open Integer Interval Set from Another](../algorithms-data-structures/subtract-one-canonical-half-open-integer-interval-set-from-another.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

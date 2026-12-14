@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - retry-recovery
   - networking
+tags: [retry-and-backoff, partial-failures, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ from keeping the batch alive indefinitely.
 
 ## When to Use
 
-Use this pattern when one finite transport call carries several independent
-operations and returns one response for each request ID. The caller must decide
-which operations are safe to repeat, and the service must preserve request IDs
-in its responses. Successful and non-retryable items are never sent again.
+The transport must return one response per request ID, and items must be
+independent. The caller must decide which operations are safe to repeat, and the
+service must preserve request IDs in its responses. Successful and non-retryable
+items are never sent again.
 
 Keep whole-batch transport recovery outside this helper: if `send_batch`
 raises, the exception propagates because the client cannot know which
@@ -372,4 +373,6 @@ explicit idempotency contract rather than an HTTP method guess.
 - [Poll a Remote Operation Within Deadline and Failure Budgets](poll-a-remote-operation-within-deadline-and-failure-budgets.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
 - [Collect Thread-Pool Results and Errors as Futures Complete](../concurrency-lifecycle/collect-thread-pool-results-and-errors-as-futures-complete.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

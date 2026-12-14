@@ -1,10 +1,11 @@
 ---
-title: "Plan a Bounded Missing POSIX Path Beneath a Trusted Root with Allow Missing"
+title: "Resolve a Missing POSIX Path Beneath a Trusted Root"
 snippet_type: recipe
 use_cases:
   - resource-management
   - security
   - validation
+tags: [files-and-paths, path-resolution]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - audit-symlinks-in-a-bounded-directory-tree.md
 ---
 
-# Plan a Bounded Missing POSIX Path Beneath a Trusted Root with Allow Missing
+# Resolve a Missing POSIX Path Beneath a Trusted Root
 
 ## Idea and Problem
 
-Resolve existing symbolic links in a future POSIX path while allowing a missing suffix, then reject a result outside one trusted canonical root.
+Resolve symlinks in the existing part of a future path and reject targets outside a trusted POSIX directory.
 
 `os.path.ALLOW_MISSING` makes `realpath()` report errors other than missing
 components while still producing a symlink-free canonical plan. Validating a
@@ -28,11 +29,10 @@ than authority to create or open anything.
 
 ## When to Use
 
-Use this planner on POSIX with Python 3.14 when a trusted process owns an
-existing absolute directory root and needs to describe a not-yet-created leaf
-below it. Supply from 1 through 16 exact ASCII components, each at most 255
-bytes, with a combined relative-path limit of 1,024 bytes. Keep the root and
-each resolved absolute result within 4,096 filesystem-encoded bytes. Keep the
+On Python 3.14, supply an existing absolute POSIX root and a proposed descendant
+that may not exist yet. Supply from 1 through 16 exact ASCII components, each at
+most 255 bytes, with a combined relative-path limit of 1,024 bytes. Keep the root
+and each resolved absolute result within 4,096 filesystem-encoded bytes. Keep the
 root and its existing path topology under the same trusted administrative
 boundary.
 
@@ -206,5 +206,7 @@ replacement.
 <!-- catalog:related:start -->
 - [Map a Namespaced POSIX Path Beneath a Logical Local Root](../storage-databases/map-a-namespaced-posix-path-beneath-a-logical-local-root.md)
 - [Read One Descriptor-Relative Regular File Without Following Its Final Symlink](read-one-descriptor-relative-regular-file-without-following-its-final-symlink.md)
-- [Audit Symlinks in a Bounded Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
+- [Audit Symlinks in a Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

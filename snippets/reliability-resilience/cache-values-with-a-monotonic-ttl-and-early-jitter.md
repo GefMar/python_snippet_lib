@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - caching
   - resource-management
+tags: [caching-and-fallbacks, ttl]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Bound an in-process cache and spread its expirations before a monotonic freshness ceiling without making cached None values look like misses.
+Stagger cache expirations with early jitter and distinguish cached None values from misses.
 
 Each write subtracts a random fraction of the configured jitter from the base
 TTL, so no entry outlives that TTL. An explicit lookup result separates a miss
@@ -25,12 +26,11 @@ growth.
 
 ## When to Use
 
-Use this recipe for a small, single-owner cache whose keys and values are safe
-to retain in one process. Choose a TTL that represents the maximum acceptable
-staleness, a smaller jitter window, and a capacity based on known workload
-bounds. Inject a deterministic clock and fraction source in tests. Use a
-concurrent cache with single-flight loading when multiple threads can request
-the same missing key.
+Keep a single owner and choose keys and values that can safely stay in memory
+between calls. Choose a TTL that represents the maximum acceptable staleness, a
+smaller jitter window, and a capacity based on known workload bounds. Inject a
+deterministic clock and fraction source in tests. Use a concurrent cache with
+single-flight loading when multiple threads can request the same missing key.
 
 ## Implementation
 
@@ -237,4 +237,6 @@ and should not be persisted across restarts.
 <!-- catalog:related:start -->
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Caching and fallbacks](README.md#caching-and-fallbacks)
 <!-- catalog:related:end -->

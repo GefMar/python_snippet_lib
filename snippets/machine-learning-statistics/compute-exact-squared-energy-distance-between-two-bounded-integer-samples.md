@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Squared Energy Distance Between Two Bounded Integer Samples"
+title: "Compute Exact Squared Energy Distance Between Two Integer Samples"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [distributions, energy-distance, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md
 ---
 
-# Compute Exact Squared Energy Distance Between Two Bounded Integer Samples
+# Compute Exact Squared Energy Distance Between Two Integer Samples
 
 ## Idea and Problem
 
@@ -35,7 +36,7 @@ exact normalized result.
 
 ## When to Use
 
-Use this calculation for two bounded, equally weighted samples of integer
+Use energy distance for two bounded, equally weighted samples of integer
 observations when a reproducible descriptive distance is more useful than a
 floating-point approximation. It is suitable for reference calculations,
 distribution-regression fixtures, and small drift checks where duplicates
@@ -296,16 +297,16 @@ unbiased U-statistic with diagonal-adjusted denominators. The returned value is
 the squared energy distance; the function deliberately does not take a square
 root.
 
-The result is descriptive evidence, not a hypothesis test. It does not provide
-a p-value, threshold, confidence interval, direction, attribution, or causal
-claim. Weights, floats, missing observations, multidimensional points,
-streaming updates, and approximate large-sample computation are outside this
-bounded contract.
+The result is descriptive evidence, not a hypothesis test. The distance is
+symmetric. Compare the samples themselves to determine whether one shifted toward
+larger or smaller values.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Normalized One-Dimensional Wasserstein Distance](compute-an-exact-normalized-one-dimensional-wasserstein-distance.md)
-- [Compute an Exact CRPS for a Bounded Integer Ensemble Forecast](compute-an-exact-crps-for-a-bounded-integer-ensemble-forecast.md)
-- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+- [Compute an Exact CRPS for an Integer Ensemble Forecast](compute-an-exact-crps-for-a-bounded-integer-ensemble-forecast.md)
+- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

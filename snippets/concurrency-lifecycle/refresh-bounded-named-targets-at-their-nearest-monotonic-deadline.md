@@ -1,11 +1,12 @@
 ---
-title: "Refresh Bounded Named Targets at Their Nearest Monotonic Deadline"
+title: "Refresh Named Targets at Their Nearest Monotonic Deadline"
 snippet_type: pattern
 use_cases:
   - caching
   - concurrency-control
   - lifecycle-management
   - retry-recovery
+tags: [queues-and-scheduling, deadlines, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md
 ---
 
-# Refresh Bounded Named Targets at Their Nearest Monotonic Deadline
+# Refresh Named Targets at Their Nearest Monotonic Deadline
 
 ## Idea and Problem
 
-Own one non-daemon worker that refreshes several named targets at their nearest monotonic deadlines without polling or holding its state lock during callbacks.
+Schedule several refresh callbacks on one thread that sleeps until the next deadline and releases its lock before each call.
 
 A fixed set of refreshable resources may have different success intervals and
 failure cooldowns. Waiting for the earliest current deadline avoids periodic
@@ -30,11 +31,11 @@ duration from shortening the intended interval.
 
 ## When to Use
 
-Use this owner when 1-32 trusted, cooperative, zero-argument callbacks can run
-sequentially in one thread. Deadlines must come from `time.monotonic()`, and
-each callback must have its own I/O timeout so shutdown latency is bounded by
-the callback contract. Ordinary callback failures are isolated and retried
-after a cooldown of at least 10 milliseconds.
+Register 1 to 32 cooperative callbacks that take no arguments and can run
+sequentially on one thread. Deadlines must come from `time.monotonic()`, and each
+callback must have its own I/O timeout so shutdown latency is bounded by the
+callback contract. Ordinary callback failures are isolated and retried after a
+cooldown of at least 10 milliseconds.
 
 Use a bounded executor when refreshes must overlap. Use an async task owner in
 an async application. If a callback cannot return cooperatively, isolate it in
@@ -367,4 +368,6 @@ schedules.
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Refresh an Async Value Within a Bounded Stale Window](refresh-an-async-value-within-a-bounded-stale-window.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](../testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

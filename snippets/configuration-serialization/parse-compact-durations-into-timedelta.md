@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - parsing
   - validation
+tags: [dates-and-times, timedelta]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ overflow into the same clear input error as malformed syntax.
 
 ## When to Use
 
-Use this recipe when a configuration contract intentionally supports forms
-such as `30s`, `15m`, or `2h` and does not need compound or fractional
-durations. Surrounding whitespace is accepted; internal whitespace and
-uppercase units are not. Use a standardized duration format or a dedicated
-library when interoperability requires a broader grammar.
+Choose a single integer and unit for simple duration settings such as `30s`,
+`15m` and `2h`. Compound and fractional durations require a different grammar.
+Surrounding whitespace is accepted; internal whitespace and uppercase units
+are not. Use a standardized duration format or a dedicated library when
+interoperability requires a broader grammar.
 
 ## Implementation
 
@@ -119,4 +120,6 @@ original unit for display or round-trip formatting.
 
 <!-- catalog:related:start -->
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

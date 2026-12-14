@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - retry-recovery
   - data-transformation
+tags: [checkpointing, checkpoints]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Advance a source checkpoint only after the sink has durably accepted every prepared event from that exact bounded batch.
+Advance a checkpoint only after the sink confirms durable storage of the whole batch.
 
 Committing first can lose data when the sink fails. Sending first preserves
 at-least-once delivery: preparation or sink failure leaves the checkpoint
@@ -26,12 +27,11 @@ causes the same source batch to be delivered again.
 
 ## When to Use
 
-Use this pattern when the source attaches an opaque next checkpoint to each
-finite batch and the sink exposes an all-or-error durable write. Prepared
-events need stable IDs, and the sink should deduplicate those IDs or otherwise
-make repeated delivery harmless. Give one worker exclusive ownership of the
-source partition, or make `commit_checkpoint` compare and set the expected
-previous position.
+The source must provide a checkpoint for each batch, and the sink must accept the
+entire batch durably or report failure. Prepared events need stable IDs, and the
+sink should deduplicate those IDs or otherwise make repeated delivery harmless.
+Give one worker exclusive ownership of the source partition, or make
+`commit_checkpoint` compare and set the expected previous position.
 
 Keep reading, restart loops, retry timing, and partition assignment outside the
 one-batch function. A sink with partial or ambiguous acknowledgement needs a
@@ -235,4 +235,6 @@ of external side effects because any failure before commit can repeat it.
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
 - [Compensate Completed Workflow Steps in Reverse Order](compensate-completed-workflow-steps-in-reverse-order.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

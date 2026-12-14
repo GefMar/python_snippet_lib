@@ -1,10 +1,11 @@
 ---
-title: "Apply Bounded Subset Zeta and Möbius Transforms Modulo an Integer"
+title: "Apply Subset Zeta and Möbius Transforms Modulo an Integer"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, subset-transform]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md
 ---
 
-# Apply Bounded Subset Zeta and Möbius Transforms Modulo an Integer
+# Apply Subset Zeta and Möbius Transforms Modulo an Integer
 
 ## Idea and Problem
 
@@ -195,7 +196,9 @@ identity under both operations.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Convolve Bounded Integer Vectors under XOR with the Fast Walsh-Hadamard Transform](convolve-bounded-integer-vectors-under-xor-with-the-fast-walsh-hadamard-transform.md)
-- [Count Perfect Matchings in a Bounded Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
-- [Count Topological Orders of a Bounded Directed Graph with Subset DP](count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md)
+- [Convolve Integer Vectors under XOR with the Fast Walsh-Hadamard Transform](convolve-bounded-integer-vectors-under-xor-with-the-fast-walsh-hadamard-transform.md)
+- [Count Perfect Matchings in a Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
+- [Count Topological Orders of a Directed Graph with Subset DP](count-topological-orders-of-a-bounded-directed-graph-with-subset-dp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, histogram, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,6 +90,8 @@ first. An estimate such as the midpoint makes a separate modeling choice.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts](../observability-operations/locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md)
+- [Locate a Quantile Rank in a Fixed-Bucket Histogram](../observability-operations/locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md)
 - [Merge Fixed-Bound Histograms at Their Shared Boundaries](../observability-operations/merge-fixed-bound-histograms-at-their-shared-boundaries.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

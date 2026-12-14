@@ -1,10 +1,11 @@
 ---
-title: "Count Topological Orders of a Bounded Directed Graph with Subset DP"
+title: "Count Topological Orders of a Directed Graph with Subset DP"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, topological-sort]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - count-exact-source-to-target-paths-in-a-bounded-dag.md
 ---
 
-# Count Topological Orders of a Bounded Directed Graph with Subset DP
+# Count Topological Orders of a Directed Graph with Subset DP
 
 ## Idea and Problem
 
@@ -174,14 +175,16 @@ not affect the answer, but duplicate edge tuples are rejected so the input has
 one canonical multiplicity convention. A self-loop is accepted as a real
 cycle and therefore makes the count zero.
 
-The function returns only a count. It does not enumerate orders, select one
-witness, explain a cycle, count unlabeled partial orders, sample uniformly,
-approximate a large instance, or update the graph incrementally.
+The function returns only a count. Distinct vertices remain distinct even if they
+have identical prerequisites. Swapping two such independent tasks changes the order
+being counted.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Enumerate Every Topological Order of a Tiny DAG for Schedule Tests](../testing-tooling/enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md)
-- [Count Exact Source-to-Target Paths in a Bounded DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
+- [Count Exact Source-to-Target Paths in a DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

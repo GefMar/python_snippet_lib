@@ -5,6 +5,7 @@ use_cases:
   - automation
   - data-transformation
   - resource-management
+tags: [scheduling, round-robin]
 tested_python:
   - "3.14"
 dependencies: []
@@ -107,5 +108,7 @@ rest periods and balancing home or away assignments to a separate scheduler.
 
 <!-- catalog:related:start -->
 - [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md)
-- [Interleave Bounded Finite Tuple Sources Round-Robin Until Exhausted](../data-processing/interleave-bounded-finite-tuple-sources-round-robin-until-exhausted.md)
+- [Interleave Finite Tuple Sources Round-Robin Until Exhausted](../data-processing/interleave-bounded-finite-tuple-sources-round-robin-until-exhausted.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

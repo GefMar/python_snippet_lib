@@ -1,9 +1,10 @@
 ---
-title: "Validate Parsed CSV Rows with Bounded Structured Problems"
+title: "Validate CSV Rows and Limit the Number of Reported Errors"
 snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [csv, row-validation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - parse-pipe-delimited-tables-with-continuation-rows.md
 ---
 
-# Validate Parsed CSV Rows with Bounded Structured Problems
+# Validate CSV Rows and Limit the Number of Reported Errors
 
 ## Idea and Problem
 
@@ -394,12 +395,12 @@ expensive trusted predicate can still dominate runtime. Reaching a row or
 uniqueness limit raises after earlier rows and predicate calls have already
 been observed.
 
-Stopping after a bad header avoids assigning cells to the wrong fields, but it
-also means later physical rows are not inspected. Wrong-width rows intentionally
-produce only one structural problem. Retained problems are a bounded prefix;
-`problem_count` still counts every issue found before completion. The helper
-does not parse CSV syntax, normalize data, infer types, expose raw rejected
-values, repair records, persist a report, or make untrusted callback code safe.
+Stopping after a bad header avoids assigning cells to the wrong fields, but it also
+means later physical rows are not inspected. Wrong-width rows intentionally produce
+only one structural problem. Retained problems are a bounded prefix; `problem_count`
+still counts every issue found before completion. Parse CSV quoting and delimiters
+first. The validator sees cells, so it cannot locate malformed quoting in the
+original file.
 
 ## Related Snippets
 
@@ -407,4 +408,6 @@ values, repair records, persist a report, or make untrusted callback code safe.
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
 - [Parse Pipe-Delimited Tables with Continuation Rows](parse-pipe-delimited-tables-with-continuation-rows.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

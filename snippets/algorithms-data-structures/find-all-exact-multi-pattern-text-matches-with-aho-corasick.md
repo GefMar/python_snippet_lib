@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, aho-corasick]
 tested_python:
   - "3.14"
 dependencies: []
@@ -32,16 +33,16 @@ one stop appear first and the output is independent of dictionary iteration.
 
 ## When to Use
 
-Use this algorithm when a fixed, bounded set of distinct literal patterns must
+Use Aho-Corasick when a fixed, bounded set of distinct literal patterns must
 be searched together in one already decoded string, every overlap matters, and
 the caller needs to identify which declared pattern matched. It is especially
 useful when the combined trie shares prefixes or the text is large enough that
 restarting a single-pattern matcher for every pattern is undesirable.
 
-Use repeated `str.find()` or the single-pattern KMP snippet when there are only
-one or two needles and simplicity matters more than shared scanning. Choose a
-regular-expression engine for pattern syntax, or a streaming implementation
-when the complete text is not available at once.
+Use repeated `str.find()` or a single-pattern KMP search when there are only one or
+two needles and simplicity matters more than shared scanning. Choose a
+regular-expression engine for pattern syntax, or a streaming implementation when the
+complete text is not available at once.
 
 ## Implementation
 
@@ -267,16 +268,16 @@ patterns, trie, text and results must coexist in memory. Rebuild the automaton
 for every call only when reuse is unimportant; a dedicated object is more
 appropriate when one pattern set serves many texts.
 
-Matching is exact Python code-point equality. The function does not normalize,
-case-fold, interpret grapheme clusters, support empty or duplicate patterns,
-parse regular expressions, match approximately, update patterns dynamically,
-or preserve streaming state between chunks. Invalid UTF-8 surrogate code
-points are rejected.
+Matching is exact Python code-point equality. The patterns are distinct nonempty
+literals. Build a new automaton when the pattern set changes. Invalid UTF-8
+surrogate code points are rejected.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
-- [Build a Bounded Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
-- [Find Every Anagram Window in Bounded Unicode Text](find-every-anagram-window-in-bounded-unicode-text.md)
+- [Build an Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
+- [Find Every Anagram Window in Unicode Text](find-every-anagram-window-in-bounded-unicode-text.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

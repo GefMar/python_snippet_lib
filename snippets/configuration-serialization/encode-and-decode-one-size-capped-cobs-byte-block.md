@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [binary-formats, cobs, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -32,10 +33,9 @@ valid spelling, including omission of a redundant empty block after a final
 
 ## When to Use
 
-Use COBS when a byte-oriented link or small embedded protocol reserves zero as
-an unambiguous frame delimiter and bounded deterministic overhead matters. The
-canonical decoder is also useful for fixtures and validation at a closed
-serialization boundary.
+Choose COBS for a byte stream that reserves zero as a frame delimiter. Its
+predictable overhead lets a receiver size its buffer before the payload
+arrives.
 
 Add and remove the transport delimiter outside this helper. Use a standard
 framing library when partial reads, multiple frames, resynchronization, error
@@ -192,7 +192,9 @@ wire-compatible variant.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode and Decode a Bounded Full-Block Z85 Frame](encode-and-decode-a-bounded-full-block-z85-frame.md)
+- [Encode and Decode a Full-Block Z85 Frame](encode-and-decode-a-bounded-full-block-z85-frame.md)
 - [Encode and Decode One Canonical Size-Capped Netstring](../networking-protocols/encode-and-decode-one-canonical-size-capped-netstring.md)
-- [Read One Bounded Async Byte Field with Either Line Feed or NUL Terminator](../networking-protocols/read-one-bounded-async-byte-field-with-either-line-feed-or-nul-terminator.md)
+- [Read One Async Byte Field with Either Line Feed or NUL Terminator](../networking-protocols/read-one-bounded-async-byte-field-with-either-line-feed-or-nul-terminator.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

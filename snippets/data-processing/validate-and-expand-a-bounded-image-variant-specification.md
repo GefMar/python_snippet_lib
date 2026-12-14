@@ -1,10 +1,11 @@
 ---
-title: "Validate and Expand a Bounded Image Variant Specification"
+title: "Validate and Expand an Image Variant Specification"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [records-and-schemas, image-variants, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,23 +15,22 @@ related:
   - project-bounded-records-into-multiple-closed-output-schemas.md
 ---
 
-# Validate and Expand a Bounded Image Variant Specification
+# Validate and Expand an Image Variant Specification
 
 ## Idea and Problem
 
-Turn an exact source pixel geometry and a declaration-ordered tuple of closed variant specifications into immutable geometry plans while preserving the source's reduced aspect ratio without upscaling.
+Plan smaller image variants with the original aspect ratio and reject duplicate names or output dimensions before rendering.
 
-The function preflights every specification, pixel budget, name, output
-geometry, and rendered key before it returns anything. Consequently, two
-declarations cannot silently identify the same output or produce the same
-geometry under different names.
+The function preflights every specification, pixel budget, name, output geometry,
+and rendered key before it returns anything. Consequently, two declarations cannot
+silently identify the same output or produce the same geometry under different
+names.
 
 ## When to Use
 
-Use this algorithm at a trusted in-memory boundary where callers already have
-the exact decoded source width and height and need a small, deterministic set
-of resize geometries. It is particularly useful when floating-point rounding
-or implicit enlargement would make cache or job planning ambiguous.
+Use this to plan thumbnail sizes after reading the source width and height. The
+output sizes are predictable before rendering, so a job queue can reject oversized
+batches up front.
 
 The specification deliberately requires `UpscalePolicy.FORBID`. A caller that
 wants enlargement, cropping, padding, or approximate aspect ratios needs a
@@ -238,15 +238,21 @@ assert [(plan.name, plan.geometry, plan.scale, plan.rendered_key) for plan in pl
 
 ## Trade-offs and Limitations
 
-- Exact ratio preservation can reject a very small box when the source's reduced ratio has a large width or height; it never rounds one axis independently.
-- The function materializes every plan and intentionally rejects two names that resolve to the same geometry.
-- Pixel counts bound logical work, not encoded byte size, memory consumption, or processing time.
-- Inputs are already-known pixel dimensions. This code does not parse JSON or URLs, infer schemes, access files or networks, inspect image data, or decode, resize, crop, pad, encode, or assess quality or format availability.
+A small output box can still be too narrow for the source's reduced aspect ratio.
+For example, a `3:2` image cannot fit a `2`-pixel width using positive integer
+dimensions without changing the ratio. The planner rejects that box rather than
+rounding just one axis.
+
+Two variant names cannot resolve to the same geometry. The pixel budget limits
+output dimensions, not encoded size or processing time. Read the source dimensions
+before planning and validate the encoder's output separately.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Map Points Between Rectangular Coordinate Spaces](../algorithms-data-structures/map-points-between-rectangular-coordinate-spaces.md)
-- [Expand a Bounded Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
-- [Project Bounded Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
+- [Expand a Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
+- [Project Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

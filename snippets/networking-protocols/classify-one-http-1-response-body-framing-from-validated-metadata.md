@@ -5,6 +5,7 @@ use_cases:
   - networking
   - parsing
   - validation
+tags: [http-messages, body-framing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,20 +19,17 @@ related:
 
 ## Idea and Problem
 
-Choose exactly one HTTP/1 response-body framing mode from bounded, already normalized metadata before a connection reader consumes any body bytes.
+Decide how to read an HTTP/1 response body before consuming its first byte.
 
-The classifier makes precedence explicit: contradictory framing is invalid;
-method and status semantics can suppress a body; a successful CONNECT changes
-the connection into a tunnel; and only then do transfer coding, content length,
-and close-delimited framing decide how a body ends.
+Reject contradictory framing first. The method and status may rule out a body, and
+a successful CONNECT switches to a tunnel. Only then consider transfer coding,
+content length or connection close.
 
 ## When to Use
 
-Use this recipe at the boundary between a strict HTTP/1 header parser and a
-bounded response-body reader. It is useful when repeated Content-Length values
-have already been decoded as integers, Transfer-Encoding has already been
-split into lowercase coding tokens, and the caller needs a small closed result
-instead of scattered framing conditions.
+Apply these rules after parsing HTTP/1 headers and before choosing a body reader.
+Supply `Content-Length` values as integers and `Transfer-Encoding` codings as
+lowercase tokens in wire order.
 
 Use a maintained HTTP implementation for general clients, servers, proxies,
 or security gateways. This classifier intentionally does not parse raw fields,
@@ -264,7 +262,9 @@ and explicit handling for connection closure, upgrades, and protocol errors.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
 - [Release a Pooled Response Connection Only After Clean EOF](release-a-pooled-response-connection-only-after-clean-eof.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

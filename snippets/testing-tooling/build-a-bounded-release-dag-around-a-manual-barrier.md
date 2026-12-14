@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded Release DAG Around a Manual Barrier"
+title: "Build a Release DAG Around a Manual Barrier"
 snippet_type: pattern
 use_cases:
   - automation
   - testing
   - validation
+tags: [build-artifacts, dependency-graph]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - ../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md
 ---
 
-# Build a Bounded Release DAG Around a Manual Barrier
+# Build a Release DAG Around a Manual Barrier
 
 ## Idea and Problem
 
@@ -26,11 +27,10 @@ barrier.
 
 ## When to Use
 
-Use this pattern when several bounded preparations may run independently, but
-no corresponding release may begin until all preparations finish and one
-operator approves the transition. The caller must preserve the returned keys
-when adapting the plan to another system; string serialization and external
-job names belong at that boundary.
+Let preparation jobs run in parallel while holding every release job until all
+preparations finish and an operator approves the release. The caller must
+preserve the returned keys when adapting the plan to another system; string
+serialization and external job names belong at that boundary.
 
 This shape is useful only when every release shares the same approval decision.
 Use a more general graph model when work items have additional dependencies,
@@ -192,4 +192,6 @@ different graph contract rather than modifying this result after construction.
 
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

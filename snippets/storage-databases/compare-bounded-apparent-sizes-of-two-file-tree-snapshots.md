@@ -1,10 +1,11 @@
 ---
-title: "Compare Bounded Apparent Sizes of Two File-Tree Snapshots"
+title: "Compare Apparent Sizes of Two File-Tree Snapshots"
 snippet_type: recipe
 use_cases:
   - automation
   - persistence
   - resource-management
+tags: [files-and-paths, disk-usage]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - check-whether-a-generated-file-is-older-than-its-inputs.md
 ---
 
-# Compare Bounded Apparent Sizes of Two File-Tree Snapshots
+# Compare Apparent Sizes of Two File-Tree Snapshots
 
 ## Idea and Problem
 
-Capture two deterministic file-tree snapshots and report which paths changed after rolling leaf sizes into every parent directory.
+Compare two directory snapshots to find which files and parent directories changed in apparent size.
 
 The traversal records a flat, path-sorted tuple of regular files, directories,
 and symbolic links. Regular files and links contribute their apparent
@@ -27,11 +28,9 @@ paths without coupling the data to a renderer.
 
 ## When to Use
 
-Use this recipe for a trusted, locally mounted tree that is stable for the
-duration of each scan and small enough for an in-memory snapshot. It is useful
-for bounded diagnostics, before-and-after reports, or quota investigations
-where apparent byte size is the intended measure. Set limits from an expected
-tree shape before traversing unfamiliar content.
+Scan a trusted local tree that fits in memory and remains stable for each scan.
+Apparent size describes file lengths, not allocated disk blocks. Set limits from
+an expected tree shape before traversing unfamiliar content.
 
 ## Implementation
 
@@ -233,4 +232,6 @@ special files.
 <!-- catalog:related:start -->
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
 - [Check Whether a Generated File Is Older Than Its Inputs](check-whether-a-generated-file-is-older-than-its-inputs.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

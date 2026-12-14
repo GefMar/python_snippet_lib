@@ -6,6 +6,7 @@ use_cases:
   - security
   - serialization
   - validation
+tags: [archives, zstandard]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Decompress one complete ordinary Zstandard frame only after bounding its encoded input, declared output, dictionary use, and decoder window.
+Check the declared size, dictionary requirements and decoder window before decompressing a Zstandard frame.
 
 The ordinary four-byte frame magic excludes skippable frames before structural
 inspection. `get_frame_size()` must identify the whole input as exactly one
@@ -32,11 +33,10 @@ more input, no unused bytes, and an output length equal to the declared size.
 
 ## When to Use
 
-Use this recipe at an in-memory boundary whose protocol admits one ordinary
-Zstandard frame with a recorded content size. Choose the input, output, and
-window-log limits from local policy before examining untrusted data. A smaller
-`window_log_max` rejects frames whose decoding window exceeds that policy even
-when their declared output would fit.
+The protocol must require one ordinary Zstandard frame with a recorded content
+size. Choose the input, output, and window-log limits from local policy before
+examining untrusted data. A smaller `window_log_max` rejects frames whose decoding
+window exceeds that policy even when their declared output would fit.
 
 Use a separately designed incremental input boundary when compressed bytes
 arrive from a stream. If a protocol legitimately uses skippable frames,
@@ -313,4 +313,6 @@ recover partial output, or interpret the returned bytes.
 - [Decompress Exactly One Zlib Stream Under Input and Output Limits](decompress-exactly-one-zlib-stream-under-input-and-output-limits.md)
 - [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md)
 - [Create Reproducible gzip Bytes with an Explicit Zero Modification Time](../configuration-serialization/create-reproducible-gzip-bytes-with-an-explicit-zero-modification-time.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Archives](README.md#archives)
 <!-- catalog:related:end -->

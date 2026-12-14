@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, precision-recall, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -179,14 +180,16 @@ between points, calculate area under the curve, or choose a threshold. An
 all-negative sample is rejected because recall has no positive denominator;
 an all-positive sample is defined and has precision one at every threshold.
 
-The curve describes this bounded sample under one fixed score direction. It
-does not establish calibration, uncertainty, fairness, causal validity,
-generalization to new data, or the operational value of any threshold.
+The curve describes this bounded sample under one fixed score direction. Performance
+at one threshold depends on class prevalence. Precision on a balanced test set may
+overstate what to expect when positives are rare.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Build Exact Equal-Width Binary Calibration Bins and Expected Calibration Error](build-exact-equal-width-binary-calibration-bins-and-expected-calibration-error.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

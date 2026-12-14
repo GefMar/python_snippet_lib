@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, interval-scheduling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -141,17 +142,18 @@ ordered indexes plus result use `O(n)` memory. The earliest-finish rule produces
 a maximum-cardinality selection for unweighted intervals; it does not enumerate
 every optimal selection.
 
-The result is deterministic for one fixed tuple, but permuting intervals can
-change which equal candidates win the declaration-index tie. Duplicate
-intervals remain separate inputs even though at most one overlapping duplicate
-can be selected. Empty intervals, closed intervals, floating endpoints,
-weighted scheduling, dynamic updates, and multi-resource scheduling are outside
-the contract.
+The result is deterministic for one fixed tuple, but permuting intervals can change
+which equal candidates win the declaration-index tie. Duplicate intervals remain
+separate inputs even though at most one overlapping duplicate can be selected. The
+earliest finish rule maximizes the number of accepted activities. A single
+high-value activity could outweigh several shorter ones.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
 - [Cover a Half-Open Integer Range with Dyadic Intervals](cover-a-half-open-integer-range-with-dyadic-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

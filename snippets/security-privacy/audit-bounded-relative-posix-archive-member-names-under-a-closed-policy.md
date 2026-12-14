@@ -1,11 +1,12 @@
 ---
-title: "Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy"
+title: "Audit Relative POSIX Archive Member Names Under a Closed Policy"
 snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
   - security
   - validation
+tags: [archives, path-validation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../storage-databases/plan-a-bounded-named-posix-layout-under-explicit-roots.md
 ---
 
-# Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy
+# Audit Relative POSIX Archive Member Names Under a Closed Policy
 
 ## Idea and Problem
 
-Audit one exact tuple of already-decoded archive member names under bounded conservative relative POSIX lexical rules without opening an archive or touching a filesystem.
+Check decoded archive names against a restricted relative POSIX path grammar before using them on disk.
 
 The audit validates member count, individual and aggregate ASCII byte lengths,
 path depth, segment length, syntax, and exact uniqueness before returning
@@ -29,11 +30,10 @@ cannot disappear through path normalization.
 
 ## When to Use
 
-Use this recipe after a trusted archive parser has already produced decoded
-member-name strings and a later application stage accepts only a deliberately
-small portable naming profile. Choose every limit from the expected archive
-shape, and keep the returned tuple in input order when later checks must refer
-back to the parser's member order.
+Start with decoded member names from a trusted archive reader. The receiving
+application must accept a restricted portable naming scheme. Choose every limit
+from the expected archive shape, and keep the returned tuple in input order when
+later checks must refer back to the parser's member order.
 
 Use format-aware archive validation as well. A member name alone does not say
 whether an entry is a regular file, directory, link, device, or another archive
@@ -268,7 +268,9 @@ separate requirements.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Symlinks in a Bounded Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
+- [Audit Symlinks in a Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](../configuration-serialization/build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
-- [Plan a Bounded Named POSIX Layout Under Explicit Roots](../storage-databases/plan-a-bounded-named-posix-layout-under-explicit-roots.md)
+- [Plan a Named POSIX Layout Under Explicit Roots](../storage-databases/plan-a-bounded-named-posix-layout-under-explicit-roots.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Archives](README.md#archives)
 <!-- catalog:related:end -->

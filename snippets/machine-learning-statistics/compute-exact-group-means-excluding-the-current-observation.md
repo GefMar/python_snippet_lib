@@ -3,6 +3,7 @@ title: "Compute Exact Group Means Excluding the Current Observation"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [features-and-scaling, leave-one-out, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -61,5 +62,7 @@ Two passes require a repeatable input. For ordinary keys the number of dictionar
 
 <!-- catalog:related:start -->
 - [Flag Groupwise Numeric Outliers with IQR Fences](flag-groupwise-numeric-outliers-with-iqr-fences.md)
-- [Select the Lower Weighted Median of Bounded Integer Observations](select-the-lower-weighted-median-of-bounded-integer-observations.md)
+- [Select the Lower Weighted Median of Integer Observations](select-the-lower-weighted-median-of-bounded-integer-observations.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

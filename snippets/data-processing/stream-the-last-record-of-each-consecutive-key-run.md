@@ -3,6 +3,7 @@ title: "Stream the Last Record of Each Consecutive Key Run"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [grouping-and-ranking, run-length-encoding, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -56,5 +57,7 @@ Group boundaries use consecutive key equality, not global deduplication. The ite
 
 <!-- catalog:related:start -->
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
-- [Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage](co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md)
+- [Co-Group Sorted Integer Keys with Full-Outer Coverage](co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

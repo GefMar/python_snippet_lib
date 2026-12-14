@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [sorting-and-selection, heap-merge, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -92,6 +93,8 @@ ranking strategy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
 - [Find the Narrowest Integer Range Covering Every Sorted Source](find-the-narrowest-integer-range-covering-every-sorted-source.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [time-series, wraparound]
 tested_python:
   - "3.14"
 dependencies: []
@@ -91,4 +92,6 @@ an incorrect bound or a failed assumption about the counter epoch.
 <!-- catalog:related:start -->
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](../networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](../observability-operations/measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

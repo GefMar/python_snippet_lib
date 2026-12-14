@@ -1,10 +1,11 @@
 ---
-title: "Elect One Final Releaser from Bounded Named Leases"
+title: "Elect One Final Releaser from Named Leases"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [resource-lifetimes, leases, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../networking-protocols/release-a-pooled-response-connection-only-after-clean-eof.md
 ---
 
-# Elect One Final Releaser from Bounded Named Leases
+# Elect One Final Releaser from Named Leases
 
 ## Idea and Problem
 
-Elect exactly one caller to perform final cleanup after every named lease has been released once.
+Choose one thread to run cleanup when the last named lease is released.
 
 A fixed set of names makes ownership explicit. Each successful release returns
 an immutable decision with the still-pending names in their original order.
@@ -27,11 +28,10 @@ or repeated names fail before changing shared state.
 
 ## When to Use
 
-Use this pattern when several threads in one process share a resource and all
-consumers are known before work starts. Each consumer must stop using the
-resource before releasing its name and should place that release in a
-`finally` block. The caller receiving the final signal performs cleanup after
-the synchronized state transition has completed.
+Register every consumer before sharing the resource across threads. Each consumer
+must stop using the resource before releasing its name and should place that
+release in a `finally` block. The caller receiving the final signal performs
+cleanup after the synchronized state transition has completed.
 
 Use durable coordination when consumers run in different processes or can
 disappear without executing Python cleanup code. This tracker does not detect
@@ -227,4 +227,6 @@ and its lock does not coordinate separate processes or machines.
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Initialize One Shared Resource Lazily with Serialized Retries](initialize-one-shared-resource-lazily-with-serialized-retries.md)
 - [Release a Pooled Response Connection Only After Clean EOF](../networking-protocols/release-a-pooled-response-connection-only-after-clean-eof.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

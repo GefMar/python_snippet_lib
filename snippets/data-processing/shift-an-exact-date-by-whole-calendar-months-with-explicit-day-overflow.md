@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dates-and-times, calendar]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ returns `None`; it never silently substitutes elapsed-day arithmetic.
 
 ## When to Use
 
-Use this operation when a domain rule is expressed in whole calendar months
+Use calendar-month arithmetic when a domain rule is expressed in whole calendar months
 and the caller can choose one of two closed day-overflow policies. It suits
 bounded billing anchors, review dates, and other date-only transformations in
 which preserving the original day is preferred whenever that day exists.
@@ -218,9 +219,9 @@ and then shifting again produces March 29, while a direct two-month shift
 produces March 31. `RETURN_NONE` avoids that adjustment but requires the caller
 to handle the missing result.
 
-The function handles dates only. It does not define elapsed durations, times,
-time zones, daylight-saving transitions, business calendars, fractional
-months, holiday adjustment, or recurrence scheduling.
+The function handles dates only. For a monthly recurrence, calculate each occurrence
+from the original anchor. Repeatedly shifting a clamped date can move later
+occurrences away from the intended day.
 
 ## Related Snippets
 
@@ -228,4 +229,6 @@ months, holiday adjustment, or recurrence scheduling.
 - [Render Fixed Date Placeholders from an Explicit Anchor](../configuration-serialization/render-fixed-date-placeholders-from-an-explicit-anchor.md)
 - [Parse Compact Durations into timedelta](../configuration-serialization/parse-compact-durations-into-timedelta.md)
 - [Select Snapshot Representatives by UTC Calendar Buckets](../storage-databases/select-snapshot-representatives-by-utc-calendar-buckets.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

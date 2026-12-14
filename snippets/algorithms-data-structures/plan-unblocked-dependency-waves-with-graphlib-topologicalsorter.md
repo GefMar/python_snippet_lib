@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - automation
   - data-transformation
+tags: [scheduling, topological-sort, graphlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,4 +103,6 @@ for completed work under its own failure policy.
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Enumerate Every Topological Order of a Tiny DAG for Schedule Tests](../testing-tooling/enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

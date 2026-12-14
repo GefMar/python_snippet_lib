@@ -3,6 +3,7 @@ title: "Walk a Tree Recursively with yield from"
 snippet_type: idiom
 use_cases:
   - data-transformation
+tags: [iterators, yield-from]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,11 +24,10 @@ implementation follows the nested structure of the tree.
 
 ## When to Use
 
-Use this pattern for a finite, acyclic tree when preorder traversal is the
-required order and each node has an iterable of child nodes. It fits nested
-menus, syntax trees, and other structures where processing should happen before
-descending into children. Use a graph traversal with a visited set when nodes
-can be shared or cycles are possible.
+Visit each parent before its children in a finite, acyclic tree where each
+node exposes an iterable of children. For example, print the name of a submenu
+before listing its entries. Use a graph traversal with a visited set when
+nodes can be shared or cycles are possible.
 
 ## Implementation
 
@@ -78,4 +78,6 @@ limits, or cycle handling must be configurable.
 <!-- catalog:related:start -->
 - [Read Fixed-Size Blocks with iter() and a Sentinel](read-fixed-size-blocks-with-iter-sentinel.md)
 - [Traverse a Parent Graph with Breadth-First Search](../algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

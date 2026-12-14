@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - validation
   - performance-optimization
+tags: [string-matching, edit-distance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -69,6 +70,8 @@ distance algorithm to rank candidates beyond this single-edit threshold.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
-- [Rank Hierarchy Paths with Bounded Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+- [Reconstruct a Levenshtein Edit Script Between Unicode Strings](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+- [Rank Hierarchy Paths with Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

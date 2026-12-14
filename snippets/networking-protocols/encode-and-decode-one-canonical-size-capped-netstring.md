@@ -5,6 +5,7 @@ use_cases:
   - networking
   - serialization
   - validation
+tags: [framing, netstrings]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Encode one bounded byte payload as its decimal length, a colon, the exact payload, and a trailing comma, then reject every non-canonical or incomplete representation during decoding.
+Encode and decode a netstring, rejecting incomplete payloads and noncanonical length prefixes.
 
 The decoder accepts exactly one already materialized netstring. A seven-digit
 length-field cap bounds integer parsing, while the payload cap bounds the input
@@ -26,10 +27,8 @@ such as `00:,` from representing the same empty payload.
 
 ## When to Use
 
-Use this recipe when both endpoints explicitly agree on netstring framing and
-one complete frame is already available in memory. It is useful for small
-binary protocol fixtures, local IPC messages, or deterministic persisted
-records that need a simple length-delimited representation.
+Both peers must use netstrings. Pass one complete frame at a time. A netstring can
+carry arbitrary binary data, including its own punctuation.
 
 Use a streaming state machine when bytes arrive incrementally or several
 frames share one transport. Add a separate authenticated envelope when the
@@ -153,5 +152,7 @@ not treat successful framing as proof that payload contents are trustworthy.
 
 <!-- catalog:related:start -->
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
-- [Render Bounded Request Snapshots into a Length-Framed Replay Payload](../testing-tooling/render-bounded-request-snapshots-into-a-length-framed-replay-payload.md)
+- [Render Request Snapshots into a Length-Framed Replay Payload](../testing-tooling/render-bounded-request-snapshots-into-a-length-framed-replay-payload.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Framing](README.md#framing)
 <!-- catalog:related:end -->

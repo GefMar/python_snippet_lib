@@ -1,10 +1,11 @@
 ---
-title: "Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph"
+title: "Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, dijkstra, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - resolve-stable-ordering-constraints-with-topological-sort.md
 ---
 
-# Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph
+# Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking
 
 ## Idea and Problem
 
@@ -212,17 +213,18 @@ costs `O((V + E) log V)`. Graph state and the heap use `O(V + E)` memory. Python
 integer arithmetic keeps path totals exact beyond the per-edge signed 64-bit
 bound.
 
-The result is deterministic under edge permutation, but it is not promised to
-be the lexicographically smallest path or the path with the fewest edges. In
-the example, declaration-index heap ties let `right` establish the goal before
-the equal-cost route through `left` and `middle`. Zero-weight edges and cycles
-are supported; negative weights, parallel directed edges, float weights,
-all-pairs queries, dynamic updates, and persistent indexes are not.
+The result is deterministic under edge permutation, but it is not promised to be the
+lexicographically smallest path or the path with the fewest edges. In the example,
+declaration-index heap ties let `right` establish the goal before the equal-cost
+route through `left` and `middle`. Zero-weight edges and cycles are allowed. A
+negative edge invalidates the search's stopping rule.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
+tags: [intervals, circular-ranges]
 tested_python:
   - "3.14"
 dependencies: []
@@ -82,4 +83,6 @@ an external starting index explicitly when it can lie outside the period.
 <!-- catalog:related:start -->
 - [Normalize a Finite Binary64 Value into a Canonical Half-Open Period](../data-processing/normalize-a-finite-binary64-value-into-a-canonical-half-open-period.md)
 - [Split a Half-Open UTC Range Across Ordered Storage Tiers](../storage-databases/split-a-half-open-utc-range-across-ordered-storage-tiers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

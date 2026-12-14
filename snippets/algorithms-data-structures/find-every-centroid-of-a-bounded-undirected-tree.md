@@ -1,10 +1,11 @@
 ---
-title: "Find Every Centroid of a Bounded Undirected Tree"
+title: "Find Every Centroid of an Undirected Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, centroids]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Find Every Centroid of a Bounded Undirected Tree
+# Find Every Centroid of an Undirected Tree
 
 ## Idea and Problem
 
@@ -258,15 +259,16 @@ been accumulated. Rooting at vertex zero is an internal traversal choice and
 does not affect the centroid definition, ascending result, edge-order
 invariance, or endpoint-orientation invariance.
 
-This function accepts only one complete simple unweighted tree. It does not
-process a forest or arbitrary graph, use edge or vertex weights, return paths
-or a diameter, find the minimum-eccentricity tree center, compute a geometric
-centroid, maintain dynamic edges, or build a recursive centroid decomposition.
+This function accepts only one complete simple unweighted tree. A centroid balances
+component sizes after deletion. A tree center minimizes maximum distance instead,
+and can be a different vertex.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - lifecycle-management
   - testing
+tags: [mocking, property-mock, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ restores the original descriptor even when the test path raises.
 
 ## When to Use
 
-Use this to test how a caller responds to a property value or failure,
-without exercising the real getter in that test. Use a real receiver and a
-short, isolated patch scope. The example keeps the ordinary class behavior
-apart from the property under test.
+Test how a caller handles a property value or error without running the
+property's real getter. Use a real receiver and a short, isolated patch scope.
+The example keeps the ordinary class behavior apart from the property under
+test.
 
 ## Implementation
 
@@ -91,4 +92,6 @@ receiver that fallback can return a child mock.
 <!-- catalog:related:start -->
 - [Capture Mutable Mock Arguments at Call Time](capture-mutable-mock-arguments-at-call-time.md)
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

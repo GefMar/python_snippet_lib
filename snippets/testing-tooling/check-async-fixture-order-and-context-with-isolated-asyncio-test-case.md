@@ -1,9 +1,10 @@
 ---
-title: "Check Async Fixture Order and Context with Isolated Asyncio Test Case"
+title: "Check Async Fixture Order and Context with IsolatedAsyncioTestCase"
 snippet_type: testing-technique
 use_cases:
   - lifecycle-management
   - testing
+tags: [concurrency-tests, asyncio, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - find-newly-pending-tasks-at-an-asyncio-test-boundary.md
 ---
 
-# Check Async Fixture Order and Context with Isolated Asyncio Test Case
+# Check Async Fixture Order and Context with IsolatedAsyncioTestCase
 
 ## Idea and Problem
 
@@ -25,9 +26,10 @@ in a per-test history so a leaked caller binding is visible.
 
 ## When to Use
 
-Use this for lifecycle tests with the standard unittest runner. Run the
-example from synchronous code, outside a running event loop. The fixture
-owns a text buffer and records lifecycle events alongside its closure.
+Verify how the standard `unittest` runner orders async setup, the test body
+and cleanup, including what each phase sees in context variables. Run the
+example from synchronous code, outside a running event loop. The fixture owns
+a text buffer and records lifecycle events alongside its closure.
 
 ## Implementation
 
@@ -101,4 +103,6 @@ separate cleanups only when their lifetime must span test phases.
 <!-- catalog:related:start -->
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
 - [Find Newly Pending Tasks at an asyncio Test Boundary](find-newly-pending-tasks-at-an-asyncio-test-boundary.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

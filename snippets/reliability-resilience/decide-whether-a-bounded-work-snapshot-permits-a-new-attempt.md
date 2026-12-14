@@ -1,10 +1,11 @@
 ---
-title: "Decide Whether a Bounded Work Snapshot Permits a New Attempt"
+title: "Decide Whether a Work Snapshot Permits a New Attempt"
 snippet_type: algorithm
 use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [retry-and-backoff, admission-control]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../concurrency-lifecycle/select-a-reusable-lease-for-an-explicit-remaining-horizon.md
 ---
 
-# Decide Whether a Bounded Work Snapshot Permits a New Attempt
+# Decide Whether a Work Snapshot Permits a New Attempt
 
 ## Idea and Problem
 
-Classify whether one scope has blockers in a complete bounded snapshot of external work attempts.
+Check whether a new attempt would overlap existing work in the same scope.
 
 The caller declares disjoint blocking and terminal status vocabularies. A
 declared blocking status blocks only its matching scope, a terminal status does
@@ -28,10 +29,9 @@ reason for every blocker.
 
 ## When to Use
 
-Use this algorithm after obtaining one coherent, finite snapshot from an
-external work system and before considering a new attempt for one scope. Keep
-raw status strings at this boundary, and revise the two declared sets when the
-external lifecycle changes.
+Collect a complete snapshot of external work before checking a particular scope.
+Keep raw status strings at this boundary, and revise the two declared sets when
+the external lifecycle changes.
 
 Treat the result as advice about that snapshot. An executor must atomically
 recheck authoritative state and claim permission before creating or starting
@@ -253,6 +253,8 @@ recheck-and-claim operation.
 
 <!-- catalog:related:start -->
 - [Model Independent Blocking Reasons as an Immutable Set](model-independent-blocking-reasons-as-an-immutable-set.md)
-- [Resolve the Latest Status with an Explicit Mapping](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
+- [Find and Translate the Latest Status in Unordered Events](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
 - [Select a Reusable Lease for an Explicit Remaining Horizon](../concurrency-lifecycle/select-a-reusable-lease-for-an-explicit-remaining-horizon.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

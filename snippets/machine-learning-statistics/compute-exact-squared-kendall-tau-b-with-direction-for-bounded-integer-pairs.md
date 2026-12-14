@@ -1,9 +1,10 @@
 ---
-title: "Compute Exact Squared Kendall Tau-b with Direction for Bounded Integer Pairs"
+title: "Compute Exact Squared Kendall Tau-b with Direction for Integer Pairs"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, kendall-tau, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/count-strict-inversions-in-a-bounded-integer-sequence.md
 ---
 
-# Compute Exact Squared Kendall Tau-b with Direction for Bounded Integer Pairs
+# Compute Exact Squared Kendall Tau-b with Direction for Integer Pairs
 
 ## Idea and Problem
 
@@ -217,15 +218,17 @@ enter their respective factors. If either coordinate has no comparable
 variation, the coefficient is undefined even though the pair counts remain
 available.
 
-Squaring removes the irrational square root but also removes the sign, which
-is why direction is returned separately. The function provides no signed
-floating approximation, p-value, confidence interval, weights, missing-value
-handling, or protection against biased sampling.
+Squaring removes the irrational square root but also removes the sign, which is why
+direction is returned separately. Reversing one variable's order exchanges
+concordant and discordant pairs. The squared coefficient stays the same while any
+nonzero direction reverses.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Squared Spearman Rank Correlation with Direction](compute-exact-squared-spearman-rank-correlation-with-direction.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](../algorithms-data-structures/count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Count Strict Inversions in an Integer Sequence](../algorithms-data-structures/count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

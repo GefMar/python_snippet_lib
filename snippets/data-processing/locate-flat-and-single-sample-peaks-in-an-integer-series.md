@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [time-series, peak-detection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -75,4 +76,6 @@ detector instead.
 <!-- catalog:related:start -->
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
 - [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

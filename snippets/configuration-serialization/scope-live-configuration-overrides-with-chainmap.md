@@ -3,6 +3,7 @@ title: "Scope Live Configuration Overrides with ChainMap"
 snippet_type: idiom
 use_cases:
   - configuration
+tags: [settings, chainmap]
 tested_python:
   - "3.14"
 dependencies: []
@@ -21,7 +22,9 @@ A chain of mappings reads from the first layer containing a key. Its child adds 
 
 ## When to Use
 
-Use this for process-local settings where scopes need live fallbacks and independently writable overrides. A setting explicitly set to None is present and shadows the parent.
+Let a child scope override settings independently while still seeing changes
+to the parent. A setting explicitly set to None is present and shadows the
+parent.
 
 ## Implementation
 
@@ -54,6 +57,8 @@ A ChainMap is live, not a snapshot or a deep merge. Deleting a name removes it f
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Resolve a Bounded Configuration Fragment Graph](resolve-a-bounded-configuration-fragment-graph.md)
-- [Resolve Bounded Configuration Through Dependent Adapters](resolve-bounded-configuration-through-dependent-adapters.md)
+- [Resolve a Configuration Fragment Graph](resolve-a-bounded-configuration-fragment-graph.md)
+- [Load Settings in Dependency Order](resolve-bounded-configuration-through-dependent-adapters.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

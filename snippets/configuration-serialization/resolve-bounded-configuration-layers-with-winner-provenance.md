@@ -1,10 +1,11 @@
 ---
-title: "Resolve Bounded Configuration Layers with Winner Provenance"
+title: "Resolve Configuration Layers with Winner Provenance"
 snippet_type: recipe
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, precedence]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../reliability-resilience/resolve-incoming-configuration-with-last-known-good-values.md
 ---
 
-# Resolve Bounded Configuration Layers with Winner Provenance
+# Resolve Configuration Layers with Winner Provenance
 
 ## Idea and Problem
 
@@ -29,11 +30,10 @@ the caller's mutable dictionaries.
 
 ## When to Use
 
-Use this recipe when several already parsed configuration sources share one
-flat key namespace and diagnostics must explain which source won. Declare the
-layers from lowest to highest priority, keep their names stable, and apply a
-separate schema after resolution when individual keys need different types or
-cross-field rules.
+Explain why a particular setting took effect when several sources supply
+values under the same key. Declare the layers from lowest to highest priority,
+keep their names stable, and apply a separate schema after resolution when
+individual keys need different types or cross-field rules.
 
 Use a recursive merge when nested mappings have structural meaning. Use an
 explicit deletion sentinel when a higher layer must remove a key rather than
@@ -271,26 +271,27 @@ assert settings == (
 
 ## Trade-offs and Limitations
 
-For `P` admitted pairs and `K` distinct keys, validation and overlay use
-`O(P)` work, final ordering uses `O(K log K)` work, and snapshots plus the
-result use `O(P + K)` state under fixed count and byte limits. Scalar values
-are immutable exact built-in values, so the result retains no caller-owned
-container. The original dictionaries must still be quiescent while they are
-being copied.
+For `P` setting pairs and `K` distinct keys, validation and overlay take
+`O(P)` work, sorting takes `O(K log K)` and the snapshots take `O(P + K)`
+space. Do not mutate the source dictionaries while copying them.
 
-Layer names report runtime configuration provenance, not trust or
-authorization. The resolver does not retain losing values or a complete
-override history, distinguish an absent key from a later deletion, redact
-secrets, parse text, normalize key spelling, interpolate values, recurse into
-containers, or validate relationships between settings. Sorting keys makes the
-output deterministic but deliberately discards source insertion order.
+The result records only the winning value and its layer. It does not preserve
+prior values, redact secrets or validate relationships between settings. A
+layer name tells you where a setting came from, not whether to trust it.
 
-File discovery assumes a small, stable directory tree. It limits each read to 64 KiB plus one overflow byte, not the directory size or TOML parser complexity. At least one file is required. Names combine the group and stem with a hyphen; the group cannot contain one. Tables, arrays and dates fail the scalar checks. This is not a sandbox for concurrent or untrusted writers.
+`resolve_profile` expects a small, stable directory tree and at least one TOML
+file. It reads at most 64 KiB plus one overflow byte per file, but does not
+limit directory size or TOML parser work. Group names cannot contain the
+hyphen that separates them from file stems. Tables, arrays and dates fail the
+scalar checks. Do not use this discovery step with untrusted or concurrent
+writers.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Resolve Incoming Configuration with Last-Known-Good Values](../reliability-resilience/resolve-incoming-configuration-with-last-known-good-values.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

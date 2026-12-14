@@ -1,10 +1,11 @@
 ---
-title: "Select an Immediate Predecessor from a Bounded Contender Snapshot"
+title: "Select an Immediate Predecessor from a Contender Snapshot"
 snippet_type: algorithm
 use_cases:
   - concurrency-control
   - lifecycle-management
   - validation
+tags: [resource-lifetimes, leader-election]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../reliability-resilience/decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md
 ---
 
-# Select an Immediate Predecessor from a Bounded Contender Snapshot
+# Select an Immediate Predecessor from a Contender Snapshot
 
 ## Idea and Problem
 
-Select at most one immediate active predecessor from a complete, revisioned, bounded contender snapshot.
+Find the active contender immediately ahead of a participant in a revisioned queue snapshot.
 
 Each contender has a unique bounded ID, a unique nonnegative sequence
 position, and an explicit `ACTIVE` or `INACTIVE` session state. After validating
@@ -28,9 +29,9 @@ operation that might follow.
 
 ## When to Use
 
-Use this algorithm after an external coordinator returns one finite contender
-snapshot with an explicit completeness marker and revision. Supply the current
-contender ID and the oldest revision the consumer is willing to interpret.
+Get a complete list of contenders and its revision from the coordinator before
+selecting a predecessor. Supply the current contender ID and the oldest revision
+the consumer is willing to interpret.
 
 An incomplete snapshot or revision below that minimum produces `REPLAN`.
 Within an acceptable complete snapshot, a missing or inactive self produces
@@ -272,7 +273,9 @@ externally revalidate its own activity and the selected predecessor.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
-- [Plan Bounded Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md)
-- [Decide Whether a Bounded Work Snapshot Permits a New Attempt](../reliability-resilience/decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
+- [Report Equal-Share Lease Ownership Excess from a Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
+- [Plan Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md)
+- [Decide Whether a Work Snapshot Permits a New Attempt](../reliability-resilience/decide-whether-a-bounded-work-snapshot-permits-a-new-attempt.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

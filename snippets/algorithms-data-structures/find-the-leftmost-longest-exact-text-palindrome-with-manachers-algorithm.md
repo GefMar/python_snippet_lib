@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, manacher]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ palindrome, so each boundary extension contributes to one linear scan.
 
 ## When to Use
 
-Use this algorithm when the input is one bounded, already decoded string and
+Use Manacher's algorithm when the input is one bounded, already decoded string and
 the result must be exact under Python code-point comparison. It supports both
 odd- and even-length palindromes and returns a half-open span so the caller can
 slice the original text without copying every candidate.
@@ -150,9 +151,9 @@ creates a bounded temporary encoding. The returned span itself uses constant
 space and refers to code-point indexes in the original string.
 
 Comparison is exact, case-sensitive, and normalization-sensitive. A combining
-sequence and a precomposed character are different, and one displayed grapheme
-may contain several code points. The function rejects lone surrogates and does
-not normalize, case-fold, approximate, stream, or return every maximum.
+sequence and a precomposed character are different, and one displayed grapheme may
+contain several code points. Lone surrogates are rejected. If you normalize before
+searching, the resulting offsets refer to the normalized string.
 
 ## Related Snippets
 
@@ -160,4 +161,6 @@ not normalize, case-fold, approximate, stream, or return every maximum.
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
 - [Build a Canonical Unicode Caseless Comparison Key](build-a-canonical-unicode-caseless-comparison-key.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

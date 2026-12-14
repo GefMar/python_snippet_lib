@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [time-series, integration]
 tested_python:
   - "3.14"
 dependencies: []
@@ -207,12 +208,11 @@ stores one frozen result per bucket. Input and overlap caps bound work before a
 large accidental expansion. A bucket can contain a valid partial count; use
 `observed_seconds` to distinguish that case from complete coverage.
 
-Binary floating-point multiplication and addition are not exact decimal
-arithmetic, and any negative or non-finite input, non-finite contribution, or
-non-finite accumulated total is rejected. `None` means missing and remains
-different from a measured `0.0`.
-The function performs no clock access, storage, timestamp parsing,
-interpolation, gap filling, resampling, or conversion of counts into rates.
+Binary floating-point multiplication and addition are not exact decimal arithmetic,
+and any negative or non-finite input, non-finite contribution, or non-finite
+accumulated total is rejected. `None` means missing and remains different from a
+measured `0.0`. A count over an interval is not a rate. Divide it by the length of
+that interval before integrating, if a constant rate is a reasonable model.
 
 ## Related Snippets
 
@@ -220,4 +220,6 @@ interpolation, gap filling, resampling, or conversion of counts into rates.
 - [Overlay Aligned Time Series at the Finest Step](overlay-aligned-time-series-at-the-finest-step.md)
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

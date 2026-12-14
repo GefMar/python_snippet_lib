@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - caching
   - persistence
+tags: [sqlite-transactions, cache-invalidation, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,6 +116,8 @@ consistency-sensitive decision when it needs a particular database snapshot.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Replace a Complete Bounded SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
+- [Replace a Complete SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

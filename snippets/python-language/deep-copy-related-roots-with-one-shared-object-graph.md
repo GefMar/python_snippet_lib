@@ -3,6 +3,7 @@ title: "Deep Copy Related Roots with One Shared Object Graph"
 snippet_type: idiom
 use_cases:
   - data-transformation
+tags: [dataclasses-and-copying, deepcopy]
 tested_python:
   - "3.14"
 dependencies: []
@@ -21,7 +22,9 @@ The same deepcopy call remembers copies already made while traversing the contai
 
 ## When to Use
 
-Use this when forking a trusted graph of built-in containers and shared identity is part of its structure. Put all related roots into the input for one copy call. Separate calls copy the same shared child separately.
+Copy related roots together when two references to a shared child should still
+point to one child in the copy. Put all related roots into the input for one
+copy call. Separate calls copy the same shared child separately.
 
 ## Implementation
 
@@ -59,5 +62,7 @@ Deep copies allocate a new mutable container graph and may be costly. Arbitrary 
 
 <!-- catalog:related:start -->
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
-- [Reconcile a Bounded Partial Record Under Explicit Field Policies](../data-processing/reconcile-a-bounded-partial-record-under-explicit-field-policies.md)
+- [Reconcile a Partial Record Under Explicit Field Policies](../data-processing/reconcile-a-bounded-partial-record-under-explicit-field-policies.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

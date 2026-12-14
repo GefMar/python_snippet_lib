@@ -1,10 +1,11 @@
 ---
-title: "Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String"
+title: "Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String"
 snippet_type: algorithm
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [binary-formats, twos-complement]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../networking-protocols/read-and-write-size-capped-varint-frames.md
 ---
 
-# Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String
+# Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String
 
 ## Idea and Problem
 
@@ -28,14 +29,14 @@ possible byte length.
 
 ## When to Use
 
-Use this encoder when a bounded serialization profile explicitly requires the
-canonical shortest signed big-endian representation used by
-`int.from_bytes(..., signed=True)`. The caller-provided byte cap makes accepted
-integer size and allocation cost visible at the boundary.
+Choose this encoding when a signed integer must occupy the fewest possible
+big-endian bytes. `int.from_bytes(..., signed=True)` alone accepts longer
+encodings too. The caller-provided byte cap makes accepted integer size and
+allocation cost visible at the boundary.
 
 Use a fixed-width field when the surrounding schema specifies one. Use that
-protocol's own varint or ZigZag rules when it defines a different variable-
-length representation; these encodings are not interchangeable.
+protocol's own varint or ZigZag rules when it defines a different
+variable-length representation; these encodings are not interchangeable.
 
 ## Implementation
 
@@ -144,9 +145,10 @@ bounded serialization boundary.
 
 The output is canonical only for this shortest signed big-endian contract. It
 does not preserve numeric sort order across variable-length byte strings and
-does not include a length prefix, type tag, schema, checksum, framing, or byte-
-order marker. Unsigned encodings, little-endian fields, fixed-width records,
-ZigZag mappings, and protocol-specific varints require separate rules.
+does not include a length prefix, type tag, schema, checksum, framing, or
+byte-order marker. Unsigned encodings, little-endian fields, fixed-width
+records, ZigZag mappings, and protocol-specific varints require separate
+rules.
 
 ## Related Snippets
 
@@ -154,4 +156,6 @@ ZigZag mappings, and protocol-specific varints require separate rules.
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
 - [Encode and Decode Signed 64-Bit Integers with ZigZag Mapping](encode-and-decode-signed-64-bit-integers-with-zigzag-mapping.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

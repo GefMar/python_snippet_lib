@@ -1,11 +1,12 @@
 ---
-title: "Inspect Bounded PNG Critical-Chunk Structure without Decompressing Pixels"
+title: "Inspect PNG Critical-Chunk Structure without Decompressing Pixels"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - security
   - validation
+tags: [media-formats, png]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - ../storage-databases/combine-zlib-crc-32-values-for-concatenated-byte-segments.md
 ---
 
-# Inspect Bounded PNG Critical-Chunk Structure without Decompressing Pixels
+# Inspect PNG Critical-Chunk Structure without Decompressing Pixels
 
 ## Idea and Problem
 
@@ -35,10 +36,10 @@ in the inventory so a later policy layer can decide whether they matter.
 
 ## When to Use
 
-Use this recipe for bounded upload preflight, deterministic binary fixtures,
-or offline structural inspection when pixel decoding is a separate trusted
-step. It catches truncated framing, corrupt CRCs, impossible `IHDR` profiles,
-and several critical ordering errors with predictable resource limits.
+Check the structure of a small PNG before passing it to a separate pixel
+decoder. The check catches truncated framing, corrupt CRCs, impossible `IHDR`
+profiles, and several critical ordering errors with predictable resource
+limits.
 
 Use a maintained PNG decoder when the application must display or transform
 the image. A structurally accepted byte string can still contain an invalid
@@ -434,6 +435,8 @@ pixels.
 
 <!-- catalog:related:start -->
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Parse and Render a Bounded Intel HEX Image Under a Closed Addressing Profile](parse-and-render-a-bounded-intel-hex-image-under-a-closed-addressing-profile.md)
+- [Parse and Render an Intel HEX Image Under a Closed Addressing Profile](parse-and-render-a-bounded-intel-hex-image-under-a-closed-addressing-profile.md)
 - [Combine zlib CRC-32 Values for Concatenated Byte Segments](../storage-databases/combine-zlib-crc-32-values-for-concatenated-byte-segments.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Media formats](README.md#media-formats)
 <!-- catalog:related:end -->

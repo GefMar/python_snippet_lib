@@ -1,10 +1,11 @@
 ---
-title: "Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree"
+title: "Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, fenwick-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../observability-operations/count-values-in-fixed-upper-bound-bins.md
 ---
 
-# Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree
+# Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree
 
 ## Idea and Problem
 
-Own a bounded integer snapshot in a Fenwick tree so point additions and arbitrary half-open range sums both take logarithmic time.
+Add to a single value and query the sum of any half-open range in logarithmic time with a Fenwick tree.
 
 Each tree position stores the sum of one power-of-two suffix of a prefix. A
 point addition updates every stored suffix that contains that position, while a
@@ -145,16 +146,17 @@ and tree lists use `O(n)` memory. Stored points remain signed 64-bit integers,
 but Python calculates aggregate tree and result sums with exact integers beyond
 that range.
 
-An update is a signed 64-bit addition, not an assignment. Empty ranges are
-valid and sum to zero; reversed or out-of-bounds ranges are rejected. The
-structure does not provide range updates, minimum or maximum queries,
-insertion, deletion, versioned snapshots, persistence, or synchronization.
-Callers must serialize concurrent reads and writes themselves.
+An update is a signed 64-bit addition, not an assignment. Empty ranges are valid and
+sum to zero; reversed or out-of-bounds ranges are rejected. Positions stay fixed.
+Inserting a record in the middle changes the index ranges and requires rebuilding
+the tree. Callers must serialize concurrent reads and writes themselves.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

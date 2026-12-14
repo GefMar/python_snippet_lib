@@ -1,10 +1,11 @@
 ---
-title: "Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot"
+title: "Report Equal-Share Lease Ownership Excess from a Queue Snapshot"
 snippet_type: algorithm
 use_cases:
   - concurrency-control
   - resource-management
   - validation
+tags: [resource-lifetimes, leases]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - guard-readers-with-a-writer-priority-read-write-lock.md
 ---
 
-# Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot
+# Report Equal-Share Lease Ownership Excess from a Queue Snapshot
 
 ## Idea and Problem
 
-Report when one participant owns more queues than the ceiling of an equal-share allocation over a validated immutable snapshot.
+Check whether a participant holds more than its equal share of queues, rounded up.
 
 Every active queue contains the same eligible participant set, although its
 ordering may differ. The first participant is the observed owner. The result
@@ -26,10 +27,9 @@ the snapshot or deciding which lease should be released.
 
 ## When to Use
 
-Use this algorithm when up to 64 independent lease queues are observed at one
-instant and every participant is eligible for every queue. It is useful as an
-advisory input to a separately reviewed rebalance policy when equal ownership
-counts are an appropriate target.
+Compare up to 64 lease queues observed at the same instant. Every participant must
+be eligible for every queue. Compare ownership counts only if queues have similar
+costs.
 
 Do not apply the calculation when queues have different eligibility sets,
 capacities, weights, priorities, or costs. Those constraints require an
@@ -243,6 +243,8 @@ the authoritative queue state before taking any ownership action.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Elect One Final Releaser from Bounded Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
+- [Elect One Final Releaser from Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
 - [Guard Readers with a Writer-Priority Read-Write Lock](guard-readers-with-a-writer-priority-read-write-lock.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

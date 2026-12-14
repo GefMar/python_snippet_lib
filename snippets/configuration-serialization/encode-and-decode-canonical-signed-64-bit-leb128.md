@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [binary-formats, leb128]
 tested_python:
   - "3.13"
   - "3.14"
@@ -28,10 +29,9 @@ agree, which produces the shortest representation.
 
 ## When to Use
 
-Use this codec at a binary boundary whose specification explicitly calls for
-signed LEB128 over the signed 64-bit domain. Whole-input decoding is useful for
-standalone fields, fixtures, and validated records because it rejects trailing
-bytes instead of silently leaving them for another consumer.
+Decode a standalone signed 64-bit LEB128 field after separating it from the
+surrounding record. A trailing byte is an error here, even if it could start
+another integer.
 
 Do not substitute this format for unsigned LEB128 with ZigZag mapping: the two
 formats assign different bytes to signed values. A stream parser should first
@@ -185,18 +185,19 @@ assert decode_sleb128_int64(encode_sleb128_int64(_MIN_INT64)) == _MIN_INT64
 Encoding and decoding take `O(k)` time, where `k` is at most ten bytes. The
 encoder returns `O(k)` output, and the decoder uses `O(1)` auxiliary memory.
 The decoder bounds input length before accumulating bits, requires termination
-at the final byte, checks the signed 64-bit range, and re-encodes the result to
-reject redundant sign-extension groups.
+at the final byte, checks the signed 64-bit range, and re-encodes the result
+to reject redundant sign-extension groups.
 
-This is a whole-value codec, not a stream reader. It does not provide framing,
-checksums, schema identification, byte resynchronization, or partial-input
-state. Runtime and branch behavior depend on the encoded value, so the
-implementation is not intended for constant-time cryptographic processing.
+Separate the field from the surrounding stream before decoding. The decoder
+rejects trailing bytes and cannot resume a partial read. Its running time
+depends on the encoded value.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
 - [Encode and Decode Signed 64-Bit Integers with ZigZag Mapping](encode-and-decode-signed-64-bit-integers-with-zigzag-mapping.md)
-- [Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+- [Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

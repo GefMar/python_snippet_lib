@@ -1,10 +1,11 @@
 ---
-title: "Expand a Bounded EUI-48 Address Interval"
+title: "Expand an EUI-48 Address Interval"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [identifiers-and-versions, eui-48]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/cover-a-half-open-integer-range-with-dyadic-intervals.md
 ---
 
-# Expand a Bounded EUI-48 Address Interval
+# Expand an EUI-48 Address Interval
 
 ## Idea and Problem
 
@@ -27,10 +28,10 @@ colon notation gives callers one stable representation.
 
 ## When to Use
 
-Use this algorithm when a small, complete EUI-48 interval is genuinely needed
-in memory and the caller can set an upper bound no larger than the fixed safety
-ceiling. Start and end are separate values, the interval is inclusive, and a
-singleton is valid. Reject a reversed interval rather than guessing intent.
+Expand an EUI-48 interval only if the caller needs every address in memory and
+can set a count limit within the fixed ceiling. Start and end are separate
+values, the interval is inclusive, and a singleton is valid. Reject a reversed
+interval rather than guessing intent.
 
 Use an iterator or numeric interval representation when the complete result is
 not required. Keep address assignment, device discovery, and network policy in
@@ -178,7 +179,9 @@ device, or make authentication or authorization claims about an address.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Expand Bounded Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
+- [Expand Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
 - [Cover a Half-Open Integer Range with Dyadic Intervals](../algorithms-data-structures/cover-a-half-open-integer-range-with-dyadic-intervals.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [intervals-and-windows, lookahead]
 tested_python:
   - "3.14"
 dependencies: []
@@ -121,15 +122,17 @@ assert (
 
 ## Trade-offs and Limitations
 
-The first output requires reading two source items, so errors or blocking in
-the lookahead happen before that output is available. Each result copies up to
+The first output requires reading two source items, so errors or blocking in the
+lookahead happen before that output is available. Each result copies up to
 `history_size` references into a tuple, making total work proportional to the
-requested context size. The function does not identify group boundaries,
-rewind the source, or recover from upstream errors. It is lazy and bounded, but
-it is not suitable when consumers need arbitrary future context.
+requested context size. The function does not identify group boundaries, rewind the
+source, or recover from upstream errors. At the start of the stream, the available
+history can be shorter than the requested lookback.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

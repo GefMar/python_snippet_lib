@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - resource-management
   - validation
+tags: [thread-synchronization, lock-ordering, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Acquire every lock for one multi-key critical section in a shared canonical order so competing threads cannot form a lock-order cycle.
+Acquire keyed locks in the same order in every thread to avoid lock-order deadlocks.
 
 One closed registry owns the locks and assigns their order from key declaration
 positions. A hold validates its complete request before waiting, acquires nested
@@ -27,11 +28,10 @@ the protected body raises.
 
 ## When to Use
 
-Use this pattern when one process has a fixed, small set of keyed resources and
-some synchronous operations must exclude concurrent access to several of them.
-Every operation that can overlap those resources must use the same registry,
-request its full key set in one non-nested hold, and enter and exit the context
-in the same thread.
+For example, a transfer between two accounts needs both account locks, even when
+another thread requests them in the opposite order. Every operation that can
+overlap those resources must use the same registry, request its full key set in
+one non-nested hold, and enter and exit the context in the same thread.
 
 Prefer one ordinary lock when most operations need most keys or critical
 sections are short enough that finer locking adds no useful concurrency. Use a
@@ -239,6 +239,8 @@ distributed locking.
 
 <!-- catalog:related:start -->
 - [Guard Readers with a Writer-Priority Read-Write Lock](guard-readers-with-a-writer-priority-read-write-lock.md)
-- [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
 - [Prevent Overlapping POSIX Jobs with a Nonblocking File Lock](prevent-overlapping-posix-jobs-with-a-nonblocking-file-lock.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

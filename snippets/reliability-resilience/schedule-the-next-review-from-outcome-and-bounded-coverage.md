@@ -1,10 +1,11 @@
 ---
-title: "Schedule the Next Review from Outcome and Bounded Coverage"
+title: "Schedule the Next Review by Outcome and Scan Coverage"
 snippet_type: algorithm
 use_cases:
   - automation
   - retry-recovery
   - validation
+tags: [deadlines-and-scheduling, scheduling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../observability-operations/classify-required-health-stamps-by-freshness.md
 ---
 
-# Schedule the Next Review from Outcome and Bounded Coverage
+# Schedule the Next Review by Outcome and Scan Coverage
 
 ## Idea and Problem
 
-Choose a bounded whole-day review interval from an explicit outcome and the fraction of a planned scan that actually completed.
+Schedule the next review using both the outcome and the fraction of the scan that finished.
 
 A fixed interval ignores how much evidence the previous review collected. This
 helper gives each outcome its own caller-defined interval window and uses a
@@ -28,12 +29,10 @@ policy function.
 
 ## When to Use
 
-Use this policy when reviews occur on calendar dates, completed coverage is a
-useful scheduling signal, and the application can define suitable minimum and
-maximum delays for every outcome. A coverage of zero chooses the minimum delay;
-complete coverage chooses the maximum. Intermediate coverage lengthens the
-delay quickly at first and then tapers because the square-root curve is
-concave.
+Choose a minimum and maximum delay for each outcome when reviews are scheduled by
+calendar date. A coverage of zero chooses the minimum delay; complete coverage
+chooses the maximum. Intermediate coverage lengthens the delay quickly at first
+and then tapers because the square-root curve is concave.
 
 Treat the curve and windows as operational policy, not statistical confidence
 or a risk score. Use a measured risk model when the schedule must represent a
@@ -175,4 +174,6 @@ day.
 - [Assign Stable Schedule Slots with a Digest](assign-stable-schedule-slots-with-a-digest.md)
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
 - [Classify Required Health Stamps by Freshness](../observability-operations/classify-required-health-stamps-by-freshness.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

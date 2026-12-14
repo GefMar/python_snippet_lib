@@ -1,10 +1,11 @@
 ---
-title: "Exchange One Framed JSON RPC over a Duplex Pipe"
+title: "Exchange a Framed RPC Request and Response over a Duplex Pipe Using JSON"
 snippet_type: integration
 use_cases:
   - interoperability
   - lifecycle-management
   - serialization
+tags: [processes, rpc, json]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../networking-protocols/decode-little-endian-length-prefixed-frames-across-pauses.md
 ---
 
-# Exchange One Framed JSON RPC over a Duplex Pipe
+# Exchange a Framed RPC Request and Response over a Duplex Pipe Using JSON
 
 ## Idea and Problem
 
@@ -155,6 +156,8 @@ I/O if a hard bound is required.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Dispatch a Bounded RPC Envelope Through a Closed Path-to-Codec Registry](../networking-protocols/dispatch-a-bounded-rpc-envelope-through-a-closed-path-to-codec-registry.md)
+- [Dispatch an RPC Envelope Through a Closed Path-to-Codec Registry](../networking-protocols/dispatch-a-bounded-rpc-envelope-through-a-closed-path-to-codec-registry.md)
 - [Decode Little-Endian Length-Prefixed Frames Across Pauses](../networking-protocols/decode-little-endian-length-prefixed-frames-across-pauses.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

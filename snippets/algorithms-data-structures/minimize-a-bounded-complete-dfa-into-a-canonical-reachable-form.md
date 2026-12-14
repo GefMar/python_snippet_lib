@@ -1,11 +1,12 @@
 ---
-title: "Minimize a Bounded Complete DFA into a Canonical Reachable Form"
+title: "Minimize a Complete DFA into a Canonical Reachable Form"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [automata, dfa-minimization]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - ../testing-tooling/find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md
 ---
 
-# Minimize a Bounded Complete DFA into a Canonical Reachable Form
+# Minimize a Complete DFA into a Canonical Reachable Form
 
 ## Idea and Problem
 
@@ -35,7 +36,7 @@ returned representation.
 
 ## When to Use
 
-Use this algorithm for one small, fully materialized, complete DFA when stable
+Use DFA minimization for one small, fully materialized, complete DFA when stable
 structural equality is useful for fixtures, generated-state review, cache keys,
 or reference tests. Symbols must already be a closed sorted ASCII alphabet,
 and transition rows must contain exactly one target for every symbol.
@@ -436,16 +437,16 @@ stable partition represents equality on every input word. The final ordered
 breadth-first traversal assigns identifiers by shortlex-smallest access words;
 it does not expose input state identifiers or a projection back to them.
 
-The alphabet order is part of the contract and must already be canonical. The
-function does not infer an implicit rejecting sink, preserve unreachable
-states, return distinguishing words, accept empty alphabets, minimize
-nondeterministic or weighted machines, parse regular expressions, generate
-code, or update an existing quotient incrementally.
+The alphabet order is part of the contract and must already be canonical. Supply a
+complete deterministic transition table. If missing edges mean rejection, add an
+explicit sink with a self-loop for every symbol.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets](compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
-- [Find a Shortest Invariant Violation in a Bounded Deterministic State Model](../testing-tooling/find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+- [Compute the Reflexive Transitive Closure of a Directed Graph with Integer Bitsets](compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Find a Shortest Invariant Violation in a Deterministic State Model](../testing-tooling/find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Automata](README.md#automata)
 <!-- catalog:related:end -->

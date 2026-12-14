@@ -1,10 +1,11 @@
 ---
-title: "Parse and Rank a Bounded Accept-Language Value"
+title: "Parse and Rank an Accept-Language Value"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [http-headers, accept-language]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - extract-bounded-singleton-http-headers-with-explicit-rules.md
 ---
 
-# Parse and Rank a Bounded Accept-Language Value
+# Parse and Rank an Accept-Language Value
 
 ## Idea and Problem
 
-Parse one HTTP Accept-Language field value into bounded, immutable preferences without using binary floating point for quality weights.
+Read HTTP Accept-Language preferences without rounding quality weights through binary floating point.
 
 Each non-empty member contains an RFC 4647 basic language range and an
 optional RFC 9110 qvalue. Converting its zero-to-three decimal digits to an
@@ -32,9 +33,9 @@ deterministic; that tie rule does not add a standardized HTTP preference.
 
 ## When to Use
 
-Use this parser after extracting one bounded singleton field value when an
-application needs to inspect or log a strict basic language-priority list.
-Quality zero remains visible as an explicit “not acceptable” preference.
+Inspect or log one language-priority list after checking that the field occurs
+only once. Quality zero remains visible as an explicit “not acceptable”
+preference.
 
 Use a standards-complete negotiation component when selecting among actual
 language tags. Matching requires an explicit Basic Filtering or Lookup policy,
@@ -204,7 +205,9 @@ that risk.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

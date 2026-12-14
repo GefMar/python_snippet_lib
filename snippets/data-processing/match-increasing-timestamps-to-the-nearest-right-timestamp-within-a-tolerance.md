@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, nearest-neighbors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ equal distance deliberately selects the earlier right timestamp.
 
 ## When to Use
 
-Use this algorithm for two bounded, already sorted timestamp snapshots when a
+Use nearest-time matching for two bounded, already sorted timestamp snapshots when a
 left item may use either a slightly earlier or a slightly later right item.
 Many-to-one matching is intentional, so one right index can serve consecutive
 left timestamps.
@@ -168,16 +169,16 @@ never moves backward. The frozen aligned result uses `O(L)` memory, while the
 scan itself uses `O(1)` auxiliary state. Python computes distances exactly even
 when subtracting two signed-64-bit endpoints produces a larger magnitude.
 
-The inclusive tolerance applies independently to each left timestamp, and
-right indexes may repeat. Inputs must already be strictly increasing; the
-function does not sort, deduplicate, copy payloads, interpolate values, consume
-right items once, attach timezone semantics, accept floating-point timestamps,
-or handle late streaming records.
+The inclusive tolerance applies independently to each left timestamp, and right
+indexes may repeat. Both inputs must be strictly increasing. Use one-to-one matching
+if the same observation must never serve two requests.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](../algorithms-data-structures/match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

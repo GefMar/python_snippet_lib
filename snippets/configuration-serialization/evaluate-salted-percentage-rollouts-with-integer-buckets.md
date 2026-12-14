@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [rules-and-schemas, feature-flags]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,9 @@ other input remains unchanged preserves all previously included subjects.
 
 ## When to Use
 
-Use this algorithm for a local, deterministic cohort decision when the caller
-already has a stable textual subject key and a public namespace that identifies
-one rollout. Store the returned bucket when an audit needs to explain the
-decision independently of a changing percentage.
+Assign users to a rollout locally when each user has a stable text key and
+each rollout has a public namespace. Store the returned bucket when an audit
+needs to explain the decision independently of a changing percentage.
 
 Use a stateful assignment service when membership must survive algorithm or
 bucket-count changes. Use a keyed, reviewed system when allocation must resist
@@ -212,4 +212,6 @@ predictable by anyone with the input.
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Derive a Versioned Record Key from Explicit Identity Fields](derive-a-versioned-record-key-from-explicit-identity-fields.md)
 - [Map Keys with an Immutable Consistent Hash Ring](../algorithms-data-structures/map-keys-with-an-immutable-consistent-hash-ring.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

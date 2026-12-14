@@ -5,6 +5,7 @@ use_cases:
   - parsing
   - persistence
   - validation
+tags: [archives-and-checksums, checksums]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Recover every complete, checksum-verified record before a torn final frame in a bounded immutable byte log.
+Recover complete records from an append-only byte log that ends in a partial frame.
 
 Each private frame starts with the exact magic and version `b"LOG1"`, followed
 by a four-byte payload length, its four-byte ones-complement, the payload, and a
@@ -258,5 +259,7 @@ protection from deliberate modification.
 <!-- catalog:related:start -->
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](../configuration-serialization/append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
-- [Validate a Bounded Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
+- [Validate a Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

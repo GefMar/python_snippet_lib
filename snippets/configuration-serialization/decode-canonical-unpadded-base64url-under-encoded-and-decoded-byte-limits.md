@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [text-encoding, base64url]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ result catches spellings with nonzero unused pad bits.
 
 ## When to Use
 
-Use this recipe when an application format explicitly requires unpadded
-base64url and both its textual and binary sizes must be bounded before a value
-is accepted. The fixed limits are independent: a string can fit the encoded
-limit while its predicted output exceeds the smaller decoded limit.
+Check an unpadded base64url field against both the text limit and the space
+available for decoded bytes. The fixed limits are independent: a string can
+fit the encoded limit while its predicted output exceeds the smaller decoded
+limit.
 
 Use a format-specific implementation when a surrounding protocol defines
 additional structure, length, or error-mapping rules. Decoding establishes a
@@ -147,17 +148,19 @@ assert (decoded, tuple(problems)) == (
 
 ## Trade-offs and Limitations
 
-This function accepts only one canonical, non-empty, unpadded base64url
-profile. It rejects ordinary base64 symbols, padded forms, whitespace, and
-otherwise decodable spellings whose unused pad bits are nonzero. The complete
-input is held in memory, although the encoded and predicted decoded limits
-bound both allocations. The returned bytes carry no type or content semantics.
-In particular, this decoder is not a token parser or verifier and does not
-provide integrity, authenticity, secrecy, freshness, or authorization.
+An ordinary Base64 decoder may accept padding, whitespace or nonzero unused
+bits that would give the same bytes more than one spelling. This decoder
+rejects those forms, the standard `+` and `/` alphabet characters, and empty
+input. Both text and decoded bytes must fit in memory.
+
+For a token, decoding is only the first step. Verify the signature and claims
+separately before relying on its contents.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Verify an RFC 7636 S256 PKCE Challenge](../security-privacy/verify-an-rfc-7636-s256-pkce-challenge.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

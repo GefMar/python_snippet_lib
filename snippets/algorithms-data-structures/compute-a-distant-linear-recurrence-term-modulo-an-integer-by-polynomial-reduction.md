@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [polynomials-and-matrices, linear-recurrence]
 tested_python:
   - "3.14"
 dependencies: []
@@ -32,7 +33,7 @@ terms while still allowing indexes far beyond an iterative scan.
 
 ## When to Use
 
-Use this algorithm when a fixed recurrence has at most 64 initial terms, only
+Use polynomial reduction when a fixed recurrence has at most 64 initial terms, only
 one distant modular value is needed, and the relation is
 `a[n] = sum(c[j] * a[n - 1 - j] for j in range(k))`. Coefficient `c[0]`
 therefore multiplies the immediately preceding term. Signed initial values and
@@ -309,16 +310,16 @@ integer recurrence before reduction. The implementation validates every
 input before returning even when the requested index lies among the initial
 terms.
 
-The function handles one homogeneous scalar recurrence with constant
-coefficients. It does not return intervening terms, recover missing
-coefficients, handle index-dependent or nonlinear rules, accept matrices or
-polynomials as terms, work with negative indexes, combine several moduli, or
-provide cryptographic guarantees.
+The function handles one homogeneous scalar recurrence with constant coefficients.
+The calculation skips intermediate terms. For many consecutive outputs, advancing
+the recurrence directly may be simpler.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

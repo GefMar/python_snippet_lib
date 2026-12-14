@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [database-writes, dataclasses]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Project only explicitly marked dataclass fields into a frozen, declaration-ordered insert row after validating the complete metadata contract.
+Build an insert row from marked dataclass fields in declaration order after validating all column metadata.
 
 Dataclass metadata can describe a narrow persistence boundary without turning
 every field into an implicit column. A closed directive names the destination
@@ -27,11 +28,10 @@ every other metadata shape fails before any instance value is read.
 
 ## When to Use
 
-Use this recipe when a dataclass already owns an in-memory record and a database
-adapter needs a small ordered column/value tuple. Treat the result as parameters
-for a separately reviewed statement builder or driver call. Keep table names,
-SQL syntax, generated values, transactions, and constraint handling outside
-this projection boundary.
+Use dataclass metadata when an adapter needs ordered column names and values from
+an existing record. Treat the result as parameters for a separately reviewed
+statement builder or driver call. Keep table names, SQL syntax, generated values,
+transactions, and constraint handling outside this projection boundary.
 
 The contract intentionally accepts only empty field metadata or one exact
 `insert_column` directive. Choose another mapper when unrelated metadata must
@@ -212,4 +212,6 @@ column grammar is validation for this local contract, not a claim of SQL safety.
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Map Exact pandas Dtypes to a Neutral Storage Schema](../data-processing/map-exact-pandas-dtypes-to-a-neutral-storage-schema.md)
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Database writes](README.md#database-writes)
 <!-- catalog:related:end -->

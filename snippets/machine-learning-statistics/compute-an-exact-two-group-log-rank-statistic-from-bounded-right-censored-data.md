@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Two-Group Log-Rank Statistic from Bounded Right-Censored Data"
+title: "Compute an Exact Two-Group Log-Rank Statistic from Right-Censored Data"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [survival-analysis, log-rank, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md
 ---
 
-# Compute an Exact Two-Group Log-Rank Statistic from Bounded Right-Censored Data
+# Compute an Exact Two-Group Log-Rank Statistic from Right-Censored Data
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ the summed variance gives the usual one-degree-of-freedom statistic, while
 
 ## When to Use
 
-Use this calculation for a small, auditable comparison of two independent
+Use a log-rank statistic for a small, auditable comparison of two independent
 groups observed from a common origin when right censoring is non-informative.
 Integer time ties are supported: subjects censored at an event time remain in
 that time's risk set and leave only after its event contribution.
@@ -273,15 +274,15 @@ rather than zero; a numeric zero would incorrectly suggest informative
 evidence of equality.
 
 The comparison assumes independent observations, a common time origin, and
-non-informative right censoring. It does not handle delayed entry, left or
-interval censoring, weights, strata, competing risks, clustered observations,
-confidence intervals, effect-size estimation, causal conclusions, or tests of
-the proportional-hazards assumption.
+non-informative right censoring. The statistic compares observed and expected event
+counts. It does not estimate the magnitude of a treatment effect.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Kaplan-Meier Curve for Bounded Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
-- [Build an Exact Nelson-Aalen Cumulative Hazard Table for Bounded Right-Censored Data](build-an-exact-nelson-aalen-cumulative-hazard-table-for-bounded-right-censored-data.md)
-- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+- [Build an Exact Kaplan-Meier Curve for Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
+- [Build an Exact Nelson-Aalen Cumulative Hazard Table for Right-Censored Data](build-an-exact-nelson-aalen-cumulative-hazard-table-for-bounded-right-censored-data.md)
+- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Survival analysis](README.md#survival-analysis)
 <!-- catalog:related:end -->

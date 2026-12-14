@@ -1,10 +1,11 @@
 ---
-title: "Apportion a Bounded Integer Total by Exact Weights with Largest Remainders"
+title: "Apportion an Integer Total by Exact Weights with Largest Remainders"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [scheduling, largest-remainder]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../configuration-serialization/convert-decimal-values-to-exact-minor-units.md
 ---
 
-# Apportion a Bounded Integer Total by Exact Weights with Largest Remainders
+# Apportion an Integer Total by Exact Weights with Largest Remainders
 
 ## Idea and Problem
 
@@ -30,7 +31,7 @@ inputs always produce the same allocation.
 
 ## When to Use
 
-Use this algorithm when a fixed count of indivisible units must be distributed
+Use the largest-remainder method when a fixed count of indivisible units must be distributed
 in proportion to non-negative integer weights and exact total preservation is
 more important than preserving a particular rounding convention. Examples
 include bounded capacity shares, sample quotas, display buckets, or coarse
@@ -165,15 +166,17 @@ universally fair. Increasing the total can make a recipient lose a unit, and
 adding or removing a recipient can change unrelated shares. Stable index ties
 also give earlier recipients a deliberate advantage when remainders match.
 
-The function has no minimum-share, maximum-share, indivisible-bundle,
-eligibility, stochastic tie, or multi-stage carry policy. The inputs must
-already express the intended policy; the algorithm only performs one bounded
-Hamilton-style apportionment.
+A quota can round to zero even with a positive weight. Reserve any guaranteed
+minimum shares before apportioning the remainder. The inputs must already express
+the intended policy; the algorithm only performs one bounded Hamilton-style
+apportionment.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
-- [Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+- [Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

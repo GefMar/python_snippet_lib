@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - serialization
   - validation
+tags: [document-formats, yaml]
 tested_python:
   - "3.14"
 dependencies:
@@ -30,10 +31,9 @@ quietly choose among ambiguous values or expand shared structures.
 
 ## When to Use
 
-Use this integration at a trusted configuration-editing boundary when a small
-YAML document must remain readable and one known scalar needs an optimistic
-compare-and-set update. The expected old value makes concurrent or stale
-assumptions visible rather than silently overwriting a changed setting.
+Edit one known scalar in a small, trusted YAML file without rewriting the
+surrounding layout. Compare it with the expected old value first so an
+outdated edit fails visibly.
 
 Use a schema-aware configuration service when validation spans multiple
 fields, and use a canonical serializer when byte stability matters. Parse and
@@ -301,4 +301,6 @@ multi-document streams are outside this helper.
 - [Get Nested Values with a Validated Dot Path](get-nested-values-with-a-validated-dot-path.md)
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
 - [Render a Stable Unified Diff for Nested JSON Values](render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

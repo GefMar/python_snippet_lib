@@ -1,9 +1,10 @@
 ---
-title: "Report Exact Binary Matthews-Correlation Evidence from Four Confusion Counts"
+title: "Compute the Signed Square of the Matthews Correlation Coefficient"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, matthews-correlation, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md
 ---
 
-# Report Exact Binary Matthews-Correlation Evidence from Four Confusion Counts
+# Compute the Signed Square of the Matthews Correlation Coefficient
 
 ## Idea and Problem
 
-Measure binary prediction association from four confusion counts while preserving exact sign, magnitude evidence, and undefined cases.
+Calculate the signed square of the Matthews correlation coefficient from four confusion counts and flag an undefined result when a marginal is zero.
 
 The Matthews correlation coefficient divides `TP*TN - FP*FN` by the square
 root of four class and prediction marginals. The square root is usually
@@ -32,7 +33,7 @@ all-zero table is rejected because it contains no observations.
 
 ## When to Use
 
-Use this calculation after a binary threshold and positive-label convention
+Use the Matthews correlation coefficient after a binary threshold and positive-label convention
 have already produced exact aggregate `TP`, `TN`, `FP`, and `FN` counts. It is
 useful when both classes matter and one symmetric association measure is more
 informative than accuracy alone on an imbalanced table.
@@ -182,15 +183,16 @@ materializing raw labels but does not define a new statistic. Swapping both
 label meanings preserves the coefficient; swapping only one side reverses its
 sign.
 
-An undefined result means at least one observed or predicted class has no
-variation. It is not evidence of zero association. The function does not
-apply smoothing, select a threshold, infer causality, compare models, quantify
-uncertainty, or decide whether a coefficient is operationally sufficient.
+An undefined result means at least one observed or predicted class has no variation.
+It is not evidence of zero association. Changing the decision threshold changes the
+input counts. Retain the threshold with the score when comparing runs.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

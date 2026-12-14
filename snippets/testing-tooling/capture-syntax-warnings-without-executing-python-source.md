@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [source-analysis, syntax-warnings]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,9 @@ compilation itself and discard the resulting code object.
 
 ## When to Use
 
-Use this for small trusted source strings when the compiler version is
-known. The example targets CPython 3.14, which warns when a return exits
-a finally block and can discard a pending exception.
+Check how a specific compiler version diagnoses a short, trusted source string
+without running the resulting code. The example targets CPython 3.14, which
+warns when a return exits a finally block and can discard a pending exception.
 
 ## Implementation
 
@@ -75,6 +76,8 @@ resources and is not a sandbox.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid](classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md)
+- [Classify Interactive Python Source as Complete, Incomplete, or Invalid](classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md)
 - [Find Top-Level Definitions with Missing Docstrings Without Importing Source](find-top-level-definitions-with-missing-docstrings-without-importing-source.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

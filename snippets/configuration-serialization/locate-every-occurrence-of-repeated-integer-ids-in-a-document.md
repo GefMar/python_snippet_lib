@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - data-transformation
+tags: [identifiers-and-versions, indexing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ A parser can reject repeated object keys and still accept the same ID in two sep
 
 ## When to Use
 
-Use this on small, acyclic, decoded documents with string keys and one shared ID namespace. Paths are tuples of object keys and zero-based list indices. Only fields named `id` are checked.
+Scan a small, acyclic decoded document with string keys only when every ID
+belongs to one namespace. Paths are tuples of object keys and zero-based list
+indices. Only fields named `id` are checked.
 
 ## Implementation
 
@@ -69,6 +72,8 @@ The stack preserves encounter order by pushing siblings in reverse. Invalid IDs 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Resolve a Bounded Plain JSON Pointer](resolve-a-bounded-plain-json-pointer.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Resolve a Plain JSON Pointer](resolve-a-bounded-plain-json-pointer.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

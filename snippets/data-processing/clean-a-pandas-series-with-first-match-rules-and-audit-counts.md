@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - data-transformation
   - validation
+tags: [pandas, data-cleaning]
 tested_python:
   - "3.14"
 dependencies:
@@ -29,7 +30,7 @@ treated as false.
 
 ## When to Use
 
-Use this integration for a bounded Series and a small, trusted rule table when
+Use first-match rules for a bounded Series and a small, trusted rule table when
 replacement precedence is intentional and audit counts are required. Each
 rule must have a unique descriptive name, one scalar replacement, and a
 predicate that returns an equally long Boolean or nullable-Boolean Series with
@@ -332,4 +333,6 @@ external side effects that this function cannot roll back.
 - [Audit pandas Missing-Value Shares Against Column Policies](audit-pandas-missing-value-shares-against-column-policies.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Count Values in Bounded Index and Value Ranges with a Static Merge-Sort Tree"
+title: "Count Values in Index and Value Ranges with a Static Merge-Sort Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, merge-sort-tree, bisect]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md
 ---
 
-# Count Values in Bounded Index and Value Ranges with a Static Merge-Sort Tree
+# Count Values in Index and Value Ranges with a Static Merge-Sort Tree
 
 ## Idea and Problem
 
@@ -198,14 +199,15 @@ Every value must be a signed 64-bit integer. Value-range endpoints additionally
 admit `2**63` so a half-open interval can include the maximum signed value;
 counts and internal indexes use ordinary exact Python integers.
 
-The tree is rebuilt for every function call and supports no updates, kth-value
-selection, sums, distinct counts, persistence, serialization, or sparse
-storage. A direct scan can be faster when the batch is small.
+The tree is rebuilt on every call. Group queries over the same sequence into one
+batch. A direct scan can be faster when the batch is small.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Answer Static K-th-Smallest Queries on Bounded Integer Ranges with a Persistent Segment Tree](answer-static-k-th-smallest-queries-on-bounded-integer-ranges-with-a-persistent-segment-tree.md)
-- [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+- [Find the K-th Smallest Value in a Range with a Persistent Segment Tree](answer-static-k-th-smallest-queries-on-bounded-integer-ranges-with-a-persistent-segment-tree.md)
+- [Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

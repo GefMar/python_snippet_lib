@@ -1,10 +1,11 @@
 ---
-title: "Read One Bounded Async Byte Field with Either Line Feed or NUL Terminator"
+title: "Read One Async Byte Field with Either Line Feed or NUL Terminator"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [framing, async-io, asyncio]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - release-a-pooled-response-connection-only-after-clean-eof.md
 ---
 
-# Read One Bounded Async Byte Field with Either Line Feed or NUL Terminator
+# Read One Async Byte Field with Either Line Feed or NUL Terminator
 
 ## Idea and Problem
 
@@ -28,11 +29,11 @@ are valid and return as `b""` with their terminator.
 
 ## When to Use
 
-Use this at a protocol boundary whose peer has explicitly negotiated line-feed
-or NUL framing and whose field is opaque bytes at this layer. Construct the
-production reader through the normal stream API with the same limit, for
-example `asyncio.open_connection(host, port, limit=MAX_FIELD_PAYLOAD)` or
-`asyncio.start_server(handler, host, port, limit=MAX_FIELD_PAYLOAD)`.
+The peer must allow either delimiter. Keep the payload as bytes until the
+application chooses an encoding. Construct the production reader through the
+normal stream API with the same limit, for example `asyncio.open_connection(host,
+port, limit=MAX_FIELD_PAYLOAD)` or `asyncio.start_server(handler, host, port,
+limit=MAX_FIELD_PAYLOAD)`.
 
 The connection owner must treat `ByteFieldFramingError` as terminal: close the
 writer and abandon the reader rather than attempting another frame. Decode or
@@ -149,6 +150,8 @@ policy.
 
 <!-- catalog:related:start -->
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
 - [Release a Pooled Response Connection Only After Clean EOF](release-a-pooled-response-connection-only-after-clean-eof.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Framing](README.md#framing)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode Bounded Bytes with a Canonical LZW Code-Tuple Profile"
+title: "Encode and Decode Bytes with LZW Code Tuples"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, lzw]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - transform-and-restore-bounded-bytes-with-a-canonical-move-to-front-profile.md
 ---
 
-# Encode and Decode Bounded Bytes with a Canonical LZW Code-Tuple Profile
+# Encode and Decode Bytes with LZW Code Tuples
 
 ## Idea and Problem
 
@@ -33,10 +34,9 @@ complete and deterministic abstract profile rather than an interchange format.
 
 ## When to Use
 
-Use this profile for compression-algorithm fixtures, demonstrations of an
-adaptive phrase dictionary, or tests that need stable abstract LZW codes and a
-strict decoder. It is useful when the 64-KiB input/output cap and an explicit
-non-interoperable code-tuple representation are acceptable.
+Inspect the phrase dictionary of an LZW encoder, or compare exact code
+sequences in a test. The codes are Python integers in a tuple, not a file
+format. Both the original and restored byte strings must fit in 64 KiB.
 
 Use a standard compression library for stored or exchanged data. A real file
 format must also specify code widths, packing order, dictionary resets,
@@ -226,7 +226,9 @@ claim compatibility with GIF, TIFF, Unix `compress`, or another LZW format.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode and Decode a Bounded Byte Block with a Canonical Greedy LZ77 Profile](encode-and-decode-a-bounded-byte-block-with-a-canonical-greedy-lz77-profile.md)
-- [Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
-- [Transform and Restore Bounded Bytes with a Canonical Move-to-Front Profile](transform-and-restore-bounded-bytes-with-a-canonical-move-to-front-profile.md)
+- [Compress and Restore Bytes with Greedy LZ77](encode-and-decode-a-bounded-byte-block-with-a-canonical-greedy-lz77-profile.md)
+- [Derive Deterministic Huffman Code Lengths from Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+- [Encode and Decode Bytes with Move-to-Front](transform-and-restore-bounded-bytes-with-a-canonical-move-to-front-profile.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

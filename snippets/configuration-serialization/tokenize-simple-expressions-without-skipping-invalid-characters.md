@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [expressions-and-templates, tokenizer]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ alternatives are tried in order.
 
 ## When to Use
 
-Use this for short expressions containing ASCII identifiers, unsigned
-decimal integers, parentheses and comparison operators. Only spaces and
-tabs are ignored. Each output token carries its starting character offset
-for a later parser.
+Tokenize short comparisons made up of ASCII identifiers, unsigned decimal
+integers, parentheses and comparison operators. Only spaces and tabs are
+ignored. Each output token carries its starting character offset for a later
+parser.
 
 ## Implementation
 
@@ -88,6 +89,8 @@ that can match the empty string without changing the cursor logic.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Tokenize a Bounded POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
-- [Find a Canonical CYK Parse Witness for Bounded Tokens under a Strict CNF Grammar](../algorithms-data-structures/find-a-canonical-cyk-parse-witness-for-bounded-tokens-under-a-strict-cnf-grammar.md)
+- [Tokenize a POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
+- [Find a Canonical CYK Parse Witness for Tokens under a Strict CNF Grammar](../algorithms-data-structures/find-a-canonical-cyk-parse-witness-for-bounded-tokens-under-a-strict-cnf-grammar.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

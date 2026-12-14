@@ -1,11 +1,12 @@
 ---
-title: "Count Distinct Non-Empty Palindromic Substrings of Bounded Unicode Text with a Palindromic Tree"
+title: "Count Distinct Non-Empty Palindromic Substrings of Unicode Text with a Palindromic Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [string-matching, palindromic-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md
 ---
 
-# Count Distinct Non-Empty Palindromic Substrings of Bounded Unicode Text with a Palindromic Tree
+# Count Distinct Non-Empty Palindromic Substrings of Unicode Text with a Palindromic Tree
 
 ## Idea and Problem
 
@@ -34,7 +35,7 @@ of how many positions produce each value.
 
 ## When to Use
 
-Use this function when one complete bounded string needs an exact count of its
+Use a palindromic tree when one complete bounded string needs an exact count of its
 different palindromic substrings without retaining their slices or occurrence
 positions. It is useful for repetition summaries, compact fixture comparison,
 and validating tiny reference implementations against a scalable structure.
@@ -193,15 +194,15 @@ identical grapheme clusters can remain distinct. The empty string is excluded,
 and repeated occurrences of the same palindromic value contribute only once.
 The returned Python integer is exact.
 
-The function returns no substring values, positions, occurrence counts,
-longest-palindrome result, suffix links, or reusable tree object. It does not
-count palindromic subsequences, normalize Unicode, segment graphemes, accept
-bytes, combine several strings, process chunks, or update a retained index.
+For example, `aaaa` contains ten nonempty palindromic occurrences, but only four
+distinct palindromes.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find the Leftmost Longest Exact Text Palindrome with Manacher's Algorithm](find-the-leftmost-longest-exact-text-palindrome-with-manachers-algorithm.md)
-- [Count Distinct Non-Empty Substrings of Bounded Unicode Text with a Suffix Automaton](count-distinct-non-empty-substrings-of-bounded-unicode-text-with-a-suffix-automaton.md)
-- [Compute the Longest Palindromic Subsequence Length of Bounded Unicode Text](compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md)
+- [Count Distinct Non-Empty Substrings of Unicode Text with a Suffix Automaton](count-distinct-non-empty-substrings-of-bounded-unicode-text-with-a-suffix-automaton.md)
+- [Compute the Longest Palindromic Subsequence Length of Unicode Text](compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [files-and-paths, posix-paths]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Translate one canonical absolute POSIX namespace path into a pure local-root plan while preserving its relative suffix.
+Translate a path between POSIX directory roots while keeping its relative suffix.
 
 A storage adapter may receive names such as `/archive/objects/2026/item.bin`
 and need the lexical counterpart below another logical root. Comparing parsed
@@ -29,11 +30,11 @@ decision.
 
 ## When to Use
 
-Use this function when both namespaces have POSIX semantics even if planning
-runs on another operating system. All three paths must already be canonical,
-absolute strings, and the source path must name an entry strictly below its
-declared namespace root. The consumer may later interpret the returned
-`PurePosixPath` under a separately defined trusted filesystem policy.
+Both namespaces must use POSIX path rules, even if the code runs on another
+operating system. All three paths must already be canonical, absolute strings, and
+the source path must name an entry strictly below its declared namespace root. The
+consumer may later interpret the returned `PurePosixPath` under a separately
+defined trusted filesystem policy.
 
 Do not use lexical translation to authorize hostile filesystem access. Real
 containment may require descriptor-relative operating-system operations and a
@@ -133,7 +134,9 @@ must apply its security and lifecycle policy at the actual filesystem boundary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
-- [Plan a Bounded Notebook Storage Key with Collision Suggestions](../security-privacy/plan-a-bounded-notebook-storage-key-with-collision-suggestions.md)
-- [Redact Explicit Paths in Bounded JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+- [Build a File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Plan a Notebook Storage Key with Collision Suggestions](../security-privacy/plan-a-bounded-notebook-storage-key-with-collision-suggestions.md)
+- [Redact Explicit Paths in JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - interoperability
   - observability
+tags: [context-and-ordering, contextvars]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Capture the current context for each thread-pool submission so the worker sees the caller's context variables without custom globals or exception wrappers.
+Copy the caller's context at submission time so each thread-pool job sees the right context variables.
 
 Threads have separate effective context stacks, and a plain
 `ThreadPoolExecutor.submit()` does not copy the submitting thread's current
@@ -132,4 +133,6 @@ remain separate concerns.
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Scope Structured Log Fields with Context Variables](../observability-operations/scope-structured-log-fields-with-context-variables.md)
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Context and ordering](README.md#context-and-ordering)
 <!-- catalog:related:end -->

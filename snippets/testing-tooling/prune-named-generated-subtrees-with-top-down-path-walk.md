@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - automation
   - testing
+tags: [build-artifacts, directory-traversal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,10 @@ level. Filtering file names after the walk would still incur the traversal.
 
 ## When to Use
 
-Use this for a small, stable tree you control, such as a test fixture with
-source files beside build output. Supply exact directory names to exclude.
-The example treats symlinks as entries to skip and returns sorted relative
-names of regular files.
+Skip build output while walking a small, stable directory tree that also
+contains source files. Supply exact directory names to exclude. The example
+treats symlinks as entries to skip and returns sorted relative names of
+regular files.
 
 ## Implementation
 
@@ -99,6 +100,8 @@ the walk as a filesystem security boundary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Build a File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
 - [Copy a Test Fixture Tree with an Explicit Symlink Policy](copy-a-test-fixture-tree-with-an-explicit-symlink-policy.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

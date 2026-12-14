@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [sequences-and-windows, prefix-sums]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ remainder instead of just a frequency and budget for the output.
 <!-- catalog:related:start -->
 - [Find the First Non-Empty Contiguous Integer Span with an Exact Sum](find-the-first-non-empty-contiguous-integer-span-with-an-exact-sum.md)
 - [Count Index-Distinct Pairs with a Target Sum in a Sorted Sequence](count-index-distinct-pairs-with-a-target-sum-in-a-sorted-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

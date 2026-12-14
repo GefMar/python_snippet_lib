@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [sqlite-schema, migrations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Build a parameterized SQLite row projection from one frozen column schema into a strictly additive successor schema.
+Build a SQLite projection that preserves existing columns and supplies defaults for newly added columns.
 
 An additive schema change sometimes needs an explicit row projection before a
 caller writes data into a replacement table. Existing columns should be read by
@@ -28,11 +29,9 @@ change, or unsafe literal from being disguised as an additive operation.
 
 ## When to Use
 
-Use this planner when one migration owner already has two small ordered schema
-snapshots and supports only SQLite `INTEGER`, `REAL`, `TEXT`, and `BLOB` storage
-classes. It fits an out-of-place migration whose transaction, destination
-table, constraints, and verification are handled separately. It is useful when
-defaults must be bound as values rather than embedded in SQL text.
+Compare two ordered schemas containing only SQLite `INTEGER`, `REAL`, `TEXT` and
+`BLOB` columns. For a migration to a new table, manage the transaction,
+constraints and verification separately.
 
 Do not use it for renames, type conversions, generated columns, nullable
 defaults, constraints, or arbitrary SQL expressions. Those changes require a
@@ -217,5 +216,7 @@ verify the destination before switching readers or deleting old data.
 <!-- catalog:related:start -->
 - [Project a Dataclass into a Validated Insert Row](project-a-dataclass-into-a-validated-insert-row.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
-- [Migrate One Bounded JSON Record to a Current Version](../configuration-serialization/migrate-one-bounded-json-record-to-a-current-version.md)
+- [Migrate One JSON Record to a Current Version](../configuration-serialization/migrate-one-bounded-json-record-to-a-current-version.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

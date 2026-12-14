@@ -3,6 +3,7 @@ title: "Request an Event Loop Result from a Worker Thread"
 snippet_type: recipe
 use_cases:
   - concurrency-control
+tags: [async-tasks, event-loop, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -82,5 +83,7 @@ saturated thread pool to make progress.
 
 <!-- catalog:related:start -->
 - [Complete One asyncio Future from a Worker-Thread Callback](complete-one-asyncio-future-from-a-worker-thread-callback.md)
-- [Drain Bounded asyncio Queue Work with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+- [Drain an asyncio Queue with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

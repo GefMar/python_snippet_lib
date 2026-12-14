@@ -1,9 +1,10 @@
 ---
-title: "Parse a Bounded Component Options Expression"
+title: "Parse a Component Options Expression"
 snippet_type: algorithm
 use_cases:
   - parsing
   - validation
+tags: [expressions-and-templates, options]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - reject-unknown-options-with-conservative-typo-suggestions.md
 ---
 
-# Parse a Bounded Component Options Expression
+# Parse a Component Options Expression
 
 ## Idea and Problem
 
@@ -27,10 +28,8 @@ and decimal spelling in frozen tuples.
 
 ## When to Use
 
-Use this parser when an existing configuration boundary needs a deliberately
-narrow human-editable expression and every accepted producer can follow the
-same grammar. It is appropriate only for bounded option lists whose values are
-non-negative integers.
+Parse a short, hand-edited list of component options when every value must be
+a nonnegative integer and all writers follow the same grammar.
 
 Prefer JSON, TOML, or another maintained format when values need strings,
 nesting, quoting, Unicode, comments, schema evolution, or streaming. Keep
@@ -262,7 +261,9 @@ key; apply that policy after syntax succeeds.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
+- [Parse a Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

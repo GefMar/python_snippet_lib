@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - resource-management
+tags: [worker-pools, futures]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,12 +26,11 @@ failed.
 
 ## When to Use
 
-Use this recipe for a finite batch of independent I/O-bound or extension-backed
-operations when completion-order processing is useful and ordinary failures
-should be collected rather than raised immediately. The worker must be safe to
-call concurrently. Use an async concurrency primitive for native async work,
-and consider a process pool for CPU-bound pure Python work whose callables and
-arguments are safely serializable.
+Collect independent I/O or extension calls as they finish when one failure should
+not hide the rest of the batch. The worker must be safe to call concurrently. Use
+an async concurrency primitive for native async work, and consider a process pool
+for CPU-bound pure Python work whose callables and arguments are safely
+serializable.
 
 ## Implementation
 
@@ -140,4 +140,6 @@ not retry, per-call timeout, rate limiting, or cancellation policy.
 <!-- catalog:related:start -->
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
 - [Keep Exception Handlers Narrow with try/else](../python-language/keep-exception-handlers-narrow-with-try-else.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

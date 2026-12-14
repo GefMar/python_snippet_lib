@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - validation
+tags: [number-theory, miller-rabin]
 tested_python:
   - "3.14"
 dependencies: []
@@ -30,7 +31,7 @@ modular exponentiation without materializing the enormous ordinary power.
 
 ## When to Use
 
-Use this test for isolated non-negative machine-word values when trial division
+Use Miller-Rabin for isolated non-negative machine-word values when trial division
 to their square roots would be too slow. It complements a sieve, which is
 usually better when every prime in a dense interval is required.
 
@@ -148,7 +149,9 @@ cryptographic prime-generation procedure.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Enumerate Primes in a Bounded Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Enumerate Primes in a Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Audit Bounded Python Source for Tab-Width-Independent Indentation"
+title: "Audit Python Source for Tab-Width-Independent Indentation"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
   - parsing
+tags: [source-analysis, indentation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-a-bounded-space-indented-test-outline-into-leaf-paths.md
 ---
 
-# Audit Bounded Python Source for Tab-Width-Independent Indentation
+# Audit Python Source for Tab-Width-Independent Indentation
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ Python.
 
 ## When to Use
 
-Use this check in an editor, review tool, source importer, or test fixture gate
-that accepts bounded in-memory Python text and wants indentation to mean the
-same thing at every conventional tab width. It is especially useful before a
-later parser or compiler step when source must not be imported or executed.
+Flag ambiguous indentation before importing or compiling a small Python file,
+for example in an editor that may display tabs at a different width from the
+author's editor.
 
 Do not use it as a syntax checker, formatter, style rule, or security sandbox.
 A formatter or a spaces-only policy is simpler when tabs are forbidden by
@@ -187,7 +187,9 @@ the input.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare Bounded Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
-- [Index Bounded Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
-- [Parse a Bounded Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
+- [Compare Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
+- [Index Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+- [Parse a Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode a Bounded Big-Endian Complex Vector with struct"
+title: "Encode and Decode a Big-Endian Complex Vector with struct"
 snippet_type: recipe
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [binary-formats, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md
 ---
 
-# Encode and Decode a Bounded Big-Endian Complex Vector with struct
+# Encode and Decode a Big-Endian Complex Vector with struct
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ truncated payload, or concatenated record from being mistaken for one vector.
 
 ## When to Use
 
-Use this recipe when two Python 3.14 boundaries explicitly share this small
-in-memory profile, the complete message is available as exact `bytes`, and a
-fixed choice between compact binary32 and binary64 components is sufficient.
-The frozen result preserves both the decoded precision and sample order.
+Exchange a small complex vector between two Python 3.14 programs that agree on
+this layout. Supply one complete `bytes` message and choose binary32 or
+binary64 for both components of each sample. The frozen result preserves both
+the decoded precision and sample order.
 
 Use a maintained array or serialization format when dimensions, metadata,
 schema evolution, streaming, checksums, cross-language compatibility testing,
@@ -211,5 +212,7 @@ unknown tags, and non-finite components.
 <!-- catalog:related:start -->
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
-- [Extract a Finite 2D Bounding Box from Bounded WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+- [Extract a Finite 2D Bounding Box from WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

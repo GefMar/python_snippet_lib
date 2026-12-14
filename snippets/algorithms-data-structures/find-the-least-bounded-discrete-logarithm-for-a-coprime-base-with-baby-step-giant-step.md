@@ -1,11 +1,12 @@
 ---
-title: "Find the Least Bounded Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step"
+title: "Find the Least Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [number-theory, discrete-logarithm]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md
 ---
 
-# Find the Least Bounded Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step
+# Find the Least Discrete Logarithm for a Coprime Base with Baby-Step Giant-Step
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ powers repeat before the inclusive search bound.
 
 ## When to Use
 
-Use this function when the base is known to be coprime to a bounded modulus,
+Use baby-step giant-step when the base is known to be coprime to a bounded modulus,
 the exponent has a finite public upper bound, and the least matching exponent
 is required. It is useful for exact modular-state recovery, bounded cycle
 analysis, and independent checks where a linear scan across the complete
@@ -242,17 +243,17 @@ cannot match a power of the accepted base and returns `None`. Exponent zero is
 always considered, the upper bound is inclusive, and repeated powers still
 return the least matching exponent.
 
-The routine searches only through the declared maximum exponent. `None` means
-there is no match in that finite interval, not that no discrete logarithm
-exists for every larger exponent. The implementation does not handle
-non-coprime bases, derive a group order, prove subgroup membership separately,
-enumerate later solutions, resist timing analysis, or target cryptographic-size
-discrete-logarithm problems.
+The routine searches only through the declared maximum exponent. `None` means there
+is no match in that finite interval, not that no discrete logarithm exists for every
+larger exponent. The bound limits the search, not the group order. This
+implementation is not constant-time or suitable for cryptographic-size problems.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
-- [Compute Canonical Bézout Coefficients for Two Bounded Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Compute Canonical Bézout Coefficients for Two Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

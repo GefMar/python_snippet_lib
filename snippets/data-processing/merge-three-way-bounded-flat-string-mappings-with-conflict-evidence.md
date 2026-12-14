@@ -1,9 +1,10 @@
 ---
-title: "Three-Way Merge Bounded Flat String Mappings with Conflict Evidence"
+title: "Three-Way Merge Flat String Mappings with Conflict Evidence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, three-way-merge]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../configuration-serialization/apply-a-bounded-rfc-7396-json-merge-patch-without-mutating-inputs.md
 ---
 
-# Three-Way Merge Bounded Flat String Mappings with Conflict Evidence
+# Three-Way Merge Flat String Mappings with Conflict Evidence
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ fail-closed result never presents a partial mapping as if it were safe to use.
 
 ## When to Use
 
-Use this algorithm for small, already parsed configuration fragments, labels,
+Use a three-way merge for small, already parsed configuration fragments, labels,
 or metadata whose keys and values are exact strings. It is appropriate when an
 identical decision on both sides should merge automatically and every genuine
 conflict must be resolved by a caller.
@@ -348,6 +349,8 @@ key and retry rather than accidentally applying an incomplete result.
 
 <!-- catalog:related:start -->
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
-- [Plan a Bounded JSON Reconciliation Under Explicit Path Policies](../configuration-serialization/plan-a-bounded-json-reconciliation-under-explicit-path-policies.md)
-- [Apply a Bounded RFC 7396 JSON Merge Patch without Mutating Inputs](../configuration-serialization/apply-a-bounded-rfc-7396-json-merge-patch-without-mutating-inputs.md)
+- [Plan a JSON Reconciliation Under Explicit Path Policies](../configuration-serialization/plan-a-bounded-json-reconciliation-under-explicit-path-policies.md)
+- [Apply an RFC 7396 JSON Merge Patch without Mutating Inputs](../configuration-serialization/apply-a-bounded-rfc-7396-json-merge-patch-without-mutating-inputs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

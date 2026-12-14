@@ -1,10 +1,11 @@
 ---
-title: "Find the Lexicographically First Eulerian Trail in a Bounded Directed Multigraph"
+title: "Find the Lexicographically First Eulerian Trail in a Directed Multigraph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [graph-structure, eulerian-trail]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md
 ---
 
-# Find the Lexicographically First Eulerian Trail in a Bounded Directed Multigraph
+# Find the Lexicographically First Eulerian Trail in a Directed Multigraph
 
 ## Idea and Problem
 
@@ -285,15 +286,15 @@ not change Eulerian existence, but it can renumber edges and select a different
 trail. The empty edge set has no meaningful start and returns two empty tuples;
 isolated vertices otherwise do not appear in a returned path.
 
-The function handles one fixed directed multigraph. It does not accept
-undirected or weighted edges, optimize distance, return a partial trail, update
-the graph, enumerate every trail, or make arbitrary route-planning constraints
-Eulerian.
+The function handles one fixed directed multigraph. A route that needs to reuse an
+edge cannot be an Euler trail.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

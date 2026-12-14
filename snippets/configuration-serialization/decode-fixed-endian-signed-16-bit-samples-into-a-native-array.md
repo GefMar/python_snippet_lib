@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
+tags: [binary-formats, endianness]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Import bytes into an array of signed shorts, then swap byte order in place only 
 
 ## When to Use
 
-Use this for an already framed sequence of signed 16-bit integers with known byte order. A native mutable array is useful if later operations consume numeric values through the buffer protocol rather than a tuple of Python integers.
+Start with a framed sequence of signed 16-bit integers and a known byte order.
+A native mutable array is useful if later operations consume numeric values
+through the buffer protocol rather than a tuple of Python integers.
 
 ## Implementation
 
@@ -77,5 +80,7 @@ The conversion copies the full block, and the returned array is mutable. Supply 
 
 <!-- catalog:related:start -->
 - [Update Native Unsigned Integers In Place Through a Cast memoryview](../python-language/update-native-unsigned-integers-in-place-through-a-cast-memoryview.md)
-- [Encode and Decode a Bounded Big-Endian Complex Vector with struct](encode-and-decode-a-bounded-big-endian-complex-vector-with-struct.md)
+- [Encode and Decode a Big-Endian Complex Vector with struct](encode-and-decode-a-bounded-big-endian-complex-vector-with-struct.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

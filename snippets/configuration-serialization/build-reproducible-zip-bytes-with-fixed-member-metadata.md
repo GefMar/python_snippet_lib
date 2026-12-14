@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - serialization
   - testing
+tags: [archives-and-compression, zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,10 @@ Writing by filename alone can insert the current local time. Supply a separate m
 
 ## When to Use
 
-Use this for small reproducible test artifacts on a pinned Python runtime. Supply unique flat names with a lowercase ASCII stem and extension, and already encoded bytes. The fixed date is the earliest year representable by the ZIP date field.
+Pin the Python runtime if a test compares entire ZIP archives byte for byte.
+Supply unique flat names with a lowercase ASCII stem and extension, and
+already encoded bytes. The fixed date is the earliest year representable by
+the ZIP date field.
 
 ## Implementation
 
@@ -71,4 +75,6 @@ The metadata describes Unix regular files, not original filesystem attributes. T
 <!-- catalog:related:start -->
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
 - [Read Every Named ZIP Member by ZipInfo When Names Repeat](../storage-databases/read-every-named-zip-member-by-zipinfo-when-names-repeat.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

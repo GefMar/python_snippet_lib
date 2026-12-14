@@ -1,10 +1,11 @@
 ---
-title: "Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length"
+title: "Pack Boolean Values into Bytes and Preserve the Bit Length"
 snippet_type: algorithm
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [binary-formats, bit-packing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md
 ---
 
-# Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length
+# Pack Boolean Values into Bytes and Preserve the Bit Length
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ Boolean tuple one byte representation.
 
 ## When to Use
 
-Use this codec when an in-memory Boolean vector needs a compact deterministic
-representation and both sides can carry the logical length beside the bytes.
-It fits bounded fixtures, capability flags, or small binary records whose bit
-order is controlled by this exact contract.
+Pack a short vector of Boolean flags if the receiver knows the bit order and
+can obtain the logical length separately. The last byte alone cannot
+distinguish padding from trailing false flags.
 
 Use a format-specific codec when an external protocol already defines bit
 numbering, length framing, or integrity checks. Use a specialized bit-array
@@ -183,5 +183,7 @@ with an external format that assigns bits differently.
 <!-- catalog:related:start -->
 - [Build a Canonical Binary Prefix Codebook from Declared Byte Code Lengths](build-a-canonical-binary-prefix-codebook-from-declared-byte-code-lengths.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+- [Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

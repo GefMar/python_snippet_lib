@@ -1,10 +1,11 @@
 ---
-title: "Encrypt a Bounded Value with a Versioned AES-GCM Key Envelope"
+title: "Encrypt a Value with a Versioned AES-GCM Key Envelope"
 snippet_type: integration
 use_cases:
   - security
   - serialization
   - validation
+tags: [integrity-and-keys, aes-gcm, cryptography]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,11 +17,11 @@ related:
   - ../configuration-serialization/append-a-fixed-width-crc-check-to-a-human-readable-identifier.md
 ---
 
-# Encrypt a Bounded Value with a Versioned AES-GCM Key Envelope
+# Encrypt a Value with a Versioned AES-GCM Key Envelope
 
 ## Idea and Problem
 
-Encrypt one bounded byte value in a canonical envelope that identifies a retained key while authenticating the format version, purpose, and key ID as associated data.
+Encrypt a small value and authenticate the envelope version, purpose and key ID as associated data.
 
 AES-GCM provides confidentiality and integrity, but an application still owns
 the surrounding format and key lifecycle. One active key encrypts new values;
@@ -30,12 +31,12 @@ prevents substituting another valid ID, version, or purpose.
 
 ## When to Use
 
-Use this pattern for small values that must be stored or transported as text
-and decrypted locally from a finite key set. Keep encryption keys in a real
-secret manager, supply a stable purpose for one data domain, and rotate the
-active key under an issuance policy that keeps nonce-collision risk acceptable.
-Assign each raw key to exactly one key ID and purpose; never alias its bytes
-across another ring or encryption domain.
+Choose this for small values that need a text representation and must be decrypted
+locally with a retained key. Keep encryption keys in a real secret manager, supply
+a stable purpose for one data domain, and rotate the active key under an issuance
+policy that keeps nonce-collision risk acceptable. Assign each raw key to exactly
+one key ID and purpose; never alias its bytes across another ring or encryption
+domain.
 
 Use a protocol or storage system with built-in envelope encryption when one is
 available. Use a streaming construction for large content, and use a password
@@ -291,7 +292,9 @@ prevent rollback to an older valid envelope, or authorize decryption.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md)
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](../configuration-serialization/append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

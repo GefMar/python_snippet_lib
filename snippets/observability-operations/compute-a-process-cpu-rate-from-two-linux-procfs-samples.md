@@ -5,6 +5,7 @@ use_cases:
   - observability
   - data-transformation
   - validation
+tags: [profiling, procfs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Compute a Linux process CPU rate from two explicit procfs stat samples without reading a file, consulting a clock, or maintaining a cache.
+Compute CPU usage from two Linux process stat samples and detect a reused process ID.
 
 The cumulative user and system tick counters become useful only as deltas over
 an observed monotonic interval. The process start counter is part of the
@@ -28,10 +29,10 @@ the interval, and a multi-threaded process may legitimately exceed `1.0`.
 
 ## When to Use
 
-Use this algorithm after a Linux-specific boundary has captured the stat bytes,
-a monotonic observation timestamp, and the host's clock-tick frequency. Keeping
-capture outside the calculation makes recorded samples deterministic to test
-and lets the caller choose its own file, cache, locking, and scheduling policy.
+Collect the stat bytes, monotonic sample times and host clock-tick frequency
+outside the calculation. Keeping capture outside the calculation makes recorded
+samples deterministic to test and lets the caller choose its own file, cache,
+locking, and scheduling policy.
 
 This is not a portable system monitor. Use an operating-system abstraction when
 the same code must run outside Linux, when child-process accounting is needed,
@@ -334,4 +335,6 @@ samples from the same Linux host and supply timestamps from one monotonic clock.
 - [Report Partition Offsets Behind a Fixed Checkpoint](report-partition-offsets-behind-a-fixed-checkpoint.md)
 - [Classify Required Health Stamps by Freshness](classify-required-health-stamps-by-freshness.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

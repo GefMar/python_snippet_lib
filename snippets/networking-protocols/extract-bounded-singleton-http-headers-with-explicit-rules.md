@@ -1,10 +1,11 @@
 ---
-title: "Extract Bounded Singleton HTTP Headers with Explicit Rules"
+title: "Extract Singleton HTTP Headers with Explicit Rules"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [http-headers, duplicate-headers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md
 ---
 
-# Extract Bounded Singleton HTTP Headers with Explicit Rules
+# Extract Singleton HTTP Headers with Explicit Rules
 
 ## Idea and Problem
 
-Extract selected singleton HTTP fields from a bounded raw header tuple only after validating every field and every frozen parsing rule.
+Convert selected HTTP fields to typed values and reject duplicates where a field may occur only once.
 
 A raw tuple retains repeated fields that a dictionary would hide. Rules separate
 the case-insensitive wire name from the output name, state whether absence is an
@@ -27,11 +28,9 @@ is ordered like the rules and uses `None` for an absent optional field.
 
 ## When to Use
 
-Use this recipe after an HTTP parser has produced an exact tuple of at most 64
-ASCII name-value pairs and a small, fixed set of application fields must be
-converted into typed values. Keep the tuple form until selection is complete so
-that differently cased occurrences of a selected singleton field remain
-detectable.
+Start with at most 64 ASCII name-value pairs supplied as a tuple by an HTTP
+parser. Keep the tuple form until selection is complete so that differently cased
+occurrences of a selected singleton field remain detectable.
 
 Create rules at a trusted composition boundary. A parser callback runs only
 after the complete rule and raw-header structures, selected duplicates, and
@@ -370,7 +369,9 @@ combine multi-value fields, schedule callbacks, or control callback state.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

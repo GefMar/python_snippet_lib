@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - resource-management
+tags: [profiling, faulthandler]
 tested_python:
   - "3.14"
 dependencies: []
@@ -93,6 +94,8 @@ or watchdog is installed by the recipe.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Aggregate Bounded Sampled Stacks into Deterministic Collapsed Counts](aggregate-bounded-sampled-stacks-into-deterministic-collapsed-counts.md)
-- [Project a Bounded asyncio Call Graph Without Retaining Live Frames](project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+- [Aggregate Sampled Stacks into Deterministic Collapsed Counts](aggregate-bounded-sampled-stacks-into-deterministic-collapsed-counts.md)
+- [Project an asyncio Call Graph Without Retaining Live Frames](project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

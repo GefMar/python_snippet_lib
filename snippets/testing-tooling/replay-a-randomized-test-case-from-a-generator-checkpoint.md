@@ -3,6 +3,7 @@ title: "Replay a Randomized Test Case from a Generator Checkpoint"
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [test-data, random-state]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,10 +24,10 @@ debugging can repeat the case while the original generator continues its run.
 
 ## When to Use
 
-Use this when a test owns its standard-library `Random` instance and generates
-multiple cases in sequence. Save the state just before drawing the input for a
-case. Keep the checkpoint in memory and restore it in the same runtime while
-investigating that case.
+Reproduce one failing case from a series of randomized tests that share a
+dedicated `random.Random` instance. Save the state just before drawing the
+input for a case. Keep the checkpoint in memory and restore it in the same
+runtime while investigating that case.
 
 ## Implementation
 
@@ -85,4 +86,6 @@ deliberately reproducible. Use a different source for security-sensitive work.
 
 <!-- catalog:related:start -->
 - [Generate a Seeded Metric with Bounded Flapping Runs](generate-a-seeded-metric-with-bounded-flapping-runs.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

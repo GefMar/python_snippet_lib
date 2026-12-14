@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - testing
   - observability
+tags: [flow-control, health-checks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -138,4 +139,6 @@ the same monotonic clock that the loop reads.
 <!-- catalog:related:start -->
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Poll with Deterministic Capped Backoff Under One Monotonic Deadline](poll-with-deterministic-capped-backoff-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

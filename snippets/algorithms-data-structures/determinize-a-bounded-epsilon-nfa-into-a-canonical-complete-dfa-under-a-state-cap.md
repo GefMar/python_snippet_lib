@@ -1,10 +1,11 @@
 ---
-title: "Determinize a Bounded Epsilon-NFA into a Canonical Complete DFA Under a State Cap"
+title: "Determinize an Epsilon-NFA into a Canonical Complete DFA Under a State Cap"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [automata, subset-construction, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-a-canonical-cyk-parse-witness-for-bounded-tokens-under-a-strict-cnf-grammar.md
 ---
 
-# Determinize a Bounded Epsilon-NFA into a Canonical Complete DFA Under a State Cap
+# Determinize an Epsilon-NFA into a Canonical Complete DFA Under a State Cap
 
 ## Idea and Problem
 
@@ -361,16 +362,16 @@ implementation compact, but do not change the possible exponential growth in
 `D`.
 
 The state cap is a fail-closed resource contract, not a language result. The
-function creates only reachable complete-DFA states and includes the empty
-sink only when a symbol transition reaches it. It does not minimize the DFA,
-parse a regular expression, preserve NFA transition identities, produce a
-proof of equivalence, handle weighted automata or transducers, or stream an
-unbounded state graph.
+function creates only reachable complete-DFA states and includes the empty sink only
+when a symbol transition reaches it. Reachable subsets can still accept exactly the
+same future strings. Minimize the resulting DFA separately if state count matters.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Minimize a Bounded Complete DFA into a Canonical Reachable Form](minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
-- [Find the Lexicographically First Shortest Word Distinguishing Two States of a Bounded Complete DFA](../testing-tooling/find-the-lexicographically-first-shortest-word-distinguishing-two-states-of-a-bounded-complete-dfa.md)
-- [Find a Canonical CYK Parse Witness for Bounded Tokens under a Strict CNF Grammar](find-a-canonical-cyk-parse-witness-for-bounded-tokens-under-a-strict-cnf-grammar.md)
+- [Minimize a Complete DFA into a Canonical Reachable Form](minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
+- [Find the Lexicographically First Shortest Word Distinguishing Two States of a Complete DFA](../testing-tooling/find-the-lexicographically-first-shortest-word-distinguishing-two-states-of-a-bounded-complete-dfa.md)
+- [Find a Canonical CYK Parse Witness for Tokens under a Strict CNF Grammar](find-a-canonical-cyk-parse-witness-for-bounded-tokens-under-a-strict-cnf-grammar.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Automata](README.md#automata)
 <!-- catalog:related:end -->

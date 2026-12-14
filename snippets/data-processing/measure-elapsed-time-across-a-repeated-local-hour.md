@@ -3,6 +3,7 @@ title: "Measure Elapsed Time Across a Repeated Local Hour"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [dates-and-times, zoneinfo]
 tested_python:
   - "3.14"
 dependencies: []
@@ -59,4 +60,6 @@ The example needs an installed time-zone database. This assumes the caller has a
 <!-- catalog:related:start -->
 - [Classify a Naive Local Datetime Against an Explicit ZoneInfo Transition](../configuration-serialization/classify-a-naive-local-datetime-against-an-explicit-zoneinfo-transition.md)
 - [Convert Aware Datetimes to Exact Unix Microseconds](convert-aware-datetimes-to-exact-unix-microseconds.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

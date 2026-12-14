@@ -1,10 +1,11 @@
 ---
-title: "Find an Exact Single Change Point in a Bounded Integer Sequence"
+title: "Find an Exact Single Change Point in an Integer Sequence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [time-series, change-point, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md
 ---
 
-# Find an Exact Single Change Point in a Bounded Integer Sequence
+# Find an Exact Single Change Point in an Integer Sequence
 
 ## Idea and Problem
 
@@ -366,16 +367,16 @@ minimum deterministic. Because one common mean is a valid special case of two
 segment means, exact improvement cannot be negative; a negative value signals
 an implementation invariant failure rather than a no-change result.
 
-The algorithm models one abrupt change in mean under unweighted squared loss.
-It does not detect a change in variance, fit slopes, sort the sequence, handle
-floating-point or missing observations, select multiple changes, operate
-online, attach a minimum practical effect, or return a p-value, confidence
-interval, causal explanation, or forecast.
+The algorithm models one abrupt change in mean under unweighted squared loss. A
+gradual trend can also produce a large improvement when split into two levels.
+Inspect the series before interpreting the chosen split as an abrupt change.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Fit Exact One-Dimensional k-Means with Contiguous-Cluster DP](fit-exact-one-dimensional-k-means-with-contiguous-cluster-dp.md)
 - [Detect a Recent Drop Against a Disjoint pandas Baseline Window](detect-a-recent-drop-against-a-disjoint-pandas-baseline-window.md)
-- [Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points](fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+- [Fit an Exact Ordinary Least-Squares Line to Integer Points](fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

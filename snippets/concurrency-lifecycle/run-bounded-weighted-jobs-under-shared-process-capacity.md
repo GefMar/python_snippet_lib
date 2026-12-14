@@ -1,10 +1,11 @@
 ---
-title: "Run Bounded Weighted Jobs Under Shared Process Capacity"
+title: "Limit Weighted Jobs by Available Process Capacity"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [worker-pools, capacity-planning, multiprocessing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../observability-operations/share-bounded-counters-and-duration-histograms-across-spawned-processes.md
 ---
 
-# Run Bounded Weighted Jobs Under Shared Process Capacity
+# Limit Weighted Jobs by Available Process Capacity
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ new work enters the queue, bounded backfilling cannot starve a skipped job.
 
 ## When to Use
 
-Use this pattern for a small batch of independent, pickle-compatible jobs when
-an approximate CPU, memory, or external-service cost is known before launch.
-Create the jobs and shared state from one explicit `spawn` context, and keep
-each target at module scope so a fresh interpreter can import it.
+Each job must support pickling and have a known cost estimate, such as memory or
+CPU demand, before launch. Create the jobs and shared state from one explicit
+`spawn` context, and keep each target at module scope so a fresh interpreter can
+import it.
 
 Use a plain process pool when jobs have roughly equal cost. Use an external
 scheduler when work must survive a parent crash, arrive continuously, return
@@ -466,7 +467,9 @@ target must therefore be independently safe to interrupt and diagnose.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
-- [Report Exact Capacity Deficits for Bounded Resource Profiles](../algorithms-data-structures/report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Report Exact Capacity Deficits for Resource Profiles](../algorithms-data-structures/report-exact-capacity-deficits-for-bounded-resource-profiles.md)
 - [Share Bounded Counters and Duration Histograms Across Spawned Processes](../observability-operations/share-bounded-counters-and-duration-histograms-across-spawned-processes.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

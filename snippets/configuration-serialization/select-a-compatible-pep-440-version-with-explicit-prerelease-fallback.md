@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - validation
+tags: [identifiers-and-versions, pep-440]
 tested_python:
   - "3.14"
 dependencies:
@@ -27,10 +28,10 @@ release matches.
 
 ## When to Use
 
-Use this when selecting one version from a finite, prefiltered list, such as
-a local release manifest. The caller supplies a PEP 440 specifier and decides
-whether prereleases are eligible as a fallback. This is useful when an
-ordinary release should win even if a newer prerelease is available.
+Choose one release from a finite, prefiltered list, for example a local
+manifest. The caller supplies a PEP 440 specifier and decides whether
+prereleases are eligible as a fallback. This is useful when an ordinary
+release should win even if a newer prerelease is available.
 
 ## Implementation
 
@@ -88,6 +89,8 @@ Use a package resolver when those constraints matter.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse and Compare Bounded Semantic Versions 2.0.0](parse-and-compare-bounded-semantic-versions-2-0-0.md)
+- [Parse and Compare Semantic Versions 2.0.0](parse-and-compare-bounded-semantic-versions-2-0-0.md)
 - [Sort Dotted Release Labels with an Explicit Last Marker](../algorithms-data-structures/sort-dotted-release-labels-with-an-explicit-last-marker.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

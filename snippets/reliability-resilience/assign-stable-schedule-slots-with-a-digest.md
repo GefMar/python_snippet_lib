@@ -4,17 +4,20 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - resource-management
+tags: [deadlines-and-scheduling, jitter]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - ../concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md
+  - plan-full-jitter-exponential-retry-delays-under-a-cumulative-wait-budget.md
 ---
 
 # Assign Stable Schedule Slots with a Digest
 
 ## Idea and Problem
 
-Assign a string key reproducibly to one of a fixed number of schedule slots using a domain-separated digest instead of Python's process-randomized hash.
+Assign a key to the same schedule slot across processes without relying on Python's randomized string hash.
 
 Stable slot assignment spreads recurring work without storing a separate
 schedule for every key. UTF-8 encoding, a fixed BLAKE2b configuration, and an
@@ -23,11 +26,10 @@ as long as the algorithm contract remains unchanged.
 
 ## When to Use
 
-Use this algorithm when the same key should repeatedly select the same slot and
-occasional imbalance is acceptable. It suits coarse load spreading for
-periodic work, not strict capacity allocation. Normalize keys before calling
-only when the application intentionally considers multiple Unicode spellings
-equivalent.
+Choose a fixed slot count when consistent scheduling matters more than perfectly
+even distribution. It suits coarse load spreading for periodic work, not strict
+capacity allocation. Normalize keys before calling only when the application
+intentionally considers multiple Unicode spellings equivalent.
 
 ## Implementation
 
@@ -119,5 +121,8 @@ secret bucketing.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](../concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md)
+- [Plan Full-Jitter Exponential Retry Delays Under a Cumulative Wait Budget](plan-full-jitter-exponential-retry-delays-under-a-cumulative-wait-budget.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

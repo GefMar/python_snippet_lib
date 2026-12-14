@@ -1,11 +1,12 @@
 ---
-title: "Compute the Exact Global Minimum-Cut Weight of a Bounded Undirected Graph with Stoer-Wagner"
+title: "Find the Global Minimum Cut Weight with Stoer-Wagner"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [flows-and-matching, min-cut]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md
 ---
 
-# Compute the Exact Global Minimum-Cut Weight of a Bounded Undirected Graph with Stoer-Wagner
+# Find the Global Minimum Cut Weight with Stoer-Wagner
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ independent of edge order, endpoint orientation, and internal phase ties.
 
 ## When to Use
 
-Use this function for a small static undirected graph when the least total
+Use Stoer-Wagner for a small static undirected graph when the least total
 edge weight whose removal disconnects some non-empty vertex subset is needed.
 It is useful for exact robustness checks, clustering thresholds, and reference
 calculations that must consider every possible source-and-sink separation.
@@ -298,17 +299,18 @@ and the returned result remain exact Python integers even when their sum
 exceeds that range. Missing edges have zero weight, so a disconnected graph
 has global minimum-cut weight zero.
 
-Repeated endpoint pairs are rejected even when their orientation is reversed.
-The internal maximum-adjacency phase resolves equal connection weights by the
-lower vertex index, but that choice is not observable in the returned global
-weight. The function does not return either side of a cut, enumerate tied
-cuts, accept parallel edges, support directed or negative weights, mutate the
-graph, or make cryptographic or constant-time guarantees.
+Repeated endpoint pairs are rejected even when their orientation is reversed. The
+internal maximum-adjacency phase resolves equal connection weights by the lower
+vertex index, but that choice is not observable in the returned global weight. To
+recover a partition as well as its weight, track the original vertex sets
+represented by each contraction.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

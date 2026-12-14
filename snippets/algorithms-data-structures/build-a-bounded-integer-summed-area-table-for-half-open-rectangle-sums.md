@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums"
+title: "Build an Integer Summed-Area Table for Half-Open Rectangle Sums"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, prefix-sums]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md
 ---
 
-# Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums
+# Build an Integer Summed-Area Table for Half-Open Rectangle Sums
 
 ## Idea and Problem
 
@@ -180,14 +181,16 @@ retain or expose mutable source rows. Query bounds are exact integers and use
 half-open semantics. Empty rectangles are valid, while reversed or
 out-of-range bounds are rejected.
 
-The grid must be non-empty, rectangular, dense, and fully materialized. This
-structure does not accept floats, sparse coordinates, NumPy arrays, mutation,
-range updates, persistence, synchronization, or higher-dimensional inputs.
+The grid must be non-empty, rectangular, dense, and fully materialized. Changing one
+cell can invalidate a rectangle of prefix sums. For frequent updates, use a
+two-dimensional Fenwick tree instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

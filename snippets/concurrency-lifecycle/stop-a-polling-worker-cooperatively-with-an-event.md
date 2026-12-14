@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - resource-management
+tags: [thread-synchronization, cooperative-cancellation, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Run a bounded polling operation until another thread requests shutdown through a shared event that also interrupts idle waiting.
+Use the same event to stop a polling worker and wake it from an idle wait.
 
 Checking the event before each operation avoids starting when shutdown was
 already requested. Calling `Event.wait(interval)` instead of `sleep(interval)`
@@ -143,4 +144,6 @@ policy, retries, and resource cleanup remain lifecycle-owner responsibilities.
 <!-- catalog:related:start -->
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

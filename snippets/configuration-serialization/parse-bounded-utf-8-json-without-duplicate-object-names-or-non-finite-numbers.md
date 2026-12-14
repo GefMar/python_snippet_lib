@@ -1,11 +1,12 @@
 ---
-title: "Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers"
+title: "Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers"
 snippet_type: recipe
 use_cases:
   - parsing
   - serialization
   - validation
   - security
+tags: [json, duplicate-keys]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - ../networking-protocols/parse-a-bounded-three-state-json-response-envelope.md
 ---
 
-# Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers
+# Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers
 
 ## Idea and Problem
 
@@ -30,12 +31,11 @@ tree.
 
 ## When to Use
 
-Use this recipe for small untrusted JSON documents whose exact parse semantics
-matter: configuration payloads, signed metadata, policy inputs, or protocol
-documents that will receive separate schema validation. The fixed input cap is
-the pre-parse resource boundary; depth, node, container, and text limits are
-additional acceptance checks after the standard-library parser materializes
-the value.
+Parse small JSON documents before schema validation if duplicate names or
+ambiguous numbers could change the meaning of a setting or policy. The fixed
+input cap is the pre-parse resource boundary; depth, node, container, and text
+limits are additional acceptance checks after the standard-library parser
+materializes the value.
 
 Do not use it when duplicate names have application-defined merge semantics,
 numbers require lossless decimal or lexical round trips, or inputs can exceed
@@ -306,7 +306,9 @@ application-level meaning.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize a Bounded JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
-- [Parse a Bounded Three-State JSON Response Envelope](../networking-protocols/parse-a-bounded-three-state-json-response-envelope.md)
+- [Normalize a JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Parse a Three-State JSON Response Envelope](../networking-protocols/parse-a-bounded-three-state-json-response-envelope.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

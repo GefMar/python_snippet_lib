@@ -1,10 +1,11 @@
 ---
-title: "Compile and Match a Bounded Postfix Regular Expression with a Thompson Epsilon-NFA"
+title: "Compile and Match a Postfix Regular Expression with a Thompson Epsilon-NFA"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [automata, thompson-nfa]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md
 ---
 
-# Compile and Match a Bounded Postfix Regular Expression with a Thompson Epsilon-NFA
+# Compile and Match a Postfix Regular Expression with a Thompson Epsilon-NFA
 
 ## Idea and Problem
 
@@ -376,15 +377,16 @@ Equivalent expressions can produce different NFAs, and Thompson construction
 does not minimize or determinize them. Repeated matching recompiles nothing if
 the caller retains the returned frozen NFA.
 
-The grammar has no textual lexer or infix syntax, epsilon token, wildcard,
-character class, bounded repetition, capture, anchor, backreference,
-lookaround, search, or substitution behavior. It performs exact full-string
-matching only and is not an unbounded or hardened regular-expression service.
+The input is a postfix token stream. Parse infix precedence and expand any character
+classes before constructing the automaton. It performs exact full-string matching
+only and is not an unbounded or hardened regular-expression service.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Determinize a Bounded Epsilon-NFA into a Canonical Complete DFA Under a State Cap](determinize-a-bounded-epsilon-nfa-into-a-canonical-complete-dfa-under-a-state-cap.md)
-- [Minimize a Bounded Complete DFA into a Canonical Reachable Form](minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
+- [Determinize an Epsilon-NFA into a Canonical Complete DFA Under a State Cap](determinize-a-bounded-epsilon-nfa-into-a-canonical-complete-dfa-under-a-state-cap.md)
+- [Minimize a Complete DFA into a Canonical Reachable Form](minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Automata](README.md#automata)
 <!-- catalog:related:end -->

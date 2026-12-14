@@ -1,10 +1,11 @@
 ---
-title: "Validate a Bounded Chunk Manifest Before a Conditional Version Switch"
+title: "Validate a Chunk Manifest Before a Conditional Version Switch"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - persistence
   - validation
+tags: [snapshots-and-retention, manifests]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md
 ---
 
-# Validate a Bounded Chunk Manifest Before a Conditional Version Switch
+# Validate a Chunk Manifest Before a Conditional Version Switch
 
 ## Idea and Problem
 
-Validate every staged chunk against a frozen manifest before planning a version-pointer switch that still depends on an expected current value.
+Validate staged chunks against a manifest before proposing a conditional switch to the new version.
 
 The expected manifest fixes declaration order, counts, byte sizes, per-chunk
 SHA-256 digests, and one domain-separated aggregate digest. Receipts must bind
@@ -28,10 +29,10 @@ the observed generation authoritative.
 
 ## When to Use
 
-Use this pattern after another layer has staged a small, finite generation and
-collected one trustworthy receipt for every declared chunk. Ordinals must start
-at zero, IDs must be stable conservative ASCII tokens, and all producers must
-use the same framing format for the aggregate digest.
+Collect a trustworthy receipt for each staged chunk before checking the
+generation. Ordinals must start at zero, IDs must be stable conservative ASCII
+tokens, and all producers must use the same framing format for the aggregate
+digest.
 
 The supplied current pointer is only an observation used to decide whether a
 plan can be formed. An execution layer must still apply the expected-pointer
@@ -401,7 +402,9 @@ exactly-once claim.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate a Bounded Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Validate a Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

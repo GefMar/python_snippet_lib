@@ -1,10 +1,11 @@
 ---
-title: "Migrate One Bounded JSON Record to a Current Version"
+title: "Migrate One JSON Record to a Current Version"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [json, schema-migration]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - render-a-stable-unified-diff-for-nested-json-values.md
 ---
 
-# Migrate One Bounded JSON Record to a Current Version
+# Migrate One JSON Record to a Current Version
 
 ## Idea and Problem
 
@@ -26,11 +27,10 @@ to v2 fields, while source-version metadata records whether migration occurred.
 
 ## When to Use
 
-Use this recipe when a small in-memory JSON document has one legacy shape and
-one current shape, and both can be specified completely. Freeze the field
-names, limits, and canonical encoder as part of the format contract. Use a
-dedicated schema library when the document is large, deeply nested, or has
-many independently evolving versions.
+Migrate a small JSON record when both the legacy and current versions have
+fully specified fields. Freeze the field names, limits, and canonical encoder
+as part of the format contract. Use a dedicated schema library when the
+document is large, deeply nested, or has many independently evolving versions.
 
 ## Implementation
 
@@ -320,4 +320,6 @@ no I/O, identifier generation, encryption, authentication, or clock handling.
 <!-- catalog:related:start -->
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Render a Stable Unified Diff for Nested JSON Values](render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

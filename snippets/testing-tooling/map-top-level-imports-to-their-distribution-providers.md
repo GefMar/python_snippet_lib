@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - testing
+tags: [runtime-introspection, importlib, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ report, sort the provider names and keep empty results explicit.
 
 ## When to Use
 
-Use this for environment diagnostics with trusted metadata finders.
-Supply top-level import names, not dotted submodules. An empty tuple means
-no provider was reported, not that importing the name must fail.
+Find which installed distributions may provide a top-level import when the
+environment's metadata finders are trusted. Supply top-level import names, not
+dotted submodules. An empty tuple means no provider was reported, not that
+importing the name must fail.
 
 ## Implementation
 
@@ -79,4 +81,6 @@ which file the import machinery would actually select.
 <!-- catalog:related:start -->
 - [Find a Top-Level Module Candidate Without Importing It](find-a-top-level-module-candidate-without-importing-it.md)
 - [Report Duplicate Entry Point Names Without Loading Plugins](report-duplicate-entry-point-names-without-loading-plugins.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

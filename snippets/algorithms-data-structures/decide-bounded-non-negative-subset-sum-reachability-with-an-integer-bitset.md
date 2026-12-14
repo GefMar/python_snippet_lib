@@ -1,10 +1,11 @@
 ---
-title: "Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset"
+title: "Decide Non-Negative Subset-Sum Reachability with an Integer Bitset"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, subset-sum]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - rank-and-unrank-index-combinations-in-itertools-combinations-order.md
 ---
 
-# Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset
+# Decide Non-Negative Subset-Sum Reachability with an Integer Bitset
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ after validation so they never create oversized temporary integers.
 
 ## When to Use
 
-Use this algorithm for one bounded in-memory 0/1 subset-sum decision when every
+Use a bitset for one bounded in-memory 0/1 subset-sum decision when every
 value and the target are non-negative integers. It is especially useful when
 the target is moderate and a Python integer's compact bit operations are more
 appropriate than a set containing many individual sums.
@@ -156,14 +157,15 @@ separate choices rather than a reusable denomination. Zero values are valid
 and do not change reachability. The empty subset makes target zero reachable,
 including for empty input.
 
-The result is only a Boolean decision. The function does not return a witness,
-count solutions, minimize the number of selected positions, accept negative
-values, solve unbounded coin change, or support an unbounded target.
+The result is only a Boolean decision. The bitset records whether a sum is
+reachable. Recovering which positions produced it requires additional history.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find the First Non-Empty Contiguous Integer Span with an Exact Sum](find-the-first-non-empty-contiguous-integer-span-with-an-exact-sum.md)
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

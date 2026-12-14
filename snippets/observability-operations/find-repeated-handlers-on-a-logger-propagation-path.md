@@ -3,6 +3,7 @@ title: "Find Repeated Handlers on a Logger Propagation Path"
 snippet_type: recipe
 use_cases:
   - observability
+tags: [logging, propagation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -97,4 +98,6 @@ propagation skips all handlers farther up the path.
 <!-- catalog:related:start -->
 - [Capture a Scoped Tail of Log Messages for a Failing Test](capture-a-scoped-tail-of-log-messages-for-a-failing-test.md)
 - [Redact One LogRecord Field for One Handler Without Mutating Sibling Handlers](redact-one-logrecord-field-for-one-handler-without-mutating-sibling-handlers.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

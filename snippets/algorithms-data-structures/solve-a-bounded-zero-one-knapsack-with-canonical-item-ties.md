@@ -1,10 +1,11 @@
 ---
-title: "Solve a Bounded Zero-One Knapsack with Canonical Item Ties"
+title: "Solve Zero-One Knapsack and Break Item Ties Consistently"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, knapsack]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-a-lexicographically-first-minimum-cost-perfect-assignment-by-bitmask-dp.md
 ---
 
-# Solve a Bounded Zero-One Knapsack with Canonical Item Ties
+# Solve Zero-One Knapsack and Break Item Ties Consistently
 
 ## Idea and Problem
 
@@ -238,15 +239,15 @@ maximizes value, then minimizes weight, then chooses the lexicographically
 smallest selected-name tuple. Other tie policies can legitimately return a
 different optimum.
 
-This implementation does not support fractional or unbounded choices,
-negative values, repeated copies, multiple capacity dimensions, dependencies
-between items, approximation, memory-linear witness reconstruction, or claims
-that a bounded dynamic program is suitable for large optimization workloads.
+Each item is available once. In a one-dimensional implementation, scan capacities
+downward to avoid counting the same item more than once.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
+- [Decide Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
 - [Select a Maximum-Weight Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-weight-set-of-non-overlapping-half-open-integer-intervals.md)
 - [Find a Lexicographically First Minimum-Cost Perfect Assignment by Bitmask DP](find-a-lexicographically-first-minimum-cost-perfect-assignment-by-bitmask-dp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

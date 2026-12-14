@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - validation
+tags: [sqlite-queries, column-aliases, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -116,4 +117,6 @@ before interpreting the values.
 <!-- catalog:related:start -->
 - [Audit One SQLite Table Against an Exact Ordered Column Contract](audit-one-sqlite-table-against-an-exact-ordered-column-contract.md)
 - [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

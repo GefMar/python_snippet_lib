@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, roc-auc, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Measure how consistently higher integer scores rank positive observations above negative observations while preserving exact evidence for every cross-class pair.
+Compute ROC AUC from counts of concordant, discordant and tied positive-negative pairs.
 
 Each positive-negative pair is concordant when the positive score is higher,
 discordant when it is lower, and tied when the scores are equal. ROC AUC is the
@@ -26,7 +27,7 @@ scores as groups counts those outcomes without comparing every pair directly.
 
 ## When to Use
 
-Use this algorithm for a bounded binary evaluation set with exact integer
+Use ROC AUC for a bounded binary evaluation set with exact integer
 scores when score order measures positive-class preference and an exact,
 threshold-independent ranking summary is useful. Both classes must be present,
 and the scoring direction must already be fixed so higher means more positive.
@@ -160,17 +161,18 @@ memory, after which the equal-score scan is linear. The returned counts and
 input cap also bounds the quadratic number represented by the pair counts even
 though the implementation never enumerates those pairs.
 
-Only relative score order and ties affect the result, so score distances carry
-no meaning here. The function fixes higher scores as more positive and accepts
-only exact signed 64-bit integer scores and exact `0` or `1` labels. It does not
-infer direction, choose thresholds, produce an ROC curve, accept weights or
-multiple classes, measure calibration, estimate confidence intervals, or
-interpret whether the observed discrimination is useful in a specific domain.
+Only relative score order and ties affect the result, so score distances carry no
+meaning here. The function fixes higher scores as more positive and accepts only
+exact signed 64-bit integer scores and exact `0` or `1` labels. Ranking is unchanged
+by a strictly increasing transformation. That makes AUC unsuitable for judging
+whether the scores are calibrated probabilities.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Assemble Out-of-Fold Scores from Explicit Validation Splits](assemble-out-of-fold-scores-from-explicit-validation-splits.md)
 - [Select a Forecast Vector Only When It Beats a Frozen Baseline](select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

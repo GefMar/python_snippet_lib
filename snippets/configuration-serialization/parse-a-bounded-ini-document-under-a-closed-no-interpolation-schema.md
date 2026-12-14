@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded INI Document Under a Closed No-Interpolation Schema"
+title: "Parse an INI File Without Interpolation and Reject Unknown Fields"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [document-formats, ini]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md
 ---
 
-# Parse a Bounded INI Document Under a Closed No-Interpolation Schema
+# Parse an INI File Without Interpolation and Reject Unknown Fields
 
 ## Idea and Problem
 
-Parse one bounded INI document only after closing its syntax and its complete section-and-option vocabulary.
+Parse an INI document without interpolation, rejecting unknown sections, unknown options and unsupported syntax.
 
 The profile accepts exact section headers and `name = value` lines, preserves
 case, disables interpolation and defaults, rejects continuation lines, and
@@ -26,10 +27,9 @@ returns immutable values in schema order rather than document order.
 
 ## When to Use
 
-Use this recipe when a small configuration boundary intentionally accepts one
-narrow INI dialect and every required section and option is known in advance.
-Values remain strings for a separate domain-specific validation step, so the
-parser does not silently choose Boolean, numeric, path, or duration semantics.
+Read a small INI file when all required sections and options are known in
+advance. Leave values as strings until the application can decide whether a
+field represents a Boolean, a number, a path or a duration.
 
 Use a maintained schema or configuration library when optional fields,
 defaults, includes, aliases, rich source locations, round-trip formatting, or
@@ -284,6 +284,8 @@ text back out.
 
 <!-- catalog:related:start -->
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
-- [Tokenize a Bounded POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Tokenize a POSIX-Style Argument String Without Expansion](tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

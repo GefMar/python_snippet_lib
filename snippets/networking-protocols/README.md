@@ -1,79 +1,149 @@
 # Networking and Protocols
 
-Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics
-determine correctness.
+[All categories](../../README.md)
+
+Handle HTTP messages, decode frames and check protocol fields before acting on them.
 
 ## Snippets
 
 <!-- catalog:category:start -->
-| Snippet | Type | Use Cases | Problem |
+[Clients and pagination](README.md#clients-and-pagination) (8) · [Framing](README.md#framing) (5) · [HTTP caching](README.md#http-caching) (4) · [HTTP headers](README.md#http-headers) (13) · [HTTP messages](README.md#http-messages) (11) · [IP addressing](README.md#ip-addressing) (5) · [Network packets](README.md#network-packets) (14) · [RPC and messaging](README.md#rpc-and-messaging) (3) · [Trace context](README.md#trace-context) (2) · [WebSocket](README.md#websocket) (3)
+
+### Clients and pagination
+
+| Snippet | Type | Problem | Tags |
 | --- | --- | --- | --- |
-| [Apply an HTTP Patch Only When a Strong ETag Still Matches](apply-an-http-patch-only-when-a-strong-etag-still-matches.md) | integration | networking, validation | Read one bounded resource and apply at most one patch guarded by its strong ETag so a stale client cannot silently overwrite a newer representation. |
-| [Build a Bounded HTTP Request Target from Typed Segments](build-a-bounded-http-request-target-from-typed-segments.md) | recipe | networking, serialization, validation | Build one deterministic HTTP request target from explicitly typed path segments and one closed cursor-pagination and ordering specification. |
-| [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md) | recipe | networking, validation | Convert one strict HTTP or HTTPS origin into a stable key with a normalized host and an explicit port. |
-| [Choose Buffered or Streaming Multipart Encoding from Bounded Parts](choose-buffered-or-streaming-multipart-encoding-from-bounded-parts.md) | integration | networking, resource-management, serialization, validation | Buffer a small multipart/form-data body only when every part is sized, otherwise expose one bounded, closeable stream without consuming one-shot sources during planning. |
-| [Choose Grouped Endpoints with Explicit Random Fairness](choose-grouped-endpoints-with-explicit-random-fairness.md) | algorithm | networking, validation | Choose one endpoint from a frozen grouped snapshot while making endpoint-uniform and nonempty-group-uniform randomness separate explicit policies. |
-| [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md) | algorithm | caching, networking, validation | Classify one already-resolved IP literal by longest-prefix match against an immutable, topology-identified CIDR-to-zone snapshot. |
-| [Classify One HTTP/1 Response Body Framing from Validated Metadata](classify-one-http-1-response-body-framing-from-validated-metadata.md) | recipe | networking, parsing, validation | Choose exactly one HTTP/1 response-body framing mode from bounded, already normalized metadata before a connection reader consumes any body bytes. |
-| [Collapse a Bounded Same-Family CIDR Set Without Changing Its Address Union](collapse-a-bounded-same-family-cidr-set-without-changing-its-address-union.md) | algorithm | data-transformation, networking, validation | A collection of CIDR networks can contain duplicates, covered entries, and mergeable siblings; collapse a bounded collection into a canonical tuple that preserves exactly the represented address union. |
-| [Collapse IPv4-Mapped IPv6 Literals to One Canonical Address Key](collapse-ipv4-mapped-ipv6-literals-to-one-canonical-address-key.md) | recipe | data-transformation, networking, validation | Normalize an exact IP literal into one text key while deliberately treating IPv4-mapped IPv6 addresses as equivalent to their embedded IPv4 address. |
-| [Collect Matching Cursor Pages with an Explicit Page Budget](collect-matching-cursor-pages-with-an-explicit-page-budget.md) | pattern | networking, resource-management | Collect a requested number of matching items across cursor pages while making every successful stop condition explicit. |
-| [Compute a 16-Bit Internet Checksum Across Bounded Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md) | algorithm | data-transformation, networking, validation | Compute the 16-bit one's-complement Internet checksum of bounded byte segments exactly as if they had first been concatenated. |
-| [Compute a Bounded RFC 6298 RTO Estimate from Explicit RTT Samples](compute-a-bounded-rfc-6298-rto-estimate-from-explicit-rtt-samples.md) | algorithm | interoperability, networking, retry-recovery, validation | Apply the RFC 6298 smoothing equations to a bounded sequence of positive round-trip-time samples without losing intermediate precision. |
-| [Compute Bounded HTTP Current Age and Explicit Freshness from Parsed Metadata](compute-bounded-http-current-age-and-explicit-freshness-from-parsed-metadata.md) | recipe | interoperability, networking, validation | Compute the HTTP current-age equation and one explicit freshness lifetime from already parsed response metadata while preserving every intermediate value for inspection. |
-| [Decode Little-Endian Length-Prefixed Frames Across Pauses](decode-little-endian-length-prefixed-frames-across-pauses.md) | recipe | networking, parsing, resource-management | Decode four-byte little-endian lengths and their payloads from arbitrary byte chunks without losing progress when the source pauses. |
-| [Decode One Bounded DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md) | recipe | networking, parsing, validation | Decode one size-bounded DNS wire-format name into raw labels while guarding compressed-pointer traversal. |
-| [Decode One Bounded HTTP/1.1 Chunked Body under a Closed No-Trailers Profile](decode-one-bounded-http-1-1-chunked-body-under-a-closed-no-trailers-profile.md) | recipe | networking, parsing, validation | Decode one complete HTTP/1.1 chunked body from bytes while enforcing a deliberately small, fail-closed protocol profile and explicit resource limits. |
-| [Dispatch a Bounded RPC Envelope Through a Closed Path-to-Codec Registry](dispatch-a-bounded-rpc-envelope-through-a-closed-path-to-codec-registry.md) | integration | networking, serialization, validation | Dispatch one bounded RPC request by exact path, decode it with that path's trusted codec, and invoke one method from a separate closed dispatcher. |
-| [Distinguish Transport Status and Body Failures Across HTTP Checks](distinguish-transport-status-and-body-failures-across-http-checks.md) | recipe | networking, observability, testing | Run a list of HTTP checks in order and report whether each failure came from the transport, the status code or an unexpected body. |
-| [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md) | recipe | networking, serialization, testing, validation | Build deterministic HTTP/1.1 chunked transfer-coding bytes from bounded payload chunks without opening a connection or relying on a client library's framing policy. |
-| [Encode and Decode One Canonical Size-Capped Netstring](encode-and-decode-one-canonical-size-capped-netstring.md) | recipe | networking, serialization, validation | Encode one bounded byte payload as its decimal length, a colon, the exact payload, and a trailing comma, then reject every non-canonical or incomplete representation during decoding. |
-| [Encode One Bounded Raw-Label DNS Name Without Compression](encode-one-bounded-raw-label-dns-name-without-compression.md) | recipe | networking, serialization, validation | Encode one already separated tuple of raw DNS labels as a complete uncompressed wire-format name. |
-| [Evaluate a Bounded HTTP If-None-Match Field Against an Optional Current Entity Tag](evaluate-a-bounded-http-if-none-match-field-against-an-optional-current-entity-tag.md) | recipe | interoperability, parsing, validation | Parse one deliberately closed HTTP If-None-Match field value and evaluate its weak-comparison condition against an optional current entity tag. |
-| [Extract Bounded Field Violations from a google.rpc Status Payload](extract-bounded-field-violations-from-a-google-rpc-status-payload.md) | integration | networking, parsing, validation | Decode field-level validation failures from one size-capped serialized Google RPC status value without depending on a live RPC object. |
-| [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md) | recipe | networking, parsing, validation | Extract selected singleton HTTP fields from a bounded raw header tuple only after validating every field and every frozen parsing rule. |
-| [Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md) | recipe | interoperability, networking, parsing, retry-recovery, validation | Interpret one already-isolated bounded ASCII Retry-After value as a nonnegative integer delay under a deliberately closed modern-sender profile. |
-| [Iterate Cursor-Paginated Results Lazily](iterate-cursor-paginated-results-lazily.md) | pattern | networking, resource-management | Hide cursor pagination behind an iterator while keeping page fetches lazy, ordered, and bounded by explicit safety checks. |
-| [Negotiate One Supported Content Coding from a Bounded Accept-Encoding Field](negotiate-one-supported-content-coding-from-a-bounded-accept-encoding-field.md) | recipe | interoperability, parsing, validation | Choose one server-supported content coding from a strict bounded HTTP Accept-Encoding field while preserving absence, empty-value, wildcard, and identity semantics. |
-| [Negotiate One Supported Media Type from a Bounded Accept Field](negotiate-one-supported-media-type-from-a-bounded-accept-field.md) | recipe | interoperability, parsing, validation | Choose one concrete server-supported media type from a strict bounded HTTP Accept field without using binary floating point for quality values. |
-| [Normalize a Closed HTTP Byte-Range Value into Bounded Half-Open Spans](normalize-a-closed-http-byte-range-value-into-bounded-half-open-spans.md) | recipe | networking, parsing, validation | Parse one deliberately closed canonical HTTP byte-range value and resolve its satisfiable members into one bounded union of half-open spans. |
-| [Parse a Bounded ASCII Mailbox List with email.headerregistry](parse-a-bounded-ascii-mailbox-list-with-email-headerregistry.md) | recipe | interoperability, networking, parsing, validation | Project one bounded, unfolded address-header value into immutable mailbox components while rejecting syntax defects and address groups outside a closed profile. |
-| [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md) | recipe | interoperability, parsing, serialization, validation | Parse one strict media type and its parameters into an immutable value instead of passing an ambiguous raw header string through an application. |
-| [Parse a Bounded Cookie Request Field Without Collapsing Duplicate Names](parse-a-bounded-cookie-request-field-without-collapsing-duplicate-names.md) | recipe | interoperability, parsing, validation | Parse a strict HTTP Cookie request field into ordered name-value pairs without silently overwriting repeated names. |
-| [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md) | recipe | networking, parsing, validation | Parse one conservative host-and-port value without confusing the colons inside an IPv6 literal with a port separator. |
-| [Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md) | recipe | interoperability, networking, parsing, validation | Parse already isolated query-string bytes into an immutable ordered mapping under one strict percent-decoding and duplicate-name contract. |
-| [Parse a Bounded Response Cache-Control Field Under a Closed Profile](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md) | recipe | interoperability, networking, parsing, validation | Parse one already-combined response Cache-Control field into an immutable closed-profile value instead of letting unknown or ambiguous directives silently influence application policy. |
-| [Parse a Bounded Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md) | integration | networking, parsing, validation | Turn one strictly shaped success, fail, or error JSON mapping into a typed immutable result after validating and freezing its complete value tree. |
-| [Parse and Format a Strict W3C traceparent Version 00 Value](parse-and-format-a-strict-w3c-traceparent-version-00-value.md) | recipe | interoperability, networking, parsing, validation | Parse and format the closed version-00 form of a W3C Trace Context traceparent value without accepting ambiguous spellings. |
-| [Parse and Rank a Bounded Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md) | recipe | interoperability, parsing, validation | Parse one HTTP Accept-Language field value into bounded, immutable preferences without using binary floating point for quality weights. |
-| [Parse and Render a Bounded HTTP Vary Field Under a Closed Profile](parse-and-render-a-bounded-http-vary-field-under-a-closed-profile.md) | recipe | interoperability, networking, parsing, serialization, validation | Normalize one already-combined bounded HTTP Vary field into either a wildcard or a sorted immutable tuple of unique lowercase field names. |
-| [Parse and Render a Bounded Server-Timing Field Under a Closed Profile](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md) | recipe | interoperability, networking, parsing, serialization, validation | Represent one bounded Server-Timing field as ordered immutable metrics and require one canonical spelling in both directions. |
-| [Parse and Render One Bounded WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md) | recipe | interoperability, parsing, validation | Validate the application-data portion of one WebSocket Close control frame and give its empty form an explicit model. |
-| [Parse One Bounded Classic PCAP Version 2.4 Capture](parse-one-bounded-classic-pcap-version-2-4-capture.md) | recipe | interoperability, networking, parsing, validation | Parse one complete classic PCAP version 2.4 capture while selecting its byte order and timestamp resolution from the exact magic bytes stored on disk. |
-| [Parse One Bounded CoAP UDP Datagram Envelope](parse-one-bounded-coap-udp-datagram-envelope.md) | recipe | interoperability, networking, parsing, validation | Parse exactly one size-capped CoAP version 1 UDP datagram into an immutable raw envelope. |
-| [Parse One Bounded HTTP/2 SETTINGS Frame](parse-one-bounded-http-2-settings-frame.md) | recipe | interoperability, networking, parsing, validation | Parse exactly one complete HTTP/2 SETTINGS frame while preserving every setting in wire order. |
-| [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md) | recipe | networking, parsing, validation | Parse the bytes after an HTTP/1 start-line into an immutable field tuple while accepting only one small, exact wire-format subset. |
-| [Parse One Bounded PROXY Protocol Version 1 Line](parse-one-bounded-proxy-protocol-version-one-line.md) | recipe | networking, parsing, validation | Parse one complete PROXY protocol version 1 line under a small canonical wire profile and return immutable advertised endpoint data. |
-| [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md) | recipe | networking, parsing, validation | Parse one isolated PROXY protocol version 2 binary header under an exact TCP-over-IPv4-or-IPv6 profile that admits no TLV or trailing bytes. |
-| [Parse One Bounded RFC 8489 STUN Binding Request Envelope](parse-one-bounded-rfc-8489-stun-binding-request-envelope.md) | recipe | interoperability, networking, parsing, validation | Parse one complete STUN Binding request into its transaction ID and ordered raw attributes without claiming to process the protocol. |
-| [Parse One Bounded RFC 9651 Structured Field Item](parse-one-bounded-rfc-9651-structured-field-item.md) | recipe | interoperability, networking, parsing, validation | Parse one bounded RFC 9651 Structured Field Item from exact ASCII bytes while preserving every bare-item type and the order of its parameters. |
-| [Parse One Checksum-Valid Bounded IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md) | recipe | interoperability, networking, parsing, validation | Parse one complete IPv4 packet into immutable fields while enforcing its structural byte boundaries. |
-| [Parse One Checksum-Valid Bounded Ogg Page](parse-one-checksum-valid-bounded-ogg-page.md) | recipe | interoperability, networking, parsing, validation | Parse exactly one complete Ogg version 0 page, derive its body boundary from the lacing table, and verify its page checksum before returning immutable raw fields. |
-| [Parse One Complete Unfragmented WebSocket Data Frame Under Role Masking Rules](parse-one-complete-unfragmented-websocket-data-frame-under-role-masking-rules.md) | recipe | interoperability, networking, parsing, validation | Decode exactly one complete WebSocket text or binary frame while enforcing the sender's masking direction and the canonical wire length. |
-| [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md) | recipe | networking, serialization, validation | Frame byte payloads on a blocking stream with a canonical unsigned LEB128 length while rejecting oversized declarations before reading their bodies. |
-| [Read One Bounded Async Byte Field with Either Line Feed or NUL Terminator](read-one-bounded-async-byte-field-with-either-line-feed-or-nul-terminator.md) | recipe | networking, parsing, validation | Read one byte field that ends at either line feed or NUL while preserving which terminator matched and enforcing a 4,096-byte payload limit. |
-| [Reassemble Bounded DHCPv4 Options Across Overloaded Fields](reassemble-bounded-dhcpv4-options-across-overloaded-fields.md) | recipe | interoperability, networking, parsing, validation | Parse three already isolated DHCPv4 option fields, select overloaded fields from option 52, and concatenate repeated option values in RFC 3396 aggregate order. |
-| [Reassemble One Bounded IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md) | algorithm | data-transformation, interoperability, networking, validation | Reassemble one already grouped IPv4 payload while rejecting every ambiguous fragment layout. |
-| [Reassemble One Bounded WebSocket Message from Decoded Data Fragments](reassemble-one-bounded-websocket-message-from-decoded-data-fragments.md) | algorithm | data-transformation, interoperability, networking, validation | Reassemble one complete WebSocket text or binary message from already decoded data fragments without decoding split UTF-8 scalars too early. |
-| [Release a Pooled Response Connection Only After Clean EOF](release-a-pooled-response-connection-only-after-clean-eof.md) | pattern | lifecycle-management, networking, resource-management, validation | Return a borrowed blocking connection to its pool only after a bounded consumer observes protocol-complete EOF and the adapter proves that the next cycle is reusable. |
-| [Render One Bounded Set-Cookie Field from Explicit Attributes](render-one-bounded-set-cookie-field-from-explicit-attributes.md) | recipe | interoperability, networking, validation | Render one strict bounded Set-Cookie field value from typed attributes without quoting, encoding, or inventing browser policy. |
-| [Resume a Bounded HTTP Byte Stream with Validated Range Responses](resume-a-bounded-http-byte-stream-with-validated-range-responses.md) | integration | networking, resource-management, retry-recovery, validation | Resume an interrupted bounded HTTP download only after proving that the ranged response continues the same representation at the exact next byte. |
-| [Run Ordered HTTP Request and Response Layers Around One Handler](run-ordered-http-request-and-response-layers-around-one-handler.md) | pattern | data-transformation, networking, validation | Compose bounded synchronous HTTP transformations by running request callbacks forward, one terminal handler once, and response callbacks in reverse. |
-| [Set Default Timeouts and Limit Status Retries in a Requests Session](set-default-timeouts-and-limit-status-retries-in-a-requests-session.md) | integration | configuration, networking | Give a Requests session a connect and read timeout while limiting automatic status retries to bodyless GET and HEAD requests. |
-| [Split One Bounded IPFIX v10 Message into Raw Set Envelopes](split-one-bounded-ipfix-v10-message-into-raw-set-envelopes.md) | recipe | interoperability, networking, parsing, validation | Split exactly one length-consistent IPFIX version 10 message into immutable raw Set envelopes without guessing record or padding boundaries. |
-| [Subtract a Bounded Disjoint CIDR Exclusion Set from One Parent Network](subtract-a-bounded-disjoint-cidr-exclusion-set-from-one-parent-network.md) | algorithm | data-transformation, networking, validation | Subtract a small disjoint CIDR exclusion set from one parent network and return a minimal canonical partition whose limits and order do not depend on caller input order. |
-| [Unwrap One uint32 Serial Around an Explicit Absolute Reference](unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md) | algorithm | interoperability, networking, validation | Map one wrapping 32-bit serial to the unique congruent integer nearest an explicit absolute reference, while exposing the exact half-range ambiguity. |
-| [Update One Bounded tracestate Member While Preserving Peer Order](update-one-bounded-tracestate-member-while-preserving-peer-order.md) | recipe | interoperability, networking, validation | Update one validated member of a bounded canonical tracestate while keeping every peer in its existing relative order. |
-| [Verify One RFC 9530 SHA-256 Content-Digest Under a Closed Profile](verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md) | recipe | networking, parsing, security, validation | Verify bounded HTTP message content against one exact RFC 9530 SHA-256 Content-Digest field value. |
-| [Yield Bounded SSE Frames with Serialized Comment Keepalives](yield-bounded-sse-frames-with-serialized-comment-keepalives.md) | integration | concurrency-control, networking, resource-management, serialization | Serialize bounded JSON events and idle comment keepalives through one async byte iterator so two tasks never write overlapping Server-Sent Event frames. |
+| [Choose Grouped Endpoints with Explicit Random Fairness](choose-grouped-endpoints-with-explicit-random-fairness.md) | algorithm | Choose whether every endpoint or every nonempty group should have the same chance of selection. | load-balancing |
+| [Collect Matching Cursor Pages with an Explicit Page Budget](collect-matching-cursor-pages-with-an-explicit-page-budget.md) | pattern | Collect a requested number of matching items across cursor pages while making every successful stop condition explicit. | cursor-pagination |
+| [Distinguish Transport Status and Body Failures Across HTTP Checks](distinguish-transport-status-and-body-failures-across-http-checks.md) | recipe | Run a list of HTTP checks in order and report whether each failure came from the transport, the status code or an unexpected body. | status-codes |
+| [Iterate Cursor-Paginated Results Lazily](iterate-cursor-paginated-results-lazily.md) | pattern | Hide cursor pagination behind an iterator while keeping page fetches lazy, ordered, and bounded by explicit safety checks. | cursor-pagination |
+| [Parse a Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md) | integration | Convert a success, fail or error response into a typed result and freeze the nested values. | json |
+| [Release a Pooled Response Connection Only After Clean EOF](release-a-pooled-response-connection-only-after-clean-eof.md) | pattern | Return a borrowed connection to its pool only after consuming a complete response and confirming that reuse is safe. | connection-pooling |
+| [Run Ordered HTTP Request and Response Layers Around One Handler](run-ordered-http-request-and-response-layers-around-one-handler.md) | pattern | Run HTTP request layers in order and response layers in reverse around a single call to the terminal handler. | middleware |
+| [Set Default Timeouts and Limit Status Retries in a Requests Session](set-default-timeouts-and-limit-status-retries-in-a-requests-session.md) | integration | Give a Requests session a connect and read timeout while limiting automatic status retries to bodyless GET and HEAD requests. | requests, urllib3 |
+
+[Back to topics](README.md#snippets)
+
+### Framing
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Decode Little-Endian Length-Prefixed Frames Across Pauses](decode-little-endian-length-prefixed-frames-across-pauses.md) | recipe | Decode four-byte little-endian lengths and their payloads from arbitrary byte chunks without losing progress when the source pauses. | length-prefix |
+| [Encode and Decode One Canonical Size-Capped Netstring](encode-and-decode-one-canonical-size-capped-netstring.md) | recipe | Encode and decode a netstring, rejecting incomplete payloads and noncanonical length prefixes. | netstrings |
+| [Parse One Checksum-Valid Ogg Page](parse-one-checksum-valid-bounded-ogg-page.md) | recipe | Use the Ogg lacing table to locate the page body and verify its checksum before returning it. | ogg, struct |
+| [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md) | recipe | Frame byte payloads on a blocking stream with a canonical unsigned LEB128 length while rejecting oversized declarations before reading their bodies. | varint |
+| [Read One Async Byte Field with Either Line Feed or NUL Terminator](read-one-bounded-async-byte-field-with-either-line-feed-or-nul-terminator.md) | recipe | Read one byte field that ends at either line feed or NUL while preserving which terminator matched and enforcing a 4,096-byte payload limit. | async-io, asyncio |
+
+[Back to topics](README.md#snippets)
+
+### HTTP caching
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Apply an HTTP Patch Only When a Strong ETag Still Matches](apply-an-http-patch-only-when-a-strong-etag-still-matches.md) | integration | Send a conditional patch with the strong ETag from the preceding read so the server can reject stale updates. | etag |
+| [Compute HTTP Current Age and Explicit Freshness from Parsed Metadata](compute-bounded-http-current-age-and-explicit-freshness-from-parsed-metadata.md) | recipe | Compute the age and freshness lifetime of an HTTP response and keep the intermediate values for diagnostics. | freshness |
+| [Normalize HTTP Vary to a Wildcard or a Sorted List of Field Names](parse-and-render-a-bounded-http-vary-field-under-a-closed-profile.md) | recipe | Normalize a combined HTTP Vary field to a wildcard or a sorted list of distinct lowercase field names. | vary |
+| [Parse Cache-Control Response Headers and Reject Unknown Directives](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md) | recipe | Parse and render a restricted set of response Cache-Control directives, rejecting duplicates and unknown directives. | cache-control |
+
+[Back to topics](README.md#snippets)
+
+### HTTP headers
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Evaluate an HTTP If-None-Match Field Against an Optional Current Entity Tag](evaluate-a-bounded-http-if-none-match-field-against-an-optional-current-entity-tag.md) | recipe | Evaluate an HTTP If-None-Match condition without splitting commas inside quoted entity tags. | etag |
+| [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md) | recipe | Convert selected HTTP fields to typed values and reject duplicates where a field may occur only once. | duplicate-headers |
+| [Negotiate One Supported Content Coding from an Accept-Encoding Field](negotiate-one-supported-content-coding-from-a-bounded-accept-encoding-field.md) | recipe | Negotiate a content coding while distinguishing an absent Accept-Encoding field from an empty one. | accept-encoding |
+| [Negotiate One Supported Media Type from an Accept Field](negotiate-one-supported-media-type-from-a-bounded-accept-field.md) | recipe | Select a supported media type from an HTTP Accept field using exact integer quality weights. | content-negotiation |
+| [Normalize a Closed HTTP Byte-Range Value into Bounded Half-Open Spans](normalize-a-closed-http-byte-range-value-into-bounded-half-open-spans.md) | recipe | Resolve byte ranges against a known length and merge overlapping or adjacent ranges into half-open spans. | range-requests |
+| [Parse a Cookie Request Field Without Collapsing Duplicate Names](parse-a-bounded-cookie-request-field-without-collapsing-duplicate-names.md) | recipe | Parse a strict HTTP Cookie request field into ordered name-value pairs without silently overwriting repeated names. | cookies |
+| [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md) | recipe | Parse a media type and its parameters once so callers do not have to reinterpret the raw header. | media-type |
+| [Parse and Rank an Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md) | recipe | Read HTTP Accept-Language preferences without rounding quality weights through binary floating point. | accept-language |
+| [Parse and Render HTTP Server-Timing Metrics in Order](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md) | recipe | Round-trip ordered Server-Timing metrics through a single canonical text representation. | server-timing, decimal |
+| [Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md) | recipe | Convert a Retry-After value to a nonnegative delay, accepting decimal seconds or an IMF-fixdate. | retry-after |
+| [Parse One RFC 9651 Structured Field Item](parse-one-bounded-rfc-9651-structured-field-item.md) | recipe | Parse an RFC 9651 Structured Field Item from ASCII bytes while preserving its type and parameter order. | structured-fields, decimal |
+| [Render One Set-Cookie Field from Explicit Attributes](render-one-bounded-set-cookie-field-from-explicit-attributes.md) | recipe | Render a Set-Cookie field from typed attributes and a value that is already safe to send. | cookies |
+| [Verify a SHA-256 HTTP Content-Digest](verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md) | recipe | Check HTTP message content against a single SHA-256 Content-Digest value. | content-digest |
+
+[Back to topics](README.md#snippets)
+
+### HTTP messages
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md) | recipe | Normalize an HTTP or HTTPS origin to a host and explicit port while keeping the scheme part of the key. | origin, ipaddress |
+| [Build an HTTP Request Target from Typed Segments](build-a-bounded-http-request-target-from-typed-segments.md) | recipe | Build an HTTP request target from path segments, a cursor and sort options without confusing data with URL separators. | request-target |
+| [Choose Buffered or Streaming Multipart Encoding from Bounded Parts](choose-buffered-or-streaming-multipart-encoding-from-bounded-parts.md) | integration | Buffer a small multipart form when all lengths are known; otherwise stream it without consuming one-shot inputs during planning. | multipart, itertools |
+| [Classify One HTTP/1 Response Body Framing from Validated Metadata](classify-one-http-1-response-body-framing-from-validated-metadata.md) | recipe | Decide how to read an HTTP/1 response body before consuming its first byte. | body-framing |
+| [Decode One HTTP/1.1 Chunked Body under a Closed No-Trailers Profile](decode-one-bounded-http-1-1-chunked-body-under-a-closed-no-trailers-profile.md) | recipe | Decode an isolated HTTP/1.1 chunked body, rejecting extensions, trailers and extra data. | chunked-encoding |
+| [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md) | recipe | Encode HTTP/1.1 chunked bodies with predictable wire bytes for each chunk boundary. | chunked-encoding |
+| [Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md) | recipe | Decode a raw query string into ordered fields with explicit rules for percent escapes and duplicate names. | query-string |
+| [Parse One HTTP/2 SETTINGS Frame](parse-one-bounded-http-2-settings-frame.md) | recipe | Parse an HTTP/2 SETTINGS frame while preserving the order of its settings. | http2 |
+| [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md) | recipe | Parse an HTTP/1 field section and reject bare line endings, folded fields and bytes after the terminator. | crlf |
+| [Resume a Bounded HTTP Byte Stream with Validated Range Responses](resume-a-bounded-http-byte-stream-with-validated-range-responses.md) | integration | Resume an HTTP download only when the server confirms the same strong ETag and the exact next byte range. | range-requests |
+| [Yield Bounded SSE Frames with Serialized Comment Keepalives](yield-bounded-sse-frames-with-serialized-comment-keepalives.md) | integration | Use one async iterator to serialize JSON events and idle keepalives without interleaving Server-Sent Event frames. | server-sent-events, asyncio |
+
+[Back to topics](README.md#snippets)
+
+### IP addressing
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md) | algorithm | Find the zone for a resolved IP address by matching the most specific CIDR prefix. | cidr, ipaddress |
+| [Collapse a Same-Family CIDR Set Without Changing Its Address Union](collapse-a-bounded-same-family-cidr-set-without-changing-its-address-union.md) | algorithm | Collapse duplicate, nested and adjacent CIDR blocks without adding or removing any addresses. | cidr, ipaddress |
+| [Collapse IPv4-Mapped IPv6 Literals to One Canonical Address Key](collapse-ipv4-mapped-ipv6-literals-to-one-canonical-address-key.md) | recipe | Give an IPv4 address and its IPv4-mapped IPv6 spelling the same lookup key. | ipv6, ipaddress |
+| [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md) | recipe | Parse one conservative host-and-port value without confusing the colons inside an IPv6 literal with a port separator. | ipv6, ipaddress |
+| [Subtract a Disjoint CIDR Exclusion Set from One Parent Network](subtract-a-bounded-disjoint-cidr-exclusion-set-from-one-parent-network.md) | algorithm | Subtract reserved CIDR blocks from a parent network and return the smallest equivalent set of remaining networks. | cidr, ipaddress |
+
+[Back to topics](README.md#snippets)
+
+### Network packets
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Compute a 16-Bit Internet Checksum Across Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md) | algorithm | Compute the Internet checksum over separate byte segments without concatenating them. | checksum, itertools |
+| [Compute an RFC 6298 RTO Estimate from Explicit RTT Samples](compute-a-bounded-rfc-6298-rto-estimate-from-explicit-rtt-samples.md) | algorithm | Track the smoothed round-trip time and its variation with the RFC 6298 equations and exact arithmetic. | retransmission, fractions |
+| [Decode One DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md) | recipe | Read a DNS name as raw labels while restricting compression pointers to earlier offsets. | dns |
+| [Encode One Raw-Label DNS Name Without Compression](encode-one-bounded-raw-label-dns-name-without-compression.md) | recipe | Turn raw DNS labels into an uncompressed wire-format name. | dns |
+| [Parse One Checksum-Valid IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md) | recipe | Split an IPv4 packet into validated header fields and payload without reading past its declared length. | ipv4, ipaddress |
+| [Parse One Classic PCAP Version 2.4 Capture](parse-one-bounded-classic-pcap-version-2-4-capture.md) | recipe | Use the magic bytes of a classic PCAP 2.4 file to select byte order and timestamp resolution. | pcap, struct |
+| [Parse One CoAP UDP Datagram Envelope](parse-one-bounded-coap-udp-datagram-envelope.md) | recipe | Parse a CoAP version 1 UDP datagram into its header, token, options and payload. | coap |
+| [Parse One PROXY Protocol Version 1 Line](parse-one-bounded-proxy-protocol-version-one-line.md) | recipe | Extract the advertised endpoints from a PROXY protocol v1 line. | proxy-protocol, ipaddress |
+| [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md) | recipe | Read a TCP endpoint pair from a PROXY protocol v2 header with no TLVs or trailing data. | proxy-protocol, ipaddress |
+| [Parse One RFC 8489 STUN Binding Request Envelope](parse-one-bounded-rfc-8489-stun-binding-request-envelope.md) | recipe | Extract the transaction ID and ordered raw attributes from a STUN Binding request. | stun, struct |
+| [Reassemble DHCPv4 Options Across Overloaded Fields](reassemble-bounded-dhcpv4-options-across-overloaded-fields.md) | recipe | Combine repeated DHCPv4 options in RFC 3396 order, using option 52 to identify overloaded fields. | dhcp |
+| [Reassemble One IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md) | algorithm | Reassemble an IPv4 payload from grouped fragments, rejecting gaps and overlaps. | ipv4 |
+| [Split One IPFIX v10 Message into Raw Set Envelopes](split-one-bounded-ipfix-v10-message-into-raw-set-envelopes.md) | recipe | Split an IPFIX version 10 message into Sets without guessing where records end and padding begins. | ipfix, struct |
+| [Unwrap One uint32 Serial Around an Explicit Absolute Reference](unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md) | algorithm | Map a wrapping 32-bit serial to the nearest absolute position, returning None when two positions are equally close. | serial-numbers |
+
+[Back to topics](README.md#snippets)
+
+### RPC and messaging
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Dispatch an RPC Envelope Through a Closed Path-to-Codec Registry](dispatch-a-bounded-rpc-envelope-through-a-closed-path-to-codec-registry.md) | integration | Select a trusted RPC decoder by path before dispatching the decoded request to a handler. | rpc |
+| [Extract Field Violations from a google.rpc Status Payload](extract-bounded-field-violations-from-a-google-rpc-status-payload.md) | integration | Extract field-level validation errors from a serialized Google RPC status without a live RPC object. | protobuf |
+| [Parse an ASCII Mailbox List with email.headerregistry](parse-a-bounded-ascii-mailbox-list-with-email-headerregistry.md) | recipe | Parse an unfolded email address field into ordered mailboxes without splitting quoted display names at commas. | email |
+
+[Back to topics](README.md#snippets)
+
+### Trace context
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Parse and Format a Strict W3C traceparent Version 00 Value](parse-and-format-a-strict-w3c-traceparent-version-00-value.md) | recipe | Parse and format version 00 of the W3C traceparent field, rejecting noncanonical identifiers and reserved flag bits. | traceparent |
+| [Update One tracestate Member While Preserving Peer Order](update-one-bounded-tracestate-member-while-preserving-peer-order.md) | recipe | Update a tracestate member without reordering the other entries. | tracestate |
+
+[Back to topics](README.md#snippets)
+
+### WebSocket
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Parse and Render One WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md) | recipe | Distinguish an empty WebSocket Close payload from a status code with an optional UTF-8 reason. | close-frame |
+| [Parse One Complete Unfragmented WebSocket Data Frame Under Role Masking Rules](parse-one-complete-unfragmented-websocket-data-frame-under-role-masking-rules.md) | recipe | Decode an unfragmented WebSocket data frame and check that masking matches the sender's role. | masking |
+| [Reassemble One WebSocket Message from Decoded Data Fragments](reassemble-one-bounded-websocket-message-from-decoded-data-fragments.md) | algorithm | Reassemble WebSocket data fragments before decoding text so that a UTF-8 character can span fragments. | fragmentation |
+
+[Back to topics](README.md#snippets)
 <!-- catalog:category:end -->

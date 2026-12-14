@@ -4,10 +4,13 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [descriptive-statistics, trimmed-mean]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md
+  - fit-and-apply-fixed-quantile-clipping-bounds.md
 ---
 
 # Calculate a Symmetrically Trimmed Mean
@@ -24,7 +27,7 @@ intermediate total.
 
 ## When to Use
 
-Use this recipe for a small, finite sample when the same symmetric trimming
+Use a trimmed mean for a small, finite sample when the same symmetric trimming
 rule has been chosen before looking at individual extremes. It can provide a
 stable summary for noisy measurements, but the caller must retain enough data
 after trimming and understand that the result intentionally ignores tail
@@ -124,5 +127,8 @@ finite-float range.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
+- [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

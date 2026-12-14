@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [data-model, copy-replace]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,9 @@ producing a state that the original type would reject.
 
 ## When to Use
 
-Use this pattern for a small immutable value that is not a dataclass or named
-tuple but should participate in generic named-field replacement. The example
-models a half-open byte span with exact non-negative integer positions and the
-invariant `start <= stop`.
+Make a custom immutable value work with `copy.replace` when it is neither a
+dataclass nor a named tuple. The example models a half-open byte span with
+exact non-negative integer positions and the invariant `start <= stop`.
 
 Keep explicit domain operations when a change needs authorization, I/O,
 version checks, event emission, or different validation from construction.
@@ -170,4 +170,6 @@ tools.
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Build an Immutable Slice-Aware Sequence](build-an-immutable-slice-aware-sequence.md)
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

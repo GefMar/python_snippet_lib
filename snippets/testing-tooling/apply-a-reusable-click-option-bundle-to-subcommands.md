@@ -5,6 +5,7 @@ use_cases:
   - automation
   - configuration
   - testing
+tags: [command-line, click]
 tested_python:
   - "3.14"
 dependencies:
@@ -29,10 +30,10 @@ attaching one mutable `Option` instance to several commands.
 
 ## When to Use
 
-Use this integration when a small, fixed set of options has identical names,
-types, defaults, and help text on several subcommands. Apply the bundle
-explicitly to every participating callback so readers can see which commands
-accept it. Keep workflow-specific options next to their own command.
+Share an option bundle across Click subcommands only if the option names,
+types, defaults and help text are identical. Apply the bundle explicitly to
+every participating callback so readers can see which commands accept it. Keep
+workflow-specific options next to their own command.
 
 Use a real group option instead when one value belongs to the group invocation
 and should be entered before the subcommand name. Avoid a shared bundle when
@@ -215,4 +216,6 @@ parsing behavior when the shared interface changes.
 - [Collect Decorated Methods in Class Definition Order](../python-language/collect-decorated-methods-in-class-definition-order.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](../configuration-serialization/reject-unknown-options-with-conservative-typo-suggestions.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Command line](README.md#command-line)
 <!-- catalog:related:end -->

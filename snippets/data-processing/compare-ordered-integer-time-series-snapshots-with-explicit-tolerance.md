@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, tolerance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -237,12 +238,12 @@ Validation and comparison take `O(n + m)` time. Normalized snapshots use
 most 8,192 violations. Exact tuples and frozen point objects deliberately
 exclude lazy, mutable, or partially consumed inputs.
 
-Tolerance is one inclusive absolute difference in the same integer unit as
-every value; the algorithm provides no percentage rule, special policy for a
-zero-valued previous point, interpolation, or outage semantics. It also does
-not detect anomalies, forecast values, issue alerts, parse timestamps, or
-perform I/O. Snapshot capture and identity, unit conversion, presentation, and
-response policy remain outside this comparison primitive.
+Tolerance is one inclusive absolute difference in the same integer unit as every
+value; the algorithm provides no percentage rule, special policy for a zero-valued
+previous point, interpolation, or outage semantics. It also does not detect
+anomalies, forecast values, issue alerts, parse timestamps, or perform I/O. Compare
+snapshots in the same units. Otherwise a scale change alone can appear to be a
+discrepancy.
 
 ## Related Snippets
 
@@ -250,4 +251,6 @@ response policy remain outside this comparison primitive.
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
 - [Check a Value Against an Asymmetric Tolerance Band](check-a-value-against-an-asymmetric-tolerance-band.md)
 - [Overlay Aligned Time Series at the Finest Step](overlay-aligned-time-series-at-the-finest-step.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

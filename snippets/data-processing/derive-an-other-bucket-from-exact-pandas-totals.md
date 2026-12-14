@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - data-transformation
   - validation
+tags: [pandas, other-bucket, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -400,12 +401,11 @@ sets in memory. The fixed cell limit does not measure the full pandas object
 overhead, so applications with tighter budgets should impose a lower limit
 before materializing the frame.
 
-The label and dtype restrictions deliberately exclude object columns,
-categoricals, nullable integers, non-native arrays, custom indexes, and active
-extension types. Labels and groups use exact, case-sensitive equality. The
-function preserves the input column order, `RangeIndex`, and row order, but it
-does not sort groups, combine duplicate details, repair a bad total, aggregate
-across frames, or apply persistence policy. Concurrent mutation of the caller's
+The label and dtype restrictions deliberately exclude object columns, categoricals,
+nullable integers, non-native arrays, custom indexes, and active extension types.
+Labels and groups use exact, case-sensitive equality. The result preserves column
+order, row order and the `RangeIndex`. Aggregate duplicate detail rows before
+subtraction if they describe the same item. Concurrent mutation of the caller's
 frame is outside the contract. Shape and dtype mistakes raise `TypeError` or
 `ValueError`; arithmetic outside exact native `int64` raises `OverflowError`.
 
@@ -415,4 +415,6 @@ frame is outside the contract. Shape and dtype mistakes raise `TypeError` or
 - [Aggregate pandas Groups into Explicit Flat Columns](aggregate-pandas-groups-into-explicit-flat-columns.md)
 - [Build a Bounded Structural Profile of a pandas DataFrame](build-a-bounded-structural-profile-of-a-pandas-dataframe.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](../algorithms-data-structures/apportion-a-non-negative-integer-total-without-rounding-drift.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

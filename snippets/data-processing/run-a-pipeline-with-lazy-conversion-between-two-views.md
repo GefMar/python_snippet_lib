@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - data-transformation
   - interoperability
+tags: [streams-and-batching, lazy-evaluation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -236,11 +237,10 @@ the complete bounded pipeline and both converters before invoking anything.
 Callback exceptions propagate unchanged, after any earlier callbacks and their
 side effects have already occurred.
 
-Frozen wrappers do not make mutable payloads or callback-owned state
-immutable. Conversions may be lossy, expensive, or stateful, and a later step
-can mutate a value before failing. There is no rollback, caching, thread
-safety, parallel execution, runtime payload-type enforcement, or proof that
-the two converters are inverses.
+Frozen wrappers do not make mutable payloads or callback-owned state immutable.
+Conversions may be lossy, expensive, or stateful, and a later step can mutate a
+value before failing. A conversion can discard information. Test a round trip on the
+fields that later stages rely on.
 
 ## Related Snippets
 
@@ -248,4 +248,6 @@ the two converters are inverses.
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
 - [Separate Executable and Redacted Views of a Command Argument Vector](../security-privacy/separate-executable-and-redacted-views-of-a-command-argument-vector.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Extract Bounded Uncompressed PCM Frames from an In-Memory WAV"
+title: "Extract Uncompressed PCM Frames from an In-Memory WAV"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - resource-management
   - validation
+tags: [media-formats, wav]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - ../networking-protocols/read-and-write-size-capped-varint-frames.md
 ---
 
-# Extract Bounded Uncompressed PCM Frames from an In-Memory WAV
+# Extract Uncompressed PCM Frames from an In-Memory WAV
 
 ## Idea and Problem
 
@@ -29,10 +30,9 @@ of complete frames preceding it, including any time the consumer already spent.
 
 ## When to Use
 
-Use this for a small generated fixture, protocol attachment, test artifact, or
-offline transformation that accepts only mono or stereo uncompressed PCM.
-Choose tighter byte, rate, and frame limits when the surrounding format has a
-smaller profile.
+Read a short mono or stereo WAV file containing uncompressed PCM, for example
+to compare frame bytes in a test. Choose tighter byte, rate, and frame limits
+when the surrounding format has a smaller profile.
 
 Use an audio library when you need sample arrays, channel-layout interpretation,
 format conversion, resampling, normalization, playback, streaming, or
@@ -280,6 +280,8 @@ seconds, not a real-time audio clock, and does not guarantee precise playback.
 
 <!-- catalog:related:start -->
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Extract a Finite 2D Bounding Box from Bounded WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+- [Extract a Finite 2D Bounding Box from WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Media formats](README.md#media-formats)
 <!-- catalog:related:end -->

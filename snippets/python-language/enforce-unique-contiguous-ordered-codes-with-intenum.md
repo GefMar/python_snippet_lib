@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - interoperability
   - validation
+tags: [data-model, enum]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,10 @@ defined, so an invalid code table fails before application work starts.
 
 ## When to Use
 
-Use this when a small set of stages must occupy one contiguous integer range
-and numeric comparisons are part of the application. State the intended
-values explicitly so their mapping is visible. Bit positions and code tables
-with reserved gaps have different rules.
+Give each stage a distinct numeric code when callers compare codes and a gap
+in the sequence would be an error. State the intended values explicitly so
+their mapping is visible. Bit positions and code tables with reserved gaps
+have different rules.
 
 ## Implementation
 
@@ -80,4 +81,6 @@ transitions are valid. A numeric comparison alone cannot enforce them.
 
 <!-- catalog:related:start -->
 - [Decode a Closed Integer Capability Mask with Strict IntFlag Boundaries](../configuration-serialization/decode-a-closed-integer-capability-mask-with-strict-intflag-boundaries.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

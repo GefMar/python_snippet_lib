@@ -4,10 +4,14 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
+tags: [metrics, histogram, bisect]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - compute-a-validated-delta-between-cumulative-histogram-snapshots.md
+  - locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md
+  - merge-fixed-bound-histograms-at-their-shared-boundaries.md
 ---
 
 # Count Values in Fixed Upper-Bound Bins
@@ -144,5 +148,9 @@ remain the caller's responsibility.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
+- [Locate a Quantile Rank in a Fixed-Bucket Histogram](locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md)
+- [Merge Fixed-Bound Histograms at Their Shared Boundaries](merge-fixed-bound-histograms-at-their-shared-boundaries.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Resolve a Bounded Configuration Fragment Graph"
+title: "Resolve a Configuration Fragment Graph"
 snippet_type: algorithm
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, dependency-graph]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md
 ---
 
-# Resolve a Bounded Configuration Fragment Graph
+# Resolve a Configuration Fragment Graph
 
 ## Idea and Problem
 
@@ -33,10 +34,9 @@ node-work budget before constructing a result.
 
 ## When to Use
 
-Use this algorithm for a small, closed, in-memory configuration graph after a
-parser has produced exact JSON-like `dict` and `list` values. It fits reusable
-defaults and ordered overlays when references and all fragment bodies arrive
-together and deterministic precedence matters.
+Resolve defaults and ordered overrides when all referenced fragments are
+available together in memory. Start with a small, closed graph of parsed JSON
+values using plain `dict` and `list` containers.
 
 Keep parsing, files, paths, URLs, environment access, interpolation, callbacks,
 and schema-specific coercion outside this boundary. Use a schema validator as a
@@ -356,6 +356,8 @@ lookup, concurrent input mutation, or schema-aware conflict policy.
 
 <!-- catalog:related:start -->
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
-- [Normalize a Bounded JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+- [Normalize a JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Combine Equal-Distance Speeds with an Exact Harmonic Mean"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [descriptive-statistics, harmonic-mean, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -60,4 +61,6 @@ Do not use this equal-weight formula for unequal distances or to combine samples
 <!-- catalog:related:start -->
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](../data-processing/integrate-regular-rate-samples-across-explicit-time-buckets.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - networking
   - observability
   - testing
+tags: [clients-and-pagination, status-codes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -103,4 +104,6 @@ Checks run sequentially as the caller consumes the iterator. A slow fetch delays
 <!-- catalog:related:start -->
 - [Run Ordered HTTP Request and Response Layers Around One Handler](run-ordered-http-request-and-response-layers-around-one-handler.md)
 - [Classify One HTTP/1 Response Body Framing from Validated Metadata](classify-one-http-1-response-body-framing-from-validated-metadata.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

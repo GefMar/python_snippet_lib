@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Bounded Integer Pairs"
+title: "Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Integer Pairs"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, wilcoxon, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md
 ---
 
-# Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Bounded Integer Pairs
+# Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Integer Pairs
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ labelled reassignment of positive and negative signs.
 
 ## When to Use
 
-Use this test for a small paired sample when both the direction and ordinal
+Use the Wilcoxon signed-rank test for a small paired sample when both the direction and ordinal
 magnitude of each nonzero change are meaningful and the difference
 distribution can reasonably be treated as symmetric about zero under the null.
 It is useful when ties are present and an exhaustive conditional calculation
@@ -250,14 +251,15 @@ remain distinct even when their absolute differences tie.
 
 Discarding zeros is one declared convention, not a universally correct choice.
 Midranks preserve ties exactly, but the sign-randomization model still assumes
-independent paired differences whose null distribution is symmetric. The
-inclusive absolute-distance tail can be conservative and contains no effect
-estimate, interval, alpha decision, or multiple-testing adjustment.
+independent paired differences whose null distribution is symmetric. Counting all
+probability mass at the observed absolute distance can make the test conservative.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
-- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Bounded Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
+- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
 - [Compute an Exact Two-Sample Permutation Test for a Mean Difference](compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

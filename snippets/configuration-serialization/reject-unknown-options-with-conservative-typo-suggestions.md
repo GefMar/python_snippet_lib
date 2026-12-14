@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - validation
+tags: [settings, typo-suggestions, difflib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ cannot leak into logs or exception text.
 
 ## When to Use
 
-Use this helper at a small configuration or keyword boundary where silently
-ignoring a misspelled name would be dangerous. Keep the allowlist explicit and
-reviewed, and validate option values separately after the names pass. Use a
-schema library when nested structures, aliases, defaults, coercion, rich source
-locations, or many hundreds of fields are required.
+Reject unknown setting names before applying defaults, so a typo cannot
+silently select a default value. Keep the allowlist explicit and reviewed, and
+validate option values separately after the names pass. Use a schema library
+when nested structures, aliases, defaults, coercion, rich source locations, or
+many hundreds of fields are required.
 
 ## Implementation
 
@@ -172,4 +173,6 @@ that matter to the interface.
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
 - [Resolve Incoming Configuration with Last-Known-Good Values](../reliability-resilience/resolve-incoming-configuration-with-last-known-good-values.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

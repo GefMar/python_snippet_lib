@@ -1,9 +1,10 @@
 ---
-title: "Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall"
+title: "Compute All-Pairs Shortest Distances with Floyd-Warshall"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [shortest-paths, floyd-warshall]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md
 ---
 
-# Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall
+# Compute All-Pairs Shortest Distances with Floyd-Warshall
 
 ## Idea and Problem
 
@@ -30,7 +31,7 @@ of a partial matrix prevents a disconnected cycle from being overlooked.
 
 ## When to Use
 
-Use this algorithm for a small, fully materialized directed graph when many or
+Use Floyd-Warshall for a small, fully materialized directed graph when many or
 all source-target distances are needed, signed integer edges are allowed, and
 the graph is dense enough that a matrix is appropriate. It is useful for exact
 bounded fixtures, global consistency checks, and repeated distance lookups
@@ -296,13 +297,15 @@ The empty path fixes every diagonal at zero. A positive or zero self-arc cannot
 increase that distance, while a negative self-arc or any other negative cycle
 returns `NegativeCycle()` and discards all partial distances. `None` means no
 directed path exists. The result is independent of edge declaration order. The
-function does not return paths, next hops, a cycle witness, parallel-edge
-selection, floating weights, dynamic updates, or a persistent graph index.
+distance matrix alone does not record routes. Retain the next hop on each
+improvement if callers need to reconstruct paths.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

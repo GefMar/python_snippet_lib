@@ -1,10 +1,11 @@
 ---
-title: "Maintain a Bounded Indexed Min-Priority Queue with Exact Updates"
+title: "Maintain an Indexed Min-Priority Queue with Exact Updates"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, priority-queue]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - select-the-stable-k-smallest-bounded-records-with-a-max-heap.md
 ---
 
-# Maintain a Bounded Indexed Min-Priority Queue with Exact Updates
+# Maintain an Indexed Min-Priority Queue with Exact Updates
 
 ## Idea and Problem
 
@@ -34,7 +35,7 @@ smallest item ID, so every observable minimum is deterministic.
 
 ## When to Use
 
-Use this structure for a bounded, dense item-ID domain when priorities change
+Use an indexed priority queue for a bounded, dense item-ID domain when priorities change
 repeatedly and retaining stale entries is undesirable. It fits graph
 frontiers, schedulers, simulations, and deterministic tests that need exact
 increase, decrease, deletion, and minimum-pop behavior in logarithmic time.
@@ -313,15 +314,16 @@ integers, and `bool` is rejected. `set_priority` is an upsert operation, while
 discarding an absent valid item is a reported no-op. Empty minimum operations
 raise `IndexError`.
 
-The implementation is mutable and not thread-safe. It does not accept arbitrary
-hashable objects, caller-defined comparison keys, duplicate live entries,
-unbounded growth, iteration in priority order, heap melding, persistence, or
-decrease-only handles.
+The implementation is mutable and not thread-safe. Heap positions change after
+updates. Retain the item identifier, not its current position, for later priority
+changes.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Maintain a Bounded Integer Multiset with Fenwick Rank and Select](maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
-- [Select the Stable K Smallest Bounded Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Maintain an Integer Multiset with Fenwick Rank and Select](maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
+- [Select the Stable K Smallest Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

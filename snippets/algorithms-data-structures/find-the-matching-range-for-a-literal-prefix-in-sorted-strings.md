@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [string-matching, binary-search, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -85,6 +86,8 @@ that policy before choosing a search algorithm.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
+- [Build an Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
 - [Route Items by Ordered Text Prefixes](../data-processing/route-items-by-ordered-text-prefixes.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

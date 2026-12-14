@@ -1,10 +1,11 @@
 ---
-title: "Recognize a Bounded Chordal Graph and Return a Deterministic Perfect Elimination Order"
+title: "Recognize a Chordal Graph and Return a Deterministic Perfect Elimination Order"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, chordal-graphs, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,17 +16,17 @@ related:
   - enumerate-bounded-maximal-cliques-deterministically-with-bron-kerbosch.md
 ---
 
-# Recognize a Bounded Chordal Graph and Return a Deterministic Perfect Elimination Order
+# Recognize a Chordal Graph and Return a Deterministic Perfect Elimination Order
 
 ## Idea and Problem
 
 Decide whether a simple undirected graph is chordal and retain a reproducible vertex order that certifies every successful result.
 
-A graph is chordal exactly when it has a perfect elimination order: each
-vertex's neighbors that occur later in the order form a clique. Maximum-
-cardinality search repeatedly chooses the unnumbered vertex with the most
-already selected neighbors. Reversing its selection order produces a candidate
-PEO that succeeds exactly for chordal graphs.
+A graph is chordal exactly when it has a perfect elimination order: each vertex's
+neighbors that occur later in the order form a clique. Maximum-cardinality search
+repeatedly chooses the unnumbered vertex with the most already selected neighbors.
+Reversing its selection order produces a candidate PEO that succeeds exactly for
+chordal graphs.
 
 Fixed smallest-vertex tie-breaking makes the candidate deterministic. On
 failure, the first failed earliest-parent check returns its vertex, chosen
@@ -38,8 +39,8 @@ elimination structure, or when a small indexed graph needs deterministic
 validation evidence. A successful order is independently checkable without
 rerunning maximum-cardinality search.
 
-Use a graph library for very large, mutable, directed, or multigraph inputs.
-If diagnostics require an induced chordless cycle, run a separate witness-
+Use a graph library for very large, mutable, directed, or multigraph inputs. If
+diagnostics require an induced chordless cycle, run a separate witness
 reconstruction algorithm; a failed PEO triple is not itself such a cycle.
 
 ## Implementation
@@ -218,19 +219,20 @@ every step, taking `O(V² + E)` time. Adjacency sets, scores, and ordering state
 use `O(V + E)` memory. Heap or bucket implementations can improve sparse-graph
 constants but add stale-entry or bucket-order policy.
 
-A successful candidate is a complete perfect-elimination-order certificate.
-On failure, the triple records the first failure encountered by the standard
+A successful candidate is a complete perfect-elimination-order certificate. On
+failure, the triple records the first failure encountered by the standard
 earliest-parent check; it need not identify the earliest vertex whose complete
 later-neighbor set is not a clique. It proves that this MCS-derived candidate
-violates the PEO condition, while the MCS theorem supplies the recognition
-result. It is not an induced-hole witness. The helper does not construct tree
-decompositions, color graphs, enumerate maximum cliques, add fill edges, handle
-directed or parallel edges, or maintain a graph under updates.
+violates the PEO condition, while the MCS theorem supplies the recognition result.
+It is not an induced-hole witness. Finding an induced cycle requires a separate
+reconstruction step.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
-- [Color a Bounded Simple Undirected Graph Greedily with Deterministic DSATUR](color-a-bounded-simple-undirected-graph-greedily-with-deterministic-dsatur.md)
-- [Enumerate Bounded Maximal Cliques Deterministically with Bron-Kerbosch](enumerate-bounded-maximal-cliques-deterministically-with-bron-kerbosch.md)
+- [Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
+- [Color a Simple Undirected Graph Greedily with Deterministic DSATUR](color-a-bounded-simple-undirected-graph-greedily-with-deterministic-dsatur.md)
+- [Enumerate Maximal Cliques Deterministically with Bron-Kerbosch](enumerate-bounded-maximal-cliques-deterministically-with-bron-kerbosch.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

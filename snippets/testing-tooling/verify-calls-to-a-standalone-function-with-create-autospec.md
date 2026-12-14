@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [mocking, autospec, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -31,10 +32,8 @@ correctly.
 
 ## When to Use
 
-Use this technique for a local unit that receives one trusted plain Python
-function by dependency injection and is expected to make a small closed set of
-calls. It is useful when argument shape and order are part of the unit's
-contract and calling the real dependency would perform unwanted I/O.
+Replace a plain Python function that performs I/O when a unit test must verify
+both the call signature and the sequence of calls.
 
 Prefer a small fake when collaborator state or realistic behavior matters.
 Use an integration test when correctness depends on a filesystem, network,
@@ -180,7 +179,9 @@ state as well.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](../python-language/check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](../python-language/check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
 - [Verify Ordered HTTP Client Expectations with Bounded Mismatch Reports](verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md)
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

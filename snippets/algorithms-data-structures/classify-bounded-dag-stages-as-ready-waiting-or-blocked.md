@@ -1,10 +1,11 @@
 ---
-title: "Classify Bounded DAG Stages as Ready, Waiting, or Blocked"
+title: "Classify DAG Stages as Ready, Waiting, or Blocked"
 snippet_type: algorithm
 use_cases:
   - automation
   - concurrency-control
   - validation
+tags: [scheduling, dependency-graph]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../reliability-resilience/plan-remaining-stages-from-a-validated-completed-prefix.md
 ---
 
-# Classify Bounded DAG Stages as Ready, Waiting, or Blocked
+# Classify DAG Stages as Ready, Waiting, or Blocked
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ used internally for validation.
 
 ## When to Use
 
-Use this algorithm as the pure decision step for a bounded in-memory workflow
+Use the stage classifier as the pure decision step for a bounded in-memory workflow
 whose node definitions and lifecycle sets are already available together.
 `completed`, `in_progress`, and `errored` must describe pairwise-disjoint
 subsets of the declared nodes. An in-progress prerequisite does not satisfy a dependency, so
@@ -315,15 +316,16 @@ a direct dependency; `in_progress` does not. The classifier accepts the lifecycl
 sets as one literal snapshot and does not invent additional history rules for
 them.
 
-This is not a total topological sort and does not explain which errored path
-caused a block. It invokes no callback, mutates no input, and performs no node
-execution, leasing, persistence, retry, rollback, or cross-process
-coordination.
+This is not a total topological sort and does not explain which errored path caused
+a block. A ready node is a candidate, not a reservation. Concurrent workers still
+need an atomic claim before executing it.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Build a Bounded Release DAG Around a Manual Barrier](../testing-tooling/build-a-bounded-release-dag-around-a-manual-barrier.md)
+- [Build a Release DAG Around a Manual Barrier](../testing-tooling/build-a-bounded-release-dag-around-a-manual-barrier.md)
 - [Plan Remaining Stages from a Validated Completed Prefix](../reliability-resilience/plan-remaining-stages-from-a-validated-completed-prefix.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

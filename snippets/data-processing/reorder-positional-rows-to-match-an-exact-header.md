@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, headers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,4 +96,6 @@ rather than copying their contents.
 <!-- catalog:related:start -->
 - [Reject Ambiguous DictReader Headers and Ragged CSV Rows](reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md)
 - [Build Named Rows from Columns with Strict Zip](build-named-rows-from-columns-with-strict-zip.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

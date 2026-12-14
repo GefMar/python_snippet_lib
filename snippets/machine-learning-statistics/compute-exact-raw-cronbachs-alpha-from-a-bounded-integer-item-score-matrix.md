@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Raw Cronbach's Alpha from a Bounded Integer Item-Score Matrix"
+title: "Compute Exact Raw Cronbach's Alpha from an Integer Item-Score Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [agreement-and-correlation, cronbach-alpha, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - accumulate-and-merge-finite-mean-and-variance-statistics-under-a-count-limit.md
 ---
 
-# Compute Exact Raw Cronbach's Alpha from a Bounded Integer Item-Score Matrix
+# Compute Exact Raw Cronbach's Alpha from an Integer Item-Score Matrix
 
 ## Idea and Problem
 
@@ -29,7 +30,7 @@ floating-point rounding.
 
 ## When to Use
 
-Use this calculation for a bounded rectangular matrix in which rows are
+Use Cronbach's alpha for a bounded rectangular matrix in which rows are
 subjects, columns are equally oriented items, every cell is an integer score,
 and raw rather than standardized alpha is the chosen descriptive summary. The
 returned scatters make zero total-score variation and surprising negative
@@ -219,15 +220,16 @@ alpha. A constant item is permitted, while zero variation in subject total
 scores makes the coefficient undefined and returns `None`. Negative alpha is
 retained because clamping would hide evidence of opposing item movement.
 
-Alpha is descriptive. A high value does not prove reliability,
-unidimensionality, validity, or item quality, and this function supplies no
-reverse coding, missing-data policy, uncertainty estimate, hypothesis test, or
-interpretation threshold.
+Alpha is descriptive. Reverse-code items before calculation so that high scores have
+the same meaning. A high alpha alone does not establish that the items measure one
+construct.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Fleiss' Kappa from a Bounded Rating-Count Matrix](compute-exact-fleiss-kappa-from-a-bounded-rating-count-matrix.md)
+- [Compute Exact Fleiss' Kappa from a Rating-Count Matrix](compute-exact-fleiss-kappa-from-a-bounded-rating-count-matrix.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Accumulate and Merge Finite Mean and Variance Statistics Under a Count Limit](accumulate-and-merge-finite-mean-and-variance-statistics-under-a-count-limit.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Plan Collision-Free Renames in a Bounded Flat File Namespace"
+title: "Plan Collision-Free Renames in a Flat File Namespace"
 snippet_type: algorithm
 use_cases:
   - automation
   - resource-management
   - validation
+tags: [files-and-paths, renaming]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../testing-tooling/build-a-collision-audited-artifact-copy-plan.md
 ---
 
-# Plan Collision-Free Renames in a Bounded Flat File Namespace
+# Plan Collision-Free Renames in a Flat File Namespace
 
 ## Idea and Problem
 
-Order an injective rename plan so every destination is free at the moment it is used, including chains and cycles.
+Order a set of renames so none overwrites an occupied name, using a temporary name to break cycles.
 
 The caller supplies a complete logical occupancy snapshot, an exact
 source-to-target mapping, and one known-free temporary name. Renames whose
@@ -28,10 +29,8 @@ name turns a cycle into a chain.
 
 ## When to Use
 
-Use this planner after discovering and validating a small flat namespace but
-before a separate no-replacement executor performs moves. It is useful for
-reviewing migrations, fixture renames, and identity-preserving rotations where
-overwriting an occupied target would lose data.
+Validate the current names and reserve one free temporary name before handing the
+plan to an executor that refuses to overwrite files.
 
 Treat the result as a plan over one frozen snapshot, not a filesystem safety
 capability. A real executor must revalidate occupancy, containment, object
@@ -319,4 +318,6 @@ an external change after its snapshot.
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
 - [Publish a New POSIX File Without Replacement and Sync Directory Entries](publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md)
 - [Build a Collision-Audited Artifact Copy Plan](../testing-tooling/build-a-collision-audited-artifact-copy-plan.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

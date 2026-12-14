@@ -3,6 +3,7 @@ title: "Report Competition Ranks for Tied Scores"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [grouping-and-ranking, ties]
 tested_python:
   - "3.14"
 dependencies: []
@@ -61,6 +62,8 @@ This is competition ranking, not dense ranking or tie-breaking into unique posit
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](../algorithms-data-structures/rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Rank Records with Stable Ties and Neighbor Windows](../algorithms-data-structures/rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

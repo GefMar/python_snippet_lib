@@ -1,10 +1,11 @@
 ---
-title: "Interleave Bounded Finite Tuple Sources Round-Robin Until Exhausted"
+title: "Interleave Finite Tuple Sources Round-Robin Until Exhausted"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [streams-and-batching, round-robin]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/batch-any-iterable-lazily-with-itertools-batched.md
 ---
 
-# Interleave Bounded Finite Tuple Sources Round-Robin Until Exhausted
+# Interleave Finite Tuple Sources Round-Robin Until Exhausted
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ identity of every original item.
 
 ## When to Use
 
-Use this algorithm when all inputs are already materialized, their combined
+Use round-robin interleaving when all inputs are already materialized, their combined
 size is bounded, and the output must alternate sources predictably without
 padding shorter inputs. Empty sources are allowed, including a collection in
 which every source is empty.
@@ -104,15 +105,16 @@ For `S` sources and `N` total items, validation and interleaving take
 materialized result uses `O(N)` memory. Items are retained by reference rather
 than copied, so their identities and any external mutability remain visible.
 
-Unlike padding-based transposition, exhausted sources contribute no sentinel
-values. The exact tuple boundary deliberately rejects lazy and infinite
-inputs. The function does not perform I/O, await sources, apply weights or
-priorities, manage backpressure, or make scheduler-fairness guarantees.
+Unlike padding-based transposition, exhausted sources contribute no sentinel values.
+The exact tuple boundary deliberately rejects lazy and infinite inputs. Taking turns
+balances the number of items, not the time or memory needed to process them.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
 - [Batch Any Iterable Lazily with itertools.batched](../python-language/batch-any-iterable-lazily-with-itertools-batched.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

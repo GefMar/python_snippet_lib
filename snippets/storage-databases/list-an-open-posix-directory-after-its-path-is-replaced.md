@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - resource-management
+tags: [files-and-paths, file-descriptors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,4 +103,6 @@ so keep it short and use each listing while its directory view is relevant.
 <!-- catalog:related:start -->
 - [Group Hard-Linked Names in One POSIX Directory](group-hard-linked-names-in-one-posix-directory.md)
 - [Read One Descriptor-Relative Regular File Without Following Its Final Symlink](../security-privacy/read-one-descriptor-relative-regular-file-without-following-its-final-symlink.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

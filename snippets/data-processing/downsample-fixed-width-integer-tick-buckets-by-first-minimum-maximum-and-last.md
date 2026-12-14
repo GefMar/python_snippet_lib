@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [time-series, downsampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ fill several roles but appears only once in the result.
 
 ## When to Use
 
-Use this algorithm when samples have strictly increasing non-negative integer
+Use four-point downsampling when samples have strictly increasing non-negative integer
 ticks, buckets are aligned to tick zero, and a compact overview should retain
 more shape than an average or one representative per bucket. It works well for
 bounded chart preparation, diagnostic summaries, and review data whose
@@ -161,11 +162,10 @@ singleton bucket or a bucket with four independently selected roles produces
 no size reduction. Earliest occurrences win equal minimum or maximum ties, and
 deduplicated role indices are always emitted in original order.
 
-Buckets are the zero-anchored integer ranges determined by `tick // width`;
-missing bucket ids produce no output. The function does not interpolate,
-average, weight, reorder, or generate samples, and it does not implement
-calendar buckets, time-zone conversion, LTTB, streaming state, or duplicate
-tick handling.
+Buckets are the zero-anchored integer ranges determined by `tick // width`; missing
+bucket ids produce no output. Only observed samples are selected. Narrow spikes can
+survive this reduction, but connecting the selected points may hide changes between
+them.
 
 ## Related Snippets
 
@@ -173,4 +173,6 @@ tick handling.
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](integrate-regular-rate-samples-across-explicit-time-buckets.md)
 - [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

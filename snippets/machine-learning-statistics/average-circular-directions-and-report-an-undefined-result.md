@@ -3,6 +3,7 @@ title: "Average Circular Directions and Report an Undefined Result"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [descriptive-statistics, circular-mean]
 tested_python:
   - "3.14"
 dependencies: []
@@ -69,4 +70,6 @@ This stores a finite input in memory and gives no confidence interval or multimo
 <!-- catalog:related:start -->
 - [Measure the Unsigned Angle Between Two Planar Vectors](../algorithms-data-structures/measure-the-unsigned-angle-between-two-planar-vectors.md)
 - [Normalize a Finite Binary64 Value into a Canonical Half-Open Period](../data-processing/normalize-a-finite-binary64-value-into-a-canonical-half-open-period.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

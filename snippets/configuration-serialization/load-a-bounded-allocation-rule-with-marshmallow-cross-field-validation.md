@@ -1,9 +1,10 @@
 ---
-title: "Load a Bounded Allocation Rule with Marshmallow Cross-Field Validation"
+title: "Load an Allocation Rule with Marshmallow Cross-Field Validation"
 snippet_type: integration
 use_cases:
   - configuration
   - validation
+tags: [rules-and-schemas, marshmallow]
 tested_python:
   - "3.14"
 dependencies:
@@ -15,7 +16,7 @@ related:
   - ../python-language/validate-reused-fields-with-a-data-descriptor.md
 ---
 
-# Load a Bounded Allocation Rule with Marshmallow Cross-Field Validation
+# Load an Allocation Rule with Marshmallow Cross-Field Validation
 
 ## Idea and Problem
 
@@ -28,11 +29,11 @@ errors so incomplete data cannot cause incidental `KeyError` exceptions.
 
 ## When to Use
 
-Use this integration at an in-memory configuration boundary where callers
-already hold one dictionary and need Marshmallow's field-addressed error
-structure. Pin Marshmallow because decorator call conventions and default error
-messages are part of the tested behavior. Route every construction through
-`load_allocation_rule` when the returned dataclass must satisfy the schema.
+Validate an already parsed settings dictionary when a form needs to display
+errors next to the relevant fields. Pin Marshmallow because decorator call
+conventions and default error messages are part of the tested behavior. Route
+every construction through `load_allocation_rule` when the returned dataclass
+must satisfy the schema.
 
 Keep file decoding, environment expansion, and application-specific allocation
 decisions outside this loader. Use a direct dataclass validator for a tiny
@@ -251,7 +252,9 @@ field-addressed error mapping.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
 - [Validate Reused Fields with a Data Descriptor](../python-language/validate-reused-fields-with-a-data-descriptor.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

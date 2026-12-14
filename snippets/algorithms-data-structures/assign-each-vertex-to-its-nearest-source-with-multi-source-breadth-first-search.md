@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, breadth-first-search]
 tested_python:
   - "3.13"
   - "3.14"
@@ -319,15 +320,16 @@ must be exact tuples, and vertex counts, endpoints, and sources must be exact
 non-Boolean integers. Every source owns itself at distance zero. Vertices in
 components without a source receive `NearestSource(None, None)`.
 
-The entire graph is copied before traversal. The function returns no paths
-or predecessor tree, accepts no parallel edges, self-loops, weights, directed
-edges, or changing graph, and provides no incremental reuse. The smallest-index
+The entire graph is copied before traversal. Store a predecessor when first reaching
+each vertex if you need to reconstruct routes back to the source. The smallest-index
 tie rule is fixed rather than configurable.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute One-Source Shortest Distances in a Bounded Zero-One Weighted Directed Graph](compute-one-source-shortest-distances-in-a-bounded-zero-one-weighted-directed-graph.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find Shortest Paths with Zero-One BFS](compute-one-source-shortest-distances-in-a-bounded-zero-one-weighted-directed-graph.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

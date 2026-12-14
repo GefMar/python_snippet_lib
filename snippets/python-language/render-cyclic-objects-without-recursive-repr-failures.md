@@ -3,6 +3,7 @@ title: "Render Cyclic Objects Without Recursive Repr Failures"
 snippet_type: idiom
 use_cases:
   - observability
+tags: [data-model, repr]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,9 +24,9 @@ call returns, the same object can appear in full again.
 
 ## When to Use
 
-Use this for compact diagnostics on small trusted structures with optional
-backlinks. It is particularly useful when the method formats neighboring
-objects directly, without a list or dictionary to handle recursion for it.
+Produce a short diagnostic for a trusted object graph where a child can point
+back to its parent. Guard `__repr__` when it formats neighboring objects
+directly, without a list or dictionary to handle recursion for it.
 
 ## Implementation
 
@@ -71,4 +72,6 @@ only immediate neighbor identifiers.
 <!-- catalog:related:start -->
 - [Deep Copy Related Roots with One Shared Object Graph](deep-copy-related-roots-with-one-shared-object-graph.md)
 - [Walk a Tree Recursively with yield from](walk-a-tree-recursively-with-yield-from.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

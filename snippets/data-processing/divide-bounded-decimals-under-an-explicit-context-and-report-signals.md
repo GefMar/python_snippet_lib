@@ -1,9 +1,10 @@
 ---
-title: "Divide Bounded Decimals under an Explicit Context and Report Signals"
+title: "Divide Decimals under an Explicit Context and Report Signals"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - validation
+tags: [precision-and-rounding, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../configuration-serialization/render-a-finite-decimal-in-canonical-plain-notation.md
 ---
 
-# Divide Bounded Decimals under an Explicit Context and Report Signals
+# Divide Decimals under an Explicit Context and Report Signals
 
 ## Idea and Problem
 
@@ -263,11 +264,10 @@ inexact result can also report subnormal, rounded, and inexact conditions.
 `Rounded` without `Inexact` is possible when only insignificant trailing zeroes
 are discarded.
 
-The fresh context ignores ambient precision, rounding, traps, and sticky
-flags, and direct `Context.divide` leaves them unchanged. The helper performs
-one operation only; it does not quantize to a business scale, accumulate a
-multi-step audit, choose a precision, or decide which reported signals a
-particular domain should accept.
+The fresh context ignores ambient precision, rounding, traps, and sticky flags, and
+direct `Context.divide` leaves them unchanged. Rounding a quotient to a fixed number
+of decimal places is a separate operation. Check its signals independently of the
+division.
 
 ## Related Snippets
 
@@ -275,4 +275,6 @@ particular domain should accept.
 - [Derive Reciprocal Bid-Ask Quotes with Explicit Decimal Rounding](derive-reciprocal-bid-ask-quotes-with-explicit-decimal-rounding.md)
 - [Build Quantized Decimal Views with Deltas at Explicit Scales](build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
 - [Render a Finite Decimal in Canonical Plain Notation](../configuration-serialization/render-a-finite-decimal-in-canonical-plain-notation.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - resource-management
   - parsing
+tags: [streams-and-buffers, file-descriptors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -85,4 +86,6 @@ offset without advancing the shared file position.
 <!-- catalog:related:start -->
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
 - [Keep Stream Ownership When Accepting a Path or an Open Text Stream](../python-language/keep-stream-ownership-when-accepting-a-path-or-an-open-text-stream.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

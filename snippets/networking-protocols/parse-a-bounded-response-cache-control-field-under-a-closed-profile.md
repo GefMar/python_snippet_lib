@@ -1,11 +1,12 @@
 ---
-title: "Parse a Bounded Response Cache-Control Field Under a Closed Profile"
+title: "Parse Cache-Control Response Headers and Reject Unknown Directives"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - interoperability
   - validation
+tags: [http-caching, cache-control]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - apply-an-http-patch-only-when-a-strong-etag-still-matches.md
 ---
 
-# Parse a Bounded Response Cache-Control Field Under a Closed Profile
+# Parse Cache-Control Response Headers and Reject Unknown Directives
 
 ## Idea and Problem
 
-Parse one already-combined response Cache-Control field into an immutable closed-profile value instead of letting unknown or ambiguous directives silently influence application policy.
+Parse and render a restricted set of response Cache-Control directives, rejecting duplicates and unknown directives.
 
 The profile recognizes six bare flags and two unquoted delta-second directives.
 It normalizes directive names, rejects duplicates, and renders one deterministic
@@ -29,10 +30,8 @@ cached.
 
 ## When to Use
 
-Use this parser at a controlled HTTP boundary where both producer and consumer
-have agreed on this deliberately small response-directive profile. It is useful
-for fixtures, gateways, and internal protocol adapters that should fail closed
-when an extension or qualified directive appears.
+Choose this when the producer and consumer agree to reject extensions rather than
+ignore them.
 
 Use an HTTP cache implementation for general web traffic. Parsing this value
 does not decide cacheability, freshness, validation, authorization handling,
@@ -194,13 +193,15 @@ representations that have not already been combined are rejected.
 The result intentionally preserves combinations such as `public, private` or
 `no-store, max-age=60`. Their operational meaning depends on the response,
 request, cache type, validators, authorization state, and governing HTTP
-semantics. This snippet performs no storage or serving decision and offers no
-security boundary by itself.
+semantics. Do not treat a successful parse as permission to store or serve the
+response.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
-- [Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
 - [Apply an HTTP Patch Only When a Strong ETag Still Matches](apply-an-http-patch-only-when-a-strong-etag-still-matches.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP caching](README.md#http-caching)
 <!-- catalog:related:end -->

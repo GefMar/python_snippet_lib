@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
+tags: [binary-formats, morton-code]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,11 @@ their subdivisions. Reading the even and odd positions recovers `x` and `y`.
 
 ## When to Use
 
-Use this to sort tiles or bucket grid cells by nested quadrants. Both
-coordinates must be integers in `[0, 2**width)` with `1 <= width <= 32`.
-The key is an unsigned integer in `[0, 2**(2*width))`. Use the same width
-and axis convention throughout a dataset; the integer does not store either.
+Sort tiles by nested quadrants so that cells in the same quadrant occupy a
+contiguous range of keys. Both coordinates must be integers in `[0, 2**width)`
+with `1 <= width <= 32`. The key is an unsigned integer in
+`[0, 2**(2*width))`. Use the same width and axis convention throughout a
+dataset; the integer does not store either.
 
 ## Implementation
 
@@ -96,6 +98,8 @@ into appropriate ranges or filter candidates using their coordinates.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
+- [Pack Boolean Values into Bytes and Preserve the Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
 - [Encode a Sortable Eight-Byte Key for Each Finite Binary64 Float](encode-a-sortable-eight-byte-key-for-each-finite-binary64-float.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, prefix-sums]
 tested_python:
   - "3.14"
 dependencies: []
@@ -109,14 +110,16 @@ range, but hashing, subtraction, and addition grow with integer bit length.
 
 Looking up a prefix before storing the current one guarantees a non-empty span.
 Stops are examined in increasing order, and retaining the earliest index for a
-repeated prefix implements the smallest-start secondary tie. The function
-returns only one half-open span and does not support approximate sums, circular
-ranges, mutation, all-match enumeration, or bounded-memory streaming.
+repeated prefix implements the smallest-start secondary tie. A repeated prefix sum
+may produce many valid starts. Returning all spans could take quadratic space, even
+for an input of zeros.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Maximum-Sum Non-Empty Contiguous Integer Subarray with Explicit Ties](find-a-maximum-sum-non-empty-contiguous-integer-subarray-with-explicit-ties.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

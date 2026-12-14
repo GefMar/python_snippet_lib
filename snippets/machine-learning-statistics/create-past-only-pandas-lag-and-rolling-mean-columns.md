@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, lag-features, pandas]
 tested_python:
   - "3.14"
 dependencies:
@@ -370,4 +371,6 @@ outside the contract.
 - [Detect a Recent Drop Against a Disjoint pandas Baseline Window](detect-a-recent-drop-against-a-disjoint-pandas-baseline-window.md)
 - [Flag Groupwise Numeric Outliers with IQR Fences](flag-groupwise-numeric-outliers-with-iqr-fences.md)
 - [Aggregate pandas Groups into Explicit Flat Columns](../data-processing/aggregate-pandas-groups-into-explicit-flat-columns.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

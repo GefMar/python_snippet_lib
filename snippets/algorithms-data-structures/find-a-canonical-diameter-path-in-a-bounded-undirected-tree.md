@@ -1,10 +1,11 @@
 ---
-title: "Find a Canonical Diameter Path in a Bounded Undirected Tree"
+title: "Find a Canonical Diameter Path in an Undirected Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, tree-diameter]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Find a Canonical Diameter Path in a Bounded Undirected Tree
+# Find a Canonical Diameter Path in an Undirected Tree
 
 ## Idea and Problem
 
@@ -289,14 +290,15 @@ once its endpoints are chosen, but other diameter paths can have the same
 length. The function materializes all edges and the complete returned path.
 
 Only one simple, connected, undirected and unweighted static tree is accepted.
-The function does not handle forests, parallel edges, self-edges, cycles,
-weighted distances, negative costs, changing edges, recursion-oriented node
-objects, graph diameter, tree centers, or centroid decomposition.
+Cycles invalidate the two-sweep argument. On a general graph it can underestimate
+the diameter.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Every Centroid of a Bounded Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
-- [Compute Exact Unweighted Distance Sums for Every Vertex of a Bounded Tree](compute-exact-unweighted-distance-sums-for-every-vertex-of-a-bounded-tree.md)
+- [Find Every Centroid of an Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
+- [Compute Exact Unweighted Distance Sums for Every Vertex of a Tree](compute-exact-unweighted-distance-sums-for-every-vertex-of-a-bounded-tree.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Solve a Bounded Linear Congruence as a Canonical Residue Class"
+title: "Solve a Linear Congruence as a Canonical Residue Class"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, modular-arithmetic]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md
 ---
 
-# Solve a Bounded Linear Congruence as a Canonical Residue Class
+# Solve a Linear Congruence as a Canonical Residue Class
 
 ## Idea and Problem
 
@@ -166,14 +167,15 @@ The class `(0, 1)` denotes every integer, including all equations modulo one
 and equations such as `0 * x == 0 (mod m)`.
 
 `None` means the greatest common divisor does not divide the right-hand side.
-Malformed or out-of-range inputs raise an exception instead. The function does
-not enumerate residues modulo the original modulus, combine several equations,
-accept non-positive moduli, solve inequalities, or provide cryptographic
-guarantees.
+Malformed or out-of-range inputs raise an exception instead. The answer describes a
+residue class. Distinct representatives modulo the original modulus can belong to
+that same class.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

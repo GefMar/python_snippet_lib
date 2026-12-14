@@ -6,6 +6,7 @@ use_cases:
   - interoperability
   - parsing
   - validation
+tags: [dates-and-times, rfc-3339]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,10 @@ offsets, and the `-00:00` convention for an unknown local offset.
 
 ## When to Use
 
-Use this recipe at a configuration or protocol boundary whose producers can
-emit this exact ASCII profile and whose consumers need an aware fixed-offset
-value. The parser requires uppercase `T` and `Z`, seconds, and an explicit
-offset; it accepts no surrounding whitespace or alternate separators.
+Parse a timestamp into an aware fixed-offset value when all writers can emit
+the same ASCII format. The parser requires uppercase `T` and `Z`, seconds, and
+an explicit offset; it accepts no surrounding whitespace or alternate
+separators.
 
 Use a standards-complete parser when the entire RFC 3339 grammar, including
 leap seconds or unknown-offset semantics, is required. Use an explicit time
@@ -169,4 +170,6 @@ trusted, unique, or authorized for an application action.
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
 - [Render Fixed Date Placeholders from an Explicit Anchor](render-fixed-date-placeholders-from-an-explicit-anchor.md)
 - [Select Expired Backup Names with Strict UTC Timestamps](../storage-databases/select-expired-backup-names-with-strict-utc-timestamps.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

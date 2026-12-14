@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [async-tasks, taskgroup, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -163,5 +164,7 @@ durable queue and cannot survive process exit.
 
 <!-- catalog:related:start -->
 - [Isolate asyncio Completion Callbacks from Request Context](isolate-asyncio-completion-callbacks-from-request-context.md)
-- [Drain Bounded asyncio Queue Work with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+- [Drain an asyncio Queue with Graceful Shutdown](drain-bounded-asyncio-queue-work-with-graceful-shutdown.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

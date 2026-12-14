@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Adjusted Rand Index from Two Bounded Integer Partitions"
+title: "Compute an Exact Adjusted Rand Index from Two Integer Partitions"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [clustering-and-similarity, adjusted-rand-index, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md
 ---
 
-# Compute an Exact Adjusted Rand Index from Two Bounded Integer Partitions
+# Compute an Exact Adjusted Rand Index from Two Integer Partitions
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ the same item permutation to both inputs cannot change the result.
 
 ## When to Use
 
-Use this calculation to compare two hard clusterings, segmentations, grouping
+Use the adjusted Rand index to compare two hard clusterings, segmentations, grouping
 rules, or reference partitions of the same bounded item set. It is especially
 useful in reference tests where floating-point rounding or arbitrary numeric
 cluster identifiers should not affect the evidence.
@@ -232,15 +233,16 @@ cluster, the chance-adjustment denominator is zero; the documented convention
 returns one for these structurally identical trivial partitions. A one-item
 comparison follows the same convention.
 
-This is a hard-partition agreement measure, not classification accuracy. It
-does not align semantic class names, accept fuzzy or overlapping membership,
-weight items, handle missing labels, calculate uncertainty, produce a p-value,
-or establish that either partition is correct.
+This is a hard-partition agreement measure, not classification accuracy. Two
+partitions can agree perfectly even when their label names differ. Agreement does
+not show that either one matches the intended classes.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
-- [Compute Mutual Information from a Bounded Integer Contingency Table](compute-mutual-information-from-a-bounded-integer-contingency-table.md)
-- [Compute Exact Pearson Chi-Square and Cramer's V Squared from a Bounded Contingency Table](compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md)
+- [Compute Mutual Information from an Integer Contingency Table](compute-mutual-information-from-a-bounded-integer-contingency-table.md)
+- [Compute Exact Pearson Chi-Square and Cramer's V Squared from a Contingency Table](compute-exact-pearson-chi-square-and-cramers-v-squared-from-a-bounded-contingency-table.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

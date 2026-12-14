@@ -3,6 +3,7 @@ title: "Wait for a Predicate Until a Monotonic Deadline"
 snippet_type: recipe
 use_cases:
   - retry-recovery
+tags: [deadlines-and-scheduling, polling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
 
 ## Idea and Problem
 
-Poll synchronous state within one monotonic time budget instead of scattering unbounded sleep loops through calling code.
+Poll a predicate until it succeeds or the shared monotonic deadline expires.
 
 The predicate is evaluated immediately, and every later sleep is capped by the
 remaining budget. Returning the predicate's first truthy value avoids a second
@@ -23,11 +24,11 @@ lookup after readiness has already been observed.
 
 ## When to Use
 
-Use this recipe for short, synchronous waits on eventually consistent state,
-such as a local file, an in-process status adapter, or a bounded test fake. The
-predicate should be quick, side-effect-aware, and safe to call repeatedly. Use
-an event, condition variable, callback, or async primitive when the producer
-can signal readiness directly instead of being polled.
+For example, wait briefly for a local file or an in-process state change that
+cannot signal readiness directly. The predicate should be quick,
+side-effect-aware, and safe to call repeatedly. Use an event, condition variable,
+callback, or async primitive when the producer can signal readiness directly
+instead of being polled.
 
 ## Implementation
 
@@ -182,4 +183,6 @@ clocks and sleepers must advance on the same monotonic time basis.
 <!-- catalog:related:start -->
 - [Parse Compact Durations into timedelta](../configuration-serialization/parse-compact-durations-into-timedelta.md)
 - [Gather Async Results with Bounded Concurrency](../concurrency-lifecycle/gather-async-results-with-bounded-concurrency.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

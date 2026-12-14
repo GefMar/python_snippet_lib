@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - performance-optimization
   - testing
+tags: [debugging-and-profiling, timeit]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ injected clock lets a test assign a known cost to setup and each call.
 
 ## When to Use
 
-Use this to test a small synchronous benchmark harness. Pass a monotonic
-clock in seconds for real measurements. Setup can reset the workload
-between batches but does not run before every individual call.
+Test the arithmetic of a synchronous benchmark harness without asserting how
+fast a machine should run. Pass a monotonic clock in seconds for real
+measurements. Setup can reset the workload between batches but does not run
+before every individual call.
 
 ## Implementation
 
@@ -84,4 +86,6 @@ garbage collection; isolate benchmarks if that affects other work.
 <!-- catalog:related:start -->
 - [Drive sched Events Deterministically with a Manually Advanced Clock](drive-sched-events-deterministically-with-a-manually-advanced-clock.md)
 - [Profile One Synchronous Workload and Read Call Counts](profile-one-synchronous-workload-and-read-call-counts.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

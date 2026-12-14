@@ -1,9 +1,10 @@
 ---
-title: "Derive and Verify a Bounded Password Record with a Closed scrypt Profile"
+title: "Derive and Verify a Password Record with a Closed scrypt Profile"
 snippet_type: pattern
 use_cases:
   - security
   - validation
+tags: [authentication, scrypt]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md
 ---
 
-# Derive and Verify a Bounded Password Record with a Closed scrypt Profile
+# Derive and Verify a Password Record with a Closed scrypt Profile
 
 ## Idea and Problem
 
@@ -31,10 +32,9 @@ storage format.
 
 ## When to Use
 
-Use this pattern as a narrow building block when a Python deployment has
-calibrated the fixed profile for its authentication workload and its OpenSSL
-build provides `hashlib.scrypt`. Generate a unique salt for every new record,
-for example with `secrets.token_bytes(16)`.
+Calibrate the fixed profile for the authentication workload first and check that
+the Python build provides `hashlib.scrypt`. Generate a unique salt for every new
+record, for example with `secrets.token_bytes(16)`.
 
 Recalibrate memory and latency on the actual deployment before adopting this
 profile. Use a mature password-authentication library when interoperable record
@@ -175,7 +175,9 @@ records automatically, or decide password policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Derive Bounded Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md)
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
-- [Match RFC 6238 SHA-256 TOTP Codes over a Bounded Counter Window](match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md)
+- [Derive Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Match RFC 6238 SHA-256 TOTP Codes over a Counter Window](match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authentication](README.md#authentication)
 <!-- catalog:related:end -->

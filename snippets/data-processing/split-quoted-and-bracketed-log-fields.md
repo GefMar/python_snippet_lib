@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - parsing
+tags: [parsing, tokenization]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - ../configuration-serialization/tokenize-a-bounded-posix-style-argument-string-without-expansion.md
+  - ../configuration-serialization/parse-a-bounded-nested-bracket-tree.md
 ---
 
 # Split Quoted and Bracketed Log Fields
@@ -154,5 +157,8 @@ linear in line length, but every decoded field is materialized as a new string.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Tokenize a POSIX-Style Argument String Without Expansion](../configuration-serialization/tokenize-a-bounded-posix-style-argument-string-without-expansion.md)
+- [Parse a Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

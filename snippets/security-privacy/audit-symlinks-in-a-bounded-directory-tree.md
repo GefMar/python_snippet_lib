@@ -1,10 +1,11 @@
 ---
-title: "Audit Symlinks in a Bounded Directory Tree"
+title: "Audit Symlinks in a Directory Tree"
 snippet_type: recipe
 use_cases:
   - resource-management
   - security
   - validation
+tags: [files-and-paths, symlinks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - validate-a-conservative-unicode-filename-component.md
 ---
 
-# Audit Symlinks in a Bounded Directory Tree
+# Audit Symlinks in a Directory Tree
 
 ## Idea and Problem
 
@@ -219,6 +220,8 @@ returning a partial audit.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](../storage-databases/compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](../storage-databases/compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
 - [Validate a Conservative Unicode Filename Component](validate-a-conservative-unicode-filename-component.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Sample Stream Items Independently with a Fixed Probability"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [streams-and-batching, bernoulli-sampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,7 @@ constant while allowing the final sample size to vary.
 
 ## When to Use
 
-Use this algorithm when independent inclusion is more important than an exact
+Use Bernoulli sampling when independent inclusion is more important than an exact
 sample size, the stream can be consumed only once, and downstream work can
 handle natural size variation. Inject a seeded random generator for repeatable
 tests or simulations. Use reservoir sampling when exactly `k` items are
@@ -135,4 +136,6 @@ floating-point estimate unrepresentable, in which case the helper raises
 
 <!-- catalog:related:start -->
 - [Sample a Stream with a Fixed-Size Reservoir](sample-a-stream-with-a-fixed-size-reservoir.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

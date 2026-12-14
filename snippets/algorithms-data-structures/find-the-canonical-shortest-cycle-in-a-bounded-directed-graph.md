@@ -1,11 +1,12 @@
 ---
-title: "Find the Canonical Shortest Cycle in a Bounded Directed Graph"
+title: "Find the Shortest Cycle in a Directed Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [graph-structure, cycle-detection]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - decompose-one-bounded-functional-graph-orbit-into-prefix-and-cycle.md
 ---
 
-# Find the Canonical Shortest Cycle in a Bounded Directed Graph
+# Find the Shortest Cycle in a Directed Graph
 
 ## Idea and Problem
 
@@ -233,18 +234,18 @@ Self-loops are accepted, parallel ordered pairs are rejected, and an acyclic
 graph returns `None`. Sorting copied rows makes the result invariant to the
 order of neighbors supplied by the caller.
 
-The returned tuple has no repeated closing vertex. Its length is both its
-number of vertices and its number of directed edges, including length one for
-a self-loop. Canonicalization compares rotations of the directed order only;
-it never treats the reversed order as the same cycle. The function does not
-enumerate all shortest cycles, report strongly connected components, accept
-weighted edges, update an existing graph, or preserve caller-owned adjacency
-objects in its result.
+The returned tuple has no repeated closing vertex. Its length is both its number of
+vertices and its number of directed edges, including length one for a self-loop.
+Canonicalization compares rotations of the directed order only; it never treats the
+reversed order as the same cycle. Length counts edges. A longer cycle can have lower
+total weight if the edges carry different costs.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
-- [Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
-- [Decompose One Bounded Functional-Graph Orbit into Prefix and Cycle](decompose-one-bounded-functional-graph-orbit-into-prefix-and-cycle.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Compute All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+- [Decompose One Functional-Graph Orbit into Prefix and Cycle](decompose-one-bounded-functional-graph-orbit-into-prefix-and-cycle.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

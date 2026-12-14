@@ -1,11 +1,12 @@
 ---
-title: "Parse a Bounded ASCII Mailbox List with email.headerregistry"
+title: "Parse an ASCII Mailbox List with email.headerregistry"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [rpc-and-messaging, email]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md
 ---
 
-# Parse a Bounded ASCII Mailbox List with email.headerregistry
+# Parse an ASCII Mailbox List with email.headerregistry
 
 ## Idea and Problem
 
-Project one bounded, unfolded address-header value into immutable mailbox components while rejecting syntax defects and address groups outside a closed profile.
+Parse an unfolded email address field into ordered mailboxes without splitting quoted display names at commas.
 
 `HeaderRegistry` supplies the structured mailbox grammar, including quoted
 display names and encoded words. The wrapper inspects defects before using the
@@ -28,10 +29,9 @@ display name, username, and domain needed by the caller.
 
 ## When to Use
 
-Use this after isolating one trusted-size `To`-style field value when an
-application needs an ordered mailbox list rather than ad hoc comma splitting.
-The input profile is printable ASCII, but RFC encoded words may produce a
-Unicode display name. Address specifications remain ASCII in this recipe.
+Pass an isolated `To`-style field when display names may contain commas or encoded
+words. The input profile is printable ASCII, but RFC encoded words may produce a
+Unicode display name. The mailbox address itself must still be ASCII.
 
 Use a dedicated mail system when SMTPUTF8 addresses, policy-dependent header
 handling, delivery, DNS, internationalized domains, or complete RFC behavior
@@ -209,7 +209,9 @@ occurs.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
-- [Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [RPC and messaging](README.md#rpc-and-messaging)
 <!-- catalog:related:end -->

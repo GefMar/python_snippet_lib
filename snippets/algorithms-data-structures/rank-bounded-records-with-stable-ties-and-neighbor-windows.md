@@ -1,9 +1,10 @@
 ---
-title: "Rank Bounded Records with Stable Ties and Neighbor Windows"
+title: "Rank Records with Stable Ties and Neighbor Windows"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [sorting-and-selection, ranking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../data-processing/yield-stream-items-with-bounded-neighbor-context.md
 ---
 
-# Rank Bounded Records with Stable Ties and Neighbor Windows
+# Rank Records with Stable Ties and Neighbor Windows
 
 ## Idea and Problem
 
@@ -244,11 +245,10 @@ neighbors repeat across overlapping windows. The function validates every
 record before sorting and never mutates the input tuple or its frozen records.
 
 Integer scores may be arbitrarily large, while float scores must be finite.
-Numerically equal integers and floats tie, signed zeroes tie, and declaration
-order resolves every tie. `top_k` is a strict slice rather than a tie-expanded
-cutoff. The algorithm does not calculate scores, aggregate observations over
-time, read from a database, define a fairness policy, or make a
-domain-specific recommendation.
+Numerically equal integers and floats tie, signed zeroes tie, and declaration order
+resolves every tie. `top_k` is a strict slice rather than a tie-expanded cutoff.
+Input order settles ties. If the records came from an unordered source, sort by a
+stable secondary key first.
 
 ## Related Snippets
 
@@ -256,4 +256,6 @@ domain-specific recommendation.
 - [Sort Dotted Release Labels with an Explicit Last Marker](sort-dotted-release-labels-with-an-explicit-last-marker.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Yield Stream Items with Bounded Neighbor Context](../data-processing/yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

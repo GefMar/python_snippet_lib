@@ -6,6 +6,7 @@ use_cases:
   - persistence
   - retry-recovery
   - validation
+tags: [checkpointing, reconciliation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Choose one safe recovery action from explicit object and metadata observations for a fixed publication request.
+Choose the next recovery step after an interruption between writing an object and publishing its metadata.
 
 The request binds a stable operation ID to one immutable object key, digest,
 and byte size. Each observation is explicitly unknown, absent, or present;
@@ -29,10 +30,9 @@ has been observed.
 
 ## When to Use
 
-Use this algorithm when object bytes and their published metadata live behind
-separate interfaces and an interrupted executor must decide only its next
-step. An object `PRESENT` observation must mean that an authoritative read has
-confirmed durable storage, not merely that an upload request returned.
+Compare the stored bytes and metadata separately before deciding which publication
+step to repeat. An object `PRESENT` observation must mean that an authoritative
+read has confirmed durable storage, not merely that an upload request returned.
 
 The object key must be immutable once populated. Both object publication and
 metadata publication must support atomic create-if-absent operations. After a
@@ -425,7 +425,9 @@ requires fresh observations before this one-step planner is called again.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
+- [Validate a Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

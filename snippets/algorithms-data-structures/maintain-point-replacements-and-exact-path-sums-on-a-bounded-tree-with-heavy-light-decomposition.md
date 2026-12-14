@@ -1,10 +1,11 @@
 ---
-title: "Maintain Point Replacements and Exact Path Sums on a Bounded Tree with Heavy-Light Decomposition"
+title: "Maintain Point Replacements and Exact Path Sums on a Tree with Heavy-Light Decomposition"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - resource-management
+tags: [trees, heavy-light-decomposition]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md
 ---
 
-# Maintain Point Replacements and Exact Path Sums on a Bounded Tree with Heavy-Light Decomposition
+# Maintain Point Replacements and Exact Path Sums on a Tree with Heavy-Light Decomposition
 
 ## Idea and Problem
 
@@ -31,7 +32,7 @@ both endpoints share a chain.
 
 ## When to Use
 
-Use this structure when a validated tree is static, vertex values are replaced
+Use heavy-light decomposition when a validated tree is static, vertex values are replaced
 between queries, and many exact inclusive path sums must be answered. It is a
 good fit when recomputing a path with breadth-first search for every query is
 too expensive but a fully dynamic tree would be unnecessary.
@@ -379,14 +380,16 @@ use unbounded Python integers and may exceed that range. Vertex zero is the
 internal root. Equal-size heavy-child choices prefer the lower vertex index;
 this only makes the private layout reproducible and does not alter results.
 
-This class is mutable and not thread-safe. It supports vertex replacement and
-sum only: no edge weights, increments, path updates, subtree API, min/max
-aggregate, topology mutation, persistence, or concurrent mutation is provided.
+This class is mutable and not thread-safe. The decomposition depends on tree
+topology. Replacing a vertex value leaves it valid; reparenting a vertex can
+invalidate entire chains.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Answer Bounded Lowest-Common-Ancestor Queries with Binary Lifting](answer-bounded-lowest-common-ancestor-queries-with-binary-lifting.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Find Lowest Common Ancestors with Binary Lifting](answer-bounded-lowest-common-ancestor-queries-with-binary-lifting.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

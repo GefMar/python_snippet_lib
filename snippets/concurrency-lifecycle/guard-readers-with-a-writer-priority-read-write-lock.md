@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - resource-management
+tags: [thread-synchronization, read-write-lock, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Allow several threads to read shared state concurrently while ensuring that later readers cannot continually bypass a writer that is already waiting.
+Allow concurrent readers but make new readers wait behind a queued writer.
 
 A `Condition` protects sets of reader and queued-writer ownership tokens plus
 the active writer token. Readers wait whenever a writer is active or queued; writers wait until
@@ -26,11 +27,10 @@ state even when a body or an acquisition is interrupted by `BaseException`.
 
 ## When to Use
 
-Use this pattern for thread-shared, process-local state when reads are long
-enough and concurrent enough to justify more machinery than one mutex. Every
-access to the protected state must follow the same protocol. Measure the real
-workload first: a plain `Lock` is easier to reason about and often faster for
-short critical sections.
+Consider a reader-writer lock only when concurrent reads save enough time to
+justify the extra coordination over a single mutex. Every access to the protected
+state must follow the same protocol. Measure the real workload first: a plain
+`Lock` is easier to reason about and often faster for short critical sections.
 
 ## Implementation
 
@@ -180,6 +180,8 @@ caller protecting the same mutable state with the appropriate context.
 
 <!-- catalog:related:start -->
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
-- [Drain Bounded Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
+- [Drain Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](../testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Thread synchronization](README.md#thread-synchronization)
 <!-- catalog:related:end -->

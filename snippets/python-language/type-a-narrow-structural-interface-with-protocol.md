@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - interoperability
   - validation
+tags: [typing-and-introspection, protocol]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ hierarchy at all.
 
 ## When to Use
 
-Use this pattern at a module boundary when a consumer needs one narrow
-capability and several existing or third-party objects can provide it. It is
-most useful when mypy, pyright, or another static checker runs in the project.
-Prefer an abstract base class when shared runtime behavior, registration, or
-enforced inheritance is the actual requirement.
+Describe the one capability a consumer needs if several unrelated classes
+already provide it. A static checker such as mypy or Pyright can then flag
+incompatible signatures without requiring a shared base class. Prefer an
+abstract base class when shared runtime behavior, registration, or enforced
+inheritance is the actual requirement.
 
 ## Implementation
 
@@ -94,4 +95,6 @@ adapter additionally requires every nested value to be JSON-serializable.
 <!-- catalog:related:start -->
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

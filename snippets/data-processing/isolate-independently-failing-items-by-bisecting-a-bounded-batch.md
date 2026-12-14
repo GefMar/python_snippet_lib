@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [streams-and-batching, error-isolation, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ budget keep the diagnostic work bounded.
 
 ## When to Use
 
-Use this algorithm only when the probe is pure or safely repeatable, either
+Use batch bisection only when the probe is pure or safely repeatable, either
 accepts the whole supplied tuple or raises one declared item-rejection
 exception, and each failure belongs to an individual item. Items need stable,
 unique identifiers so the result can be reconciled without relying on object
@@ -193,4 +194,6 @@ to report per-item outcomes when that protocol is under your control.
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
 - [Batch Items by Estimated Byte Size](batch-items-by-estimated-byte-size.md)
 - [Retry Only Eligible Items in a Bounded Batch](../reliability-resilience/retry-only-eligible-items-in-a-bounded-batch.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Find a Canonical Minimum-Cost State Path in a Bounded Trellis with Viterbi Dynamic Programming"
+title: "Find a Canonical Minimum-Cost State Path in a Trellis with Viterbi Dynamic Programming"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, viterbi]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md
 ---
 
-# Find a Canonical Minimum-Cost State Path in a Bounded Trellis with Viterbi Dynamic Programming
+# Find a Canonical Minimum-Cost State Path in a Trellis with Viterbi Dynamic Programming
 
 ## Idea and Problem
 
@@ -357,16 +358,18 @@ Costs remain exact Python integers. A complete path contains one initial cost,
 `T` emissions, and `T - 1` transitions, so the documented bounds cap a result
 at `2*T*1_000_000`. `None` is distinct from a zero-cost choice.
 
-This returns only one minimum-cost path. It does not enumerate ties or provide
-the number of optimal paths. It also excludes probability conversion,
-training, posterior inference, streaming observations, sparse transition
-indexes, online updates, and `k`-best decoding. All inputs are materialized and
-validated before dynamic programming starts.
+This returns only one minimum-cost path. It does not enumerate ties or provide the
+number of optimal paths. A low cost at one step can lead to an expensive transition
+later. Selecting the cheapest state independently at each step can therefore miss
+the best path. All inputs are materialized and validated before dynamic programming
+starts.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Align Bounded Integer Sequences with Exact Dynamic Time Warping](align-bounded-integer-sequences-with-exact-dynamic-time-warping.md)
-- [Find a Deterministic Critical Path in a Bounded Vertex-Weighted DAG](find-a-deterministic-critical-path-in-a-bounded-vertex-weighted-dag.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Align Integer Sequences with Exact Dynamic Time Warping](align-bounded-integer-sequences-with-exact-dynamic-time-warping.md)
+- [Find a Deterministic Critical Path in a Vertex-Weighted DAG](find-a-deterministic-critical-path-in-a-bounded-vertex-weighted-dag.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

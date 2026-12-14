@@ -5,6 +5,7 @@ use_cases:
   - automation
   - persistence
   - validation
+tags: [snapshots-and-retention, staging]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Classify every desired partition from complete, bounded observations without hiding safe progress behind unrelated conflicts.
+Decide which partitions to publish, skip or investigate without letting one conflict block the others.
 
 Each result has exactly one action and one reason. A matching target is already
 current unless matching staging remains to be cleaned up. A differing target is
@@ -28,11 +29,11 @@ mismatched, or contradictory evidence blocks only that partition.
 
 ## When to Use
 
-Use this algorithm after another layer has produced immutable desired records
-and optional staging and target observations. Partition and schema IDs are
-exact conservative ASCII identifiers; content identity includes schema,
-lowercase SHA-256 digest, row count, and byte count. All tuples must be in
-strict partition-ID order so the returned order is reproducible.
+Collect the desired records and any available staging and target observations for
+the same partitions. Partition and schema IDs are exact conservative ASCII
+identifiers; content identity includes schema, lowercase SHA-256 digest, row
+count, and byte count. All tuples must be in strict partition-ID order so the
+returned order is reproducible.
 
 This is a snapshot classifier, not publication authority. An executor must
 conditionally revalidate every referenced observation immediately before an
@@ -388,7 +389,9 @@ reobservation, including resolution of ambiguous outcomes before any retry.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
-- [Validate a Bounded Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
+- [Validate a Chunk Manifest Before a Conditional Version Switch](validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
+- [Validate a Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

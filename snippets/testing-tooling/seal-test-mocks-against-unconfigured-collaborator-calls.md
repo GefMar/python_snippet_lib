@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [mocking, seal, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ then call `seal()` to stop automatic child creation.
 
 ## When to Use
 
-Use this for a narrow unit test that supplies an interface-based mock and
-expects only a few of its methods to participate. Set explicit return values
-or side effects before sealing. The recipe fits tests where calling another
-valid method is already a failure rather than harmless setup detail.
+Make unexpected calls fail immediately when a test expects to exercise only a
+few methods on an interface-based mock. Set explicit return values or side
+effects before sealing. The recipe fits tests where calling another valid
+method is already a failure rather than harmless setup detail.
 
 ## Implementation
 
@@ -91,4 +92,6 @@ responses.
 <!-- catalog:related:start -->
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Verify Call Order Across Attached Mocks](verify-call-order-across-multiple-mocks-with-attach-mock.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [metrics, apdex, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Compute the Apdex ratio exactly after every observation has already been classified as satisfied, tolerating, or frustrated.
+Compute an exact Apdex score from counts of satisfied, tolerating and frustrated observations.
 
 The score gives full credit to satisfied observations, half credit to
 tolerating observations, and no credit to frustrated observations. Keeping the
@@ -27,10 +28,9 @@ floating-point rounding.
 
 ## When to Use
 
-Use this calculation for one coherent, bounded observation window whose counts
-are mutually exclusive and were produced under one stable classification
-policy. It is useful when a caller already owns the timing threshold, error
-rules, and observation window and needs a reproducible aggregate score.
+Count each observation exactly once under a single classification policy for the
+whole reporting window. Apply the timing threshold and classify errors before
+computing the score.
 
 Classify raw timings and failures before this boundary. Compare separate scores
 only when their classification and window policies are compatible. A score by
@@ -135,4 +135,6 @@ satisfaction, diagnose a cause, or establish SLA or SLO compliance.
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
 - [Classify Progress from Complete Bounded Counter Snapshots](classify-progress-from-complete-bounded-counter-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

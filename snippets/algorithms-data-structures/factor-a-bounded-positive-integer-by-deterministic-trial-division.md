@@ -1,9 +1,10 @@
 ---
-title: "Factor a Bounded Positive Integer by Deterministic Trial Division"
+title: "Factor a Positive Integer by Deterministic Trial Division"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, factorization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md
 ---
 
-# Factor a Bounded Positive Integer by Deterministic Trial Division
+# Factor a Positive Integer by Deterministic Trial Division
 
 ## Idea and Problem
 
@@ -153,13 +154,14 @@ positive, and their prime powers multiply back to the input. No factor is
 returned for one.
 
 The fixed cap keeps the worst-case divisor scan finite but does not make every
-near-prime cheap. The function does not accept zero or negative values, reuse a
-sieve across calls, return primality certificates, apply probabilistic methods,
-or claim suitability for cryptographic factorization.
+near-prime cheap. When factoring many small integers, precompute primes once instead
+of testing the same composite divisors repeatedly.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md)
-- [Enumerate Primes in a Bounded Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
+- [Enumerate Primes in a Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

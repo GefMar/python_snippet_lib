@@ -1,11 +1,12 @@
 ---
-title: "Maintain Bounded Disjoint Sets with Rollback Snapshots"
+title: "Maintain Disjoint Sets with Rollback Snapshots"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - testing
   - validation
+tags: [graph-structure, union-find]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md
 ---
 
-# Maintain Bounded Disjoint Sets with Rollback Snapshots
+# Maintain Disjoint Sets with Rollback Snapshots
 
 ## Idea and Problem
 
@@ -31,7 +32,7 @@ a stale token from a future branch that was rolled back and replaced.
 
 ## When to Use
 
-Use this structure in bounded backtracking or offline algorithms that add
+Use rollback union-find in bounded backtracking or offline algorithms that add
 temporary undirected connections, explore a branch, and then restore an exact
 ancestor state. Connectivity, representative, and component-size queries stay
 available between snapshots and rollbacks.
@@ -261,13 +262,15 @@ parent, making representatives deterministic for a fixed operation sequence.
 Redundant unions leave both history depth and state identity unchanged.
 
 Snapshots are owner-bound marks into the current history lineage. A token from
-another instance, a deeper state, or a branch replaced after rollback is
-rejected. A rollback destroys later state; there is no redo, branching query,
-serialization, deletion, persistence, transaction isolation, or thread safety.
+another instance, a deeper state, or a branch replaced after rollback is rejected.
+Rollback discards later changes. To explore two branches, save a checkpoint, process
+the first branch and roll back before starting the second.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

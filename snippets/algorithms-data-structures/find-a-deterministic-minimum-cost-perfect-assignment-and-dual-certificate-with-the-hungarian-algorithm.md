@@ -1,10 +1,11 @@
 ---
-title: "Find a Deterministic Minimum-Cost Assignment and Dual Certificate with the Hungarian Algorithm"
+title: "Solve the Assignment Problem with the Hungarian Algorithm and a Dual Certificate"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [flows-and-matching, hungarian-algorithm]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md
 ---
 
-# Find a Deterministic Minimum-Cost Assignment and Dual Certificate with the Hungarian Algorithm
+# Solve the Assignment Problem with the Hungarian Algorithm and a Dual Certificate
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ returned assignment is globally optimal without enumerating permutations.
 
 ## When to Use
 
-Use this algorithm for a complete square assignment problem when exact integer
+Use the Hungarian algorithm for a complete square assignment problem when exact integer
 costs, polynomial scaling, deterministic output, and a checkable optimality
 certificate matter. It is suitable for matrices too large for subset dynamic
 programming but small enough to retain densely in memory.
@@ -283,15 +284,16 @@ totals must agree. Potentials have an arbitrary additive gauge, so this profile
 normalizes the first row potential to zero. The matching is deterministic for
 one matrix but is not promised to be the lexicographically first optimum.
 
-The matrix must be complete, square, dense, and integer-valued. The function
-does not represent forbidden pairs or infinity, handle rectangular or partial
-assignments, optimize several objectives, accept floating-point costs, update
-an existing matching, or replace a specialized optimization library.
+The matrix must be complete, square, dense, and integer-valued. Every cell
+represents an allowed assignment. A very large cost still permits that pair when the
+alternatives are worse.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Lexicographically First Minimum-Cost Perfect Assignment by Bitmask DP](find-a-lexicographically-first-minimum-cost-perfect-assignment-by-bitmask-dp.md)
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

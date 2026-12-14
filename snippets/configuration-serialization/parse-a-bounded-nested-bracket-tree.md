@@ -1,9 +1,10 @@
 ---
-title: "Parse a Bounded Nested Bracket Tree"
+title: "Parse a Nested Bracket Tree"
 snippet_type: algorithm
 use_cases:
   - parsing
   - validation
+tags: [expressions-and-templates, brackets]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../python-language/walk-a-tree-recursively-with-yield-from.md
 ---
 
-# Parse a Bounded Nested Bracket Tree
+# Parse a Nested Bracket Tree
 
 ## Idea and Problem
 
@@ -27,11 +28,11 @@ bounded validation failure.
 
 ## When to Use
 
-Use this algorithm only when an existing compact format has nested named
-sections and text may appear before, between, or after children. Agree on the
-grammar and budgets before accepting input. Prefer JSON or another maintained
-serialization format when the producer can be changed, especially when text
-needs quoting, escaping, Unicode, schema evolution, or streaming.
+Parse a compact format whose named sections nest and whose text can occur
+before, between or after child sections. Agree on the grammar and budgets
+before accepting input. Prefer JSON or another maintained serialization format
+when the producer can be changed, especially when text needs quoting,
+escaping, Unicode, schema evolution, or streaming.
 
 ## Implementation
 
@@ -210,7 +211,9 @@ a general log parser, streaming parser, or replacement for a standard format.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Expand Bounded Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
+- [Expand Nested Brace Alternatives](expand-bounded-nested-brace-alternatives.md)
 - [Split Quoted and Bracketed Log Fields](../data-processing/split-quoted-and-bracketed-log-fields.md)
 - [Walk a Tree Recursively with yield from](../python-language/walk-a-tree-recursively-with-yield-from.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

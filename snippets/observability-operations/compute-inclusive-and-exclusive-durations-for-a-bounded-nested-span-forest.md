@@ -1,10 +1,11 @@
 ---
-title: "Compute Inclusive and Exclusive Durations for a Bounded Nested Span Forest"
+title: "Compute Inclusive and Exclusive Durations for a Nested Span Forest"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
   - validation
+tags: [timing, spans, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../data-processing/measure-time-in-a-state-within-a-half-open-window.md
 ---
 
-# Compute Inclusive and Exclusive Durations for a Bounded Nested Span Forest
+# Compute Inclusive and Exclusive Durations for a Nested Span Forest
 
 ## Idea and Problem
 
-Derive inclusive and self-only durations from a validated forest of properly nested half-open spans.
+Calculate the duration of a span with and without time attributed to its children.
 
 Inclusive duration is simply a span's end tick minus its start tick. Exclusive
 duration removes the inclusive durations of direct children. Subtracting only
@@ -32,10 +33,8 @@ from malformed trace structure.
 
 ## When to Use
 
-Use this algorithm for a bounded, already collected synchronous span forest
-whose timestamps share one exact integer tick domain. It is useful when a
-report needs to distinguish total time inside a span from time not attributed
-to any nested child span.
+Supply nested spans measured in integer ticks on one clock. For example, a slow
+parent span may spend most of its time waiting on a child.
 
 Use a trace engine with explicit concurrency semantics when sibling operations
 may overlap. Independent roots may overlap here because they represent
@@ -209,4 +208,6 @@ separate trees.
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
 - [Measure and Freeze Elapsed Time in a Context](measure-and-freeze-elapsed-time-in-a-context.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Timing](README.md#timing)
 <!-- catalog:related:end -->

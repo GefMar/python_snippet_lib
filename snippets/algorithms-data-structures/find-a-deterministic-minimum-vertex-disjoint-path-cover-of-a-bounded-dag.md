@@ -1,10 +1,11 @@
 ---
-title: "Find a Deterministic Minimum Vertex-Disjoint Path Cover of a Bounded DAG"
+title: "Find a Deterministic Minimum Vertex-Disjoint Path Cover of a DAG"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [flows-and-matching, path-cover]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md
 ---
 
-# Find a Deterministic Minimum Vertex-Disjoint Path Cover of a Bounded DAG
+# Find a Deterministic Minimum Vertex-Disjoint Path Cover of a DAG
 
 ## Idea and Problem
 
@@ -185,18 +186,19 @@ vertex takes `O(V * E)` time, for `O(V + E log E + V * E)` total time.
 Adjacency, degree, matching, and reconstruction state use `O(V + E)` memory.
 The vertex bound limits augmenting-path recursion to at most 256 nested calls.
 
-The returned cover has minimum path count and is invariant to edge tuple order.
-It is only one deterministic optimum selected by the stated traversal: it is
-not promised to be lexicographically smallest or canonical across different
-matching algorithms. The function rejects duplicate edges, self-loops, and
-cycles, including cycles in disconnected components. It does not return a
-matching certificate, prove uniqueness, accept implicit vertices, attach edge
-costs, or update a cover incrementally.
+The returned cover has minimum path count and is invariant to edge tuple order. It
+is only one deterministic optimum selected by the stated traversal: it is not
+promised to be lexicographically smallest or canonical across different matching
+algorithms. The function rejects duplicate edges, self-loops, and cycles, including
+cycles in disconnected components. Minimum path count does not imply a unique cover.
+Edge costs could favor another cover of the same size.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

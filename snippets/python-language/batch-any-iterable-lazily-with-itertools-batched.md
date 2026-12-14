@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - resource-management
+tags: [iterators, batching, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Use the standard library batching iterator to consume any iterable lazily as fixed-size tuples without reimplementing iterator slicing.
+Batch a one-pass iterable into tuples of up to the requested size without loading the input into memory.
 
 The final tuple is shorter by default when the input length is not divisible by
 the requested size. Set `strict=True` when a partial final batch indicates
@@ -24,12 +25,11 @@ invalid input rather than a normal end of stream.
 
 ## When to Use
 
-Use this idiom when an API or processing step accepts at most a fixed number of
-items and the source may be a generator, file iterator, or another single-pass
-stream. The underlying primitive was added in Python 3.12, but this wrapper
-always passes its `strict` keyword and therefore requires Python 3.13 or later.
-Use byte-size batching when item sizes vary enough that a fixed count does not
-control memory or request size.
+Feed an API that caps the number of items per call from a file, generator or
+other single-pass source. The underlying primitive was added in Python 3.12,
+but this wrapper always passes its `strict` keyword and therefore requires
+Python 3.13 or later. Use byte-size batching when item sizes vary enough that
+a fixed count does not control memory or request size.
 
 ## Implementation
 
@@ -105,4 +105,6 @@ their contents interfere.
 <!-- catalog:related:start -->
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

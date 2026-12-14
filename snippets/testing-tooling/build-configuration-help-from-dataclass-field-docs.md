@@ -5,6 +5,7 @@ use_cases:
   - automation
   - configuration
   - testing
+tags: [command-line, dataclasses]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,9 @@ keeps derived and undocumented entries out of this view.
 
 ## When to Use
 
-Use this when a dataclass models settings that your code documents in its
-field declarations. Pass the dataclass type directly before any real
-configuration is available. The result can feed a help screen or a test of
-documented options.
+Generate help text for settings documented directly on dataclass fields. Pass
+the dataclass type directly before any real configuration is available. The
+result can feed a help screen or a test of documented options.
 
 ## Implementation
 
@@ -97,4 +97,6 @@ for its output medium and review them when the settings change.
 <!-- catalog:related:start -->
 - [Project a Dataclass into a Validated Insert Row](../storage-databases/project-a-dataclass-into-a-validated-insert-row.md)
 - [Normalize Raw Docstring Indentation with inspect.cleandoc](../python-language/normalize-raw-docstring-indentation-with-inspect-cleandoc.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Command line](README.md#command-line)
 <!-- catalog:related:end -->

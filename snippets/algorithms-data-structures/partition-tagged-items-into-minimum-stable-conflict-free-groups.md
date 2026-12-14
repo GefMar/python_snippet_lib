@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [search-and-constraints, conflict-resolution]
 tested_python:
   - "3.14"
 dependencies: []
@@ -113,11 +114,10 @@ input before constructing groups, preserves input order inside every group,
 and silently discards nothing. The output is immutable, but it contains the
 original immutable item records.
 
-If a tag occurs `k` times, those `k` items require at least `k` different
-groups. The algorithm creates exactly one group per occurrence index, so it
-uses `max(k)` groups and is minimal. It does not balance group sizes, optimize
-cost, dispatch on runtime types, resolve dependencies, create resources, or
-check compatibility beyond exact tag equality.
+If a tag occurs `k` times, those `k` items require at least `k` different groups.
+The algorithm creates exactly one group per occurrence index, so it uses `max(k)`
+groups and is minimal. Only exact tag matches create conflicts. Map equivalent
+spellings to the same tag before grouping.
 
 ## Related Snippets
 
@@ -125,4 +125,6 @@ check compatibility beyond exact tag equality.
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](../data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
 - [Choose the First Eligible Candidate from Ordered Priority Groups](choose-the-first-eligible-candidate-from-ordered-priority-groups.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

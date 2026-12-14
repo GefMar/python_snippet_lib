@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - data-transformation
+tags: [data-model, index-protocol]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Apply the same index protocol used by Python sequence operations, then enforce t
 
 ## When to Use
 
-Use this for an aligned byte block with a fixed record width and zero-based, nonnegative record numbers. Accept objects that deliberately provide `__index__` but exclude booleans to catch accidental flag values.
+Read an aligned, fixed-width record by its zero-based index without silently
+truncating a fractional index. Accept objects that deliberately provide
+`__index__` but exclude booleans to catch accidental flag values.
 
 ## Implementation
 
@@ -74,5 +77,7 @@ The slice returns bytes, not a writable view. This policy does not support Pytho
 
 <!-- catalog:related:start -->
 - [Build an Immutable Slice-Aware Sequence](build-an-immutable-slice-aware-sequence.md)
-- [Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks](../data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
+- [Parse Fixed-Width ASCII Records Across Chunk Boundaries](../data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

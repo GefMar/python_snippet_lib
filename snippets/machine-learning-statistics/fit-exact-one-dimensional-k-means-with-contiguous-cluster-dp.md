@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [clustering-and-similarity, k-means, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -213,15 +214,17 @@ suffix, which yields the lexicographically smallest complete stop-index tuple.
 Requiring exactly `k` clusters means equal adjacent values may be split across
 several zero-cost clusters.
 
-Inputs are exact signed-64-bit integers in nondecreasing order. The function
-rejects Booleans, floats, unsorted sequences, weights, empty inputs, and more
-than 512 observations or 32 clusters. It does not sort data, fit
-multidimensional points, update a fit online, or approximate costs.
+Inputs are exact signed-64-bit integers in nondecreasing order. The function rejects
+Booleans, floats, unsorted sequences, weights, empty inputs, and more than 512
+observations or 32 clusters. Each cluster spans a contiguous slice of the sorted
+observations.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Fit an Exact Unweighted Isotonic Regression with Pool-Adjacent Violators](fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
-- [Partition Bounded Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](../algorithms-data-structures/partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+- [Partition Non-Negative Weights into Exact-K Contiguous Groups by Minimum Peak Load](../algorithms-data-structures/partition-bounded-non-negative-weights-into-exactly-k-contiguous-groups-with-minimum-peak-load.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - persistence
   - testing
   - validation
+tags: [sqlite-schema, schema-validation, sqlite]
 tested_python:
   - "3.13"
   - "3.14"
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Compare one live SQLite main-schema table with an explicit ordered lexical column contract without constructing SQL from identifiers or changing the database.
+Compare the declared columns of a SQLite table with an expected layout without changing the database.
 
 SQLite's `table_xinfo` metadata includes ordinary, generated, and hidden
 columns. Its table-valued form accepts the table name as a bound parameter, so
@@ -34,11 +35,9 @@ schema.
 
 ## When to Use
 
-Use this audit for an in-memory fixture, a migration verification step, or a
-startup compatibility check when one component depends on a small exact SQLite
-column layout. It is especially useful when column order, generated-column
-kind, nullability, or composite-primary-key position is part of the adapter's
-contract.
+Check a small SQLite table layout at startup or after a migration. It is
+especially useful when column order, generated-column kind, nullability, or
+composite-primary-key position is part of the adapter's contract.
 
 Use a migration framework or a separately reviewed schema inspector when
 indexes, foreign keys, checks, triggers, table options, or generated expressions
@@ -618,6 +617,8 @@ different connection from changing the schema after the audit returns.
 
 <!-- catalog:related:start -->
 - [Plan an Additive SQLite Column Projection](plan-an-additive-sqlite-column-projection.md)
-- [Plan Bounded Table Initialization and Ordered Row Batches](plan-bounded-table-initialization-and-ordered-row-batches.md)
+- [Plan Table Initialization and Ordered Row Batches](plan-bounded-table-initialization-and-ordered-row-batches.md)
 - [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

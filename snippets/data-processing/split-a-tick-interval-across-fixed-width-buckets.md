@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [intervals-and-windows, bucketing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ instead of a fixed width.
 <!-- catalog:related:start -->
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](integrate-regular-rate-samples-across-explicit-time-buckets.md)
 - [Downsample Fixed-Width Integer Tick Buckets by First, Minimum, Maximum, and Last](downsample-fixed-width-integer-tick-buckets-by-first-minimum-maximum-and-last.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Flat Placeholder Template"
+title: "Parse a Flat Placeholder Template"
 snippet_type: algorithm
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [expressions-and-templates, placeholders]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - reject-unknown-options-with-conservative-typo-suggestions.md
 ---
 
-# Parse a Bounded Flat Placeholder Template
+# Parse a Flat Placeholder Template
 
 ## Idea and Problem
 
@@ -29,11 +30,10 @@ cannot acquire special behavior.
 
 ## When to Use
 
-Use this parser when a controlled configuration format needs flat named slots
-but rendering or code generation happens in a separate stage. Supply the exact
-allowed-name tuple from a reviewed schema, retain the returned token order, and
-decide separately whether repeated placeholders or unused declarations are
-appropriate for the caller.
+Check the named slots of a template before passing it to a renderer or code
+generator. Supply the exact allowed-name tuple from a reviewed schema, retain
+the returned token order, and decide separately whether repeated placeholders
+or unused declarations are appropriate for the caller.
 
 Choose a maintained template language when producers need conditionals, loops,
 pluralization, locale rules, nested lookups, expressions, or source locations.
@@ -224,16 +224,15 @@ assert (tokens, rejected_positions, immutable) == (
 ## Trade-offs and Limitations
 
 Parsing is linear in the bounded template length and allocates the decoded
-literal text plus at most 1,024 frozen tokens. Doubled braces are represented
-by their single literal character, so the token stream preserves their meaning
-but cannot reconstruct whether an ordinary literal segment used brace escapes.
-Repeated fields remain repeated tokens, and unused declared names are allowed.
+literal text plus at most 1,024 frozen tokens. Doubled braces become literal
+braces. Repeated fields remain repeated tokens, and unused declared names are
+allowed.
 
-Field matching is exact and case-sensitive. The parser provides no values,
-rendering, defaults, type annotations, format operations, Unicode field names,
-attribute or index access, comments, code generation, or pluralization. A
-declaration tuple is caller-owned schema input: invalid or duplicate declarations
-raise ordinary type or value errors, while every template-content failure uses
+Field matching is exact and case-sensitive. Supply values and render the
+tokens separately. Names are ASCII identifiers; attribute access, indexing and
+format specifiers are not part of this grammar. A declaration tuple is
+caller-owned schema input: invalid or duplicate declarations raise ordinary
+type or value errors, while every template-content failure uses
 `FlatTemplateError` without echoing the supplied text.
 
 ## Related Snippets
@@ -242,4 +241,6 @@ raise ordinary type or value errors, while every template-content failure uses
 - [Render Fixed Date Placeholders from an Explicit Anchor](render-fixed-date-placeholders-from-an-explicit-anchor.md)
 - [Substitute Typed Values into a JSON-Like Template](substitute-typed-values-into-a-json-like-template.md)
 - [Reject Unknown Options with Conservative Typo Suggestions](reject-unknown-options-with-conservative-typo-suggestions.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

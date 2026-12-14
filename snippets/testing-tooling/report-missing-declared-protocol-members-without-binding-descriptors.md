@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - testing
   - validation
+tags: [runtime-introspection, protocol, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ from an attribute whose stored value happens to be `None`.
 
 ## When to Use
 
-Use this in a test or developer diagnostic for a trusted adapter instance
-and a declared `Protocol`. It helps identify absent names when accessing an
-ordinary property might perform work. Use it as a presence report alongside
-type checking or behavior tests.
+Check which members of a declared `Protocol` are missing from a trusted
+adapter without calling its descriptors. It helps identify absent names when
+accessing an ordinary property might perform work. Use it as a presence report
+alongside type checking or behavior tests.
 
 ## Implementation
 
@@ -104,5 +105,7 @@ lookup found all the names. Check conformance separately when it matters.
 
 <!-- catalog:related:start -->
 - [Type a Narrow Structural Interface with Protocol](../python-language/type-a-narrow-structural-interface-with-protocol.md)
-- [Inspect Bounded Named Class Attributes Without Invoking Descriptors](inspect-bounded-named-class-attributes-without-invoking-descriptors.md)
+- [Inspect Named Class Attributes Without Invoking Descriptors](inspect-bounded-named-class-attributes-without-invoking-descriptors.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

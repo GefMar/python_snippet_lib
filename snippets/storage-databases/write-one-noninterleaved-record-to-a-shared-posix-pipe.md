@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - validation
+tags: [streams-and-buffers, pipes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -101,6 +102,8 @@ atomic write bound.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Write Bounded Byte Segments Exactly with os.writev](write-bounded-byte-segments-exactly-with-os-writev.md)
+- [Write Byte Segments Exactly with os.writev](write-bounded-byte-segments-exactly-with-os-writev.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

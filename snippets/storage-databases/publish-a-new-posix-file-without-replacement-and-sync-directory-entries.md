@@ -5,6 +5,7 @@ use_cases:
   - persistence
   - resource-management
   - concurrency-control
+tags: [files-and-paths, atomic-writes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Publish one complete new file with no-replacement semantics, then explicitly synchronize both the new link and removal of its sibling temporary directory entry.
+Publish a new file without overwriting an existing path and synchronize the directory after linking and cleanup.
 
 The payload is written and synchronized through an exclusively created
 temporary file in the target directory. A same-directory hard link makes the
@@ -28,10 +29,9 @@ removing the temporary name.
 
 ## When to Use
 
-Use this recipe in a trusted, existing directory on a local POSIX filesystem
-whose documentation supports hard links and directory `fsync`. It fits bounded
-immutable artifacts where concurrent creators may race but an existing target
-must never be replaced.
+The parent directory must be trusted and the local POSIX filesystem must support
+hard links and directory `fsync`. Several writers may compete to publish an
+immutable artifact, but none may replace an existing target.
 
 Use a database, object-store conditional create, or filesystem-specific
 transaction when stronger portable recovery semantics are required. The
@@ -252,11 +252,10 @@ close receives the same classification. Definite `FileExistsError` and other
 ordinary system errors reported directly by the link call remain pre-publication
 outcomes.
 
-Best-effort failure cleanup cannot remove temporaries left by process
-termination or a machine crash. The recipe does not claim portable power-loss
-durability, operate on Windows, cross filesystems, preserve ownership, ACLs,
-extended attributes, or timestamps, publish multiple files, or protect an
-untrusted directory from entry replacement and permission races.
+Best-effort failure cleanup cannot remove temporaries left by process termination
+or a machine crash. Keep both paths on the same filesystem in a trusted directory.
+Publishing the new file does not preserve old metadata, coordinate several files
+or guarantee durability after power loss on every platform.
 
 ## Related Snippets
 
@@ -264,4 +263,6 @@ untrusted directory from entry replacement and permission races.
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Split a Binary Stream into Exclusively Created Numbered Parts](split-a-binary-stream-into-exclusively-created-numbered-parts.md)
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Compute the Exact Gini Coefficient of Bounded Non-Negative Integers"
+title: "Compute the Exact Gini Coefficient of Non-Negative Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, gini, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - calculate-a-symmetrically-trimmed-mean.md
 ---
 
-# Compute the Exact Gini Coefficient of Bounded Non-Negative Integers
+# Compute the Exact Gini Coefficient of Non-Negative Integers
 
 ## Idea and Problem
 
@@ -26,7 +27,7 @@ linear scan while `Fraction` preserves the exact result.
 
 ## When to Use
 
-Use this calculation for one finite, equally weighted population of
+Use the Gini coefficient for one finite, equally weighted population of
 non-negative integer observations when the uncorrected population definition
 is the intended descriptive measure. Exact arithmetic is useful for stable
 tests, small audits, and comparisons that must not depend on floating-point
@@ -127,10 +128,9 @@ one positive value among otherwise zero observations reaches the upper bound.
 The all-zero population is rejected because the definition's denominator is
 zero.
 
-The function rejects negative values, Booleans, arbitrary iterables, weights,
-and more than 65,536 observations. It does not apply a finite-sample
-normalization, approximate a stream, perform inference, or support fairness or
-causal conclusions.
+The function rejects negative values, Booleans, arbitrary iterables, weights, and
+more than 65,536 observations. For `n` observations with one positive value and all
+others zero, the coefficient is `(n - 1) / n`, not one.
 
 ## Related Snippets
 
@@ -138,4 +138,6 @@ causal conclusions.
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

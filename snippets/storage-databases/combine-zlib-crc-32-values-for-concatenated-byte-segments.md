@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [archives-and-checksums, crc32]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Derive the zlib CRC-32 of two concatenated byte segments from their individual checksums and the suffix length, without reading either segment again.
+Combine two zlib CRC-32 checksums using the length of the second segment instead of rereading either segment.
 
 Appending a zero byte is a linear transformation over `GF(2)`. A fixed
 32-column matrix represents that transformation for the reflected CRC-32
@@ -31,10 +32,9 @@ The inputs and output use the unsigned finalized values returned by
 
 ## When to Use
 
-Use this operation when separately checksummed byte chunks are concatenated
-logically and recomputing a checksum from their payload bytes would require
-unnecessary I/O. Typical examples include validating chunk assembly or
-combining cached checksums in a storage tree.
+Choose this when individual chunks have already been checksummed and their bytes
+would be expensive to read again. Typical examples include validating chunk
+assembly or combining cached checksums in a storage tree.
 
 This is compatible specifically with the CRC-32 convention used by zlib. See
 the [zlib manual](https://zlib.net/manual.html) for the library checksum API and
@@ -170,15 +170,14 @@ collision resistant, keyed, or suitable for authenticating untrusted data.
 The function does not prove that a supplied checksum or length describes the
 claimed bytes.
 
-Only the reflected zlib CRC-32 polynomial and checksum convention are
-supported. This snippet does not implement custom polynomials, recover missing
-payload bytes, stream data, combine other checksum families, or replace a
-cryptographic digest or message authentication code.
+Only the reflected zlib CRC-32 polynomial and checksum convention are supported.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md)
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

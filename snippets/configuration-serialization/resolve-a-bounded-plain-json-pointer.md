@@ -1,10 +1,11 @@
 ---
-title: "Resolve a Bounded Plain JSON Pointer"
+title: "Resolve a Plain JSON Pointer"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [json, json-pointer]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md
 ---
 
-# Resolve a Bounded Plain JSON Pointer
+# Resolve a Plain JSON Pointer
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ container-shape failures.
 
 ## When to Use
 
-Use this resolver when data has already crossed a JSON-validation boundary and
-a configuration, policy, or projection needs one exact RFC 6901-style path.
-It supports keys containing `/`, `~`, empty text, or decimal-looking text that
-a dot-path grammar cannot address unambiguously.
+Look up a value in an already validated JSON document using a plain RFC 6901
+pointer. It supports keys containing `/`, `~`, empty text, or decimal-looking
+text that a dot-path grammar cannot address unambiguously.
 
 Keep the document stable for the duration of the call. Use a JSON parser before
 this helper when the complete value still needs validation, JSON Patch when `-`
@@ -233,5 +233,7 @@ coercion, Unicode normalization, whole-document validation, and deep copying.
 <!-- catalog:related:start -->
 - [Get Nested Values with a Validated Dot Path](get-nested-values-with-a-validated-dot-path.md)
 - [Project Nested Records with Explicit Field Paths](../data-processing/project-nested-records-with-explicit-field-paths.md)
-- [Redact Explicit Paths in Bounded JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+- [Redact Explicit Paths in JSON-Like Data](../security-privacy/redact-explicit-paths-in-bounded-json-like-data.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

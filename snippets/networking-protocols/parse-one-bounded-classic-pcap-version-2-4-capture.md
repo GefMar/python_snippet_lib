@@ -1,11 +1,12 @@
 ---
-title: "Parse One Bounded Classic PCAP Version 2.4 Capture"
+title: "Parse One Classic PCAP Version 2.4 Capture"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, pcap, struct]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - ../testing-tooling/render-bounded-request-snapshots-into-a-length-framed-replay-payload.md
 ---
 
-# Parse One Bounded Classic PCAP Version 2.4 Capture
+# Parse One Classic PCAP Version 2.4 Capture
 
 ## Idea and Problem
 
-Parse one complete classic PCAP version 2.4 capture while selecting its byte order and timestamp resolution from the exact magic bytes stored on disk.
+Use the magic bytes of a classic PCAP 2.4 file to select byte order and timestamp resolution.
 
 The 24-byte file header is followed by zero or more unpadded records. Each
 record has a 16-byte header and exactly the declared number of captured packet
@@ -36,11 +37,10 @@ original length is smaller than its captured length is preserved as written.
 
 ## When to Use
 
-Use this parser for bounded in-memory PCAP fixtures, offline metadata
-inspection, import gates, or adapters that hand each returned packet to a
-separate link-layer decoder. Its explicit limits are useful when the caller
-expects one small, complete classic capture and wants malformed or truncated
-input rejected before further processing.
+Inspect a complete in-memory capture before handing individual packets to a
+link-layer decoder. Its explicit limits are useful when the caller expects one
+small, complete classic capture and wants malformed or truncated input rejected
+before further processing.
 
 Use libpcap, Wireshark, or another maintained capture library for live capture,
 streaming input, PCAPNG, multiple interfaces, link-layer interpretation, or
@@ -387,7 +387,9 @@ permissive capture tool might attempt recovery.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Checksum-Valid Bounded IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md)
-- [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
-- [Render Bounded Request Snapshots into a Length-Framed Replay Payload](../testing-tooling/render-bounded-request-snapshots-into-a-length-framed-replay-payload.md)
+- [Parse One Checksum-Valid IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md)
+- [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
+- [Render Request Snapshots into a Length-Framed Replay Payload](../testing-tooling/render-bounded-request-snapshots-into-a-length-framed-replay-payload.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

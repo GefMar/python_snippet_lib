@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - testing
   - validation
+tags: [concurrency-tests, queues]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,11 @@ paired with `task_done()`, including when a predicate raises.
 
 ## When to Use
 
-Use this testing helper when a component emits a finite stream of in-process
-messages in nondeterministic order and a test needs several observable states.
-Give it exclusive ownership of the queue during the wait, and keep predicates
-pure and quick. Use callbacks, condition variables, or an async primitive in
-production code instead of consuming and discarding unrelated messages here.
+Wait for several observable states when a component emits a finite sequence of
+in-process messages in an unpredictable order. Give it exclusive ownership of
+the queue during the wait, and keep predicates pure and quick. Use callbacks,
+condition variables, or an async primitive in production code instead of
+consuming and discarding unrelated messages here.
 
 ## Implementation
 
@@ -221,4 +222,6 @@ guarantee, cancellation mechanism, or async-queue adapter.
 - [Collect Thread-Pool Results and Errors as Futures Complete](../concurrency-lifecycle/collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Stop a Polling Worker Cooperatively with an Event](../concurrency-lifecycle/stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

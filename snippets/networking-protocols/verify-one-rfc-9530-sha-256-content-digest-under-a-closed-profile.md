@@ -1,11 +1,12 @@
 ---
-title: "Verify One RFC 9530 SHA-256 Content-Digest Under a Closed Profile"
+title: "Verify a SHA-256 HTTP Content-Digest"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - security
   - validation
+tags: [http-headers, content-digest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../storage-databases/store-bytes-by-their-content-digest.md
 ---
 
-# Verify One RFC 9530 SHA-256 Content-Digest Under a Closed Profile
+# Verify a SHA-256 HTTP Content-Digest
 
 ## Idea and Problem
 
-Verify bounded HTTP message content against one exact RFC 9530 SHA-256 Content-Digest field value.
+Check HTTP message content against a single SHA-256 Content-Digest value.
 
 The closed profile accepts only the canonical 54-byte ASCII spelling
 `sha-256=:<44-character padded standard Base64>:`. It decodes exactly 32 digest
@@ -30,11 +31,10 @@ digests have distinct exceptions.
 
 ## When to Use
 
-Use this recipe when an HTTP integration has already selected the exact message
-content bytes and extracted exactly one field value under a deliberately closed
-SHA-256 contract. Both inputs are already materialized, and content from zero
-through 1,048,576 bytes fits the receiving boundary's memory policy. Empty
-content is valid.
+Select the exact message content bytes and a single digest field. The sender must
+use the supported SHA-256 form. Both inputs are already materialized, and content
+from zero through 1,048,576 bytes fits the receiving boundary's memory policy.
+Empty content is valid.
 
 Keep header multiplicity and content-selection rules outside this helper. The
 caller must reject repeated field lines before passing one value and must know
@@ -187,7 +187,9 @@ reviewed authenticated or signed protocol when provenance matters.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
 - [Verify a Bounded Byte Stream Before Returning Its Payload](../security-privacy/verify-a-bounded-byte-stream-before-returning-its-payload.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

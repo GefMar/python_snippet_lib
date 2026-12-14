@@ -1,10 +1,11 @@
 ---
-title: "Evaluate a Bounded Boolean Rule Tree from Closed JSON"
+title: "Evaluate Boolean Rules from a JSON Tree"
 snippet_type: pattern
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [rules-and-schemas, json]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-a-bounded-component-options-expression.md
 ---
 
-# Evaluate a Bounded Boolean Rule Tree from Closed JSON
+# Evaluate Boolean Rules from a JSON Tree
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ call explicitly supplied pure predicates.
 
 ## When to Use
 
-Use this pattern when a trusted application owns a small predicate vocabulary
-but operators need to be arranged as data. It fits feature selection, report
-filtering, and other in-memory decisions where the context is already a closed
-mapping of bounded scalar values.
+Let a filter configuration combine a fixed set of trusted predicates without
+embedding Python code. A feature flag or report filter can evaluate the tree
+against a small mapping of scalar values.
 
 Use ordinary Python for rules that do not need data-driven composition. Use a
 dedicated policy engine for authorization, obligations, explanations, changing
@@ -380,21 +380,21 @@ assert (accepted, rejected, duplicate_key_rejected) == (True, False, True)
 Loading takes linear work in at most 128 nodes and produces one immutable
 compiled value that keeps the validated tree and its registry together. The
 nodes use immutable tuples, the definition table is read-only, and evaluation
-may short-circuit and therefore not call every predicate. The
-registry callbacks are trusted application code; closed registration prevents
-JSON from selecting arbitrary callables but does not make a slow, stateful, or
-incorrect callback safe. Keep callbacks pure and cheap.
+may short-circuit and therefore not call every predicate. The registry
+callbacks are trusted application code; closed registration prevents JSON from
+selecting arbitrary callables but does not make a slow, stateful, or incorrect
+callback safe. Keep callbacks pure and cheap.
 
 The scalar context and exact parameter types intentionally exclude nested
-objects and numeric coercion. This evaluator provides no authorization model,
-explanation graph, caching, asynchronous predicates, side-effect rollback, or
-policy version negotiation. Changing a predicate's meaning still requires an
-application-level configuration migration.
+objects and numeric coercion. Keep predicates synchronous. If you change a
+predicate's meaning, version it or migrate the saved rules that use it.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
-- [Build a Bounded Ordered Rule Pipeline from Closed JSON Configuration](build-a-bounded-ordered-rule-pipeline-from-closed-json-configuration.md)
-- [Parse a Bounded Component Options Expression](parse-a-bounded-component-options-expression.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Build an Ordered Rule Pipeline from JSON Settings](build-a-bounded-ordered-rule-pipeline-from-closed-json-configuration.md)
+- [Parse a Component Options Expression](parse-a-bounded-component-options-expression.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

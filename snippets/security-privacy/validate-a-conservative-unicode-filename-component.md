@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - interoperability
+tags: [files-and-paths, unicode]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,12 +20,11 @@ related:
 
 Normalize and validate one user-facing Unicode filename component without treating it as an authorized storage path.
 
-Normalization runs first so compatibility characters cannot bypass later
-checks. The validator rejects invalid input instead of silently deleting or
-replacing characters: both path separators, non-space whitespace, Unicode
-control-like categories, Windows-forbidden punctuation, trailing dots or
-spaces, dot-only values, reserved device stems, and names above an explicit
-UTF-8 byte budget all fail visibly.
+Normalization runs first so compatibility characters cannot bypass later checks.
+Reject unsafe names instead of silently removing characters. The checks cover path
+separators, whitespace other than spaces, Unicode control-like categories and
+Windows-forbidden punctuation. They also reject trailing dots or spaces, dot-only
+names, reserved device stems and names over the UTF-8 byte limit.
 
 ## When to Use
 
@@ -154,4 +154,6 @@ the UTF-8 budget is an application limit, not a universal portability claim.
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->
