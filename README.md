@@ -22,12 +22,12 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 137 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 139 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 78 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 80 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 112 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 94 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 95 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
@@ -532,6 +532,7 @@ not edit it by hand.
 | [Convert Aware Datetimes to Exact Unix Microseconds](snippets/data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md) | data-processing | recipe | data-transformation, serialization |
 | [Convert Integer Deltas While Rounding Every Running Total](snippets/data-processing/convert-integer-deltas-while-rounding-every-running-total.md) | data-processing | recipe | data-transformation, interoperability |
 | [Count Changed Positions Between Two Run-Length Encoded Sequences](snippets/data-processing/count-changed-positions-between-two-run-length-encoded-sequences.md) | data-processing | algorithm | data-transformation, validation |
+| [Count Directed Transitions Without Crossing Session Boundaries](snippets/data-processing/count-directed-transitions-without-crossing-session-boundaries.md) | data-processing | recipe | data-transformation, observability |
 | [Count Distinct Active Keys in a Trailing Event Window](snippets/data-processing/count-distinct-active-keys-in-a-trailing-event-window.md) | data-processing | algorithm | data-transformation, observability |
 | [Count Mixed Line Endings Before Normalizing Text](snippets/data-processing/count-mixed-line-endings-before-normalizing-text.md) | data-processing | recipe | parsing, validation |
 | [Count Static Imports Across Bounded Python Notebook Cells](snippets/data-processing/count-static-imports-across-bounded-python-notebook-cells.md) | data-processing | algorithm | data-transformation, parsing, validation |
@@ -594,6 +595,7 @@ not edit it by hand.
 | [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](snippets/data-processing/partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md) | data-processing | algorithm | data-transformation, validation |
 | [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](snippets/data-processing/pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md) | data-processing | algorithm | data-transformation, validation |
 | [Predict Join Row Counts Before Materializing Matches](snippets/data-processing/predict-join-row-counts-before-materializing-matches.md) | data-processing | recipe | resource-management, validation |
+| [Preview a Finite Stream with Disjoint Head and Tail Samples](snippets/data-processing/preview-a-finite-stream-with-disjoint-head-and-tail-samples.md) | data-processing | recipe | data-transformation, observability |
 | [Price a FIFO Withdrawal from Integer-Cost Inventory Lots](snippets/data-processing/price-a-fifo-withdrawal-from-integer-cost-inventory-lots.md) | data-processing | recipe | data-transformation, validation |
 | [Profile Absent, Null and Populated Fields in Sparse Records](snippets/data-processing/profile-absent-null-and-populated-fields-in-sparse-records.md) | data-processing | recipe | data-transformation, validation |
 | [Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows](snippets/data-processing/project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md) | data-processing | recipe | data-transformation, resource-management, validation |
@@ -749,6 +751,7 @@ not edit it by hand.
 | [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](snippets/storage-databases/execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md) | storage-databases | recipe | performance-optimization, resource-management, validation |
 | [Fill a Preallocated Bytearray Exactly with os.readinto](snippets/storage-databases/fill-a-preallocated-bytearray-exactly-with-os-readinto.md) | storage-databases | recipe | performance-optimization, resource-management, validation |
 | [Find Reachable Vertices with a Recursive SQLite CTE](snippets/storage-databases/find-reachable-vertices-with-a-recursive-sqlite-cte.md) | storage-databases | recipe | data-transformation, persistence |
+| [Find Unassigned SQLite Records When Child Keys Can Be Null](snippets/storage-databases/find-unassigned-sqlite-records-when-child-keys-can-be-null.md) | storage-databases | recipe | persistence, validation |
 | [Fingerprint a Bounded Flat File Set with Framed SHA-256](snippets/storage-databases/fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md) | storage-databases | recipe | caching, persistence, validation |
 | [Group Bounded SQLite Console Lines into Lexically Complete Batches Without Execution](snippets/storage-databases/group-bounded-sqlite-console-lines-into-lexically-complete-batches-without-execution.md) | storage-databases | recipe | automation, parsing, validation |
 | [Group Consecutive Activity Days per Key in SQLite](snippets/storage-databases/group-consecutive-activity-days-per-key-in-sqlite.md) | storage-databases | recipe | data-transformation, persistence |
@@ -788,6 +791,7 @@ not edit it by hand.
 | [Replay a Text Record Using an Opaque Stream Position](snippets/storage-databases/replay-a-text-record-using-an-opaque-stream-position.md) | storage-databases | recipe | parsing, resource-management |
 | [Report Missing and Extra POSIX Permission Bits Without Changing a File](snippets/storage-databases/report-missing-and-extra-posix-permission-bits-without-changing-a-file.md) | storage-databases | recipe | observability, validation |
 | [Restore Independent In-Memory SQLite Fixtures from One Trusted Byte Snapshot](snippets/storage-databases/restore-independent-in-memory-sqlite-fixtures-from-one-trusted-byte-snapshot.md) | storage-databases | recipe | persistence, resource-management, testing |
+| [Retain File and Line Numbers While Reading Multiple Text Files](snippets/storage-databases/retain-file-and-line-numbers-while-reading-multiple-text-files.md) | storage-databases | recipe | parsing, resource-management |
 | [Scope Caller-Owned SQLite Work with an Explicit Savepoint](snippets/storage-databases/scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md) | storage-databases | pattern | persistence, resource-management |
 | [Select Elapsed-Time Coverage Anchors from Bounded Snapshots](snippets/storage-databases/select-elapsed-time-coverage-anchors-from-bounded-snapshots.md) | storage-databases | algorithm | automation, data-transformation, validation |
 | [Select Expired Backup Names with Strict UTC Timestamps](snippets/storage-databases/select-expired-backup-names-with-strict-utc-timestamps.md) | storage-databases | recipe | automation, parsing, validation |
@@ -1009,6 +1013,7 @@ not edit it by hand.
 | [Inventory Python Type Ignore Comments Without Matching String Literals](snippets/testing-tooling/inventory-python-type-ignore-comments-without-matching-string-literals.md) | testing-tooling | recipe | testing, validation |
 | [Keep Repeated Tokens in Matching Blocks with SequenceMatcher](snippets/testing-tooling/keep-repeated-tokens-in-matching-blocks-with-sequence-matcher.md) | testing-tooling | testing-technique | data-transformation, testing |
 | [Locate the Innermost Failing Expression as UTF-8 Byte Columns](snippets/testing-tooling/locate-the-innermost-failing-expression-as-utf-8-byte-columns.md) | testing-tooling | testing-technique | observability, testing |
+| [Measure Repeated Call Batches with an Injected timeit Clock](snippets/testing-tooling/measure-repeated-call-batches-with-an-injected-timeit-clock.md) | testing-tooling | testing-technique | performance-optimization, testing |
 | [Parse a Bounded Debugger Function Listing into Canonical Source Locations](snippets/testing-tooling/parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Parse a Bounded Space-Indented Test Outline into Leaf Paths](snippets/testing-tooling/parse-a-bounded-space-indented-test-outline-into-leaf-paths.md) | testing-tooling | algorithm | parsing, testing, validation |
 | [Patch a Real Property with PropertyMock and Restore It on Error](snippets/testing-tooling/patch-a-real-property-with-propertymock-and-restore-it-on-error.md) | testing-tooling | testing-technique | lifecycle-management, testing |
