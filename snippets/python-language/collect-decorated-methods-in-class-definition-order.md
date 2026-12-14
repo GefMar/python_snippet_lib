@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - automation
   - configuration
+tags: [data-model, decorators]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ subclass's definition order; undecorated overrides hide inherited entries.
 
 ## When to Use
 
-Use this pattern when a class defines a small ordered set of commands,
-renderers, checks, or handlers and declaration next to each method improves
-readability. Registry classes must use single inheritance, and registered
-members must be ordinary instance methods. Use an explicit function mapping
-instead when mixins, multiple inheritance, or method binding add no value.
+Declare a small set of commands or handlers next to the methods that implement
+them when their definition order determines display or execution order.
+Registry classes must use single inheritance, and registered members must be
+ordinary instance methods. Use an explicit function mapping instead when
+mixins, multiple inheritance, or method binding add no value.
 
 ## Implementation
 
@@ -230,4 +231,6 @@ compatibility, and error-isolation policies instead of relying on decorators.
 <!-- catalog:related:start -->
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Validate Reused Fields with a Data Descriptor](validate-reused-fields-with-a-data-descriptor.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

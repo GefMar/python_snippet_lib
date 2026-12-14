@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - data-transformation
+tags: [text-and-diffs, difflib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,10 @@ Pass the original records to `difflib.diff_bytes` and select unified format. Kee
 
 ## When to Use
 
-Use this for diagnostics on small byte-oriented snapshots when record boundaries are already known. Pass each record once, retaining its original newline bytes if present. Compare original bytes rather than decoding with a lossy error handler.
+Compare short byte snapshots when line boundaries are known but the text
+encoding is not. Pass each record once, retaining its original newline bytes
+if present. Compare original bytes rather than decoding with a lossy error
+handler.
 
 ## Implementation
 
@@ -71,6 +75,8 @@ The report is a sequence of raw records, not a decoded string or a binary patch.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
 - [Render a Stable Unified Diff for Nested JSON Values](../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Text and diffs](README.md#text-and-diffs)
 <!-- catalog:related:end -->

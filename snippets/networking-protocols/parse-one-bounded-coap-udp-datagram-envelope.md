@@ -1,11 +1,12 @@
 ---
-title: "Parse One Bounded CoAP UDP Datagram Envelope"
+title: "Parse One CoAP UDP Datagram Envelope"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, coap]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - decode-one-bounded-http-1-1-chunked-body-under-a-closed-no-trailers-profile.md
 ---
 
-# Parse One Bounded CoAP UDP Datagram Envelope
+# Parse One CoAP UDP Datagram Envelope
 
 ## Idea and Problem
 
-Parse exactly one size-capped CoAP version 1 UDP datagram into an immutable raw envelope.
+Parse a CoAP version 1 UDP datagram into its header, token, options and payload.
 
 [RFC 7252 Section 3](https://www.rfc-editor.org/rfc/rfc7252.html#section-3)
 places a token and delta-encoded ordered options after a four-byte header. A
@@ -35,11 +36,10 @@ message is invalid. Code classes 1, 3, 6, and 7 are reserved by this profile.
 
 ## When to Use
 
-Use this recipe after one complete UDP datagram has already been received and
-the caller needs a bounded structural envelope for protocol tests, capture
-inspection, or a deliberately small endpoint boundary. The 1,152-byte message
-and 1,024-byte payload caps follow the conservative upper bounds in
-[RFC 7252 Section 4.6](https://www.rfc-editor.org/rfc/rfc7252.html#section-4.6).
+Pass one complete UDP datagram, for example when inspecting a recorded CoAP
+exchange. The 1,152-byte message and 1,024-byte payload caps follow the
+conservative upper bounds in [RFC 7252 Section
+4.6](https://www.rfc-editor.org/rfc/rfc7252.html#section-4.6).
 
 Use a maintained CoAP implementation for a live endpoint. Parsing alone does
 not implement retransmission, duplicate suppression, request-response
@@ -371,7 +371,9 @@ authority to process their payload.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded HTTP/2 SETTINGS Frame](parse-one-bounded-http-2-settings-frame.md)
-- [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
-- [Decode One Bounded HTTP/1.1 Chunked Body under a Closed No-Trailers Profile](decode-one-bounded-http-1-1-chunked-body-under-a-closed-no-trailers-profile.md)
+- [Parse One HTTP/2 SETTINGS Frame](parse-one-bounded-http-2-settings-frame.md)
+- [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
+- [Decode One HTTP/1.1 Chunked Body under a Closed No-Trailers Profile](decode-one-bounded-http-1-1-chunked-body-under-a-closed-no-trailers-profile.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

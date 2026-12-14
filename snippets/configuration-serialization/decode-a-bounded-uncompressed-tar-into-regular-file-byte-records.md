@@ -1,10 +1,11 @@
 ---
-title: "Decode a Bounded Uncompressed TAR into Regular-File Byte Records"
+title: "Decode an Uncompressed TAR into Regular-File Byte Records"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [archives-and-compression, tar]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md
 ---
 
-# Decode a Bounded Uncompressed TAR into Regular-File Byte Records
+# Decode an Uncompressed TAR into Regular-File Byte Records
 
 ## Idea and Problem
 
@@ -32,10 +33,9 @@ result independent of archive member order.
 
 ## When to Use
 
-Use this decoder for a small data-only interchange bundle whose complete
-contents must fit memory and whose producer can emit the narrow uncompressed
-USTAR profile. It is useful before validating a closed set of configuration,
-fixture, or artifact bytes without preserving archive metadata.
+Inspect the files in a small uncompressed USTAR bundle before accepting their
+contents. The entire bundle must fit in memory, and the caller must be able to
+discard archive metadata.
 
 Use a mature archive workflow when directories, links, permissions, sparse
 files, PAX/GNU extensions, compression, or large streaming payloads are
@@ -374,6 +374,8 @@ audited archive service for genuinely hostile inputs.
 
 <!-- catalog:related:start -->
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
-- [Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy](../security-privacy/audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
-- [Audit a Bounded ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
+- [Audit Relative POSIX Archive Member Names Under a Closed Policy](../security-privacy/audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
+- [Audit a ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

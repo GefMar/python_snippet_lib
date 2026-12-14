@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - data-transformation
+tags: [settings, deep-merge]
 tested_python:
   - "3.14"
 dependencies: []
@@ -31,11 +32,11 @@ right list clears the field.
 
 ## When to Use
 
-Use this recipe for acyclic configuration-like mappings whose keys are strings
-and whose nested objects follow the same merge rule. Enable the list option
-for ordered labels whose latest occurrences should come last. Use a schema-aware
-merge when deletion markers, list-by-key behavior, conflict detection, or
-different rules per field are required.
+Merge acyclic settings with string keys when the same collision rule applies
+at every depth. Enable the list option for ordered labels whose latest
+occurrences should come last. Use a schema-aware merge when deletion markers,
+list-by-key behavior, conflict detection, or different rules per field are
+required.
 
 ## Implementation
 
@@ -144,4 +145,6 @@ Python's recursion limit. No key deletion or schema validation is provided.
 <!-- catalog:related:start -->
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

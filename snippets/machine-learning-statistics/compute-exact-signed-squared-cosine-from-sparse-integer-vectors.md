@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [clustering-and-similarity, cosine-similarity, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -98,6 +99,8 @@ vector directions and uses the original feature values without mean centering.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Finite Cosine Similarity with Scaled Norms](compute-a-bounded-finite-cosine-similarity-with-scaled-norms.md)
+- [Compute a Finite Cosine Similarity with Scaled Norms](compute-a-bounded-finite-cosine-similarity-with-scaled-norms.md)
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

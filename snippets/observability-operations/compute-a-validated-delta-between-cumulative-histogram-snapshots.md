@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [metrics, histogram, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Recover exact interval bucket counts from two coherent snapshots of the same cumulative fixed-bound histogram.
+Recover the counts for a single interval from two snapshots of the same cumulative histogram.
 
 Subtracting corresponding cumulative counters gives cumulative interval counts.
 Adjacent differences then recover each finite bucket, while the difference
@@ -28,10 +29,9 @@ updated counters from producing negative bucket increments.
 
 ## When to Use
 
-Use this calculation when both snapshots come from one histogram schema, every
-counter is cumulative and monotonic, and collection provides coherent frozen
-snapshots. The result is suitable for interval aggregation or later rate and
-quantile calculations that keep their own semantics explicit.
+Both readings must use identical bucket boundaries and cumulative counters from
+the same histogram. The result is suitable for interval aggregation or later rate
+and quantile calculations that keep their own semantics explicit.
 
 Treat any visible counter decrease as a reset of the whole snapshot rather than
 mixing pre-reset and post-reset values. Use an epoch or reset identifier when a
@@ -223,6 +223,8 @@ atomicity.
 
 <!-- catalog:related:start -->
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
-- [Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts](locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md)
+- [Locate a Quantile Rank in a Fixed-Bucket Histogram](locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md)
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

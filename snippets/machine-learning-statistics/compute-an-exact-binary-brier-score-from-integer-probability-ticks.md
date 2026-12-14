@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, brier-score, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ reduced Brier score without floating-point rounding.
 
 ## When to Use
 
-Use this algorithm when a non-empty evaluation batch contains binary outcomes
+Use the Brier score when a non-empty evaluation batch contains binary outcomes
 and probability forecasts already quantized to one common scale. It is useful
 for reproducible checks, exact regression assertions, and comparisons where
 small floating-point representation differences would be distracting. Lower
@@ -146,17 +147,18 @@ addition, and the final fraction reduction depend on operand bit lengths. Under
 the declared limits, both the unreduced numerator and denominator are at most
 `100_000 * (10**9)**2`, which fits in 77 bits.
 
-The score combines probability calibration and confidence into one mean
-squared error; it does not explain which component caused a difference. The
-function accepts only exact tuples, one shared integer scale, unweighted binary
-outcomes, and no missing values. It does not rank forecasts, select a decision
-threshold, decompose calibration, estimate uncertainty, perform inference, or
-choose between models.
+The score combines probability calibration and confidence into one mean squared
+error; it does not explain which component caused a difference. The function accepts
+only exact tuples, one shared integer scale, unweighted binary outcomes, and no
+missing values. The score depends on the probability values, not just their order. A
+transformation that preserves ranking can change the score.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Select a Forecast Vector Only When It Beats a Frozen Baseline](select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

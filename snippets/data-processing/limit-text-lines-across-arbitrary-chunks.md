@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [text-and-unicode, line-splitting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -149,4 +150,6 @@ individual chunks bounded when a chunk can contain many short lines.
 <!-- catalog:related:start -->
 - [Split Quoted and Bracketed Log Fields](split-quoted-and-bracketed-log-fields.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

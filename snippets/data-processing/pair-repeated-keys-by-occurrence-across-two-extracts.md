@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, duplicate-keys]
 tested_python:
   - "3.14"
 dependencies: []
@@ -86,5 +87,7 @@ or reconcile by timestamp if the order alone is insufficient.
 
 <!-- catalog:related:start -->
 - [Predict Join Row Counts Before Materializing Matches](predict-join-row-counts-before-materializing-matches.md)
-- [Merge-Join Bounded Sorted Records with Duplicate-Key Cartesian Matches](merge-join-bounded-sorted-records-with-duplicate-key-cartesian-matches.md)
+- [Merge-Join Sorted Records with Duplicate-Key Cartesian Matches](merge-join-bounded-sorted-records-with-duplicate-key-cartesian-matches.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

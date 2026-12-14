@@ -1,10 +1,11 @@
 ---
-title: "Rank and Unrank Distinct Permutations of a Bounded Integer Multiset in Lexicographic Order"
+title: "Rank and Unrank Distinct Permutations of an Integer Multiset in Lexicographic Order"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, permutations, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - rank-and-unrank-index-combinations-in-itertools-combinations-order.md
 ---
 
-# Rank and Unrank Distinct Permutations of a Bounded Integer Multiset in Lexicographic Order
+# Rank and Unrank Distinct Permutations of an Integer Multiset in Lexicographic Order
 
 ## Idea and Problem
 
@@ -237,16 +238,17 @@ storage costs grow with rank width even though one result is reached without
 enumerating earlier arrangements. The size bound makes the domain finite; it
 does not make exhaustive traversal practical.
 
-Lexicographic order is fixed to signed integer values. The implementation
-rejects Booleans, out-of-range integers, wrong multiplicities, and invalid
-ranks. It does not accept custom comparison orders, treat equal-valued indexes
-as distinguishable, materialize the permutation space, or provide random
-selection from an unbounded factorial domain.
+Lexicographic order is fixed to signed integer values. The implementation rejects
+Booleans, out-of-range integers, wrong multiplicities, and invalid ranks. Swapping
+equal values leaves the same permutation. If occurrences have separate identities,
+rank distinct positions instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Permutations in itertools.permutations Order](rank-and-unrank-index-permutations-in-itertools-permutations-order.md)
-- [Return the Next Lexicographic Permutation of Bounded Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
+- [Return the Next Lexicographic Permutation of Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

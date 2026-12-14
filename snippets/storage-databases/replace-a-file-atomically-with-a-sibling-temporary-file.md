@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - resource-management
+tags: [files-and-paths, atomic-writes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,13 +25,12 @@ the old target remains in place and the temporary is removed.
 
 ## When to Use
 
-Use this recipe for small state files, generated configuration, or other local
-artifacts that one process writes as a complete new version. The parent
-directory must already exist and be trusted. Choose explicit permissions for a
-new file; an existing regular file keeps its ordinary user/group/other
-permission bits. Use a
-database or a lock when several related files or concurrent writers require a
-transaction or conflict detection.
+For example, replace a small state file or generated configuration when a single
+writer publishes each version in full. The parent directory must already exist and
+be trusted. Choose explicit permissions for a new file; an existing regular file
+keeps its ordinary user/group/other permission bits. Use a database or a lock when
+several related files or concurrent writers require a transaction or conflict
+detection.
 
 ## Implementation
 
@@ -163,5 +163,7 @@ bits, ownership, extended attributes, access-control lists, or timestamps.
 
 <!-- catalog:related:start -->
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
-- [Sort Newline-Terminated Binary Records with Bounded Merge Passes](../algorithms-data-structures/sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+- [Sort Newline-Terminated Binary Records with Merge Passes](../algorithms-data-structures/sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

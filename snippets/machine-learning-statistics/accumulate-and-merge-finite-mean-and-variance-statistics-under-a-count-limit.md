@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [descriptive-statistics, variance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -296,10 +297,10 @@ statistics exact. Individually finite values can still produce an
 unrepresentable delta or squared deviation; the operation then fails without
 changing either input state.
 
-The constructor validates structural invariants but cannot prove that a
-manually created non-empty state came from real observations. The algorithm
-does not retain samples, remove a prior sample, track weights, ignore missing
-values, estimate higher moments, or provide a concurrency protocol.
+The constructor validates structural invariants but cannot prove that a manually
+created non-empty state came from real observations. Once the state is merged,
+individual observations cannot be recovered. Keep separate batch states if you might
+have to exclude a batch later.
 
 ## Related Snippets
 
@@ -307,4 +308,6 @@ values, estimate higher moments, or provide a concurrency protocol.
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Compute a Wilson Score Interval for a Binomial Proportion](compute-a-wilson-score-interval-for-a-binomial-proportion.md)
 - [Fit and Apply a Frozen pandas Median Z-Score Profile](fit-and-apply-a-frozen-pandas-median-z-score-profile.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

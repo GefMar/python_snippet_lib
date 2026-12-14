@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - networking
   - validation
+tags: [clients-and-pagination, middleware]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Compose bounded synchronous HTTP transformations by running request callbacks forward, one terminal handler once, and response callbacks in reverse.
+Run HTTP request layers in order and response layers in reverse around a single call to the terminal handler.
 
 Frozen request, response, and layer records make the data flow explicit. The
 runner validates the initial request and the entire layer structure before any
@@ -27,11 +28,10 @@ it to the next stage.
 
 ## When to Use
 
-Use this pattern for a small in-memory HTTP processing chain whose ordering and
-failure boundaries must be obvious. Each layer has one request transformation
-and one response transformation, and the terminal callable alone produces the
-first response. Build the layer tuple from trusted callables before handling a
-request.
+Put paired transformations in one chain when the response must pass back through
+the same layers in reverse. Each layer has one request transformation and one
+response transformation, and the terminal callable alone produces the first
+response. Build the layer tuple from trusted callables before handling a request.
 
 The deliberately narrow value grammar suits adapters and protocol exercises
 that have already parsed and bounded their inputs. Put guaranteed cleanup in a
@@ -589,11 +589,9 @@ terminal call skips every response callback; a failed response callback stops
 the reverse traversal. There is no implicit `finally` phase, rollback, or close
 hook, so layers must not assume that reverse traversal owns resource cleanup.
 
-The runner supplies no sockets or HTTP parser, asynchronous or streaming
-execution, retry or redirect policy, cookies, caching, authentication, timeout,
-cancellation, rollback, close operation, or resource ownership. It also does
-not inspect callable signatures or recursively freeze state captured by trusted
-callbacks.
+The runner does not retry the whole chain. If a read is safe to repeat, put the
+retry inside the terminal handler so request and response transformations still
+run only once on success.
 
 The optional terminal uses a local policy: 200 requires nonblank text, 204 is a warning and all other statuses fail. It returns a new representation without forwarding stale headers. The transport must own timeouts and cleanup, and the caller must know that the read is safe to repeat. HTTP status, validation, parsing and transformation failures never trigger a retry.
 
@@ -603,4 +601,6 @@ The optional terminal uses a local policy: 200 requires nonblank text, 204 is a 
 - [Release a Pooled Response Connection Only After Clean EOF](release-a-pooled-response-connection-only-after-clean-eof.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Compensate Completed Workflow Steps in Reverse Order](../reliability-resilience/compensate-completed-workflow-steps-in-reverse-order.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

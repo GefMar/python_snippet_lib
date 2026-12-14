@@ -1,10 +1,11 @@
 ---
-title: "Cover One Half-Open Integer Target with the Fewest Bounded Intervals"
+title: "Cover One Half-Open Integer Target with the Fewest Intervals"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, interval-cover]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - select-a-minimum-cost-set-cover-with-canonical-ties.md
 ---
 
-# Cover One Half-Open Integer Target with the Fewest Bounded Intervals
+# Cover One Half-Open Integer Target with the Fewest Intervals
 
 ## Idea and Problem
 
@@ -208,16 +209,18 @@ targets and empty candidate intervals are rejected so that every successful
 step must make strict progress. Duplicate, containing, disjoint, and entirely
 outside candidates are allowed and retain their original indexes.
 
-The result minimizes only candidate count. The farthest-reach and
-original-index rule fixes each local choice, but a different optimal cover can
-have a lexicographically smaller complete index tuple. The function does not
-support costs, priorities, circular ranges, online insertions, all-optimum
-enumeration, or approximate gap filling.
+The result minimizes only candidate count. The farthest-reach and original-index
+rule fixes each local choice, but a different optimal cover can have a
+lexicographically smaller complete index tuple. Choosing the farthest reach
+minimizes the number of intervals, not their price. A longer interval could cost
+more than two shorter ones together.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
-- [Choose a Deterministic Minimum Point Set Stabbing Bounded Closed Integer Intervals](choose-a-deterministic-minimum-point-set-stabbing-bounded-closed-integer-intervals.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Choose a Deterministic Minimum Point Set Stabbing Closed Integer Intervals](choose-a-deterministic-minimum-point-set-stabbing-bounded-closed-integer-intervals.md)
 - [Select a Minimum-Cost Set Cover with Canonical Ties](select-a-minimum-cost-set-cover-with-canonical-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

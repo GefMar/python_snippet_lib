@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [descriptive-statistics, geometric-mean]
 tested_python:
   - "3.14"
 dependencies: []
@@ -61,4 +62,6 @@ The result is approximate. The list stores one ratio per pair. Repeating one cas
 <!-- catalog:related:start -->
 - [Combine Equal-Distance Speeds with an Exact Harmonic Mean](combine-equal-distance-speeds-with-an-exact-harmonic-mean.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

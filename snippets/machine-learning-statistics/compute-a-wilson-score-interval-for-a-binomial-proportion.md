@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [distributions, wilson-interval]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,7 +26,7 @@ probability range after a small floating-point clamp.
 
 ## When to Use
 
-Use this algorithm for a fixed set of independent Bernoulli trials when you
+Use a Wilson interval for a fixed set of independent Bernoulli trials when you
 need an approximate interval for one unknown success probability. Supply the
 confidence level chosen before inspecting the result. Use a statistics package
 or a domain-specific model for weighted observations, clustered data,
@@ -117,14 +118,13 @@ assert (
 
 ## Trade-offs and Limitations
 
-Wilson bounds are an approximate frequentist interval under a binomial model;
-they are not a posterior probability, prediction interval, effect-size rule,
-or proof that one group is better than another. The implementation rejects
-zero trials instead of inventing an interval without observations. Extremely
-high confidence produces wide bounds and can magnify floating-point limits.
-Calling the function repeatedly during data collection or across many groups
-requires a sequential or multiple-comparison design that this snippet does not
-provide. Use an exact, Bayesian, clustered, or overdispersed model when its
+Wilson bounds are an approximate frequentist interval under a binomial model; they
+are not a posterior probability, prediction interval, effect-size rule, or proof
+that one group is better than another. The implementation rejects zero trials
+instead of inventing an interval without observations. Extremely high confidence
+produces wide bounds and can magnify floating-point limits. Repeated interim checks
+or comparisons across many groups require a separate plan for controlling error
+rates. Use an exact, Bayesian, clustered, or overdispersed model when its
 assumptions better match the data-generating process.
 
 ## Related Snippets
@@ -132,4 +132,6 @@ assumptions better match the data-generating process.
 <!-- catalog:related:start -->
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

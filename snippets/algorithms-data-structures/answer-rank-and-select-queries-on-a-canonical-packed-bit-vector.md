@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, rank-select, bisect]
 tested_python:
   - "3.13"
   - "3.14"
@@ -286,15 +287,16 @@ more space than a sampled or compressed rank/select index, and select is not
 constant time. Repeated calls rebuild the table; retain a purpose-built index
 when the same payload serves many batches.
 
-The profile is MSB-first and rejects alternate byte lengths or non-zero low
-padding. It is immutable and supports only one-bit rank and select. It does not
-provide zero-bit queries, mutation, streaming, dynamic updates, bitwise
-combination, or serialization from an unpacked Boolean tuple.
+The profile is MSB-first and rejects alternate byte lengths or non-zero low padding.
+It is immutable and supports only one-bit rank and select. To count zero bits in a
+prefix, subtract its set-bit count from its length.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain a Bounded Integer Multiset with Fenwick Rank and Select](maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
-- [Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
-- [Pack and Restore a Bounded Strictly Increasing Integer Sequence with Elias–Fano](../configuration-serialization/pack-and-restore-a-bounded-strictly-increasing-integer-sequence-with-elias-fano.md)
+- [Maintain an Integer Multiset with Fenwick Rank and Select](maintain-a-bounded-integer-multiset-with-fenwick-rank-and-select.md)
+- [Decide Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
+- [Pack and Restore Increasing Integers with Elias–Fano](../configuration-serialization/pack-and-restore-a-bounded-strictly-increasing-integer-sequence-with-elias-fano.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

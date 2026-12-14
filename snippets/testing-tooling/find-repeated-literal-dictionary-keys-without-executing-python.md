@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [source-analysis, duplicate-keys, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,10 @@ Use the built-in AST to distinguish actual scalar literals from computed express
 
 ## When to Use
 
-Use this as a small source-review check on trusted, size-limited text. A result contains the later literal's representation, the line of its first matching occurrence, and its own line. Lines are one-based; there is no runtime value lookup.
+Catch repeated literal keys in a small trusted Python file before evaluating
+the dictionary hides the earlier entry. A result contains the later literal's
+representation, the line of its first matching occurrence, and its own line.
+Lines are one-based; there is no runtime value lookup.
 
 ## Implementation
 
@@ -77,5 +81,7 @@ This is not a full duplicate-key checker. It skips expressions such as negative 
 
 <!-- catalog:related:start -->
 - [Extract Function Default Expressions from Python Source](extract-function-default-expressions-from-python-source.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

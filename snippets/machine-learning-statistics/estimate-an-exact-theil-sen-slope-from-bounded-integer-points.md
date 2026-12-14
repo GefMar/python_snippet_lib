@@ -1,9 +1,10 @@
 ---
-title: "Estimate an Exact Theil-Sen Slope from Bounded Integer Points"
+title: "Estimate an Exact Theil-Sen Slope from Integer Points"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [regression, theil-sen, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - calculate-a-symmetrically-trimmed-mean.md
 ---
 
-# Estimate an Exact Theil-Sen Slope from Bounded Integer Points
+# Estimate an Exact Theil-Sen Slope from Integer Points
 
 ## Idea and Problem
 
@@ -171,4 +172,6 @@ need to inspect data quality and modelling assumptions.
 - [Compute Exact Squared Pearson Correlation with Direction](compute-exact-squared-pearson-correlation-with-direction.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Regression](README.md#regression)
 <!-- catalog:related:end -->

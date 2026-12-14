@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [pandas, wide-to-long, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -31,7 +32,7 @@ result is explicitly sorted by original input row and then period.
 
 ## When to Use
 
-Use this integration when a bounded table stores the same measurements in
+Use a wide-to-long reshape when a bounded table stores the same measurements in
 period-suffixed columns and a long table is easier to group, plot, or export.
 Column names follow the fixed `<stub>__<period>` grammar: stubs are bounded
 ASCII identifiers, the separator is `__`, and periods are canonical unsigned
@@ -429,4 +430,6 @@ rules.
 - [Build a Bounded Structural Profile of a pandas DataFrame](build-a-bounded-structural-profile-of-a-pandas-dataframe.md)
 - [Aggregate pandas Groups into Explicit Flat Columns](aggregate-pandas-groups-into-explicit-flat-columns.md)
 - [Enforce a Many-to-One pandas Left-Merge Contract](enforce-a-many-to-one-pandas-left-merge-contract.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

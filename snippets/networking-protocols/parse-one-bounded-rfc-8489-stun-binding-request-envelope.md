@@ -1,11 +1,12 @@
 ---
-title: "Parse One Bounded RFC 8489 STUN Binding Request Envelope"
+title: "Parse One RFC 8489 STUN Binding Request Envelope"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, stun, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md
 ---
 
-# Parse One Bounded RFC 8489 STUN Binding Request Envelope
+# Parse One RFC 8489 STUN Binding Request Envelope
 
 ## Idea and Problem
 
-Parse one complete STUN Binding request into its transaction ID and ordered raw attributes without claiming to process the protocol.
+Extract the transaction ID and ordered raw attributes from a STUN Binding request.
 
 An RFC 8489 message has a fixed 20-byte header followed by four-byte-aligned
 type-length-value attributes. The header's type, declared body length, magic
@@ -32,10 +33,9 @@ framing.
 
 ## When to Use
 
-Use this recipe for bounded packet inspection, protocol fixtures, or the first
-syntax boundary of a component that expects exactly one already-framed STUN
-Binding request. The caller must already own the datagram boundary or have
-framed one message from a stream.
+Pass a single framed Binding request when inspecting a packet or checking a
+fixture. The caller must already own the datagram boundary or have framed one
+message from a stream.
 
 Use a maintained STUN, ICE, or TURN implementation for network traversal and
 production request handling. Structural success does not authenticate a peer,
@@ -194,16 +194,16 @@ Attribute order, duplicates, and unknown type codes are preserved because RFC
 `comprehension_required` flag reports only the type-code range; it does not say
 whether this implementation understands that attribute.
 
-The function accepts only Binding requests and does not decode attribute
-values, consult a registry, check placement rules, verify `FINGERPRINT` or
-`MESSAGE-INTEGRITY`, derive addresses, authenticate credentials, run ICE or
-TURN, retransmit, apply timers, frame TCP/TLS, or perform network I/O. A
-successfully parsed request remains untrusted input.
+The parser checks Binding request framing, not the meaning or placement of
+attributes. Verify `FINGERPRINT`, `MESSAGE-INTEGRITY` and credentials separately.
+A well-formed request is still untrusted.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
+- [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
 - [Parse One Complete Unfragmented WebSocket Data Frame Under Role Masking Rules](parse-one-complete-unfragmented-websocket-data-frame-under-role-masking-rules.md)
-- [Compute a 16-Bit Internet Checksum Across Bounded Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
+- [Compute a 16-Bit Internet Checksum Across Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

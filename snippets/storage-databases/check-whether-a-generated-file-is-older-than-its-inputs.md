@@ -5,6 +5,7 @@ use_cases:
   - automation
   - caching
   - validation
+tags: [files-and-paths, timestamps]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Decide whether a generated file needs rebuilding by comparing its modification time with every declared input without changing any filesystem metadata.
+Decide whether an output needs rebuilding by comparing its modification time with those of its declared inputs.
 
 A missing output is stale, while an existing output remains fresh when its
 timestamp equals or exceeds all input timestamps. Materializing and validating
@@ -26,11 +27,11 @@ missing source or an unsupported file type.
 
 ## When to Use
 
-Use this recipe for a local build or export whose inputs and output are regular
-files on a trusted, stable filesystem. The inputs must form a finite, non-empty
-iterable, and modification time must be an acceptable freshness signal. Prefer
-content digests or a build system with dependency tracking when metadata can be
-preserved, rounded, or changed independently of file content.
+Use modification times for local builds only when the inputs and output are
+regular files on a stable, trusted filesystem. The inputs must form a finite,
+non-empty iterable, and modification time must be an acceptable freshness signal.
+Prefer content digests or a build system with dependency tracking when metadata
+can be preserved, rounded, or changed independently of file content.
 
 ## Implementation
 
@@ -158,4 +159,6 @@ identity signal at the cost of reading every byte.
 <!-- catalog:related:start -->
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

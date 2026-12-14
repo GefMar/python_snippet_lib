@@ -6,6 +6,7 @@ use_cases:
   - interoperability
   - parsing
   - validation
+tags: [binary-formats, intflag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,10 @@ values use complement semantics even under a strict boundary.
 
 ## When to Use
 
-Use this at a configuration or protocol boundary whose producer and consumer
-share one versioned bit assignment and where unknown bits must fail closed. The
-named composite remains convenient inside the definition, while decoded output
-always lists canonical atomic members in definition order.
+Reject unknown flags when both ends of a protocol share the same versioned
+assignment of bits to capabilities. The named composite remains convenient
+inside the definition, while decoded output always lists canonical atomic
+members in definition order.
 
 Use a more forward-compatible representation when newer producers may add bits
 that older consumers must preserve. Prefer a schema-specific enum rather than
@@ -143,6 +144,8 @@ operation; authorization remains a separate decision.
 
 <!-- catalog:related:start -->
 - [Convert a Weekday Bitmask to a Canonical Cron Schedule](convert-a-weekday-bitmask-to-a-canonical-cron-schedule.md)
-- [Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
+- [Pack Boolean Values into Bytes and Preserve the Bit Length](pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md)
 - [Parse and Format a Strict W3C traceparent Version 00 Value](../networking-protocols/parse-and-format-a-strict-w3c-traceparent-version-00-value.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

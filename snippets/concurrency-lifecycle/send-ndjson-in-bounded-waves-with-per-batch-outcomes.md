@@ -1,10 +1,11 @@
 ---
-title: "Send NDJSON in Bounded Waves with Per-Batch Outcomes"
+title: "Send NDJSON in Waves with Per-Batch Outcomes"
 snippet_type: recipe
 use_cases:
   - concurrency-control
   - serialization
   - resource-management
+tags: [async-tasks, ndjson, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md
 ---
 
-# Send NDJSON in Bounded Waves with Per-Batch Outcomes
+# Send NDJSON in Waves with Per-Batch Outcomes
 
 ## Idea and Problem
 
@@ -146,5 +147,7 @@ taken effect. Reconcile uncertain deliveries before resubmitting.
 <!-- catalog:related:start -->
 - [Keep Expected Item Failures Local in an asyncio TaskGroup](keep-expected-item-failures-local-in-an-asyncio-taskgroup.md)
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
-- [Decode Bounded JSON Lines Across Arbitrary Text Chunks](../data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+- [Parse JSON Lines Across Text Chunks with Size Limits](../data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

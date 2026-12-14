@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, line-clipping, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -100,5 +101,7 @@ ownership rule if the shared edge must belong to only one tile.
 
 <!-- catalog:related:start -->
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
-- [Simplify a Bounded Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons](simplify-a-bounded-integer-polyline-with-exact-ramer-douglas-peucker-distance-comparisons.md)
+- [Simplify an Integer Polyline with Exact Ramer-Douglas-Peucker Distance Comparisons](simplify-a-bounded-integer-polyline-with-exact-ramer-douglas-peucker-distance-comparisons.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

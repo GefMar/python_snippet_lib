@@ -5,6 +5,7 @@ use_cases:
   - automation
   - concurrency-control
   - lifecycle-management
+tags: [queues-and-scheduling, periodic-jobs, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Own one persistent thread pool that submits each periodic key at most once until its current future reaches a terminal state.
+Skip a periodic job if its previous run is still queued or running in the thread pool.
 
 A slow periodic callback should not build a queue of duplicate invocations.
 Keep one future slot per fixed key, harvest all completed slots before each
@@ -27,10 +28,10 @@ time. Late ticks then coalesce naturally instead of replaying missed periods.
 
 ## When to Use
 
-Use this owner for a small fixed set of trusted blocking callbacks that may run
-concurrently across keys but must never overlap with themselves. Call `tick()`
-from one lifecycle thread, inject a monotonic clock for deterministic tests,
-and give every callback its own bounded I/O timeout so `close()` can finish.
+Give each periodic callback a stable key. Different keys may overlap; repeated
+runs of the same key may not. Call `tick()` from one lifecycle thread, inject a
+monotonic clock for deterministic tests, and give every callback its own bounded
+I/O timeout so `close()` can finish.
 
 Use an asynchronous task owner for coroutine-native work, a process boundary
 for work that must be terminated, or a durable scheduler when occurrences must
@@ -428,7 +429,9 @@ schedulers can mutate the same future slots safely.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Refresh Bounded Named Targets at Their Nearest Monotonic Deadline](refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md)
+- [Refresh Named Targets at Their Nearest Monotonic Deadline](refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md)
 - [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md)
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

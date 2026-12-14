@@ -1,10 +1,11 @@
 ---
-title: "Compute Full-Window Trailing Maxima with a Monotonic Index Deque"
+title: "Track Sliding Window Maxima with a Monotonic Deque"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, monotonic-queue]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/yield-stream-items-with-bounded-neighbor-context.md
 ---
 
-# Compute Full-Window Trailing Maxima with a Monotonic Index Deque
+# Track Sliding Window Maxima with a Monotonic Deque
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ without rescanning the window.
 
 ## When to Use
 
-Use this algorithm for a bounded in-memory integer sequence when every complete
+Use a monotonic deque for a bounded in-memory integer sequence when every complete
 count-based trailing window needs a maximum and repeatedly calling `max()` would
 do unnecessary work. Output position `i` summarizes
 `values[i:i + width]` and ends at input position `i + width - 1`.
@@ -126,15 +127,16 @@ Every index enters and leaves the deque at most once, so calculation takes
 and the materialized result stores `n - width + 1` integers.
 
 Equal candidates keep only the newest index internally, but the public result
-contains values only and defines no first-or-last argmax policy. Inputs are
-exact signed 64-bit integers; floats, decimals, missing values, partial leading
-windows, centered windows, time-based windows, incremental replacement, and
-unbounded-stream behavior are outside the contract.
+contains values only and defines no first-or-last argmax policy. Only full trailing
+windows of signed 64-bit integers contribute. A width of three means three
+observations, not three seconds.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Full-Window Trailing Medians for Bounded Integers](../machine-learning-statistics/compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+- [Compute Exact Full-Window Trailing Medians for Integers](../machine-learning-statistics/compute-exact-full-window-trailing-medians-for-bounded-integers.md)
 - [Compute a Row-Wise Maximum of Rolling Minima](../machine-learning-statistics/compute-a-row-wise-maximum-of-rolling-minima.md)
 - [Yield Stream Items with Bounded Neighbor Context](../data-processing/yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [snapshots-and-retention, storage-tiers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Intersect one half-open time range with ordered storage-tier cutovers so every instant is routed exactly once without building a query string.
+Split a time range at storage cutovers so each instant belongs to exactly one query interval.
 
 The first tier covers the unbounded past and every later tier begins at an
 explicit timezone-aware instant. Inputs and cutovers are normalized to UTC;
@@ -27,11 +28,11 @@ cover `[start, end)` without gaps, overlap, or empty boundary fragments.
 
 ## When to Use
 
-Use this algorithm when historical and recent data live behind different
-storage adapters and one request may cross their cutovers. Keep the tier policy
-small, explicit, and sourced from trusted configuration. Each adapter must use
-its returned segment bounds with half-open semantics. Use a database-native union or
-partition planner when the storage engine already owns this routing policy.
+A single request may need both a recent-data store and a historical archive. Keep
+the tier policy small, explicit, and sourced from trusted configuration. Each
+adapter must use its returned segment bounds with half-open semantics. Use a
+database-native union or partition planner when the storage engine already owns
+this routing policy.
 
 ## Implementation
 
@@ -179,4 +180,6 @@ reads, so callers should use one immutable policy snapshot for the whole query.
 - [Select Snapshot Representatives by UTC Calendar Buckets](select-snapshot-representatives-by-utc-calendar-buckets.md)
 - [Find a Point in Disjoint Half-Open Intervals](../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Cluster Bounded Integer Points with Canonical Graph-Policy DBSCAN"
+title: "Cluster Integer Points with DBSCAN and Deterministic Border Assignments"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [clustering-and-similarity, dbscan]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-an-exact-adjusted-rand-index-from-two-bounded-integer-partitions.md
 ---
 
-# Cluster Bounded Integer Points with Canonical Graph-Policy DBSCAN
+# Cluster Integer Points with DBSCAN and Deterministic Border Assignments
 
 ## Idea and Problem
 
@@ -264,16 +265,18 @@ points and `D` dimensions, while union-find, labels, and result storage use
 materializes `O(N²)` adjacency for clarity. Exact integer distances avoid
 rounding but can be slower than vectorized numeric operations.
 
-Cluster IDs are canonical only relative to the supplied point order. The
-smallest-ID border rule is an explicit policy, not a claim that all DBSCAN
-libraries return the same partition for ambiguous border points. This version
-does not provide floating metrics, weights, approximate neighbors, spatial
-indexes, incremental updates, or a model for predicting labels of new points.
+Cluster IDs are canonical only relative to the supplied point order. The smallest-ID
+border rule is an explicit policy, not a claim that all DBSCAN libraries return the
+same partition for ambiguous border points. Adding a point can turn a border point
+into a core point and join two clusters. Assigning the new point to a nearest label
+would miss that change.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Silhouette Coefficients from a Bounded Integer Dissimilarity Matrix](compute-exact-silhouette-coefficients-from-a-bounded-integer-dissimilarity-matrix.md)
+- [Compute Exact Silhouette Coefficients from an Integer Dissimilarity Matrix](compute-exact-silhouette-coefficients-from-a-bounded-integer-dissimilarity-matrix.md)
 - [Fit Exact One-Dimensional k-Means with Contiguous-Cluster DP](fit-exact-one-dimensional-k-means-with-contiguous-cluster-dp.md)
-- [Compute an Exact Adjusted Rand Index from Two Bounded Integer Partitions](compute-an-exact-adjusted-rand-index-from-two-bounded-integer-partitions.md)
+- [Compute an Exact Adjusted Rand Index from Two Integer Partitions](compute-an-exact-adjusted-rand-index-from-two-bounded-integer-partitions.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

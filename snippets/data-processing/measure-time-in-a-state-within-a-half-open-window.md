@@ -3,6 +3,7 @@ title: "Measure Time in a State Within a Half-Open Window"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [time-series, state-duration]
 tested_python:
   - "3.14"
 dependencies: []
@@ -215,4 +216,6 @@ contradictory events are repaired.
 <!-- catalog:related:start -->
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
 - [Find a Point in Disjoint Half-Open Intervals](../algorithms-data-structures/find-a-point-in-disjoint-half-open-intervals.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

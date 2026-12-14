@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [text-and-unicode, offsets, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -112,4 +113,6 @@ separator and column rules when they differ.
 <!-- catalog:related:start -->
 - [Map UTF-16 Code-Unit Offsets to Python String Boundaries](map-utf-16-code-unit-offsets-to-python-string-boundaries.md)
 - [Replace Selected Python NAME Tokens without Touching Strings or Comments](../testing-tooling/replace-selected-python-name-tokens-without-touching-strings-or-comments.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

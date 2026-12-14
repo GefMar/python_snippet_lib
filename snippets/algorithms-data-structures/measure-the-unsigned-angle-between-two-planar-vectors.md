@@ -3,6 +3,7 @@ title: "Measure the Unsigned Angle Between Two Planar Vectors"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [geometry, vectors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -63,6 +64,8 @@ This computes an unsigned angle and does not identify clockwise versus countercl
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Finite Cosine Similarity with Scaled Norms](../machine-learning-statistics/compute-a-bounded-finite-cosine-similarity-with-scaled-norms.md)
+- [Compute a Finite Cosine Similarity with Scaled Norms](../machine-learning-statistics/compute-a-bounded-finite-cosine-similarity-with-scaled-norms.md)
 - [Compute an Exact Area Centroid for a Simple Integer Polygon](compute-an-exact-area-centroid-for-a-simple-integer-polygon.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

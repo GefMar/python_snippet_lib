@@ -1,10 +1,11 @@
 ---
-title: "Correlate Bounded Async Results by Original Task as They Complete"
+title: "Correlate Async Results by Original Task as They Complete"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [async-tasks, as-completed, asyncio]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - collect-thread-pool-results-and-errors-as-futures-complete.md
 ---
 
-# Correlate Bounded Async Results by Original Task as They Complete
+# Correlate Async Results by Original Task as They Complete
 
 ## Idea and Problem
 
-Collect a bounded set of already-started tasks in completion order while retaining each original task's stable label and cleaning up every owned task on all exits.
+Match tasks to labels as they finish and clean up outstanding tasks if collection stops early.
 
 Asynchronous iteration over `asyncio.as_completed()` yields the originally
 supplied task objects on Python 3.13 or later. A task-to-label map can therefore
@@ -30,10 +31,9 @@ raising.
 
 ## When to Use
 
-Use this pattern inside a running event loop for an exact tuple of 1 through 32
-unique, already-created, still-pending `asyncio.Task` objects from that same
-loop. Give each task a unique conservative ASCII label and use completion-order
-outcomes when early processing or task identity matters more than input order.
+Pass a tuple of 1 to 32 distinct pending tasks created on the current event loop.
+Give each task a unique conservative ASCII label and use completion-order outcomes
+when early processing or task identity matters more than input order.
 
 The caller owns every task until the complete validation pass succeeds. After
 that point the collector owns all of them through completion or cleanup. Use a
@@ -275,6 +275,8 @@ caller's ownership.
 
 <!-- catalog:related:start -->
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
-- [Race a Preferred Async Read Against Bounded Alternatives](race-a-preferred-async-read-against-bounded-alternatives.md)
+- [Race a Preferred Async Read Against Alternatives](race-a-preferred-async-read-against-bounded-alternatives.md)
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

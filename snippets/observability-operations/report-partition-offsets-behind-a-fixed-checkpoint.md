@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - observability
   - validation
+tags: [health-checks, consumer-lag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Compare current partition offsets with one fixed target checkpoint and report every positive gap in deterministic order.
+Report which partitions are still behind a checkpoint and how far each has to go.
 
 A single aggregate offset can hide a stalled partition. Indexing both snapshots
 by `(shard, partition)` makes topology equality explicit before comparison and
@@ -26,10 +27,9 @@ a missing or incompatible baseline.
 
 ## When to Use
 
-Use this algorithm when a caller has two finite, atomically captured offset
-snapshots for the same immutable partition topology. The target may be a
-previously recorded source checkpoint or any other fixed progress boundary.
-Use broker-specific monitoring when partitions can be added, removed,
+Collect each snapshot atomically and use the same partition layout for both. The
+target may be a previously recorded source checkpoint or any other fixed progress
+boundary. Use broker-specific monitoring when partitions can be added, removed,
 truncated, renumbered, or moved between offset epochs.
 
 ## Implementation
@@ -162,4 +162,6 @@ the surrounding monitoring system.
 <!-- catalog:related:start -->
 - [Classify Required Health Stamps by Freshness](classify-required-health-stamps-by-freshness.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

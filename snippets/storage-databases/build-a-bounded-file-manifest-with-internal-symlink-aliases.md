@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded File Manifest with Internal Symlink Aliases"
+title: "Build a File Manifest with Internal Symlink Aliases"
 snippet_type: recipe
 use_cases:
   - persistence
   - resource-management
   - validation
+tags: [files-and-paths, manifests, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md
 ---
 
-# Build a Bounded File Manifest with Internal Symlink Aliases
+# Build a File Manifest with Internal Symlink Aliases
 
 ## Idea and Problem
 
-Build a deterministic manifest by classifying a bounded directory tree before resolving symbolic-link aliases to tokenized regular files.
+Build a directory manifest that distinguishes regular files from symbolic links to those files.
 
 The two-phase design makes traversal order irrelevant: every regular file is
 offered to a caller-supplied extractor first, and aliases are resolved only
@@ -28,10 +29,10 @@ recognize.
 
 ## When to Use
 
-Use this recipe for a locally controlled, quiescent resource directory whose
-regular files can be described by a short printable token, such as a format or
-compatibility identifier. Choose entry, depth, path, and token limits from the
-expected directory shape before scanning unfamiliar content.
+Each regular file must map to a short printable token such as a compatibility
+identifier. Keep the directory unchanged during the scan. Choose entry, depth,
+path, and token limits from the expected directory shape before scanning
+unfamiliar content.
 
 Use a plain symlink audit when no file-specific token is needed. Do not use a
 path-based manifest as an authorization boundary for a tree that another
@@ -368,7 +369,9 @@ semantics rather than defining a cross-platform normalization format.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Symlinks in a Bounded Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Audit Symlinks in a Directory Tree](../security-privacy/audit-symlinks-in-a-bounded-directory-tree.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - data-transformation
+tags: [settings, delete-sentinel]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,12 +27,11 @@ copied, while non-mapping leaves keep their original identity.
 
 ## When to Use
 
-Use this recipe for acyclic, string-keyed configuration patches where an
-omitted key means "leave unchanged" and an explicit marker means "delete".
-It works when mappings merge recursively but sequences and other values should
-replace a prior value whole. Keep the sentinel inside trusted Python code; use
-a schema-defined wire representation when patches cross a serialization or
-trust boundary.
+Distinguish three patch operations in a tree of string-keyed mappings: omit a
+key to keep it, assign a value to update it, or supply the deletion marker to
+remove it. Only mappings merge recursively; sequences are replaced. Keep the
+sentinel inside trusted Python code; use a schema-defined wire representation
+when patches cross a serialization or trust boundary.
 
 ## Implementation
 
@@ -151,4 +151,6 @@ publication of a resulting configuration atomic.
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

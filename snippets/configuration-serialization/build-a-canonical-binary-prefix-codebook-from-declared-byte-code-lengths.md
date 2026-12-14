@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, prefix-codes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,9 +28,9 @@ and detects an oversubscribed length set before any payload is processed.
 
 ## When to Use
 
-Use this construction when a trusted format or a separate model has already
-provided code lengths and both sides need the same compact lookup table. The
-result stores each code as an integer plus its explicit bit length, which keeps
+Reconstruct the same lookup table on both sides of a codec when the format
+supplies trusted code lengths instead of the codes themselves. The result
+stores each code as an integer plus its explicit bit length, which keeps
 leading zeroes unambiguous without choosing a byte-packing convention.
 
 Use a Huffman construction when frequencies must first be converted into
@@ -165,5 +166,7 @@ payloads, parse headers, add end markers, or validate a complete wire format.
 <!-- catalog:related:start -->
 - [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Register and Unregister a Bounded Single-Byte Charmap Codec](register-and-unregister-a-bounded-single-byte-charmap-codec.md)
+- [Register and Unregister a Single-Byte Charmap Codec](register-and-unregister-a-bounded-single-byte-charmap-codec.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

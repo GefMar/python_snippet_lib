@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - networking
   - validation
+tags: [http-messages, origin, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Convert one strict HTTP or HTTPS origin into a stable key with a normalized host and an explicit port.
+Normalize an HTTP or HTTPS origin to a host and explicit port while keeping the scheme part of the key.
 
 Equivalent spellings such as an uppercase DNS name, one trailing DNS root dot,
 an omitted default port, or a compressed IPv6 literal should not create
@@ -27,12 +28,11 @@ silently collapse into the same result.
 
 ## When to Use
 
-Use this helper when a bounded configuration value identifies an HTTP origin
-and equality must follow one deliberately narrow policy. Inputs may contain
-DNS names using Python's built-in IDNA codec, ordinary IPv4 literals, or
-bracketed IPv6 literals.
-The canonical key always contains `scheme://host:port`, including the default
-port, and IPv6 remains bracketed.
+Compare configured origins under the same normalization rules, for example when
+deduplicating entries. Inputs may contain DNS names using Python's built-in IDNA
+codec, ordinary IPv4 literals, or bracketed IPv6 literals. The canonical key
+always contains `scheme://host:port`, including the default port, and IPv6 remains
+bracketed.
 
 Do not use this key as an authorization decision, an SSRF defense, a DNS
 pinning mechanism, or proof that two URLs reach the same service. Use an
@@ -183,7 +183,9 @@ remain distinct.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
 - [Validate a Conservative Unicode Filename Component](../security-privacy/validate-a-conservative-unicode-filename-component.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

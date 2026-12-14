@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - resource-management
+tags: [sqlite-transactions, wal, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -104,4 +105,6 @@ throughout the scope.
 <!-- catalog:related:start -->
 - [Refresh a SQLite Read Cache After External Commits](refresh-a-sqlite-read-cache-after-external-commits.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

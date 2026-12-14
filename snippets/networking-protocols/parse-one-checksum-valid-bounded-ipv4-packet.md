@@ -1,11 +1,12 @@
 ---
-title: "Parse One Checksum-Valid Bounded IPv4 Packet"
+title: "Parse One Checksum-Valid IPv4 Packet"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, ipv4, ipaddress]
 tested_python:
   - "3.13"
   - "3.14"
@@ -17,11 +18,11 @@ related:
   - classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md
 ---
 
-# Parse One Checksum-Valid Bounded IPv4 Packet
+# Parse One Checksum-Valid IPv4 Packet
 
 ## Idea and Problem
 
-Parse one complete IPv4 packet into immutable fields while enforcing its structural byte boundaries.
+Split an IPv4 packet into validated header fields and payload without reading past its declared length.
 
 The four-bit Internet Header Length counts 32-bit words, the 16-bit total
 length covers both header and payload, and the three flag bits share a word
@@ -35,11 +36,10 @@ atomic datagram with `DF` set, `MF` clear, and offset zero.
 
 ## When to Use
 
-Use this parser for one already isolated packet image in bounded protocol
-fixtures, offline inspection, capture adapters, or a deliberately small
-decoder that needs native `IPv4Address` values. It accepts fragmented packets
-so that grouping and reassembly can remain a separate policy with its own
-resource limits and overlap rules.
+Pass a single IPv4 packet without the link-layer header, for example when
+inspecting a capture. It accepts fragmented packets so that grouping and
+reassembly can remain a separate policy with its own resource limits and overlap
+rules.
 
 Use the operating-system IP stack or a maintained packet-processing library
 for live traffic. Incremental capture framing, reassembly, option semantics,
@@ -306,21 +306,22 @@ work is bounded by the header size. The exact-length rule is intentionally
 strict: callers that receive link-layer padding or multiple packets must
 isolate the declared packet bytes before calling this function.
 
-This parser does not interpret options, reject unusual but structurally
-representable flag combinations, reassemble fragments, or decide whether an
-address, TTL, protocol number, DSCP, ECN, or Identification value is acceptable
-for a particular application. The fragment offset is returned in eight-byte
-units rather than converted to a byte position.
+Interpret options and reassemble fragments separately. A structurally valid packet
+may still have unusual flag combinations or field values that the application
+should reject. The fragment offset is returned in eight-byte units rather than
+converted to a byte position.
 
-The IPv4 checksum covers only the header. It detects some accidental changes
-but is not collision resistant, does not authenticate the sender, and says
-nothing about payload integrity, as the payload-mutation example demonstrates.
+The IPv4 checksum covers only the header. It detects some accidental changes but
+is not collision resistant, does not authenticate the sender, and says nothing
+about payload integrity.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a 16-Bit Internet Checksum Across Bounded Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
-- [Reassemble One Bounded IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md)
-- [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
-- [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+- [Compute a 16-Bit Internet Checksum Across Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
+- [Reassemble One IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md)
+- [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
+- [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - testing
   - validation
+tags: [runtime-introspection, typeddict]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ inheritance and per-key qualifiers, unlike the class's `__total__` flag.
 
 ## When to Use
 
-Use this to diagnose typos and omissions in test fixtures or string-keyed
-options. It fits when you own the declaration and deliberately accept only
-the declared keys.
+Catch misspelled or omitted keys in a test fixture or a dictionary of options.
+Only reject extra keys if the `TypedDict` describes the complete set of
+allowed names.
 
 ## Implementation
 
@@ -87,6 +88,8 @@ runtime key sets incorrect; this helper only reads those sets.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize Bounded Named Options with Explicit Default Semantics](../configuration-serialization/normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Normalize Named Options with Explicit Default Semantics](../configuration-serialization/normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Report Missing Declared Protocol Members Without Binding Descriptors](report-missing-declared-protocol-members-without-binding-descriptors.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

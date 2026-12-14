@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - serialization
+tags: [settings, defaults]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ expansion.
 
 ## When to Use
 
-Use this representation when writers hold a complete defaults-expanded
-configuration but persisted review files should show only overrides. Version
-the compact document together with its default set, and expand it before
-ordinary runtime access. Use a patch format with explicit deletion semantics
-when a configuration may intentionally omit a defaulted key.
+Store only the overrides in a reviewable file while working with a fully
+expanded configuration in memory. Version the compact document together with
+its default set, and expand it before ordinary runtime access. Use a patch
+format with explicit deletion semantics when a configuration may intentionally
+omit a defaulted key.
 
 ## Implementation
 
@@ -249,4 +250,6 @@ can still hit Python's recursion limit.
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
 - [Prune Empty Values from JSON-Like Data](prune-empty-values-from-json-like-data.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

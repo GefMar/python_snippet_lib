@@ -1,10 +1,11 @@
 ---
-title: "Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm"
+title: "Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, booth-algorithm]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-a-canonical-unicode-caseless-comparison-key.md
 ---
 
-# Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm
+# Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ the candidates advance without revisiting a quadratic number of characters.
 
 ## When to Use
 
-Use this algorithm when rotations of one already decoded string represent the
+Use Booth's algorithm when rotations of one already decoded string represent the
 same cycle and one deterministic representative is needed under exact Python
 code-point ordering. Returning both the start and rotated text preserves the
 connection to the original indexes while making the canonical value explicit.
@@ -133,4 +134,6 @@ the smallest original start index.
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
 - [Find the Leftmost Longest Exact Text Palindrome with Manacher's Algorithm](find-the-leftmost-longest-exact-text-palindrome-with-manachers-algorithm.md)
 - [Build a Canonical Unicode Caseless Comparison Key](build-a-canonical-unicode-caseless-comparison-key.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

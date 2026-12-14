@@ -1,10 +1,11 @@
 ---
-title: "Project a Bounded asyncio Call Graph Without Retaining Live Frames"
+title: "Project an asyncio Call Graph Without Retaining Live Frames"
 snippet_type: recipe
 use_cases:
   - concurrency-control
   - observability
   - resource-management
+tags: [profiling, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../concurrency-lifecycle/race-a-preferred-async-read-against-bounded-alternatives.md
 ---
 
-# Project a Bounded asyncio Call Graph Without Retaining Live Frames
+# Project an asyncio Call Graph Without Retaining Live Frames
 
 ## Idea and Problem
 
-Project one owned asyncio task's live call graph into bounded immutable diagnostic records that retain no frames, locals, filenames, or object identities.
+Capture which asyncio tasks are waiting on a task without keeping stack frames or local variables alive.
 
 Python 3.14 can capture the stack of a task and the tasks or futures awaiting
 it. Returning that graph directly would keep live frames and their local state
@@ -28,10 +29,10 @@ then releases every captured graph reference before returning.
 
 ## When to Use
 
-Use this helper from the running event loop while diagnosing one unfinished
-task in a small, caller-owned task family. Choose a frame limit from 0 through
-8 and a projected node limit from 1 through 32. A zero frame limit records only
-task labels and `awaited_by` relationships.
+Run the diagnostic on the same event loop as the unfinished task and keep the task
+family small. Choose a frame limit from 0 through 8 and a projected node limit
+from 1 through 32. A zero frame limit records only task labels and `awaited_by`
+relationships.
 
 Do not aim it at an unknown or hostile task topology. The standard-library
 capture builds its graph before this helper can enforce the projected node
@@ -287,5 +288,7 @@ local to one capture and must not be treated as persistent identities.
 <!-- catalog:related:start -->
 - [Capture a Bounded Pickle-Friendly Exception Report](capture-a-bounded-pickle-friendly-exception-report.md)
 - [Gather Async Results with Bounded Concurrency](../concurrency-lifecycle/gather-async-results-with-bounded-concurrency.md)
-- [Race a Preferred Async Read Against Bounded Alternatives](../concurrency-lifecycle/race-a-preferred-async-read-against-bounded-alternatives.md)
+- [Race a Preferred Async Read Against Alternatives](../concurrency-lifecycle/race-a-preferred-async-read-against-bounded-alternatives.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [fixtures, counters]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ shortage counts positive. Neither report includes zero differences.
 
 ## When to Use
 
-Use this in a test for unordered events, labels, or records that you can
-reduce to string identifiers. It helps when comparing sets would hide
-count differences, but comparing lists would fail on harmless reordering.
+Compare unordered events or records by string identifier when both missing and
+extra copies matter. It helps when comparing sets would hide count
+differences, but comparing lists would fail on harmless reordering.
 
 ## Implementation
 
@@ -72,5 +73,7 @@ the report.
 
 <!-- catalog:related:start -->
 - [Report Missing and Unknown Keys from a TypedDict Declaration](report-missing-and-unknown-keys-from-a-typeddict-declaration.md)
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](../storage-databases/compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](../storage-databases/compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

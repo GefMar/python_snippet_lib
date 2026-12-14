@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - retry-recovery
   - validation
+tags: [http-messages, range-requests]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,20 +19,20 @@ related:
 
 ## Idea and Problem
 
-Resume an interrupted bounded HTTP download only after proving that the ranged response continues the same representation at the exact next byte.
+Resume an HTTP download only when the server confirms the same strong ETag and the exact next byte range.
 
 The adapter records a strong ETag and total length from the initial `200`
 response. After a transient read failure it sends `Range` with `If-Range`, then
 requires `206`, the same ETag, and a matching `Content-Range` before appending
-more bytes. A request budget and an object-size cap bound all work.
+more bytes. The budgets limit request count and retained bytes, not elapsed time.
 
 ## When to Use
 
-Use this pattern behind an HTTP client adapter when a small immutable object
-must be recovered in one process without duplicating bytes. The origin must
-provide a strong ETag, `Content-Length`, byte-range support, and stable object
-semantics. Adapt the `open_response(headers)` callback to set timeouts and
-return a response whose body iterator yields immutable byte chunks.
+Use this for small downloads that can retain their partial contents in memory
+during recovery. The origin must provide a strong ETag, `Content-Length`,
+byte-range support, and stable object semantics. Adapt the
+`open_response(headers)` callback to set timeouts and return a response whose body
+iterator yields immutable byte chunks.
 
 Use a mature download client when you need redirects, persistent partial
 files, authentication refresh, compressed transfer coding, parallel ranges,
@@ -338,4 +339,6 @@ rather than restarting from zero against a possibly different object.
 <!-- catalog:related:start -->
 - [Collect Matching Cursor Pages with an Explicit Page Budget](collect-matching-cursor-pages-with-an-explicit-page-budget.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - observability
   - performance-optimization
   - testing
+tags: [profiling, tracemalloc, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Compare two one-frame allocation snapshots, keep positive byte deltas only for explicitly labelled source lines, and return a caller-selected number of immutable records.
+Find the largest increases in traced Python allocations among selected source lines.
 
 `tracemalloc.Filter` accepts a glob-style filename pattern, so an exact callback
 filename must have `*`, `?`, and bracket syntax escaped before filtering. The
@@ -255,4 +256,6 @@ whether the callback, snapshot processing, or comparison succeeds or raises.
 - [Measure and Freeze Elapsed Time in a Context](measure-and-freeze-elapsed-time-in-a-context.md)
 - [Compute a Process CPU Rate from Two Linux procfs Samples](compute-a-process-cpu-rate-from-two-linux-procfs-samples.md)
 - [Capture a Bounded Pickle-Friendly Exception Report](capture-a-bounded-pickle-friendly-exception-report.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

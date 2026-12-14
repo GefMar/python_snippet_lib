@@ -1,5 +1,5 @@
 ---
-title: "Parse and Render a Bounded Server-Timing Field Under a Closed Profile"
+title: "Parse and Render HTTP Server-Timing Metrics in Order"
 snippet_type: recipe
 use_cases:
   - interoperability
@@ -7,6 +7,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [http-headers, server-timing, decimal]
 tested_python:
   - "3.13"
   - "3.14"
@@ -17,11 +18,11 @@ related:
   - update-one-bounded-tracestate-member-while-preserving-peer-order.md
 ---
 
-# Parse and Render a Bounded Server-Timing Field Under a Closed Profile
+# Parse and Render HTTP Server-Timing Metrics in Order
 
 ## Idea and Problem
 
-Represent one bounded Server-Timing field as ordered immutable metrics and require one canonical spelling in both directions.
+Round-trip ordered Server-Timing metrics through a single canonical text representation.
 
 This closed sender profile preserves metric-name case, input order, and
 duplicate names. Durations use decimal milliseconds instead of binary floating
@@ -30,9 +31,8 @@ only when rendering the parsed value reproduces the exact input field.
 
 ## When to Use
 
-Use this recipe when a controlled producer and consumer agree on this exact
-canonical subset and need reproducible fixtures, signatures, comparisons, or
-logs. Optional `dur` and `desc` parameters remain typed instead of being
+For reproducible fixtures or comparisons, both endpoints must agree on this exact
+spelling. Optional `dur` and `desc` parameters remain typed instead of being
 collapsed into a mapping.
 
 Use a maintained HTTP and Server Timing implementation at a browser-facing or
@@ -292,7 +292,9 @@ field combination, user-agent exposure, measurement, or clock handling.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Response Cache-Control Field Under a Closed Profile](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
-- [Update One Bounded tracestate Member While Preserving Peer Order](update-one-bounded-tracestate-member-while-preserving-peer-order.md)
+- [Parse Cache-Control Response Headers and Reject Unknown Directives](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Update One tracestate Member While Preserving Peer Order](update-one-bounded-tracestate-member-while-preserving-peer-order.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

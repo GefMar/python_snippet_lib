@@ -5,6 +5,7 @@ use_cases:
   - networking
   - serialization
   - validation
+tags: [framing, varint]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ encoding, so peers have one unambiguous wire representation.
 
 ## When to Use
 
-Use this recipe when both peers explicitly share this framing specification and
-a blocking byte stream supplies bounded reads and writes. Choose a conservative
-`max_frame_size` before accepting untrusted input. Use an established protocol
-or serialization library when compatibility, schema evolution, multiplexing,
-authentication, or async transport integration matters.
+Both peers must agree on the framing. The blocking stream must support bounded
+reads and writes. Choose a conservative `max_frame_size` before accepting
+untrusted input. Use an established protocol or serialization library when
+compatibility, schema evolution, multiplexing, authentication, or async transport
+integration matters.
 
 ## Implementation
 
@@ -252,4 +253,6 @@ and not safe for concurrent access without external ownership.
 <!-- catalog:related:start -->
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Framing](README.md#framing)
 <!-- catalog:related:end -->

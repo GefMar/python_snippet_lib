@@ -1,9 +1,10 @@
 ---
-title: "Compute a Bounded Finite Cosine Similarity with Scaled Norms"
+title: "Compute a Finite Cosine Similarity with Scaled Norms"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [clustering-and-similarity, cosine-similarity]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - fit-pca-with-numpy-and-report-cumulative-explained-variance.md
 ---
 
-# Compute a Bounded Finite Cosine Similarity with Scaled Norms
+# Compute a Finite Cosine Similarity with Scaled Norms
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ divided by both norms.
 
 ## When to Use
 
-Use this function when two already materialized vectors contain comparable
+Use cosine similarity when two already materialized vectors contain comparable
 finite binary64 features, have at most 4,096 components, and direction matters
 more than magnitude. It is suitable for one-off similarity calculations where
 strict input validation and no third-party dependency are useful.
@@ -120,16 +121,17 @@ largest component in the same vector, changing the represented direction.
 `math.hypot`, `math.sumprod`, division, and library implementations can also
 produce least-significant cross-platform differences.
 
-Clamping only corrects a final floating-point result just outside the
-mathematical interval `[-1, 1]`; it does not repair lost input information.
-The function rejects either all-zero vector and provides no missing-value
-policy, complex values, weights, feature scaling, sparse representation,
-batching, exact arithmetic, or cross-platform bitwise-reproducibility promise.
+Clamping only corrects a final floating-point result just outside the mathematical
+interval `[-1, 1]`; it does not repair lost input information. A zero vector has no
+direction and is rejected. Scale features consistently before comparing vectors
+because a large coordinate can dominate the angle.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Exact Jaccard Similarity for Bounded Unique Text-Feature Sets](compute-exact-jaccard-similarity-for-bounded-unique-text-feature-sets.md)
-- [Compute a Bounded Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
+- [Compute Exact Jaccard Similarity for Unique Text-Feature Sets](compute-exact-jaccard-similarity-for-bounded-unique-text-feature-sets.md)
+- [Compute a Numerically Stable Log-Sum-Exp for Finite Floats](compute-a-bounded-numerically-stable-log-sum-exp-for-finite-floats.md)
 - [Fit PCA with NumPy and Report Cumulative Explained Variance](fit-pca-with-numpy-and-report-cumulative-explained-variance.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [csv, multiline-fields]
 tested_python:
   - "3.14"
 dependencies: []
@@ -62,5 +63,7 @@ The header is an ordinary record. Blank lines outside quotes become empty rows; 
 
 <!-- catalog:related:start -->
 - [Decode Strict CSV Records Across Arbitrary Text Chunks](decode-strict-csv-records-across-arbitrary-text-chunks.md)
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

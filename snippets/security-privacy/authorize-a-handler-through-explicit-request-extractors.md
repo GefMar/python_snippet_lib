@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - security
   - validation
+tags: [authorization, request-validation, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Gate one synchronous handler with bounded credential and resource extraction from the handler's own request arguments.
+Check credentials and the requested resource before calling a synchronous handler.
 
 A frozen specification names every possible resource location. Each extractor
 runs at most once, exactly one resource must be present, and one injected
@@ -25,11 +26,9 @@ exceptional, or negative outcome becomes the same fail-closed denial.
 
 ## When to Use
 
-Use this pattern at a small framework boundary after request parsing, when the
-decorated handler and all extractors can share the same positional and keyword
-arguments. It is useful when a route can address one of several resource kinds
-and request-specific extraction must stay separate from the authorization
-decision.
+The handler and its extractors must accept the same arguments after request
+parsing. A route can refer to several resource kinds, but each request must
+identify exactly one.
 
 This is extraction and enforcement, not policy evaluation. The related closed
 route-policy recipe starts with an established principal and route and decides
@@ -338,5 +337,7 @@ propagate because authorization has already succeeded.
 
 <!-- catalog:related:start -->
 - [Authorize a Principal Against a Closed Route Policy Map](authorize-a-principal-against-a-closed-route-policy-map.md)
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authorization](README.md#authorization)
 <!-- catalog:related:end -->

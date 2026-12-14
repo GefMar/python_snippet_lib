@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [text-encoding, base64]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,8 @@ would reproduce exactly.
 
 ## When to Use
 
-Use this recipe when a controlled producer and consumer need a deterministic
-textual envelope for one PKIX, PKCS, or CMS object, and the caller already knows
-which of the nine supported labels belongs at that boundary. The exact output is
-useful for fixtures, stable files, and syntax-level interchange.
+Wrap one PKIX, PKCS or CMS object as reproducible text for a fixture or file.
+Choose the correct label from the nine supported labels before encoding.
 
 Use a format-aware cryptography or PKI library when the enclosed object must be
 interpreted or trusted. Use a tolerant RFC 7468 receiver when interoperability
@@ -177,27 +176,23 @@ assert (
 
 ## Trade-offs and Limitations
 
-Encoding and decoding are linear in the bounded input size and hold the complete
-binary and textual forms in memory. The decoder rejects CRLF, blank lines,
-headers, surrounding text, multiple blocks, mismatched labels, alternate line
-wrapping, malformed padding, and Base64 spellings with nonzero unused pad bits.
-This is intentionally stricter than a general RFC 7468 receiver.
+The decoder accepts one block with the expected label, LF line endings and the
+prescribed line widths. It rejects headers, blank lines, surrounding text,
+malformed padding and nonzero unused Base64 bits. Some other RFC 7468 readers
+accept more variants. Both text and bytes occupy memory during conversion,
+which takes linear time.
 
-The helper validates only textual framing and Base64 syntax. It does not parse
-ASN.1 or DER, distinguish object versions, validate certificate paths, inspect
-key parameters, decrypt encrypted keys, verify signatures, or establish trust.
-The expected label comes from the caller and does not prove that the payload has
-the corresponding structure.
-
-Private-key and certificate material can be sensitive. Returning immutable
-`bytes` does not provide secure memory, zeroization, access control, encrypted
-storage, or protection against logging and copies. Those concerns require a
-separate secret-handling design.
+A matching label says nothing about the structure or trustworthiness of the
+bytes inside. Parse the binary object and validate it separately. In
+particular, keep private key material out of logs: immutable `bytes` cannot be
+wiped in place.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md)
-- [Encode and Decode a Bounded Full-Block Z85 Frame](encode-and-decode-a-bounded-full-block-z85-frame.md)
+- [Encode and Decode a Full-Block Z85 Frame](encode-and-decode-a-bounded-full-block-z85-frame.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

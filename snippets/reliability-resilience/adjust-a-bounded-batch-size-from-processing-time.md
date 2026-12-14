@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - resource-management
+tags: [flow-control, adaptive-batching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Apply one deterministic batch-size adjustment when a completed full batch falls outside an explicit processing-time deadband.
+Adjust the next batch size only when a full batch runs faster or slower than the target time range.
 
 The policy compares elapsed time with half and twice a target duration. A full
 batch below the lower threshold doubles once; one above the upper threshold
@@ -26,10 +27,9 @@ its processing time does not describe the cost of a full batch.
 
 ## When to Use
 
-Use this transition when a caller processes repeated bounded batches, measures
-each completed attempt, and wants a deliberately coarse response to sustained
-under- or over-sized work units. Keep the returned size with the caller's
-state, then feed it into the next batch acquisition step.
+Measure each completed batch when a coarse adjustment is preferable to reacting to
+every small timing fluctuation. Keep the returned size with the caller's state,
+then feed it into the next batch acquisition step.
 
 The target must describe comparable work. If item costs vary greatly, use byte
 or cost estimates instead of item count. Add an independently specified moving
@@ -192,4 +192,6 @@ the surrounding system.
 <!-- catalog:related:start -->
 - [Flush Fixed-Size Batches Through a Scoped Sink](flush-fixed-size-batches-through-a-scoped-sink.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

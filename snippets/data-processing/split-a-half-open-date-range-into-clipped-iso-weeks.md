@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dates-and-times, iso-week]
 tested_python:
   - "3.14"
 dependencies: []
@@ -98,4 +99,6 @@ fiscal weeks or custom cutovers, supply that calendar's boundaries and labels.
 <!-- catalog:related:start -->
 - [Count Working Dates in a Half-Open Range with Explicit Closures](count-working-dates-in-a-half-open-range-with-explicit-closures.md)
 - [Select Snapshot Representatives by UTC Calendar Buckets](../storage-databases/select-snapshot-representatives-by-utc-calendar-buckets.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

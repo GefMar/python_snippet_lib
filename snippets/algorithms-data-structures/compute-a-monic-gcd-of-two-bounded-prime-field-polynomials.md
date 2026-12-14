@@ -1,10 +1,11 @@
 ---
-title: "Compute a Monic GCD of Two Bounded Prime-Field Polynomials"
+title: "Compute a Monic GCD of Two Prime-Field Polynomials"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [polynomials-and-matrices, polynomial-gcd]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-a-shortest-linear-recurrence-fitting-a-bounded-prime-field-sequence-with-berlekamp-massey.md
 ---
 
-# Compute a Monic GCD of Two Bounded Prime-Field Polynomials
+# Compute a Monic GCD of Two Prime-Field Polynomials
 
 ## Idea and Problem
 
@@ -238,14 +239,15 @@ normalization could conceal a field mismatch or a malformed serialized value.
 The `(0,), (0,)` pair has no distinguished monic GCD and is therefore rejected;
 one zero input still returns the monic normalization of the other polynomial.
 
-This computes only a GCD. It does not return Bézout coefficients, factor the
-inputs, find roots, handle multivariate expressions, or define division over
-composite coefficient rings where leading coefficients may not be invertible.
+This computes only a GCD. Division needs invertible leading coefficients. Over a
+composite modulus, a nonzero coefficient may lack an inverse.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Convolve Bounded Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
+- [Convolve Integer Polynomials Modulo 998244353 with an Iterative NTT](convolve-bounded-integer-polynomials-modulo-998244353-with-an-iterative-ntt.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
-- [Find a Shortest Linear Recurrence Fitting a Bounded Prime-Field Sequence with Berlekamp-Massey](find-a-shortest-linear-recurrence-fitting-a-bounded-prime-field-sequence-with-berlekamp-massey.md)
+- [Find a Shortest Linear Recurrence Fitting a Prime-Field Sequence with Berlekamp-Massey](find-a-shortest-linear-recurrence-fitting-a-bounded-prime-field-sequence-with-berlekamp-massey.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

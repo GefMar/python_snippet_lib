@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [identifiers-and-versions, crc]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ leading zeroes, so the complete representation has one canonical spelling.
 
 ## When to Use
 
-Use this format when people must copy short, already assigned identifiers and
-an accidental substitution or omission should fail early. All producers and
-consumers must agree on the alphabet, payload length, separator, CRC variant,
-bit truncation, and symbol order. Use a cryptographic message authentication
-code or digital signature when an attacker may deliberately alter a value.
+A four-character checksum helps catch mistakes when someone retypes a short
+identifier from a label or form. All producers and consumers must agree on the
+alphabet, payload length, separator, CRC variant, bit truncation, and symbol
+order. Use a cryptographic message authentication code or digital signature
+when an attacker may deliberately alter a value.
 
 ## Implementation
 
@@ -123,4 +124,6 @@ encoding rule because even symbol order is part of interoperability.
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Verify an RFC 7636 S256 PKCE Challenge](../security-privacy/verify-an-rfc-7636-s256-pkce-challenge.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

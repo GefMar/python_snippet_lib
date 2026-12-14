@@ -1,10 +1,11 @@
 ---
-title: "Solve a Bounded Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis"
+title: "Solve an Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [polynomials-and-matrices, gaussian-elimination, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-one-deterministic-satisfying-assignment-for-bounded-2-cnf.md
 ---
 
-# Solve a Bounded Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis
+# Solve an Affine GF(2) System with a Canonical Particular Solution and Nullspace Basis
 
 ## Idea and Problem
 
@@ -249,16 +250,15 @@ basis are independent of equation declaration order and duplicate rows. They
 are canonical for this bit-numbering convention, but a different variable
 ordering produces a different representation of the same abstract system.
 
-The solver materializes all equations. It does not provide sparse or
-incremental elimination, weighted optimization over satisfying assignments,
-solutions over larger finite fields, approximate numerical solving,
-cryptographic constant-time behavior, or explanations for an inconsistent
-subset.
+The solver materializes all equations. Each equation constrains parity. Satisfying
+it does not minimize the number of selected variables.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Reduced XOR Basis for Bounded Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
-- [Compute Exact Rational Reduced Row-Echelon Form and Rank for a Bounded Integer Matrix](compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
-- [Find One Deterministic Satisfying Assignment for Bounded 2-CNF](find-one-deterministic-satisfying-assignment-for-bounded-2-cnf.md)
+- [Build a Canonical Reduced XOR Basis for Unsigned Integers](build-a-canonical-reduced-xor-basis-for-bounded-unsigned-integers.md)
+- [Compute Exact Rational Reduced Row-Echelon Form and Rank for an Integer Matrix](compute-exact-rational-reduced-row-echelon-form-and-rank-for-a-bounded-integer-matrix.md)
+- [Find One Deterministic Satisfying Assignment for 2-CNF](find-one-deterministic-satisfying-assignment-for-bounded-2-cnf.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

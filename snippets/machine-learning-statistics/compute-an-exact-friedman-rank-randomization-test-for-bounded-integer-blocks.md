@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Friedman Rank-Randomization Test for Bounded Integer Blocks"
+title: "Compute an Exact Friedman Rank-Randomization Test for Integer Blocks"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, friedman, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md
 ---
 
-# Compute an Exact Friedman Rank-Randomization Test for Bounded Integer Blocks
+# Compute an Exact Friedman Rank-Randomization Test for Integer Blocks
 
 ## Idea and Problem
 
@@ -252,15 +253,17 @@ generate all labelled assignments, so visually identical permutations retain
 their correct multiplicity.
 
 The integer dispersion is proportional to the usual raw Friedman statistic:
-`Q = 3 * dispersion / (B * K * (K + 1))`. A tie correction is constant across
-the admitted conditional permutations and cannot change their upper-tail
-ordering, so it is intentionally omitted. The result contains no alpha decision,
-effect size, confidence interval, or treatment-by-treatment follow-up.
+`Q = 3 * dispersion / (B * K * (K + 1))`. A tie correction is constant across the
+admitted conditional permutations and cannot change their upper-tail ordering, so it
+is intentionally omitted. A small p-value does not identify which treatments differ.
+Plan any follow-up comparisons separately.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Bounded Integer Pairs](compute-an-exact-two-sided-wilcoxon-signed-rank-randomization-test-for-bounded-integer-pairs.md)
-- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Bounded Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
+- [Compute an Exact Two-Sided Wilcoxon Signed-Rank Randomization Test for Integer Pairs](compute-an-exact-two-sided-wilcoxon-signed-rank-randomization-test-for-bounded-integer-pairs.md)
+- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
 - [Compute an Exact Two-Sample Permutation Test for a Mean Difference](compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Read Bounded CSV Text into pandas Under an Explicit Schema"
+title: "Read CSV Text into pandas Under an Explicit Schema"
 snippet_type: integration
 use_cases:
   - parsing
   - data-transformation
   - validation
+tags: [pandas, csv, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -18,7 +19,7 @@ related:
   - audit-pandas-missing-value-shares-against-column-policies.md
 ---
 
-# Read Bounded CSV Text into pandas Under an Explicit Schema
+# Read CSV Text into pandas Under an Explicit Schema
 
 ## Idea and Problem
 
@@ -350,18 +351,19 @@ newlines make logical record numbers different from physical line numbers.
 The fixed limits bound counts and cell text, but they do not estimate every
 Python or pandas object overhead byte.
 
-Parsing is deliberately narrow: whitespace is data, an empty field is missing,
-and there are no alternate null, integer, float, or boolean spellings. Nullable
-dtypes preserve every input record but do not make a critical null acceptable
-to a downstream domain. Error messages and null locations never include cell
-values. The returned DataFrame is a caller-owned copy and is mutable; the
-schema and retained location tuple are immutable. Concurrent mutation is not
-relevant for exact string and frozen schema inputs.
+Parsing is deliberately narrow: whitespace is data, an empty field is missing, and
+there are no alternate null, integer, float, or boolean spellings. Nullable dtypes
+preserve every input record but do not make a critical null acceptable to a
+downstream domain. Error messages and null locations never include cell values. The
+returned DataFrame is a caller-owned copy and is mutable; the schema and retained
+location tuple are immutable.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Audit pandas Missing-Value Shares Against Column Policies](audit-pandas-missing-value-shares-against-column-policies.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

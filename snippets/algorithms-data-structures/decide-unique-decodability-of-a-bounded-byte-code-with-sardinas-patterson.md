@@ -1,9 +1,10 @@
 ---
-title: "Decide Unique Decodability of a Bounded Byte Code with Sardinas–Patterson"
+title: "Decide Unique Decodability of a Byte Code with Sardinas–Patterson"
 snippet_type: algorithm
 use_cases:
   - testing
   - validation
+tags: [automata, sardinas-patterson]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - find-all-exact-multi-pattern-text-matches-with-aho-corasick.md
 ---
 
-# Decide Unique Decodability of a Bounded Byte Code with Sardinas–Patterson
+# Decide Unique Decodability of a Byte Code with Sardinas–Patterson
 
 ## Idea and Problem
 
@@ -207,15 +208,17 @@ decodable even though one word prefixes another. Repeated residuals are normal;
 for `(b"a", b"ab", b"bb")`, residual `b"b"` leads back to itself, and the
 visited set makes that cycle terminate without changing the correct result.
 
-The function treats the tuple as an unordered set and rejects duplicates,
-empty words, oversized words, and oversized aggregate input. It returns no
-ambiguity witness and does not generate codes, decode payloads, choose framing,
-recover from errors, or provide error-correcting guarantees.
+The function treats the tuple as an unordered set and rejects duplicates, empty
+words, oversized words, and oversized aggregate input. An ambiguous result means
+some byte sequence has two decompositions. The check does not return the offending
+sequence.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build a Canonical Binary Prefix Codebook from Declared Byte Code Lengths](../configuration-serialization/build-a-canonical-binary-prefix-codebook-from-declared-byte-code-lengths.md)
-- [Compile and Match a Bounded Postfix Regular Expression with a Thompson Epsilon-NFA](compile-and-match-a-bounded-postfix-regular-expression-with-a-thompson-epsilon-nfa.md)
+- [Compile and Match a Postfix Regular Expression with a Thompson Epsilon-NFA](compile-and-match-a-bounded-postfix-regular-expression-with-a-thompson-epsilon-nfa.md)
 - [Find All Exact Multi-Pattern Text Matches with Aho-Corasick](find-all-exact-multi-pattern-text-matches-with-aho-corasick.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Automata](README.md#automata)
 <!-- catalog:related:end -->

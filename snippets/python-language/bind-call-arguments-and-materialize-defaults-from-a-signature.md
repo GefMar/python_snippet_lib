@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [function-dispatch, signature, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,11 @@ when none were supplied.
 
 ## When to Use
 
-Use this when you have one trusted `Signature` and need a readable parameter
-record for a proposed call. It fits test diagnostics or comparisons of known
-inputs. The call must satisfy the whole signature, including positional-only
-and keyword-only rules.
+Turn the positional and keyword arguments of a proposed call into a readable
+parameter record using a trusted `Signature`. For example, compare two calls
+in a test even if one supplies a parameter by name and the other by position.
+The call must satisfy the whole signature, including positional-only and
+keyword-only rules.
 
 ## Implementation
 
@@ -112,6 +114,8 @@ requirements explicitly.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
 - [Extract Function Default Expressions from Python Source](../testing-tooling/extract-function-default-expressions-from-python-source.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

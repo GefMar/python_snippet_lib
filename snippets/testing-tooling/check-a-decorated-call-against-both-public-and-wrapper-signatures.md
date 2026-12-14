@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, signature, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,11 @@ with binding against the outer wrapper itself.
 
 ## When to Use
 
-Use this for trusted Python functions decorated with `functools.wraps`
-and no custom `__signature__`. Supply representative calls from the public
-API, including keyword-only options. A pair of successes is necessary for
-a transparent wrapper, but not proof that it forwards arguments correctly.
+Check whether a decorated Python function accepts the calls advertised by its
+wrapped signature. The decorator must use `functools.wraps` without a custom
+`__signature__`. Supply representative calls from the public API, including
+keyword-only options. A pair of successes is necessary for a transparent
+wrapper, but not proof that it forwards arguments correctly.
 
 ## Implementation
 
@@ -82,5 +84,7 @@ decorators or runtime behavior. Test the actual call separately when safe.
 
 <!-- catalog:related:start -->
 - [Bind Call Arguments and Materialize Defaults from a Signature](../python-language/bind-call-arguments-and-materialize-defaults-from-a-signature.md)
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](../python-language/check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](../python-language/check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

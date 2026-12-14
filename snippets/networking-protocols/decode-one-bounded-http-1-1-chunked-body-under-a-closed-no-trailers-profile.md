@@ -1,10 +1,11 @@
 ---
-title: "Decode One Bounded HTTP/1.1 Chunked Body under a Closed No-Trailers Profile"
+title: "Decode One HTTP/1.1 Chunked Body under a Closed No-Trailers Profile"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [http-messages, chunked-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md
 ---
 
-# Decode One Bounded HTTP/1.1 Chunked Body under a Closed No-Trailers Profile
+# Decode One HTTP/1.1 Chunked Body under a Closed No-Trailers Profile
 
 ## Idea and Problem
 
-Decode one complete HTTP/1.1 chunked body from bytes while enforcing a deliberately small, fail-closed protocol profile and explicit resource limits.
+Decode an isolated HTTP/1.1 chunked body, rejecting extensions, trailers and extra data.
 
 Each nonzero size line is followed by exactly that many arbitrary octets and a
 CRLF. A zero last-chunk followed by one empty trailer line must consume the
@@ -27,11 +28,10 @@ second full copy of the content.
 
 ## When to Use
 
-Use this decoder for bounded protocol fixtures, conformance probes, or a narrow
-adapter that has already selected chunked transfer coding and has isolated one
-complete body. It accepts the RFC 9112 hexadecimal size and last-chunk forms,
-including either letter case and leading zeros, while intentionally rejecting
-extensions and trailer fields.
+Pass a complete body after the HTTP layer has selected chunked transfer coding. It
+accepts the RFC 9112 hexadecimal size and last-chunk forms, including either
+letter case and leading zeros, while intentionally rejecting extensions and
+trailer fields.
 
 Use a maintained HTTP implementation for live clients, servers, proxies, or
 security gateways. General message parsing also needs request or response
@@ -216,7 +216,9 @@ from malformed input, or implement HTTP/2 or HTTP/3 framing.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
 - [Classify One HTTP/1 Response Body Framing from Validated Metadata](classify-one-http-1-response-body-framing-from-validated-metadata.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

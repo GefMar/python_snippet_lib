@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [geometry, segment-intersection, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -332,16 +333,17 @@ segment or swapping the two segments cannot change the tag or returned points.
 Closed endpoints count as intersections, point segments are accepted, and a
 positive-length collinear intersection is distinct from a single shared point.
 
-This function does not apply floating-point tolerances, normalize coordinate
-reference systems, intersect rays or infinite lines, classify more than two
-segments, process curves or polygons, or accelerate a many-segment sweep. For
-non-integer measurements or broader geometry operations, use a library whose
-precision model and topology rules match the application.
+Only intersections within both closed segments qualify. A crossing of the infinite
+lines beyond either endpoint does not count. For non-integer measurements or broader
+geometry operations, use a library whose precision model and topology rules match
+the application.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - retry-recovery
   - automation
   - resource-management
+tags: [checkpointing, compensation, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Register one compensation after each successful synchronous step so a later failure can unwind completed work without hiding the primary error.
+Undo completed steps after a later failure while preserving the original exception.
 
 An `ExitStack` owns the last-in, first-out callback order. Each callback is
 wrapped so one compensation failure is recorded instead of preventing later
@@ -26,11 +27,11 @@ remains the explicit cause of the final workflow error.
 
 ## When to Use
 
-Use this pattern for a short, process-local sequence whose completed effects
-have well-defined inverse operations. Step names and callables are validated
-before the first effect, and a step must return its compensation only after it
-has completed successfully. The step that fails before returning is responsible
-for cleaning up any partial effect it created.
+Use compensation for a short sequence of local steps whose completed effects have
+well-defined inverses. Step names and callables are validated before the first
+effect, and a step must return its compensation only after it has completed
+successfully. The step that fails before returning is responsible for cleaning up
+any partial effect it created.
 
 Prefer a database transaction when one transactional store owns every effect.
 Use ordinary context managers directly for resource acquisition, and use a
@@ -226,4 +227,6 @@ so callers should extract safe fields before serialization or logging.
 <!-- catalog:related:start -->
 - [Keep Exception Handlers Narrow with try/else](../python-language/keep-exception-handlers-narrow-with-try-else.md)
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

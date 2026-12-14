@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - persistence
+tags: [sqlite-queries, null-handling, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -71,4 +72,6 @@ The index supports lookups by parent ID; without it, repeated scans can be expen
 <!-- catalog:related:start -->
 - [Compare SQLite Row Multiplicities with a Signed Union](compare-sqlite-row-multiplicities-with-a-signed-union.md)
 - [Audit Existing SQLite Foreign Key Violations Without Changing Enforcement](audit-existing-sqlite-foreign-key-violations-without-changing-enforcement.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

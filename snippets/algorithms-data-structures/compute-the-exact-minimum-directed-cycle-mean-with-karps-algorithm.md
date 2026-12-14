@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, karp, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -21,11 +22,11 @@ related:
 
 Find the smallest average edge weight of any directed cycle without confusing that objective with minimum total cycle weight.
 
-A long negative cycle can have a lower total but a higher per-edge mean than a
-short cycle. Karp's dynamic program records the minimum weight of an exact-
-length walk from one source to every vertex. Inside a strongly connected
-component of size `m`, differences between the length-`m` row and earlier rows
-recover its minimum cycle mean.
+A long negative cycle can have a lower total but a higher per-edge mean than a short
+cycle. Karp's dynamic program records the minimum weight of an exact-length walk
+from one source to every vertex. Inside a strongly connected component of size `m`,
+differences between the length-`m` row and earlier rows recover its minimum cycle
+mean.
 
 A general graph is partitioned into strongly connected components first.
 Only a component with multiple vertices or a self-loop can contain a cycle;
@@ -33,7 +34,7 @@ the smallest exact component result is the answer for the whole graph.
 
 ## When to Use
 
-Use this calculation for bounded directed state, scheduling, or cost graphs
+Use Karp's algorithm for bounded directed state, scheduling, or cost graphs
 when sustained average edge cost is the quantity of interest and exact
 rational comparison matters. Negative weights and self-loops are valid, and
 disconnected cyclic regions are compared independently.
@@ -250,7 +251,9 @@ interchangeable.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Canonical Shortest Cycle in a Bounded Directed Graph](find-the-canonical-shortest-cycle-in-a-bounded-directed-graph.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Find the Shortest Cycle in a Directed Graph](find-the-canonical-shortest-cycle-in-a-bounded-directed-graph.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

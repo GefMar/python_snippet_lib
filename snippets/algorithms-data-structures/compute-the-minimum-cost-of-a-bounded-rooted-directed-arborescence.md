@@ -1,10 +1,11 @@
 ---
-title: "Compute the Minimum Cost of a Bounded Rooted Directed Arborescence"
+title: "Compute the Minimum Cost of a Rooted Directed Arborescence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, arborescence]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - send-a-required-flow-at-minimum-cost-with-a-residual-certificate.md
 ---
 
-# Compute the Minimum Cost of a Bounded Rooted Directed Arborescence
+# Compute the Minimum Cost of a Rooted Directed Arborescence
 
 ## Idea and Problem
 
@@ -357,10 +358,9 @@ validated but ignored. Incoming edges to the root cannot be selected. A
 missing incoming candidate at any contraction level proves that no rooted
 spanning arborescence exists.
 
-Only the optimum cost is returned. Equal-cost edge choices are intentionally
-not exposed, so this function does not reconstruct a tree, preserve original
-edge identity through contraction, provide a tie policy, count optima, handle
-multiple roots, or solve undirected, degree-constrained, or dynamic variants.
+Only the optimum cost is returned. Contraction loses original edge identities.
+Recovering an actual branching requires recording which edge entered each contracted
+cycle and expanding cycles in reverse.
 
 ## Related Snippets
 
@@ -368,4 +368,6 @@ multiple roots, or solve undirected, degree-constrained, or dynamic variants.
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
 - [Compute the Exact Minimum Directed Cycle Mean with Karp's Algorithm](compute-the-exact-minimum-directed-cycle-mean-with-karps-algorithm.md)
 - [Send a Required Flow at Minimum Cost with a Residual Certificate](send-a-required-flow-at-minimum-cost-with-a-residual-certificate.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

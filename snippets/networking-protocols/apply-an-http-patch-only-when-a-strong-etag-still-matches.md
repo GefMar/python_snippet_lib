@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - networking
   - validation
+tags: [http-caching, etag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Read one bounded resource and apply at most one patch guarded by its strong ETag so a stale client cannot silently overwrite a newer representation.
+Send a conditional patch with the strong ETag from the preceding read so the server can reject stale updates.
 
 The HTTP adapter owns transport details, while the workflow owns intent: one
 read, an immutable flat snapshot for a side-effect-free mutation callback, and
@@ -27,10 +28,9 @@ without a new user decision.
 
 ## When to Use
 
-Use this integration boundary when an HTTP API publishes strong entity tags and
-enforces `If-Match` atomically for state-changing requests. The resource and
-intended changes must fit a small flat JSON object, and the caller must be able
-to treat a conflict as a normal outcome.
+The server must publish strong ETags and enforce `If-Match` atomically when it
+applies changes. The resource and intended changes must fit a small flat JSON
+object, and the caller must be able to treat a conflict as a normal outcome.
 
 Use a server-defined revision field when that is the documented concurrency
 contract. Use an application transaction when several resources must change
@@ -265,4 +265,6 @@ general JSON Patch or Merge Patch implementation.
 - [Resume a Bounded HTTP Byte Stream with Validated Range Responses](resume-a-bounded-http-byte-stream-with-validated-range-responses.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](../storage-databases/compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Verify Ordered HTTP Client Expectations with Bounded Mismatch Reports](../testing-tooling/verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP caching](README.md#http-caching)
 <!-- catalog:related:end -->

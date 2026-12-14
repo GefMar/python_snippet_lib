@@ -1,10 +1,11 @@
 ---
-title: "Return the Next Lexicographic Permutation of Bounded Integers"
+title: "Return the Next Lexicographic Permutation of Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, permutations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - count-strict-inversions-in-a-bounded-integer-sequence.md
 ---
 
-# Return the Next Lexicographic Permutation of Bounded Integers
+# Return the Next Lexicographic Permutation of Integers
 
 ## Idea and Problem
 
@@ -164,15 +165,16 @@ allowed, but the result advances to a distinct tuple rather than treating equal
 positions as distinguishable. Empty, single-value, and entirely non-increasing
 inputs are already their final arrangements and therefore return `None`.
 
-The function handles one immutable snapshot. It does not mutate the input,
-return the previous permutation, accept custom comparison keys, enumerate the
-remaining space, rank or unrank permutations, or make a factorial-size search
-space practical.
+The function handles one immutable snapshot. Successive calls still visit each
+distinct arrangement. To skip directly to a distant position, unrank the desired
+permutation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

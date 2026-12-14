@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [fixtures, doctest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ collects the runner's diagnostics.
 
 ## When to Use
 
-Use this when you already have a short, reviewed transcript and the functions
-it should demonstrate. A test can run it without searching modules or files.
-Use static doctest extraction when you only need the prompt and output text.
+Run a short, trusted transcript against an explicit set of functions. A test
+can run it without searching modules or files. Use static doctest extraction
+when you only need the prompt and output text.
 
 ## Implementation
 
@@ -82,6 +83,8 @@ the diagnostics.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Doctest Examples Without Executing Them](extract-bounded-doctest-examples-without-executing-them.md)
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Extract Doctest Examples Without Executing Them](extract-bounded-doctest-examples-without-executing-them.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

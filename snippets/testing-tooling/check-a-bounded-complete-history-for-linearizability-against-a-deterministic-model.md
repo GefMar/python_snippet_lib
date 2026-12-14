@@ -1,10 +1,11 @@
 ---
-title: "Check a Bounded Complete History for Linearizability Against a Deterministic Model"
+title: "Check a Complete History for Linearizability Against a Deterministic Model"
 snippet_type: testing-technique
 use_cases:
   - concurrency-control
   - testing
   - validation
+tags: [behavioral-checks, linearizability]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../storage-databases/audit-a-bounded-transaction-schedule-for-conflict-serializability.md
 ---
 
-# Check a Bounded Complete History for Linearizability Against a Deterministic Model
+# Check a Complete History for Linearizability Against a Deterministic Model
 
 ## Idea and Problem
 
@@ -35,12 +36,10 @@ nonlinearizability.
 
 ## When to Use
 
-Use this checker for a tiny, fully completed operation history and a compact
-pure reference model, such as a register, counter, queue, or bounded state
-machine. It is useful in deterministic concurrency tests when a Boolean answer
-is insufficient: a positive result includes the lexicographically first valid
-sequence of original record indexes, and budget exhaustion is distinguishable
-from exhaustive rejection.
+Check a short history of completed operations against a deterministic
+reference model, such as a counter or queue. A successful check returns the
+lexicographically first valid order of record indexes. Exhausting the search
+budget is a separate outcome from proving that no order works.
 
 Treat the callback and its states as trusted test code. State hash and equality
 must be stable behavioral identity, and the callback must be pure,
@@ -520,7 +519,9 @@ the extent that the supplied sequential model is correct.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Shortest Invariant Violation in a Bounded Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+- [Find a Shortest Invariant Violation in a Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
 - [Enumerate Every Topological Order of a Tiny DAG for Schedule Tests](enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md)
-- [Audit a Bounded Transaction Schedule for Conflict Serializability](../storage-databases/audit-a-bounded-transaction-schedule-for-conflict-serializability.md)
+- [Audit a Transaction Schedule for Conflict Serializability](../storage-databases/audit-a-bounded-transaction-schedule-for-conflict-serializability.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

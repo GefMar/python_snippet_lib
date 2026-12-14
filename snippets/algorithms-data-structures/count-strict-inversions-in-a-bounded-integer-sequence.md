@@ -1,10 +1,11 @@
 ---
-title: "Count Strict Inversions in a Bounded Integer Sequence"
+title: "Count Strict Inversions in an Integer Sequence"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, inversion-count]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md
 ---
 
-# Count Strict Inversions in a Bounded Integer Sequence
+# Count Strict Inversions in an Integer Sequence
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ are equal keeps the merge stable and ensures equal values are never counted.
 
 ## When to Use
 
-Use this algorithm to measure disorder in one bounded, in-memory snapshot of
+Use inversion counts to measure disorder in one bounded, in-memory snapshot of
 integer values. It is useful when a quadratic pair scan is too expensive and
 the exact number of strict inversions is required rather than the pairs
 themselves.
@@ -166,16 +167,16 @@ time. The two working lists use `O(n)` auxiliary memory. The returned count is
 exact and can reach `n * (n - 1) // 2`; at the declared input limit that is
 `4_999_950_000`.
 
-The function accepts only an exact tuple containing at most 100,000 exact
-signed 64-bit integers. It counts strict value inversions in a fixed snapshot;
-it does not return the contributing pairs, accept custom comparison keys,
-support mutable updates or streaming input, or implement a tied-rank
-correlation statistic.
+The function accepts only an exact tuple containing at most 100,000 exact signed
+64-bit integers. Equal values never count as inversions. To recover the actual
+pairs, budget for quadratic output on a strictly decreasing input.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
 - [Find a Longest Strictly Increasing Integer Subsequence with Earliest-Index Ties](find-a-longest-strictly-increasing-integer-subsequence-with-earliest-index-ties.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

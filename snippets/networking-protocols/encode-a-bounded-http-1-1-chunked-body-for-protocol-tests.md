@@ -1,11 +1,12 @@
 ---
-title: "Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests"
+title: "Encode an HTTP/1.1 Chunked Body for Protocol Tests"
 snippet_type: recipe
 use_cases:
   - networking
   - serialization
   - testing
   - validation
+tags: [http-messages, chunked-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../testing-tooling/verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md
 ---
 
-# Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests
+# Encode an HTTP/1.1 Chunked Body for Protocol Tests
 
 ## Idea and Problem
 
-Build deterministic HTTP/1.1 chunked transfer-coding bytes from bounded payload chunks without opening a connection or relying on a client library's framing policy.
+Encode HTTP/1.1 chunked bodies with predictable wire bytes for each chunk boundary.
 
 Each non-empty chunk is preceded by its hexadecimal octet length and followed
 by CRLF. One zero-size last chunk and the final empty line terminate the body.
@@ -128,4 +129,6 @@ behavior of an operating-system socket, proxy, or high-level client.
 - [Choose Buffered or Streaming Multipart Encoding from Bounded Parts](choose-buffered-or-streaming-multipart-encoding-from-bounded-parts.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Verify Ordered HTTP Client Expectations with Bounded Mismatch Reports](../testing-tooling/verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

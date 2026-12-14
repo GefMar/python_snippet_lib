@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [grouping-and-ranking, matching, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -218,9 +219,8 @@ make results portable and immutable but exclude richer typed property values.
 
 Exact equality is only as correct as the signature design. Omitting a relevant
 property can combine incompatible items, while including an irrelevant one can
-create unnecessary unmatched results. The algorithm does not choose a fallback,
-merge overlapping groups, copy external payloads, or prove that a group is
-safe; it groups the validated immutable records it receives.
+create unnecessary unmatched results. Handle unmatched records separately rather
+than silently assigning them to a nearby group.
 
 ## Related Snippets
 
@@ -228,4 +228,6 @@ safe; it groups the validated immutable records it receives.
 - [Route Items by Ordered Text Prefixes](route-items-by-ordered-text-prefixes.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](../algorithms-data-structures/apportion-a-non-negative-integer-total-without-rounding-drift.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

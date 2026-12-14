@@ -1,10 +1,11 @@
 ---
-title: "Select Elapsed-Time Coverage Anchors from Bounded Snapshots"
+title: "Select Elapsed-Time Coverage Anchors from Snapshots"
 snippet_type: algorithm
 use_cases:
   - automation
   - data-transformation
   - validation
+tags: [snapshots-and-retention, retention-policy]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../data-processing/measure-time-in-a-state-within-a-half-open-window.md
 ---
 
-# Select Elapsed-Time Coverage Anchors from Bounded Snapshots
+# Select Elapsed-Time Coverage Anchors from Snapshots
 
 ## Idea and Problem
 
-Choose a deterministic subset of timestamped snapshots so every omitted item is covered by a selected anchor that precedes it in the defined order and is at most the inclusive elapsed-time horizon later.
+Keep a set of snapshots so every skipped snapshot has a newer or equally recent representative within the allowed time gap.
 
 The first item in timestamp-descending, identifier-ascending order is always selected. Each
 later item is compared only with the most recently selected preceding anchor: it is skipped when
@@ -27,9 +28,8 @@ timestamps are therefore handled deterministically without depending on input or
 
 ## When to Use
 
-Use this algorithm when a bounded metadata snapshot is already available as immutable records
-with unique identifiers and exact UTC timestamps. It is useful for making a reviewable,
-repeatable spacing decision based only on elapsed time supplied by the caller.
+Supply unique snapshot IDs and exact UTC timestamps. The allowed gap is an elapsed
+duration, not a calendar bucket.
 
 The horizon is a duration, not a named period. The function has no implicit notion of the
 current moment and does not change the supplied records or perform external actions.
@@ -166,4 +166,6 @@ the classification anywhere.
 - [Plan an Incremental Cumulative Snapshot from Partition Dates](plan-an-incremental-cumulative-snapshot-from-partition-dates.md)
 - [Decide Whether to Restore a Versioned Snapshot](decide-whether-to-restore-a-versioned-snapshot.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

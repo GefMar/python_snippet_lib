@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - automation
   - performance-optimization
+tags: [scheduling, rate-ramp]
 tested_python:
   - "3.14"
 dependencies: []
@@ -164,4 +165,6 @@ or guarantees that a runtime can execute them on time.
 <!-- catalog:related:start -->
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - resource-management
   - testing
+tags: [fixtures, mmap]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ and the backing file retain the original header.
 
 ## When to Use
 
-Use this when the parser accepts a buffer and the test changes only a field
-within a known header prefix. Open a trusted, stable regular file on a system
-that supports file-backed private mappings. Keep the parser invocation and
-any buffer views within the mapping lifetime.
+Vary individual fields in a fixed-width header when a parser accepts a buffer
+and the fixture on disk must not change. Open a trusted, stable regular file
+on a system that supports file-backed private mappings. Keep the parser
+invocation and any buffer views within the mapping lifetime.
 
 ## Implementation
 
@@ -99,5 +100,7 @@ ordinary read into memory is often simpler.
 
 <!-- catalog:related:start -->
 - [Read the Last Bounded Binary Lines with a Read-Only mmap](../storage-databases/read-the-last-bounded-binary-lines-with-a-read-only-mmap.md)
-- [Generate a Bounded One-Edit Byte Mutation Corpus](generate-a-bounded-one-edit-byte-mutation-corpus.md)
+- [Generate a One-Edit Byte Mutation Corpus](generate-a-bounded-one-edit-byte-mutation-corpus.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

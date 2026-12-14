@@ -1,11 +1,12 @@
 ---
-title: "Redact Explicit Paths in Bounded JSON-Like Data"
+title: "Redact Explicit Paths in JSON-Like Data"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
   - security
   - validation
+tags: [redaction, json]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../observability-operations/format-log-records-as-json-with-explicit-extra-fields.md
 ---
 
-# Redact Explicit Paths in Bounded JSON-Like Data
+# Redact Explicit Paths in JSON-Like Data
 
 ## Idea and Problem
 
-Copy a bounded JSON-like value and replace leaves at explicitly tokenized field paths without retaining any part of the original values.
+Copy a JSON-like tree, redact the specified paths and report how often each path matched.
 
 A dedicated `EACH_ITEM` token traverses lists without overloading punctuation
 inside field names. Each configured path reports its match count, while strict
@@ -28,11 +29,8 @@ excessive structures before the redacted result is exposed.
 
 ## When to Use
 
-Use this recipe at a narrow logging or diagnostic boundary when the allowed
-JSON-like shape is known and a reviewed set of exact paths identifies values
-that must be masked. Configure paths in code, treat missing paths as observable
-schema drift, and decide whether a zero match should fail the surrounding
-operation.
+Configure the paths for a known logging schema. A missing match may indicate
+schema drift; decide whether it should block the log entry.
 
 Prefer constructing telemetry from an allowlist of safe fields. Redaction is a
 secondary control for a value that is already in memory; it does not discover
@@ -304,4 +302,6 @@ prefer safe-field construction and monitor missing outcomes.
 - [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md)
 - [Get Nested Values with a Validated Dot Path](../configuration-serialization/get-nested-values-with-a-validated-dot-path.md)
 - [Format Log Records as JSON with Explicit Extra Fields](../observability-operations/format-log-records-as-json-with-explicit-extra-fields.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
+tags: [grouping-and-ranking, cumulative-share, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -83,4 +84,6 @@ rather than from a rounded binary float.
 <!-- catalog:related:start -->
 - [Select Top Rows per Group with All Cutoff Ties](select-top-rows-per-group-with-all-cutoff-ties.md)
 - [Derive an Other Bucket from Exact pandas Totals](derive-an-other-bucket-from-exact-pandas-totals.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

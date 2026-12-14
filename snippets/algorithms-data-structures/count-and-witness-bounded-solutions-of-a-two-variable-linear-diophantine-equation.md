@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [number-theory, diophantine-equations]
 tested_python:
   - "3.13"
   - "3.14"
@@ -21,12 +22,11 @@ related:
 
 Count the integer pairs in one inclusive rectangle that satisfy a two-variable linear equation, and return the lexicographically first pair without enumerating the rectangle.
 
-When both coefficients are nonzero, a greatest-common-divisor test first
-decides whether any integer solution exists. One solution then generates the
-complete family
-`x = x0 + (b / gcd) * t` and `y = y0 - (a / gcd) * t`.
-Intersecting the two coordinate bounds produces one closed integer interval
-for the parameter `t`; its width is the answer.
+When both coefficients are nonzero, first check whether their greatest common
+divisor divides the right-hand side. From one solution, generate the family
+`x = x0 + (b / gcd) * t` and `y = y0 - (a / gcd) * t`. Intersecting the two
+coordinate bounds gives an integer interval for `t`. A nonempty interval `[lo, hi]`
+contributes `hi - lo + 1` pairs.
 
 The explicit zero-coefficient cases cover unrestricted coordinates without
 division by zero. The immutable result always carries both the exact count and
@@ -357,14 +357,14 @@ coordinate intervals are closed and nonempty. The count is an arbitrary-size
 Python integer. The witness uses ordinary tuple order: minimize `x` first,
 then `y`.
 
-The function solves one equation in exactly two variables. It does not list
-the solutions, optimize a cost over them, accept unbounded intervals, solve
-systems of equations, or provide constant-time cryptographic behavior.
+This pair need not minimize a weighted cost.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Canonical Bézout Coefficients for Two Bounded Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
-- [Sum a Bounded Signed Affine Floor Sequence with Euclidean Reduction](sum-a-bounded-signed-affine-floor-sequence-with-euclidean-reduction.md)
+- [Compute Canonical Bézout Coefficients for Two Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Sum a Signed Affine Floor Sequence with Euclidean Reduction](sum-a-bounded-signed-affine-floor-sequence-with-euclidean-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

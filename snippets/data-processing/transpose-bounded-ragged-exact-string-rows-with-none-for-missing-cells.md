@@ -1,9 +1,10 @@
 ---
-title: "Transpose Bounded Ragged Exact-String Rows with None for Missing Cells"
+title: "Transpose Ragged Exact-String Rows with None for Missing Cells"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, ragged-rows, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - reshape-repeated-pandas-column-families-with-wide-to-long.md
 ---
 
-# Transpose Bounded Ragged Exact-String Rows with None for Missing Cells
+# Transpose Ragged Exact-String Rows with None for Missing Cells
 
 ## Idea and Problem
 
@@ -136,18 +137,19 @@ source for sparse rows; the padded-cell limit bounds that expansion. Output
 tuples reuse the original strings, while temporary encoded byte strings are not
 retained.
 
-`None` always means that a row had no cell at that position, while `""` remains
-a real value. Empty outer input and any positive number of entirely empty rows
-both produce `()`, so the result does not preserve row count when there are no
-columns and is not a general round-trip format. Inputs must be exact tuples of
-exact strings; subclasses, non-text cells, and strings containing lone Unicode
-surrogates are rejected. The recipe performs no Unicode normalization, parsing,
-type inference, streaming, or mutation of the source rows.
+`None` always means that a row had no cell at that position, while `""` remains a
+real value. Empty outer input and any positive number of entirely empty rows both
+produce `()`, so the result does not preserve row count when there are no columns
+and is not a general round-trip format. Inputs must be exact tuples of exact
+strings; subclasses, non-text cells, and strings containing lone Unicode surrogates
+are rejected.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
-- [Read Bounded CSV Text into pandas Under an Explicit Schema](read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
+- [Read CSV Text into pandas Under an Explicit Schema](read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
 - [Reshape Repeated pandas Column Families with Wide-to-Long](reshape-repeated-pandas-column-families-with-wide-to-long.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - testing
+tags: [logging, stacklevel, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -65,4 +66,6 @@ Every additional wrapper must forward the adjusted level. A decorator can add an
 <!-- catalog:related:start -->
 - [Merge LoggerAdapter Defaults with Per-Call Logging Fields](merge-loggeradapter-defaults-with-per-call-logging-fields.md)
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

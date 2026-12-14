@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [precision-and-rounding, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,16 +19,16 @@ related:
 
 ## Idea and Problem
 
-Derive a bounded reciprocal quote batch with exact Decimal arithmetic, explicit rounding, and collision-audited reverse identifiers.
+Compute reciprocal bid and ask prices with explicit decimal rounding and reject conflicting output identifiers before returning the batch.
 
 For each input, the reciprocal bid is one divided by the original ask and the
-reciprocal ask is one divided by the original bid. This cross-over preserves
-the side ordering before rounding. Both divisions use one caller-declared local
-decimal context, and both results are then quantized to the caller's scale.
+reciprocal ask is one divided by the original bid. This cross-over preserves the
+side ordering before rounding. Both divisions use one caller-declared local decimal
+context, and both results are then quantized to the caller's scale.
 
 ## When to Use
 
-Use this recipe for a finite in-memory tuple of already observed, two-sided
+Use reciprocal quotes for a finite in-memory tuple of already observed, two-sided
 quotes represented as exact `Decimal` values. Each frozen quote carries an
 opaque observation time and integer version; both are validated and copied
 unchanged. A complete one-to-one mapping declares every reciprocal identifier,
@@ -354,23 +355,18 @@ Choose precision, scale, and rounding as part of the caller's data contract.
 This numerical transformation is not market or execution advice.
 
 Preflight validates the entire quote tuple, metadata, mapping, occupied set, and
-configuration before arithmetic. Derived records are staged and returned only
-after every result passes the post-rounding checks. The fixed count, digit,
-exponent, identifier, metadata, scale, and context bounds deliberately reject
-some valid decimals and large batches. The helper accepts no floats and uses no
-storage, external feeds, clocks, project-specific identifiers, or provenance.
-
-Tests should exercise zero, negative, infinite, and NaN operands; crossed
-inputs; digit and exponent edges; boolean scale, precision, and version values;
-missing, extra, duplicate, and colliding mappings; every rounding mode; rounded
-zero; spread collapse; insufficient precision; empty batches; and the maximum
-accepted counts. Assert that output order follows quote order rather than
-mapping order and that observation metadata is unchanged.
+configuration before arithmetic. Derived records are staged and returned only after
+every result passes the post-rounding checks. The fixed count, digit, exponent,
+identifier, metadata, scale, and context bounds deliberately reject some valid
+decimals and large batches. Only `Decimal` prices are accepted. Results follow quote
+order, not mapping order, and keep the original observation times and versions.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build Quantized Decimal Views with Deltas at Explicit Scales](build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
-- [Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows](project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md)
+- [Project a Document Snapshot into Collision-Audited Secondary Index Rows](project-a-bounded-document-snapshot-into-collision-audited-secondary-index-rows.md)
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

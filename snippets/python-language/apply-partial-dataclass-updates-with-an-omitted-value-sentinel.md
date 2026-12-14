@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [dataclasses-and-copying, sentinel]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ directly with `dataclasses.fields` preserves sentinel identity, and
 
 ## When to Use
 
-Use this pattern for a small, typed patch model whose field names intentionally
-match an immutable target dataclass. It is useful when `None`, `False`, or zero
-are valid replacements rather than missing markers. Prefer explicit conversion
+Give a patch the same field names as its immutable target dataclass when
+callers may change only a subset of fields. An explicit missing marker lets
+callers set a field to `None`, `False`, or zero. Prefer explicit conversion
 code when patch and target names differ, nested fields need recursive merge
 rules, or authorization determines which fields may change.
 
@@ -123,4 +124,6 @@ should remain explicit policies rather than hidden behavior in this helper.
 <!-- catalog:related:start -->
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

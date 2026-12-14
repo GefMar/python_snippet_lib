@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [distributions, wasserstein, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -33,7 +34,7 @@ denominator `first_total * second_total`.
 
 ## When to Use
 
-Use this algorithm for small weighted histograms or empirical distributions
+Use Wasserstein distance for small weighted histograms or empirical distributions
 whose support is already strictly sorted and where reproducible exact
 arithmetic is more useful than a floating-point approximation. It is useful
 for reference tests, drift diagnostics, and comparing unequal-sized samples
@@ -188,9 +189,9 @@ duplicate observations and sort them before calling; doing that here would
 change both the memory bound and the taught linear-sweep precondition. Scaling
 all weights in either distribution leaves the normalized result unchanged.
 
-This is a descriptive normalized Wasserstein-1 distance. It does not return a
-transport plan, p-value, confidence interval, threshold decision, signed
-direction, or witness interval. Unlike the Kolmogorov-Smirnov distance, it
+This is a descriptive normalized Wasserstein-1 distance. The distance has the units
+of the support values. Reversing the inputs gives the same distance, so inspect the
+distributions to determine direction. Unlike the Kolmogorov-Smirnov distance, it
 integrates a CDF gap across spatial distance instead of selecting its largest
 height. Unlike fixed-bin PSI, it requires no bins and performs no logarithmic
 floating-point calculation.
@@ -198,7 +199,9 @@ floating-point calculation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
-- [Select the Lower Weighted Median of Bounded Integer Observations](select-the-lower-weighted-median-of-bounded-integer-observations.md)
+- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+- [Select the Lower Weighted Median of Integer Observations](select-the-lower-weighted-median-of-bounded-integer-observations.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

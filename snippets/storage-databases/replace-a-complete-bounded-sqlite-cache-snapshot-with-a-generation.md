@@ -1,10 +1,11 @@
 ---
-title: "Replace a Complete Bounded SQLite Cache Snapshot with a Generation"
+title: "Replace a Complete SQLite Cache Snapshot with a Generation"
 snippet_type: pattern
 use_cases:
   - caching
   - persistence
   - retry-recovery
+tags: [sqlite-transactions, caching, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - decide-whether-to-restore-a-versioned-snapshot.md
 ---
 
-# Replace a Complete Bounded SQLite Cache Snapshot with a Generation
+# Replace a Complete SQLite Cache Snapshot with a Generation
 
 ## Idea and Problem
 
-Atomically replace a local SQLite lookup cache only after its complete bounded snapshot has been fetched and validated.
+Refresh a SQLite lookup cache in one transaction after validating the complete replacement snapshot.
 
 Deleting by wall-clock age can retain records that disappeared recently, and
 deleting before ingestion can empty the cache when a later page fails. Give
@@ -28,10 +29,10 @@ Readers then see either the prior complete snapshot or the new one.
 
 ## When to Use
 
-Use this pattern when an upstream source can provide a complete finite snapshot
-and a local application needs fast keyed reads. Fetch and paginate outside the
-function, prove that every page succeeded, then pass one immutable collection.
-An explicitly complete empty collection is allowed to clear the cache.
+The upstream must provide a complete snapshot, not a stream of partial changes.
+Fetch and paginate outside the function, prove that every page succeeded, then
+pass one immutable collection. An explicitly complete empty collection is allowed
+to clear the cache.
 
 Choose a delta feed or staged pointer switch when a full snapshot is too large
 for one write transaction. Do not use this approach when the source can return
@@ -291,6 +292,8 @@ still make replacement fail, in which case the prior generation remains.
 
 <!-- catalog:related:start -->
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
-- [Validate a Bounded Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
+- [Validate a Stage-Verify-Pointer-Switch Log](validate-a-bounded-stage-verify-pointer-switch-log.md)
 - [Decide Whether to Restore a Versioned Snapshot](decide-whether-to-restore-a-versioned-snapshot.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

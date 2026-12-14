@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - configuration
   - validation
+tags: [caching-and-fallbacks, last-known-good]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Resolve each incoming configuration entry independently while making every same-key fallback and rejection visible to the caller.
+Keep valid configuration entries when another entry fails, and report which values fell back or were rejected.
 
 A valid incoming value wins. When validation raises the one declared failure
 type, a cached value for that key is revalidated before use; otherwise the key
@@ -26,12 +27,11 @@ file I/O, freshness decisions, and activation side effects.
 
 ## When to Use
 
-Use this pattern when an incoming mapping is a complete desired key set and one
-bad entry should not invalidate unrelated entries. The cached mapping must be a
-candidate fallback, not trusted indefinitely: validate it again and let the
-caller apply age, revocation, or version rules. Use transaction-wide validation
-instead when entries have cross-key invariants and cannot be activated
-independently.
+The incoming keys describe the entire desired configuration, not a patch. The
+cached mapping must be a candidate fallback, not trusted indefinitely: validate it
+again and let the caller apply age, revocation, or version rules. Use
+transaction-wide validation instead when entries have cross-key invariants and
+cannot be activated independently.
 
 ## Implementation
 
@@ -160,4 +160,6 @@ persistence, locking, atomic publication, and audit logging to the caller.
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Merge Nested Mappings Without Mutating Inputs](../configuration-serialization/merge-nested-mappings-without-mutating-inputs.md)
 - [Merge Nested Configuration with an Explicit Delete Sentinel](../configuration-serialization/merge-nested-configuration-with-an-explicit-delete-sentinel.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Caching and fallbacks](README.md#caching-and-fallbacks)
 <!-- catalog:related:end -->

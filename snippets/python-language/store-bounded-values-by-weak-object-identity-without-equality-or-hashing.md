@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - caching
   - lifecycle-management
+tags: [caching-and-weakrefs, identity, weakref]
 tested_python:
   - "3.13"
   - "3.14"
@@ -28,11 +29,9 @@ entry after identity reuse.
 
 ## When to Use
 
-Use this pattern for a small, single-owner side table whose entries should
-usually disappear with their keys, but whose key classes cannot satisfy the
-equality and hashing requirements of `weakref.WeakKeyDictionary`. It is useful
-for attaching derived state to unhashable model objects without modifying
-those objects.
+Attach derived state to unhashable model objects without changing the model. A
+small, single-owner table keyed by identity also works when distinct but equal
+objects must not share entries, unlike `weakref.WeakKeyDictionary`.
 
 Prefer an ordinary dictionary when value equality is the intended key
 semantics, or store state on the object when its class is under your control.
@@ -218,4 +217,6 @@ lifecycle guarantee.
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Reuse Live Objects by Exact String Key with WeakValueDictionary](reuse-live-objects-by-exact-string-key-with-weakvaluedictionary.md)
 - [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

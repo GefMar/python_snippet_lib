@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [time-series, moving-average, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -112,4 +113,6 @@ It does not account for gaps in sampling time.
 <!-- catalog:related:start -->
 - [Yield Only Complete Trailing Windows from a One-Shot Iterable](yield-only-complete-trailing-windows-from-a-one-shot-iterable.md)
 - [Integrate Regular Rate Samples Across Explicit Time Buckets](integrate-regular-rate-samples-across-explicit-time-buckets.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

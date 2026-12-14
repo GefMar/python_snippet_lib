@@ -6,6 +6,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [processes, subprocess]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,10 @@ early or a limit fails.
 
 ## When to Use
 
-Use this integration for a small POSIX command whose output must be processed
-incrementally and whose stdout and stderr are both relevant. Pass a validated
-argv sequence rather than a shell command, choose limits before spawning, and
-decode each returned byte string under an explicit application encoding.
+Read both output streams incrementally when either pipe could fill while the other
+is quiet. Pass a validated argv sequence rather than a shell command, choose
+limits before spawning, and decode each returned byte string under an explicit
+application encoding.
 
 Prefer `subprocess.Popen` in normal application code, especially when
 portability matters. This lower-level version is useful when the lifecycle and
@@ -564,22 +565,23 @@ SIGCHLD handler or other waiter breaks that ownership. Explicitly inheritable
 unrelated descriptors may reach the child on platforms without a close-from
 spawn action, so this is not a sandbox or privilege boundary.
 
-The overall monotonic deadline includes consumer pauses, and limits count raw
-pipe bytes including newlines. Reaching EOF on both pipes is followed by process
+The overall monotonic deadline includes consumer pauses, and limits count raw pipe
+bytes including newlines. Reaching EOF on both pipes is followed by process
 reaping, so a child that closes its output but keeps running can still time out.
 Early close and failures close the read pipes, send `SIGTERM`, wait for a bounded
 grace period, then send `SIGKILL` and perform a mandatory reap. The final wait
-after `SIGKILL` can still be delayed by the operating system. Only the direct
-child is owned; commands that daemonize or leave descendants, process groups,
-signal forwarding, terminal emulation, encoding, and callbacks remain outside
-this snippet.
+after `SIGKILL` can still be delayed by the operating system. Use commands that
+exit without leaving descendants. Only the direct child is managed. Decode the
+collected bytes separately; this is not a terminal or a process-group supervisor.
 
 The JSON adapter buffers bounded stdout, including line breaks, and discards stderr. A nonzero exit takes precedence over parsing if the stream stayed within its limits. Parser diagnostics omit the original text. The standard JSON decoder accepts duplicate names and nonfinite numbers by default; validate the result separately. Avoid secrets in arguments and output.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Drain Bounded Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
+- [Drain Deferred Writes Outside the Queue Lock](drain-bounded-deferred-writes-outside-the-queue-lock.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

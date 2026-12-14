@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact CRPS for a Bounded Integer Ensemble Forecast"
+title: "Compute an Exact CRPS for an Integer Ensemble Forecast"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [time-series, crps, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md
 ---
 
-# Compute an Exact CRPS for a Bounded Integer Ensemble Forecast
+# Compute an Exact CRPS for an Integer Ensemble Forecast
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ that member without constructing the quadratic set of pairs.
 
 ## When to Use
 
-Use this algorithm for bounded reference calculations, regression tests, or
+Use CRPS for bounded reference calculations, regression tests, or
 small forecast evaluations where ensemble members and observations are integer
 ticks and a reproducible rational result is valuable. Duplicate members retain
 their multiplicity and every member receives exactly the same probability
@@ -163,11 +164,9 @@ It is not the finite-ensemble fair-CRPS adjustment that uses `n * (n - 1)`.
 Repeated values remain separate ensemble members, and member order is
 irrelevant. A singleton score is simply its absolute error.
 
-This is a univariate descriptive score. It does not accept member weights,
-floats, missing values, quantile forecasts, continuous distributions, or
-multivariate outcomes. It provides no threshold, p-value, confidence interval,
-calibration diagnosis, model ranking policy, or claim that a lower score on
-one observation generalizes.
+This is a univariate descriptive score. Each ensemble member receives equal weight.
+To compare forecasters, average over the same observations rather than judging them
+on a single outcome.
 
 ## Related Snippets
 
@@ -175,4 +174,6 @@ one observation generalizes.
 - [Compute an Exact Binary Brier Score from Integer Probability Ticks](compute-an-exact-binary-brier-score-from-integer-probability-ticks.md)
 - [Compute an Exact Normalized One-Dimensional Wasserstein Distance](compute-an-exact-normalized-one-dimensional-wasserstein-distance.md)
 - [Select a Forecast Vector Only When It Beats a Frozen Baseline](select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

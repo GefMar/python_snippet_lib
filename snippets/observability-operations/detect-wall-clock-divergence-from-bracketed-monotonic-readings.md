@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - validation
+tags: [timing, monotonic-clock]
 tested_python:
   - "3.14"
 dependencies: []
@@ -96,4 +97,6 @@ the comparison. Never subtract monotonic readings from separate systems.
 <!-- catalog:related:start -->
 - [Plan One Periodic-Service Step from an Explicit Monotonic Snapshot](../reliability-resilience/plan-one-periodic-service-step-from-an-explicit-monotonic-snapshot.md)
 - [Propagate a Monotonic Deadline with ContextVar](../reliability-resilience/propagate-a-monotonic-deadline-with-contextvar.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Timing](README.md#timing)
 <!-- catalog:related:end -->

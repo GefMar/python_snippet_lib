@@ -1,10 +1,11 @@
 ---
-title: "Reconcile a Bounded Partial Record Under Explicit Field Policies"
+title: "Reconcile a Partial Record Under Explicit Field Policies"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - data-transformation
   - validation
+tags: [records-and-schemas, reconciliation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../reliability-resilience/plan-a-versioned-transition-for-the-current-workflow-attempt.md
 ---
 
-# Reconcile a Bounded Partial Record Under Explicit Field Policies
+# Reconcile a Partial Record Under Explicit Field Policies
 
 ## Idea and Problem
 
@@ -493,13 +494,13 @@ assert (
 ## Trade-offs and Limitations
 
 The attribute boundary accepts exact JSON scalars, `dict` objects, and `list`
-arrays, plus this snippet's frozen output. It allows at most 256 value nodes,
-depth 8 from a depth-zero root, and 24 KiB after compact JSON encoding. Integers
-stay within the interoperable 53-bit range; floats must be finite. Container
-identity tracking rejects both cycles and repeated aliases, and `FrozenObject`
-input makes duplicate keys representable and rejectable. A normal Python
-`dict` has already collapsed duplicates, so a text JSON decoder must reject
-them before constructing that dictionary.
+arrays, plus the immutable result. It allows at most 256 value nodes, depth 8 from a
+depth-zero root, and 24 KiB after compact JSON encoding. Integers stay within the
+interoperable 53-bit range; floats must be finite. Container identity tracking
+rejects both cycles and repeated aliases, and `FrozenObject` input makes duplicate
+keys representable and rejectable. A normal Python `dict` has already collapsed
+duplicates, so a text JSON decoder must reject them before constructing that
+dictionary.
 
 Notes are capped at 512 UTF-8 bytes, relation inputs and their union at 32 IDs,
 quotas at plus or minus one million, and revisions at the nonnegative signed
@@ -508,11 +509,9 @@ does not clear existing IDs. Changed fields follow schema order. Conflicts have
 an empty audit because the plan changes nothing, even though the fully
 validated update may describe different values.
 
-This planner mutates no input and performs no clock read, persistence, ORM
-operation, transaction, retry, identity generation, external relation-graph
-traversal, or relation-integrity check. Applying a plan still requires an
-external atomic revision check. The whole-tree attribute replacement is
-intentionally not a generic recursive configuration merge.
+Applying the plan requires an atomic check that the stored revision still matches.
+Replacing the attribute tree also drops any nested field omitted from the
+replacement.
 
 ## Related Snippets
 
@@ -520,4 +519,6 @@ intentionally not a generic recursive configuration merge.
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
 - [Plan a Versioned Transition for the Current Workflow Attempt](../reliability-resilience/plan-a-versioned-transition-for-the-current-workflow-attempt.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

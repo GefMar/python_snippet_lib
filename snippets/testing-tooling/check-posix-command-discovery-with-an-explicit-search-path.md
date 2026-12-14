@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - configuration
   - testing
+tags: [command-line, path-lookup]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ only the intended directories.
 
 ## When to Use
 
-Use this on POSIX to test which candidate passes the standard executable
-access check. The fixture needs a temporary filesystem that honors
-executable permission bits and allows executable access.
+Check which executable a POSIX search path selects without starting the
+command. The fixture needs a temporary filesystem that honors executable
+permission bits and allows executable access.
 
 ## Implementation
 
@@ -82,4 +83,6 @@ or shell aliases. Windows has different search and extension rules.
 <!-- catalog:related:start -->
 - [Find a Top-Level Module Candidate Without Importing It](find-a-top-level-module-candidate-without-importing-it.md)
 - [Report Missing and Extra POSIX Permission Bits Without Changing a File](../storage-databases/report-missing-and-extra-posix-permission-bits-without-changing-a-file.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Command line](README.md#command-line)
 <!-- catalog:related:end -->

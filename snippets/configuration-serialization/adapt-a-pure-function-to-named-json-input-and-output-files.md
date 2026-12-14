@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [json, file-io]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,11 @@ for every destination before opening any of them for writing.
 
 ## When to Use
 
-Use this adapter for small, trusted JSON documents in a private working
-directory. Provide nonempty input and output mappings with text names
-and distinct output files. The function receives a dictionary of
-decoded values and returns a dictionary with exactly the requested
-output names. Use JSON-native values and string keys in nested objects.
+Keep small, trusted JSON documents in a private working directory. Provide
+nonempty input and output mappings with text names and distinct output files.
+The function receives a dictionary of decoded values and returns a dictionary
+with exactly the requested output names. Use JSON-native values and string
+keys in nested objects.
 
 ## Implementation
 
@@ -137,6 +138,8 @@ through one manifest if readers require a consistent set.
 
 <!-- catalog:related:start -->
 - [Resolve Declared Input Paths from an Explicit Execution Mode](resolve-declared-input-paths-from-an-explicit-execution-mode.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

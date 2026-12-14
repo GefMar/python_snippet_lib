@@ -5,6 +5,7 @@ use_cases:
   - caching
   - performance-optimization
   - testing
+tags: [caching-and-weakrefs, cached-property, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ installing the new data. The method does not recompute the property.
 
 ## When to Use
 
-Use this when an object has an expensive derived value, repeated reads are
-common, and the source changes through a small, explicit update API. Use
-an ordinary property if computing the value is cheap.
+Cache a derived value when reads are frequent and every change to the source
+goes through a known update method. Use an ordinary property if computing the
+value is cheap.
 
 ## Implementation
 
@@ -89,4 +90,6 @@ updates if instances are shared.
 <!-- catalog:related:start -->
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - serialization
+tags: [logging, json]
 tested_python:
   - "3.14"
 dependencies: []
@@ -217,4 +218,6 @@ standard.
 <!-- catalog:related:start -->
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
 - [Split Quoted and Bracketed Log Fields](../data-processing/split-quoted-and-bracketed-log-fields.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

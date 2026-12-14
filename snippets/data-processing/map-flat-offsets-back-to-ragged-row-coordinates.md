@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [tables-and-columns, ragged-rows, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -86,6 +87,8 @@ separate query batches, retain the end table rather than rebuilding it.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
-- [Build Canonical CSR Arrays from Bounded Integer Coordinate Entries](build-canonical-csr-arrays-from-bounded-integer-coordinate-entries.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Build Canonical CSR Arrays from Integer Coordinate Entries](build-canonical-csr-arrays-from-bounded-integer-coordinate-entries.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Plan a Bounded JSON Reconciliation Under Explicit Path Policies"
+title: "Plan a JSON Reconciliation Under Explicit Path Policies"
 snippet_type: pattern
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [json, reconciliation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - elide-nested-mapping-values-that-match-explicit-defaults.md
 ---
 
-# Plan a Bounded JSON Reconciliation Under Explicit Path Policies
+# Plan a JSON Reconciliation Under Explicit Path Policies
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ unordered sets of unique scalars. Every other array remains ordered.
 
 ## When to Use
 
-Use this planner before a separate owner creates or replaces a bounded JSON
-resource. It preserves missing members versus JSON `null`, walks object keys
-deterministically, and makes exceptional comparison semantics reviewable as
-data rather than hidden predicates.
+Compare a proposed JSON resource with the stored version before writing either
+one. A missing member differs from a member set to `null`. Declare any
+exceptions to the comparison rules by path.
 
 Ignored paths are a narrow trust boundary: a difference at that exact path,
 including its subtree, cannot trigger an update. Keep the list minimal and
@@ -414,4 +414,6 @@ retry loop, patch construction, or patch execution.
 - [Render a Stable Unified Diff for Nested JSON Values](render-a-stable-unified-diff-for-nested-json-values.md)
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Elide Nested Mapping Values That Match Explicit Defaults](elide-nested-mapping-values-that-match-explicit-defaults.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

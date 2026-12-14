@@ -1,10 +1,11 @@
 ---
-title: "Derive Collision-Audited Keyed Pseudonyms for Bounded Identifiers"
+title: "Derive Collision-Audited Keyed Pseudonyms for Identifiers"
 snippet_type: pattern
 use_cases:
   - security
   - data-transformation
   - validation
+tags: [redaction, pseudonymization]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - ../testing-tooling/build-a-collision-audited-artifact-copy-plan.md
 ---
 
-# Derive Collision-Audited Keyed Pseudonyms for Bounded Identifiers
+# Derive Collision-Audited Keyed Pseudonyms for Identifiers
 
 ## Idea and Problem
 
-Derive deterministic, purpose-separated pseudonyms for a bounded batch of text identifiers and reject any observed truncated-tag collision between distinct identifiers.
+Create stable pseudonyms for joining records within one purpose and detect collisions within the batch.
 
 Each identifier is framed with a versioned domain, a one-byte purpose length,
 and a four-byte identifier length before HMAC-SHA-256 is applied. The first 16
@@ -28,10 +29,9 @@ preserved, and duplicate identifiers produce the same token at every position.
 
 ## When to Use
 
-Use this pattern when an internal workflow needs stable opaque join keys but
-should not carry the original bounded identifiers into every downstream table
-or report. Keep the exact 32-byte key in a managed secret store, dedicate it to
-this pseudonym scheme, and use a narrow purpose such as `billing_export` to
+For example, join reports across tables without distributing raw identifiers to
+every consumer. Keep the exact 32-byte key in a managed secret store, dedicate it
+to this pseudonym scheme, and use a narrow purpose such as `billing_export` to
 separate otherwise identical identifiers used in different domains.
 
 This is pseudonymization, not anonymization. Deterministic output reveals
@@ -211,7 +211,9 @@ evidence that the key was generated with sufficient entropy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
-- [Derive Bounded Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Derive Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md)
 - [Build a Collision-Audited Artifact Copy Plan](../testing-tooling/build-a-collision-audited-artifact-copy-plan.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

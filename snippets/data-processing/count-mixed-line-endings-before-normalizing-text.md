@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [text-and-unicode, newlines]
 tested_python:
   - "3.14"
 dependencies: []
@@ -64,4 +65,6 @@ The function consumes complete physical lines, not arbitrary chunks or logical r
 <!-- catalog:related:start -->
 - [Map String Offsets to Line and Column Across Mixed Newlines](map-string-offsets-to-line-and-column-across-mixed-newlines.md)
 - [Try an Optional Text Header Without Consuming a Mismatch](try-an-optional-text-header-without-consuming-a-mismatch.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

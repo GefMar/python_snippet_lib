@@ -1,10 +1,11 @@
 ---
-title: "Collect a Bounded Async-Generator Prefix with Deterministic Closure"
+title: "Read an Async Generator Prefix and Close the Generator on Exit"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [async-tasks, async-generators, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../networking-protocols/yield-bounded-sse-frames-with-serialized-comment-keepalives.md
 ---
 
-# Collect a Bounded Async-Generator Prefix with Deterministic Closure
+# Read an Async Generator Prefix and Close the Generator on Exit
 
 ## Idea and Problem
 
-Take ownership of one exact async generator, collect no more than a declared prefix, and close the generator on every exit path.
+Collect a prefix from a native async generator and close it even on cancellation or early exit.
 
 Stopping an `async for` loop after enough items does not by itself express who
 owns the suspended generator. Wrapping the transferred generator in
@@ -29,11 +30,11 @@ never requests a witness item after reaching the limit.
 
 ## When to Use
 
-Use this pattern when a caller creates a native async generator solely for one
-bounded collection operation and transfers ownership after both arguments have
-validated. The source may hold resources across yields, and its cleanup must be
-safe to run in the same task and context as iteration. A zero limit is useful
-when policy can disable collection without entering the generator body.
+Pass a native async generator created solely for this read. Ownership transfers
+only after both arguments pass validation. The source may hold resources across
+yields, and its cleanup must be safe to run in the same task and context as
+iteration. A zero limit is useful when policy can disable collection without
+entering the generator body.
 
 Use a different abstraction when the source is a generic async iterator, must
 remain reusable, is shared with another consumer, or requires a timeout or
@@ -166,8 +167,8 @@ When cancellation propagates from a source pull, normal async-context-manager
 unwinding attempts and awaits `aclose()`. A generator that suppresses
 `CancelledError` has source-defined behavior instead, and cleanup can raise,
 never finish, or be interrupted by an additional cancellation. This pattern
-therefore promises neither timeout nor shielding and makes no repeated-
-cancellation guarantee. A cleanup error follows ordinary exception chaining
+therefore promises neither timeout nor shielding and makes no
+repeated-cancellation guarantee. A cleanup error follows ordinary exception chaining
 and can replace the active source or cancellation exception.
 
 Closing a never-started async generator marks it closed without necessarily
@@ -178,7 +179,9 @@ and any promise to distinguish exact exhaustion from truncation at the limit.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Yield Bounded SSE Frames with Serialized Comment Keepalives](../networking-protocols/yield-bounded-sse-frames-with-serialized-comment-keepalives.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

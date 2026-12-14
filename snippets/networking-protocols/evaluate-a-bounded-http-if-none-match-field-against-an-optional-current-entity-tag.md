@@ -1,10 +1,11 @@
 ---
-title: "Evaluate a Bounded HTTP If-None-Match Field Against an Optional Current Entity Tag"
+title: "Evaluate an HTTP If-None-Match Field Against an Optional Current Entity Tag"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [http-headers, etag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - normalize-a-closed-http-byte-range-value-into-bounded-half-open-spans.md
 ---
 
-# Evaluate a Bounded HTTP If-None-Match Field Against an Optional Current Entity Tag
+# Evaluate an HTTP If-None-Match Field Against an Optional Current Entity Tag
 
 ## Idea and Problem
 
-Parse one deliberately closed HTTP If-None-Match field value and evaluate its weak-comparison condition against an optional current entity tag.
+Evaluate an HTTP If-None-Match condition without splitting commas inside quoted entity tags.
 
 Entity-tag opaque values may contain commas, so splitting the field on every
 comma is incorrect. A small structural scanner recognizes separators only
@@ -32,10 +33,8 @@ method semantics remain the caller's responsibility.
 
 ## When to Use
 
-Use this recipe at a bounded HTTP adapter that has already combined policy into
-one field value and needs a reviewable conditional-match decision. It is useful
-for protocol fixtures, cache-adjacent components, and narrow handlers that can
-represent current-resource absence explicitly as `None`.
+Pass a single combined field value and the current entity tag, if the resource
+exists. Use `None` when no representation exists.
 
 Use a maintained HTTP implementation for general message processing. Repeated
 fields, legacy bytes, method-dependent status selection, precedence among
@@ -209,6 +208,8 @@ are byte-for-byte identical.
 
 <!-- catalog:related:start -->
 - [Apply an HTTP Patch Only When a Strong ETag Still Matches](apply-an-http-patch-only-when-a-strong-etag-still-matches.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
 - [Normalize a Closed HTTP Byte-Range Value into Bounded Half-Open Spans](normalize-a-closed-http-byte-range-value-into-bounded-half-open-spans.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode a Bounded Non-Negative Integer Tuple with Canonical Golomb–Rice Coding"
+title: "Encode and Decode a Non-Negative Integer Tuple with Canonical Golomb–Rice Coding"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [binary-formats, golomb-rice]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../networking-protocols/read-and-write-size-capped-varint-frames.md
 ---
 
-# Encode and Decode a Bounded Non-Negative Integer Tuple with Canonical Golomb–Rice Coding
+# Encode and Decode a Non-Negative Integer Tuple with Canonical Golomb–Rice Coding
 
 ## Idea and Problem
 
@@ -33,10 +34,9 @@ result so alternate spellings cannot be accepted silently.
 
 ## When to Use
 
-Use Rice coding when non-negative integers are expected to have small
-quotients under one parameter that the caller can choose in advance. It is
-useful for deterministic fixtures, compact residual sequences, and
-instructional bit-level formats whose complete payload fits in memory.
+Rice coding is a good fit for a short sequence of nonnegative residuals if one
+choice of divisor keeps most quotients small. Choose that parameter before
+encoding; the whole sequence must fit in memory.
 
 The parameter is part of the contract, not estimated by this snippet. Use a
 varint when independent byte-aligned values and streaming are more important,
@@ -277,7 +277,9 @@ another format that happens to use Rice codes.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Pack and Restore a Bounded Strictly Increasing Integer Sequence with Elias–Fano](pack-and-restore-a-bounded-strictly-increasing-integer-sequence-with-elias-fano.md)
+- [Pack and Restore Increasing Integers with Elias–Fano](pack-and-restore-a-bounded-strictly-increasing-integer-sequence-with-elias-fano.md)
 - [Encode and Decode Signed 64-Bit Integers with ZigZag Mapping](encode-and-decode-signed-64-bit-integers-with-zigzag-mapping.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Render a Bounded Prometheus Text Exposition for Integer Counter and Gauge Snapshots"
+title: "Render a Prometheus Text Exposition for Integer Counter and Gauge Snapshots"
 snippet_type: recipe
 use_cases:
   - observability
   - serialization
   - validation
+tags: [metrics, prometheus]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - route-metric-label-values-through-a-stable-overflow-bucket-under-a-cardinality-cap.md
 ---
 
-# Render a Bounded Prometheus Text Exposition for Integer Counter and Gauge Snapshots
+# Render a Prometheus Text Exposition for Integer Counter and Gauge Snapshots
 
 ## Idea and Problem
 
-Render a deterministic Prometheus text snapshot without silently merging equivalent series or expanding into the full exposition protocol.
+Render integer samples as Prometheus text and reject duplicate series before emitting any bytes.
 
 The input is a closed set of counter and gauge families with integer values,
 legacy ASCII names, explicit HELP text, and finite label tuples. Validation
@@ -28,10 +29,8 @@ lines.
 
 ## When to Use
 
-Use this recipe for a small exporter or deterministic fixture whose complete
-integer metric snapshot is already materialized and whose consumer accepts the
-Prometheus text format with legacy metric names. It is useful when stable byte
-output and duplicate-series rejection matter more than dynamic registration.
+Provide the full set of integer samples to an exporter that accepts the Prometheus
+text format and legacy metric names.
 
 Use an official client library for long-lived collectors, concurrent updates,
 HTTP negotiation, standard process metrics, histograms, summaries, exemplars,
@@ -596,4 +595,6 @@ infinite, or NaN observations even though the broader exposition format can.
 - [Collect Validated Metric Specifications from Explicit Classes](collect-validated-metric-specifications-from-explicit-classes.md)
 - [Group Metric Samples by Their Exact Label-Key Shape](group-metric-samples-by-their-exact-label-key-shape.md)
 - [Route Metric Label Values Through a Stable Overflow Bucket Under a Cardinality Cap](route-metric-label-values-through-a-stable-overflow-bucket-under-a-cardinality-cap.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

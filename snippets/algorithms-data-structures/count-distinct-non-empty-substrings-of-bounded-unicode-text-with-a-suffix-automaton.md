@@ -1,10 +1,11 @@
 ---
-title: "Count Distinct Non-Empty Substrings of Bounded Unicode Text with a Suffix Automaton"
+title: "Count Distinct Non-Empty Substrings of Unicode Text with a Suffix Automaton"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, suffix-automaton]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-the-z-array-of-bounded-unicode-text.md
 ---
 
-# Count Distinct Non-Empty Substrings of Bounded Unicode Text with a Suffix Automaton
+# Count Distinct Non-Empty Substrings of Unicode Text with a Suffix Automaton
 
 ## Idea and Problem
 
@@ -31,9 +32,9 @@ substring once, even when the same text occurs at several positions.
 
 ## When to Use
 
-Use this function when one complete, bounded string needs an exact distinct-
-substring count without retaining the substrings themselves. It is useful for
-measuring repetition, comparing compact text fixtures, and validating a small
+Use a suffix automaton when one complete, bounded string needs an exact
+distinct-substring count without retaining the substrings themselves. It is useful
+for measuring repetition, comparing compact text fixtures, and validating a small
 string-processing implementation against a materialized reference set.
 
 Use a suffix array and adjacent LCP values when lexicographic suffix order is
@@ -190,15 +191,15 @@ canonically equivalent spellings are not coalesced. The empty string is not
 counted. The returned Python integer is exact, although its bit width and the
 cost of arithmetic are not fixed-width promises.
 
-The function returns no substrings, positions, occurrence counts, repeated-
-substring statistics, or automaton object. It does not normalize Unicode,
-segment graphemes, accept bytes, combine several texts, process chunks, or
-update an existing index after edits.
+For example, `aba` has six nonempty spans but only five distinct substrings because
+`a` occurs twice.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
-- [Find the Leftmost Longest Common Substring of Two Bounded Texts](find-the-leftmost-longest-common-substring-of-two-bounded-texts.md)
-- [Compute the Z-Array of Bounded Unicode Text](compute-the-z-array-of-bounded-unicode-text.md)
+- [Build a Unicode Suffix Array and Longest Common Prefix Table](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
+- [Find the Leftmost Longest Common Substring of Two Texts](find-the-leftmost-longest-common-substring-of-two-bounded-texts.md)
+- [Compute the Z-Array of Unicode Text](compute-the-z-array-of-bounded-unicode-text.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

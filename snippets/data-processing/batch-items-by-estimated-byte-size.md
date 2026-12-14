@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
+tags: [streams-and-batching, byte-budget]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,7 +26,7 @@ oversized single-item batch.
 
 ## When to Use
 
-Use this algorithm before a bounded payload or buffering boundary when the
+Use byte-based batching before a bounded payload or buffering boundary when the
 caller can cheaply estimate each item's encoded size. The estimator must
 return a positive integer and include any per-item overhead required by the
 target format. Use actual serialization or a protocol-aware builder when an
@@ -140,16 +141,17 @@ assert (
 
 ## Trade-offs and Limitations
 
-The bound is only as accurate as the estimator and excludes batch-envelope
-overhead unless the caller accounts for it. Positive estimates prevent an
-unbounded number of zero-size items in one batch, but they also reject
-legitimate empty encodings. A late invalid or oversized item can raise after
-earlier batches were consumed. The function has no item-count limit, retry,
-serialization, or transport policy.
+The bound is only as accurate as the estimator and excludes batch-envelope overhead
+unless the caller accounts for it. Positive estimates prevent an unbounded number of
+zero-size items in one batch, but they also reject legitimate empty encodings. A
+late invalid or oversized item can raise after earlier batches were consumed. Use
+the serialized size in the estimate when the limit applies on the wire.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

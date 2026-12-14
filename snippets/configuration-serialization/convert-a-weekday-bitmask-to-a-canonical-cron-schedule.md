@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - serialization
   - validation
+tags: [dates-and-times, cron]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ round-trip without alternate spellings.
 
 ## When to Use
 
-Use this adapter when an interface owns a weekday selection plus `HH:MM`, while
-the configured scheduler accepts the exact five-field subset documented here.
-Keep the original timezone beside the schedule and let the scheduler define
-daylight-saving behavior. Use a full cron library when ranges, names, steps,
-seconds, macros, or multiple cron dialects are required.
+Convert a weekday selection and `HH:MM` to a schedule only if the scheduler
+accepts the five-field syntax below. Keep the original timezone beside the
+schedule and let the scheduler define daylight-saving behavior. Use a full
+cron library when ranges, names, steps, seconds, macros, or multiple cron
+dialects are required.
 
 ## Implementation
 
@@ -161,4 +162,6 @@ order; those remain user-interface concerns.
 <!-- catalog:related:start -->
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

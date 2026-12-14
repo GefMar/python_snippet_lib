@@ -1,10 +1,11 @@
 ---
-title: "Extract a Bounded Static Python Annotation Index without Evaluation"
+title: "Extract a Static Python Annotation Index without Evaluation"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [source-analysis, annotations, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md
 ---
 
-# Extract a Bounded Static Python Annotation Index without Evaluation
+# Extract a Static Python Annotation Index without Evaluation
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ retained-text limits make the accepted workload clear.
 
 ## When to Use
 
-Use this helper in a bounded documentation check, migration audit, or test tool
-that needs the annotations declared directly by a module and its top-level
-classes. It records simple annotated variables plus every annotated parameter
-and return value of direct synchronous and asynchronous functions.
+Inventory annotations declared directly in a module and its top-level classes
+without importing the module. It records simple annotated variables plus every
+annotated parameter and return value of direct synchronous and asynchronous
+functions.
 
 The returned source positions describe the annotation expression itself.
 Variable subjects are the declared names, parameter subjects are argument
@@ -320,7 +321,9 @@ Duplicate declarations are retained as separate evidence rather than merged.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Static Imports Across Bounded Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
-- [Parse a Bounded Debugger Function Listing into Canonical Source Locations](parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md)
+- [Count Static Imports Across Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](../configuration-serialization/evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Parse a Debugger Function Listing into Canonical Source Locations](parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - serialization
   - validation
+tags: [http-messages, multipart, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Buffer a small multipart/form-data body only when every part is sized, otherwise expose one bounded, closeable stream without consuming one-shot sources during planning.
+Buffer a small multipart form when all lengths are known; otherwise stream it without consuming one-shot inputs during planning.
 
 Static byte parts have an exact encoded length and can be joined below a memory
 threshold. A streaming part makes the length unknown, while a large all-bytes
@@ -29,10 +30,9 @@ limited encoder.
 
 ## When to Use
 
-Use this integration boundary when one caller must handle small byte fields and
-large one-shot byte iterators through the same multipart/form-data shape. Every
-part, chunk, encoded byte, and metadata field is bounded, and streaming callers
-must keep the returned body in a context manager so source cleanup runs on
+A form may mix short byte fields with large iterators that cannot be rewound.
+Every part, chunk, encoded byte, and metadata field is bounded, and streaming
+callers must keep the returned body in a context manager so source cleanup runs on
 success, failure, or early exit.
 
 Use a maintained HTTP client's multipart implementation for broad filename,
@@ -404,7 +404,9 @@ chunked`, retry a one-shot body, or close an HTTP request or response.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
 - [Split a Binary Stream into Exclusively Created Numbered Parts](../storage-databases/split-a-binary-stream-into-exclusively-created-numbered-parts.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

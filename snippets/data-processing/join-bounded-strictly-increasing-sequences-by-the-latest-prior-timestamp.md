@@ -1,9 +1,10 @@
 ---
-title: "Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp"
+title: "Join Strictly Increasing Sequences by the Latest Prior Timestamp"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, asof-join]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - overlay-aligned-time-series-at-the-finest-step.md
 ---
 
-# Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp
+# Join Strictly Increasing Sequences by the Latest Prior Timestamp
 
 ## Idea and Problem
 
@@ -183,11 +184,10 @@ visited at most once. The output uses `O(L)` memory, and each bounded input is
 retained by its caller. No partial output is constructed unless both sides
 pass type, size, range, and ordering validation.
 
-The result retains references to the original records and their payloads;
-freezing the records does not deep-freeze mutable payloads. The function has
-no tolerance, interpolation, grouping, parsing, deduplication, persistence, or
-streaming behavior. Right records after the final left timestamp do not appear
-in the output.
+The result retains references to the original records and their payloads; freezing
+the records does not deep-freeze mutable payloads. A match can be arbitrarily old.
+Reject stale records by checking the timestamp difference against a maximum age.
+Right records after the final left timestamp do not appear in the output.
 
 ## Related Snippets
 
@@ -195,4 +195,6 @@ in the output.
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
 - [Accept Sparse Observations That Preserve Strict Position-Time Order](../algorithms-data-structures/accept-sparse-observations-that-preserve-strict-position-time-order.md)
 - [Overlay Aligned Time Series at the Finest Step](overlay-aligned-time-series-at-the-finest-step.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

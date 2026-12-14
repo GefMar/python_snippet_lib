@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [csv, headers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -94,6 +95,8 @@ that can roll back. CSV syntax errors detected by the parser propagate as
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

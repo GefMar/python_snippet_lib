@@ -5,6 +5,7 @@ use_cases:
   - automation
   - persistence
   - validation
+tags: [files-and-paths, file-comparison]
 tested_python:
   - "3.14"
 dependencies: []
@@ -109,6 +110,8 @@ policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare Bounded Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
-- [Plan Collision-Free Renames in a Bounded Flat File Namespace](plan-collision-free-renames-in-a-bounded-flat-file-namespace.md)
+- [Compare Apparent Sizes of Two File-Tree Snapshots](compare-bounded-apparent-sizes-of-two-file-tree-snapshots.md)
+- [Plan Collision-Free Renames in a Flat File Namespace](plan-collision-free-renames-in-a-bounded-flat-file-namespace.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

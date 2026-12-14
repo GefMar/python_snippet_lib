@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - resource-management
   - validation
+tags: [imports-and-packages, package-resources]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ explicit fallback policy.
 
 ## When to Use
 
-Use this recipe when templates ship as package data and runtime source
-directories may be absent. The packages and resource roots must be trusted;
-only the requested relative template name is treated as input. Use a framework
-loader when template inheritance, application discovery, caching, live
-overrides, or rendering behavior belongs to that framework.
+Read templates as package resources when they may ship without a source
+directory on disk. The packages and resource roots must be trusted; only the
+requested relative template name is treated as input. Use a framework loader
+when template inheritance, application discovery, caching, live overrides, or
+rendering behavior belongs to that framework.
 
 ## Implementation
 
@@ -204,4 +205,6 @@ root directories remain trusted code configuration.
 <!-- catalog:related:start -->
 - [Get Nested Values with a Validated Dot Path](../configuration-serialization/get-nested-values-with-a-validated-dot-path.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Imports and packages](README.md#imports-and-packages)
 <!-- catalog:related:end -->

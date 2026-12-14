@@ -1,9 +1,10 @@
 ---
-title: "Partition the Edges of a Bounded Simple Undirected Graph into Vertex-Biconnected Blocks"
+title: "Partition the Edges of a Simple Undirected Graph into Vertex-Biconnected Blocks"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, biconnected-components]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md
 ---
 
-# Partition the Edges of a Bounded Simple Undirected Graph into Vertex-Biconnected Blocks
+# Partition the Edges of a Simple Undirected Graph into Vertex-Biconnected Blocks
 
 ## Idea and Problem
 
@@ -239,19 +240,19 @@ block sequence adds `O(E * log(E))` worst-case time. The recursive traversal
 can reach one frame per vertex; the explicit 256-vertex cap keeps it below the
 usual Python recursion limit.
 
-The result uses original edge indexes, so endpoint orientation does not change
-a block but reordering edge declarations changes their identifiers. Arbitrary-
-precision integers are unnecessary, and each edge is pushed and popped at
-most once.
+The result uses original edge indexes, so endpoint orientation does not change a
+block but reordering edge declarations changes their identifiers. Each edge is
+pushed and popped at most once.
 
-The function accepts only a static simple loopless graph. It rejects parallel
-endpoint pairs and does not compute edge-biconnected components, articulation
-vertices as a separate result, a block-cut tree, paths, directed blocks, or
-incremental updates.
+The function accepts only a static simple loopless graph. Parallel edges are
+rejected. A vertex can occur in several blocks even though each edge belongs to
+exactly one.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

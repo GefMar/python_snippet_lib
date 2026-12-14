@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - retry-recovery
   - validation
+tags: [ordering-and-recovery, sliding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Classify each bounded non-negative sequence as accepted, duplicate, or too old while retaining only a fixed numeric window in one integer bitmap.
+Detect duplicates and stale sequence numbers with a sliding bitmap instead of storing every accepted number.
 
 The highest observed sequence anchors bit zero. Each older sequence within the
 window maps to a bit at its distance below that high-water mark. A set bit is a
@@ -26,10 +27,9 @@ a value below the represented window has an unknowable history.
 
 ## When to Use
 
-Use this reducer when one sequence space is trustworthy, bounded reordering is
-allowed, and retaining every accepted value would grow without limit. It fits
-an already authenticated stream whose non-negative sequence numbers never wrap
-and whose deduplication horizon is naturally expressed as a numeric distance.
+Choose a window that covers the expected reordering of one trusted sequence.
+Authenticate the stream first. Sequence numbers must be nonnegative and must not
+wrap.
 
 Keep the immutable state in the same serialized update path as the action it
 guards. Use persistent event identities when duplicates must be recognized
@@ -202,4 +202,6 @@ protocol with signed or wrapping serials needs its own ordering rules.
 - [Suppress Stale Keyed Events with Strictly Increasing Sequence Numbers](suppress-stale-keyed-events-with-strictly-increasing-sequence-numbers.md)
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](../networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
 - [Generate Integer Boundary Probes Around Closed Cut Points](../testing-tooling/generate-integer-boundary-probes-around-closed-cut-points.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Ordering and recovery](README.md#ordering-and-recovery)
 <!-- catalog:related:end -->

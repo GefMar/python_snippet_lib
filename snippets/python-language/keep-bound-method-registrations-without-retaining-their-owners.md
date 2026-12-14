@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - lifecycle-management
   - resource-management
+tags: [caching-and-weakrefs, weak-method, weakref]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,10 @@ entries.
 
 ## When to Use
 
-Use this pattern when a short-lived object advertises one ordinary synchronous
-bound method to a longer-lived in-process registry and explicit deregistration
-cannot be guaranteed. Examples include observational hooks and optional local
-listeners where losing an entry with its owner is the correct lifecycle.
+Register an ordinary synchronous bound method without letting a long-lived
+registry keep a short-lived subscriber alive. Examples include observational
+hooks and optional local listeners where losing an entry with its owner is the
+correct lifecycle.
 
 The consumer decides whether and how to invoke methods returned by `snapshot`.
 Use an explicit strong registry when registration owns the listener lifetime,
@@ -212,14 +213,13 @@ registry's lifetime and are never reused, preventing an old token from
 removing a later registration.
 
 A returned snapshot contains real bound methods, so it strongly retains their
-owners until the snapshot and all methods taken from it are released. Garbage
-collection timing remains implementation-dependent; the deterministic example
-calls `gc.collect()` on the tested CPython runtimes. The registry does not
-invoke callbacks and therefore defines no argument, return-value, ordering
-beyond registration order, or exception policy. It rejects standalone and
-async functions, and it is not thread-safe. Add synchronization around every
-operation if registration, collection callbacks, removal, and snapshotting can
-interleave across threads.
+owners until the snapshot and all methods taken from it are released. The
+example forces a collection with `gc.collect()`; ordinary code cannot rely on
+prompt cleanup. The registry does not invoke callbacks and therefore defines
+no argument, return-value, ordering beyond registration order, or exception
+policy. It rejects standalone and async functions, and it is not thread-safe.
+Add synchronization around every operation if registration, collection
+callbacks, removal, and snapshotting can interleave across threads.
 
 ## Related Snippets
 
@@ -227,4 +227,6 @@ interleave across threads.
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Reuse Live Objects by Exact String Key with WeakValueDictionary](reuse-live-objects-by-exact-string-key-with-weakvaluedictionary.md)
 - [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

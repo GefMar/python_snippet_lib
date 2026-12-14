@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [streams-and-batching, sha256]
 tested_python:
   - "3.14"
 dependencies: []
@@ -71,6 +72,8 @@ digests do not authenticate their inputs.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build Bounded Digest Summaries Across Explicit Lookback Horizons](build-bounded-digest-summaries-across-explicit-lookback-horizons.md)
+- [Build Digest Summaries Across Explicit Lookback Horizons](build-bounded-digest-summaries-across-explicit-lookback-horizons.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

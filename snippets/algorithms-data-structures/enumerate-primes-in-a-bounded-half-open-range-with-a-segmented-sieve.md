@@ -1,10 +1,11 @@
 ---
-title: "Enumerate Primes in a Bounded Half-Open Range with a Segmented Sieve"
+title: "Enumerate Primes in a Half-Open Range with a Segmented Sieve"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, segmented-sieve]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md
 ---
 
-# Enumerate Primes in a Bounded Half-Open Range with a Segmented Sieve
+# Enumerate Primes in a Half-Open Range with a Segmented Sieve
 
 ## Idea and Problem
 
@@ -197,15 +198,15 @@ the declared non-negative endpoints, while `prime * prime` prevents a base
 prime inside the segment from marking itself. Python integers make those
 products exact under the fixed endpoint limit.
 
-The implementation rebuilds base primes for every call and returns all matches
-as one tuple. It does not cache base flags, stream a wider range in successive
-segments, accept negative endpoints, count without enumerating, factor values,
-prove primality beyond the declared bound, parallelize marking, or support an
-upper endpoint or width larger than the explicit limits.
+The implementation rebuilds base primes for every call and returns all matches as
+one tuple. For a wider interval, sieve successive segments and reuse the base primes
+rather than rebuilding them for each segment.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
 - [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Split One Bounded IPFIX v10 Message into Raw Set Envelopes"
+title: "Split One IPFIX v10 Message into Raw Set Envelopes"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, ipfix, struct]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,18 +17,19 @@ related:
   - unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md
 ---
 
-# Split One Bounded IPFIX v10 Message into Raw Set Envelopes
+# Split One IPFIX v10 Message into Raw Set Envelopes
 
 ## Idea and Problem
 
-Split exactly one length-consistent IPFIX version 10 message into immutable raw Set envelopes without guessing record or padding boundaries.
+Split an IPFIX version 10 message into Sets without guessing where records end and padding begins.
 
-[RFC 7011](https://www.rfc-editor.org/rfc/rfc7011) defines a 16-byte
-network-order message header followed by zero or more Sets. The message and
-each Set carry their own inclusive byte length. Set IDs `0` and `1` are unused,
-`2` and `3` identify Template and Options Template Sets, `4..255` are currently
-unassigned in the [IANA registry](https://www.iana.org/assignments/ipfix/ipfix.xhtml#ipfix-set-ids),
-and `256..65535` identify Data Sets.
+[RFC 7011](https://www.rfc-editor.org/rfc/rfc7011) defines a 16-byte network-order
+message header followed by zero or more Sets. The message and each Set carry their
+own inclusive byte length. Set IDs `0` and `1` are unused, `2` and `3` identify
+Template and Options Template Sets, `4..255` are rejected by this parser (see the
+[IANA
+registry](https://www.iana.org/assignments/ipfix/ipfix.xhtml#ipfix-set-ids)), and
+`256..65535` identify Data Sets.
 
 Record boundaries inside a Set depend on templates and variable-length field
 encodings that this parser does not own. It therefore returns each complete
@@ -36,10 +38,8 @@ that escape their enclosing message.
 
 ## When to Use
 
-Use this parser at a bounded capture/import boundary, in protocol fixtures, or
-before dispatching raw Sets to a stateful IPFIX template decoder. It provides
-a deterministic outer framing check without silently treating opaque record
-bytes as one invented schema.
+Check the structure of captured Sets before passing their contents to a stateful
+IPFIX template decoder.
 
 Use a maintained IPFIX collector when templates, withdrawals, transport
 sessions, record fields, or sequence-based loss detection matter. Flow data
@@ -302,7 +302,9 @@ policy to flow data.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded Classic PCAP Version 2.4 Capture](parse-one-bounded-classic-pcap-version-2-4-capture.md)
-- [Parse One Checksum-Valid Bounded IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md)
+- [Parse One Classic PCAP Version 2.4 Capture](parse-one-bounded-classic-pcap-version-2-4-capture.md)
+- [Parse One Checksum-Valid IPv4 Packet](parse-one-checksum-valid-bounded-ipv4-packet.md)
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

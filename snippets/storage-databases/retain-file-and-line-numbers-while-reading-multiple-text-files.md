@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [streams-and-buffers, fileinput]
 tested_python:
   - "3.14"
 dependencies: []
@@ -73,4 +74,6 @@ shared input helper, this instance does not depend on global file counters.
 <!-- catalog:related:start -->
 - [Replay a Text Record Using an Opaque Stream Position](replay-a-text-record-using-an-opaque-stream-position.md)
 - [Read the Last Bounded Binary Lines with a Read-Only mmap](read-the-last-bounded-binary-lines-with-a-read-only-mmap.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

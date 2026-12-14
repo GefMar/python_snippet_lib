@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - configuration
   - validation
+tags: [flow-control, blockers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Represent independent reasons that prevent an operation as immutable identifiers and derive the combined blocked state from whether that set is empty.
+Track each reason for blocking an operation so clearing one reason does not clear unrelated blockers.
 
 Each policy adds or removes only its own stable reason ID. No separate boolean
 can drift out of sync, and idempotent updates make repeated observations safe.
@@ -140,5 +141,7 @@ rejected so malformed serialized state is not silently normalized.
 
 <!-- catalog:related:start -->
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
-- [Resolve the Latest Status with an Explicit Mapping](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
+- [Find and Translate the Latest Status in Unordered Events](../observability-operations/resolve-the-latest-status-with-an-explicit-mapping.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

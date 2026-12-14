@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [string-matching, prefix-function]
 tested_python:
   - "3.14"
 dependencies: []
@@ -82,5 +83,7 @@ that interpretation.
 
 <!-- catalog:related:start -->
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
-- [Compute the Z-Array of Bounded Unicode Text](compute-the-z-array-of-bounded-unicode-text.md)
+- [Compute the Z-Array of Unicode Text](compute-the-z-array-of-bounded-unicode-text.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

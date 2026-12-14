@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - resource-management
+tags: [dataclasses-and-copying, defensive-copy]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,11 +24,11 @@ miss. An eager `dict` copy establishes a snapshot at the boundary, while
 
 ## When to Use
 
-Use a defensive snapshot when a function or object must retain mapping values
-but should not observe later additions, removals, or replacements made by the
-caller. This form is appropriate when a shallow copy is sufficient and the
-mapping is small enough to copy eagerly. Define a deeper ownership policy when
-values contain mutable objects that must also be isolated.
+Take a snapshot if later calls must see the original mapping even after its
+owner adds, removes or replaces entries. This form is appropriate when a
+shallow copy is sufficient and the mapping is small enough to copy eagerly.
+Define a deeper ownership policy when values contain mutable objects that must
+also be isolated.
 
 ## Implementation
 
@@ -71,4 +72,6 @@ appropriate.
 
 <!-- catalog:related:start -->
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

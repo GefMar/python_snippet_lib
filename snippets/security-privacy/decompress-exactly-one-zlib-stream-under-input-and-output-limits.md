@@ -6,6 +6,7 @@ use_cases:
   - security
   - serialization
   - validation
+tags: [archives, zlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Decompress one complete zlib-wrapped byte stream while bounding both admitted input and returned output.
+Limit compressed input and decompressed output while accepting exactly one zlib stream.
 
 The compressed byte limit is checked before constructing a decompressor. The
 decompressor receives an output allowance of one byte beyond the caller's
@@ -29,10 +30,9 @@ complete stream followed by trailing or concatenated data.
 
 ## When to Use
 
-Use this recipe at a boundary that accepts one already materialized zlib stream
-and must reject partial, concatenated, or unexpectedly expanding input. Both
-limits should come from a local policy rather than from fields inside the
-untrusted payload.
+Pass one complete zlib stream when truncation, concatenation and excessive
+expansion must all be rejected. Both limits should come from a local policy rather
+than from fields inside the untrusted payload.
 
 Use an incremental state machine when compressed bytes arrive as a stream, and
 use the matching gzip, raw DEFLATE, or archive API when that is the declared
@@ -183,4 +183,6 @@ partial output, authenticate content, or interpret the decompressed bytes.
 - [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md)
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](../configuration-serialization/build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
 - [Release a Pooled Response Connection Only After Clean EOF](../networking-protocols/release-a-pooled-response-connection-only-after-clean-eof.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Archives](README.md#archives)
 <!-- catalog:related:end -->

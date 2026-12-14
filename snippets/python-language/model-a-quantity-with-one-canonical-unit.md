@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - validation
   - data-transformation
+tags: [data-model, units]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,12 +26,11 @@ canonical unit directly or use a conversion factory.
 
 ## When to Use
 
-Use this pattern for a small domain value with a few well-defined conversions,
-one natural canonical unit, and validation that belongs with the value. The
-temperature example stores kelvin and derives Celsius and Fahrenheit. Use a
-specialized units library when dimensional analysis, compound units, large
-unit catalogs, uncertainty, or high-precision scientific arithmetic is
-required.
+Represent a quantity in one canonical unit when the allowed conversions and
+validation rules fit in one value type. The temperature example stores kelvin
+and derives Celsius and Fahrenheit. Use a specialized units library when
+dimensional analysis, compound units, large unit catalogs, uncertainty, or
+high-precision scientific arithmetic is required.
 
 ## Implementation
 
@@ -137,4 +137,6 @@ arithmetic, or a mature units package instead.
 - [Validate Reused Fields with a Data Descriptor](validate-reused-fields-with-a-data-descriptor.md)
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

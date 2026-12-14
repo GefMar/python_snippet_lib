@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - serialization
+tags: [binary-formats, floating-point, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ decide first. The two zero values therefore occupy adjacent distinct keys.
 
 ## When to Use
 
-Use this for fixed-width sort keys on Python implementations with IEEE 754
+Generate fixed-width sort keys on Python implementations with IEEE 754
 binary64 `float` semantics. Compare keys lexicographically as unsigned bytes.
 The function accepts finite floats, including subnormal values and both zero
 signs. Non-finite values and other numeric types require their own policy.
@@ -82,6 +83,8 @@ implement an ordering for decimal numbers or arbitrary-precision floats.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
+- [Encode a Signed Integer in Its Shortest Big-Endian Two's-Complement Byte String](encode-a-bounded-signed-integer-in-its-shortest-big-endian-twos-complement-byte-string.md)
 - [Normalize a Finite Binary64 Value into a Canonical Half-Open Period](../data-processing/normalize-a-finite-binary64-value-into-a-canonical-half-open-period.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

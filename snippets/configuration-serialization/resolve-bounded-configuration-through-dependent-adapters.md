@@ -1,10 +1,11 @@
 ---
-title: "Resolve Bounded Configuration Through Dependent Adapters"
+title: "Load Settings in Dependency Order"
 snippet_type: pattern
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, dependency-graph]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md
 ---
 
-# Resolve Bounded Configuration Through Dependent Adapters
+# Load Settings in Dependency Order
 
 ## Idea and Problem
 
@@ -29,12 +30,10 @@ active adapter and is resolved only once.
 
 ## When to Use
 
-Use this pattern for a small, trusted, in-memory configuration boundary whose
-adapters are cooperative functions returning exact scalar values. It fits
-conditional sources such as a regional override that should activate only when
-an earlier source actually supplies a region. Adapter and option names are
-public schema data; option values may contain secrets and are never rendered in
-an error.
+Load a regional override only if a previous source supplied a region. This
+approach suits a few trusted settings providers that return scalar values and
+can depend on earlier results. Adapter and option names are public schema
+data; option values may contain secrets and are never rendered in an error.
 
 Parse untrusted text, perform authorization, and arrange I/O timeouts before
 this boundary. Use a schema library for nested data or coercion, and use a
@@ -483,7 +482,9 @@ No partially resolved mapping escapes after an error.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

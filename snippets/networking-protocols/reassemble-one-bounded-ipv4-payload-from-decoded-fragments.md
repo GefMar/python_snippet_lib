@@ -1,11 +1,12 @@
 ---
-title: "Reassemble One Bounded IPv4 Payload from Decoded Fragments"
+title: "Reassemble One IPv4 Payload from Decoded Fragments"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - interoperability
   - networking
   - validation
+tags: [network-packets, ipv4]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - ../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Reassemble One Bounded IPv4 Payload from Decoded Fragments
+# Reassemble One IPv4 Payload from Decoded Fragments
 
 ## Idea and Problem
 
-Reassemble one already grouped IPv4 payload while rejecting every ambiguous fragment layout.
+Reassemble an IPv4 payload from grouped fragments, rejecting gaps and overlaps.
 
 The decoded fragment offset counts eight-byte units. A non-final fragment must
 therefore contain a positive multiple of eight payload bytes, while the sole
@@ -34,12 +35,11 @@ and the complete header-plus-payload length as immutable evidence.
 
 ## When to Use
 
-Use this algorithm after a trusted IPv4 parser has validated each header and
-grouped fragments by source, destination, protocol, and identification. Pass
-the header length from the offset-zero fragment and application payload bytes
-only. This is useful for bounded protocol fixtures, offline inspection, and
-adapters that deliberately reject every overlap instead of reproducing a
-host-specific overlap policy.
+Validate each IPv4 header and group fragments by source, destination, protocol and
+identification before reassembly. Pass the header length from the offset-zero
+fragment and application payload bytes only. This is useful for bounded protocol
+fixtures, offline inspection, and adapters that deliberately reject every overlap
+instead of reproducing a host-specific overlap policy.
 
 Use an operating-system IP stack or a maintained packet-processing library for
 live traffic. A live reassembler also needs arrival deadlines, resource
@@ -415,7 +415,9 @@ fragment floods or identification reuse.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Reassemble One Bounded WebSocket Message from Decoded Data Fragments](reassemble-one-bounded-websocket-message-from-decoded-data-fragments.md)
-- [Compute a 16-Bit Internet Checksum Across Bounded Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
+- [Reassemble One WebSocket Message from Decoded Data Fragments](reassemble-one-bounded-websocket-message-from-decoded-data-fragments.md)
+- [Compute a 16-Bit Internet Checksum Across Byte Segments](compute-a-16-bit-internet-checksum-across-bounded-byte-segments.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

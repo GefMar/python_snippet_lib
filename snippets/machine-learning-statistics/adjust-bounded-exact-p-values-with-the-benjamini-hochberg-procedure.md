@@ -1,9 +1,10 @@
 ---
-title: "Adjust Bounded Exact P-Values with the Benjamini-Hochberg Procedure"
+title: "Adjust Exact P-Values with the Benjamini-Hochberg Procedure"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [hypothesis-tests, benjamini-hochberg, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - compute-fishers-exact-test-with-a-probability-ordered-two-sided-p-value.md
 ---
 
-# Adjust Bounded Exact P-Values with the Benjamini-Hochberg Procedure
+# Adjust Exact P-Values with the Benjamini-Hochberg Procedure
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ at the significance boundary.
 
 ## When to Use
 
-Use this algorithm after defining one finite hypothesis family and obtaining a
+Use the Benjamini-Hochberg procedure after defining one finite hypothesis family and obtaining a
 valid exact p-value for every member. The advertised Benjamini-Hochberg
 false-discovery-rate guarantee assumes independent p-values or positive
 regression dependence on the subset belonging to true null hypotheses (PRDS).
@@ -147,16 +148,18 @@ cost. The direct decision rule is inclusive: an adjusted value equal to alpha
 is rejected.
 
 Stable value-and-index sorting makes ties deterministic, while the reverse
-cumulative minimum gives tied p-values consistent adjusted values. The
-function does not calculate raw p-values, select a hypothesis family, estimate
-effect size, or establish scientific importance. False-discovery-rate control
-still depends on valid raw p-values, a predeclared family, and independence or
-the stated PRDS condition; it is not an arbitrary-dependence guarantee.
+cumulative minimum gives tied p-values consistent adjusted values. The adjusted
+values depend on the full family. Adding a hypothesis can change decisions for tests
+already in it. False-discovery-rate control still depends on valid raw p-values, a
+predeclared family, and independence or the stated PRDS condition; it is not an
+arbitrary-dependence guarantee.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Adjust Bounded Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+- [Adjust Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
 - [Compute an Exact Two-Sample Permutation Test for a Mean Difference](compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md)
 - [Compute Fisher's Exact Test with a Probability-Ordered Two-Sided P-Value](compute-fishers-exact-test-with-a-probability-ordered-two-sided-p-value.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

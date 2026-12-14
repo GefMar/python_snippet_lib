@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - persistence
   - validation
+tags: [sqlite-schema, foreign-keys, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -107,4 +108,6 @@ as evidence for a separate repair decision.
 <!-- catalog:related:start -->
 - [Enable SQLite Foreign Keys Before Starting Managed Transactions](enable-sqlite-foreign-keys-before-starting-managed-transactions.md)
 - [Audit One SQLite Table Against an Exact Ordered Column Contract](audit-one-sqlite-table-against-an-exact-ordered-column-contract.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

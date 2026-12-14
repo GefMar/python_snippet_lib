@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
+tags: [streams-and-batching, groupby, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,4 +90,6 @@ batches were emitted. This policy does not constrain serialized size.
 <!-- catalog:related:start -->
 - [Batch Items by Estimated Byte Size](batch-items-by-estimated-byte-size.md)
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

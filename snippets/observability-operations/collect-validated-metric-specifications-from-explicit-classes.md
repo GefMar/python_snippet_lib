@@ -5,6 +5,7 @@ use_cases:
   - observability
   - configuration
   - validation
+tags: [metrics, metric-schema]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Turn a small explicit tuple of metric declaration classes into immutable, validated specifications.
+Validate metric declarations together before using them to build a registry.
 
 The caller supplies every class, so collection has no hidden discovery step.
 Reading metadata along each class's ordinary inheritance chain permits shared
@@ -27,10 +28,10 @@ kind vocabulary and bucket rules before any specification tuple is returned.
 
 ## When to Use
 
-Use this pattern when class declarations make a compact metric inventory easy
-to review and the complete inventory is already known at the call site. It is
-appropriate for a fixed set of counters and histograms that needs a neutral,
-backend-independent description before later wiring.
+Choose class declarations when all metrics are known together and can be checked
+for conflicts before registration. It is appropriate for a fixed set of counters
+and histograms that needs a neutral, backend-independent description before later
+wiring.
 
 Prefer plain frozen values when inheritance adds no clarity. Use a separate
 registration mechanism when declarations must be selected dynamically.
@@ -212,4 +213,6 @@ change.
 - [Group Metric Samples by Their Exact Label-Key Shape](group-metric-samples-by-their-exact-label-key-shape.md)
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Collect Decorated Methods in Class Definition Order](../python-language/collect-decorated-methods-in-class-definition-order.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

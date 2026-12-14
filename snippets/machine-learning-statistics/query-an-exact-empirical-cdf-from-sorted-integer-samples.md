@@ -3,6 +3,7 @@ title: "Query an Exact Empirical CDF from Sorted Integer Samples"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [distributions, empirical-cdf, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -61,4 +62,6 @@ Sorting takes O(n log n) comparisons and stores the sample in memory. Each thres
 <!-- catalog:related:start -->
 - [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
 - [Find the Matching Range for a Literal Prefix in Sorted Strings](../algorithms-data-structures/find-the-matching-range-for-a-literal-prefix-in-sorted-strings.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

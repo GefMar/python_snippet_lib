@@ -1,11 +1,12 @@
 ---
-title: "Parse One Bounded RFC 9651 Structured Field Item"
+title: "Parse One RFC 9651 Structured Field Item"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [http-headers, structured-fields, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - parse-a-bounded-ascii-media-type-value.md
 ---
 
-# Parse One Bounded RFC 9651 Structured Field Item
+# Parse One RFC 9651 Structured Field Item
 
 ## Idea and Problem
 
-Parse one bounded RFC 9651 Structured Field Item from exact ASCII bytes while preserving every bare-item type and the order of its parameters.
+Parse an RFC 9651 Structured Field Item from ASCII bytes while preserving its type and parameter order.
 
 Structured Fields deliberately use strict parsing: accepting an almost-valid
 spelling can make two HTTP implementations disagree about the same field. This
@@ -29,10 +30,10 @@ they cannot be confused with ordinary Strings or Integers.
 
 ## When to Use
 
-Use this recipe after an HTTP layer has combined every field line for a field
-whose definition selects the RFC 9651 Item type. The exact field value must be
-between 1 and 65,536 ASCII bytes. Only leading and trailing space characters
-are discarded; horizontal tabs are not accepted as Item padding.
+First confirm that the field definition requires an Item, then combine all its
+field lines. The exact field value must be between 1 and 65,536 ASCII bytes. Only
+leading and trailing space characters are discarded; horizontal tabs are not
+accepted as Item padding.
 
 The parser handles generic Structured Field syntax, not the meaning assigned
 by a particular field. The caller must still enforce the field's allowed bare
@@ -418,7 +419,9 @@ context.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Verify One RFC 9530 SHA-256 Content-Digest Under a Closed Profile](verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md)
-- [Parse and Render a Bounded Server-Timing Field Under a Closed Profile](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md)
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Verify a SHA-256 HTTP Content-Digest](verify-one-rfc-9530-sha-256-content-digest-under-a-closed-profile.md)
+- [Parse and Render HTTP Server-Timing Metrics in Order](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

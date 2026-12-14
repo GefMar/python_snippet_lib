@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - observability
   - validation
+tags: [logging, utf-8]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Keep a bounded text prefix and append an explicit marker without splitting a UTF-8 code-point encoding or exceeding a byte budget.
+Shorten text to a UTF-8 byte budget, leaving room for a marker and never splitting a code point.
 
 Python string slicing counts code points rather than encoded bytes. A byte cap
 therefore needs to account for the UTF-8 size of both the retained prefix and
@@ -28,10 +29,9 @@ position first.
 
 ## When to Use
 
-Use this recipe when already decoded, bounded text must fit a strict UTF-8 byte
-field, such as a log attribute or small diagnostic record. Choose the marker
-and total budget explicitly, and validate them even when the original text is
-short enough to return unchanged.
+For example, fit decoded text into a log attribute whose limit is measured in
+bytes rather than characters. Choose the marker and total budget explicitly, and
+validate them even when the original text is short enough to return unchanged.
 
 Use a grapheme-aware or display-width-aware library when the boundary is
 visible to people. Truncating at a Python code-point boundary keeps UTF-8 valid
@@ -184,5 +184,7 @@ log-format escaping, and it does not report how much text was removed.
 <!-- catalog:related:start -->
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
-- [Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+- [Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

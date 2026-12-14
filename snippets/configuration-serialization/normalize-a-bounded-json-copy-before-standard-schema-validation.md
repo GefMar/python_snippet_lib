@@ -1,10 +1,11 @@
 ---
-title: "Normalize a Bounded JSON Copy Before Standard Schema Validation"
+title: "Normalize a JSON Copy Before Standard Schema Validation"
 snippet_type: integration
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [json, jsonschema]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,7 +17,7 @@ related:
   - get-nested-values-with-a-validated-dot-path.md
 ---
 
-# Normalize a Bounded JSON Copy Before Standard Schema Validation
+# Normalize a JSON Copy Before Standard Schema Validation
 
 ## Idea and Problem
 
@@ -30,10 +31,9 @@ messages.
 
 ## When to Use
 
-Use this integration when a small JSON-compatible document accepts a few
-well-defined textual representations but downstream code needs one canonical
-shape. It fits trusted application adapters such as trimming a label or parsing
-one strict decimal field before applying a Draft 2020-12 schema.
+Normalize a few accepted spellings before validating a document against a
+Draft 2020-12 schema. For example, trim a label or parse a decimal string
+before checking its numeric range.
 
 Keep the adapter paths versioned with the schema. Use a dedicated decoding
 model when aliases, defaults, unions, cross-field transformations, or many
@@ -441,7 +441,9 @@ messages that may be useful during private debugging.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
-- [Migrate One Bounded JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Migrate One JSON Record to a Current Version](migrate-one-bounded-json-record-to-a-current-version.md)
 - [Get Nested Values with a Validated Dot Path](get-nested-values-with-a-validated-dot-path.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

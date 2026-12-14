@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - security
   - validation
+tags: [sqlite-files, read-only, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Open one existing SQLite file through a dedicated read-only connection, apply a closed set of connection hardening controls, and verify every control before yielding the connection.
+Open an existing SQLite file read-only and verify the connection settings before handing it to the caller.
 
 SQLite URI `mode=ro` prevents the connection from opening the main database for
 normal writes. `PRAGMA query_only`, `SQLITE_DBCONFIG_DEFENSIVE`, and
@@ -30,10 +31,9 @@ profile.
 
 ## When to Use
 
-Use this boundary when a local component needs to run reviewed read queries
-against one known existing database file and must not retain the connection
-after the operation. Pass an absolute platform `Path`; strings, relative paths,
-path subclasses, missing paths, and non-regular-file targets are rejected.
+Use a dedicated connection for reviewed reads from a known file and close it as
+soon as the operation ends. Pass an absolute platform `Path`; strings, relative
+paths, path subclasses, missing paths, and non-regular-file targets are rejected.
 
 Keep query review separate. The helper deliberately returns a normal
 `sqlite3.Connection`, so callers remain responsible for the statements they
@@ -207,5 +207,7 @@ not retain the yielded object or share it with concurrent work.
 <!-- catalog:related:start -->
 - [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md)
 - [Page Bounded SQLite Rows with a Composite Keyset Cursor](page-bounded-sqlite-rows-with-a-composite-keyset-cursor.md)
-- [Clone a Bounded In-Memory SQLite Fixture with Connection.backup](clone-a-bounded-in-memory-sqlite-fixture-with-connection-backup.md)
+- [Clone an In-Memory SQLite Fixture with Connection.backup](clone-a-bounded-in-memory-sqlite-fixture-with-connection-backup.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

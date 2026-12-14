@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - security
   - validation
+tags: [integrity-and-keys, container-images]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Audit already parsed Compose service records with a conservative rule that accepts each declared image only when it ends in one lowercase SHA-256 digest pin.
+Flag Compose services whose declared images lack a lowercase SHA-256 digest pin.
 
 Mutable tags can resolve to different image content over time. This passive
 check distinguishes a build-only service, which may omit `image`, from a
@@ -28,12 +29,11 @@ according to its pull policy.
 
 ## When to Use
 
-Use this at a configuration boundary after a trusted parser has reduced each
-service to its name, optional literal image text, and whether `build` is
-declared. It fits offline reviews that intentionally require a narrow
-`@sha256:` shape. Resolve or disable Compose interpolation before constructing
-the records; this function rejects dollar signs instead of consulting the
-environment.
+Parse the Compose file first. Keep each service name, its optional literal image
+and whether it declares a build. It fits offline reviews that intentionally
+require a narrow `@sha256:` shape. Resolve or disable Compose interpolation before
+constructing the records; this function rejects dollar signs instead of consulting
+the environment.
 
 ## Implementation
 
@@ -173,7 +173,9 @@ contact a registry, access the environment, or evaluate pull policies.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](../storage-databases/fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
-- [Parse a Bounded Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](../storage-databases/fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Parse a Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

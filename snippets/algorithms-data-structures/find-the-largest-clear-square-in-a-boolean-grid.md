@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - performance-optimization
+tags: [dynamic-programming, grid]
 tested_python:
   - "3.14"
 dependencies: []
@@ -83,6 +84,8 @@ area table instead.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Find the Canonical Maximum-Sum Non-Empty Subrectangle of a Bounded Integer Matrix](find-the-canonical-maximum-sum-non-empty-subrectangle-of-a-bounded-integer-matrix.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Find the Maximum-Sum Non-Empty Rectangle in an Integer Matrix](find-the-canonical-maximum-sum-non-empty-subrectangle-of-a-bounded-integer-matrix.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

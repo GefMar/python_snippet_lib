@@ -3,6 +3,7 @@ title: "Wrap Prose Lines Without Collapsing Explicit Line Breaks"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [text-and-unicode, word-wrap]
 tested_python:
   - "3.14"
 dependencies: []
@@ -53,6 +54,8 @@ The width counts Python string positions, not terminal display cells. The wrappe
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Wrap Bounded ASCII Words with Minimum Squared Raggedness](../algorithms-data-structures/wrap-bounded-ascii-words-with-minimum-squared-raggedness.md)
+- [Wrap ASCII Words with Minimum Squared Raggedness](../algorithms-data-structures/wrap-bounded-ascii-words-with-minimum-squared-raggedness.md)
 - [Normalize Raw Docstring Indentation with inspect.cleandoc](../python-language/normalize-raw-docstring-indentation-with-inspect-cleandoc.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

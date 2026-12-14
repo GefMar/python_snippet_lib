@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - networking
   - configuration
+tags: [clients-and-pagination, requests, urllib3]
 tested_python:
   - "3.14"
 dependencies:
@@ -112,6 +113,8 @@ These timeouts apply per attempt, not to the total call. An explicit timeout tup
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Interpret One Bounded Retry-After Value Under a Closed Modern-Sender Profile](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
+- [Parse HTTP Retry-After as Delay Seconds or an IMF-fixdate](interpret-one-bounded-retry-after-value-under-a-closed-modern-sender-profile.md)
 - [Retry a Safe Operation on Selected Exceptions Before a Deadline](../reliability-resilience/retry-a-safe-operation-on-selected-exceptions-before-a-deadline.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

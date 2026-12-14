@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - persistence
+tags: [snapshots-and-retention, delta-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Represent the exact differences between two string-key mappings as sorted set and delete operations that can be applied to a shallow copy.
+Describe mapping changes as sorted assignments and deletions that can be applied to a shallow copy.
 
 A deterministic delta is useful when complete snapshots are easy to compare
 but wasteful to transmit or retain repeatedly. Membership tests distinguish an
@@ -148,4 +149,6 @@ storage boundary rather than hiding them in this representation.
 <!-- catalog:related:start -->
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

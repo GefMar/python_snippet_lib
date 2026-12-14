@@ -6,6 +6,7 @@ use_cases:
   - performance-optimization
   - resource-management
   - validation
+tags: [pandas, downcasting, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -35,7 +36,7 @@ treats positive and negative floating-point zero as equal.
 
 ## When to Use
 
-Use this integration for a bounded in-memory frame when reducing its measured
+Use a downcast audit for a bounded in-memory frame when reducing its measured
 footprint is useful but silent numeric coercion is unacceptable. It is a good
 preflight before retaining a frame for repeated analysis. The function copies
 the frame, visits columns in input order, and returns an immutable decision for
@@ -388,4 +389,6 @@ ownership boundary that cannot recursively isolate them.
 - [Audit pandas Missing-Value Shares Against Column Policies](audit-pandas-missing-value-shares-against-column-policies.md)
 - [Aggregate pandas Groups into Explicit Flat Columns](aggregate-pandas-groups-into-explicit-flat-columns.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

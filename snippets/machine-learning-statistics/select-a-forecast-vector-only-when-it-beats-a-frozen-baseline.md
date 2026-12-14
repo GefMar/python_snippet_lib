@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, forecasting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -238,11 +239,11 @@ the vectors came from a chronological, leakage-free evaluation, and it does
 not estimate whether a small observed improvement is statistically meaningful.
 
 Only exact finite Python floats are accepted. Floating-point subtraction and
-summation can still overflow for extreme finite inputs, so every derived error
-and score is checked and rejected when it becomes non-finite. The fixed vector,
-candidate, name, and comparison limits bound validation and scoring work. No
-input is modified, and no fitting, splitting, timestamp alignment, imputation,
-prediction, callback execution, pandas operation, persistence, or I/O occurs.
+summation can still overflow for extreme finite inputs, so every derived error and
+score is checked and rejected when it becomes non-finite. The fixed vector,
+candidate, name, and comparison limits bound validation and scoring work. Align
+timestamps before extracting the vectors. A one-period offset can change the winning
+forecast without changing any input length.
 
 ## Related Snippets
 
@@ -250,4 +251,6 @@ prediction, callback execution, pandas operation, persistence, or I/O occurs.
 - [Assemble Out-of-Fold Scores from Explicit Validation Splits](assemble-out-of-fold-scores-from-explicit-validation-splits.md)
 - [Detect a Recent Drop Against a Disjoint pandas Baseline Window](detect-a-recent-drop-against-a-disjoint-pandas-baseline-window.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

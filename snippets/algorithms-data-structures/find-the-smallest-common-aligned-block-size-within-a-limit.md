@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, alignment]
 tested_python:
   - "3.14"
 dependencies: []
@@ -67,6 +68,8 @@ The cap is on the resulting count, not memory already allocated by a caller. It 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
 - [Overlay Aligned Time Series at the Finest Step](../data-processing/overlay-aligned-time-series-at-the-finest-step.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

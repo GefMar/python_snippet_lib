@@ -1,10 +1,11 @@
 ---
-title: "Extract Bounded Native-Test Failure Highlights"
+title: "Extract Native-Test Failure Highlights"
 snippet_type: recipe
 use_cases:
   - observability
   - parsing
   - testing
+tags: [debugging-and-profiling, failure-reports]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md
 ---
 
-# Extract Bounded Native-Test Failure Highlights
+# Extract Native-Test Failure Highlights
 
 ## Idea and Problem
 
@@ -27,16 +28,16 @@ numbers preserve enough context to locate the selected diagnostics.
 
 ## When to Use
 
-Use this recipe after a subprocess runner has already captured a bounded amount
-of stdout and stderr. Supply a short set of stable, case-insensitive markers
-for the formats you operate and a redaction callback appropriate for the data.
-It is useful for concise CI summaries or structured failure records where the
-complete bounded logs remain available separately.
+Extract a short failure summary from a test runner's already captured,
+size-limited stdout and stderr. Supply a short set of stable, case-insensitive
+markers for the formats you operate and a redaction callback appropriate for
+the data. Show the summary in CI and retain the complete logs separately for
+diagnosis.
 
 Do not use marker matching to decide whether a test passed, to parse an
-unbounded stream, or to claim that every failure was found. Exit status and the
-test protocol remain authoritative. Redaction is caller-owned because generic
-code cannot know which paths, identifiers, or values are sensitive.
+unbounded stream, or to claim that every failure was found. Exit status and
+the test protocol remain authoritative. Redaction is caller-owned because
+generic code cannot know which paths, identifiers, or values are sensitive.
 
 ## Implementation
 
@@ -239,4 +240,6 @@ stack traces, or merge stdout and stderr by event time.
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
 - [Capture a Bounded Pickle-Friendly Exception Report](../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

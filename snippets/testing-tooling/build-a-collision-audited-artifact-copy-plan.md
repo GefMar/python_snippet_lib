@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - testing
   - validation
+tags: [build-artifacts, path-collisions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,11 +30,10 @@ source duplication and portable destination collisions, before returning any
 
 ## When to Use
 
-Use this algorithm after a build adapter has finished all relevant tasks and
-resolved each rule to a finite tuple of artifact candidates. Task order, rule
-order, and candidate order are explicit and validated; the planner performs no
-discovery. It is useful when a test or packaging layer needs to review one
-bounded copy manifest before a separate executor acts.
+Check a proposed copy plan for collisions after the build has finished and
+each rule has a finite list of candidate files. Task order, rule order, and
+candidate order are explicit and validated; the planner performs no discovery.
+A packaging step can review the whole manifest before copying any file.
 
 Task results are ordered lexicographically by task ID. Rules follow task order
 and then rule ID; candidates follow rule order and then source ID. These are
@@ -379,7 +379,9 @@ before each copy, define overwrite policy, and report partial execution.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Group Generated Text Artifacts by Exact Body for Review](group-generated-text-artifacts-by-exact-body-for-review.md)
-- [Plan a Bounded Named POSIX Layout Under Explicit Roots](../storage-databases/plan-a-bounded-named-posix-layout-under-explicit-roots.md)
-- [Build a Bounded File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Group Text Artifacts by Normalized Body for Review](group-generated-text-artifacts-by-exact-body-for-review.md)
+- [Plan a Named POSIX Layout Under Explicit Roots](../storage-databases/plan-a-bounded-named-posix-layout-under-explicit-roots.md)
+- [Build a File Manifest with Internal Symlink Aliases](../storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Build artifacts](README.md#build-artifacts)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [streams-and-batching, sampling, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -78,4 +79,6 @@ Use a prefix alone for an unbounded stream.
 <!-- catalog:related:start -->
 - [Sample a Stream with a Fixed-Size Reservoir](sample-a-stream-with-a-fixed-size-reservoir.md)
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

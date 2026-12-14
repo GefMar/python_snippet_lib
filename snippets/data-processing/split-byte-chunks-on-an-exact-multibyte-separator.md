@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - data-transformation
+tags: [parsing, byte-stream]
 tested_python:
   - "3.14"
 dependencies: []
@@ -92,6 +93,8 @@ incremental consumption.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks](decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
+- [Parse Fixed-Width ASCII Records Across Chunk Boundaries](decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

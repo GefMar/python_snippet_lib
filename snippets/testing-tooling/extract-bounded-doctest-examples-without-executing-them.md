@@ -1,10 +1,11 @@
 ---
-title: "Extract Bounded Doctest Examples Without Executing Them"
+title: "Extract Doctest Examples Without Executing Them"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [source-analysis, doctest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - extract-a-bounded-static-python-annotation-index-without-evaluation.md
 ---
 
-# Extract Bounded Doctest Examples Without Executing Them
+# Extract Doctest Examples Without Executing Them
 
 ## Idea and Problem
 
@@ -26,10 +27,9 @@ explicit while rejecting custom ambient option flags.
 
 ## When to Use
 
-Use this in a documentation audit, test inventory, migration tool, or static
-report that needs the structure of small doctest transcripts. It is useful when
-the source may be syntactically invalid or deliberately side-effecting and the
-caller must inspect text rather than determine whether examples pass.
+Inventory prompts and expected output in a short doctest transcript without
+running its examples. This lets a reviewer inspect even invalid or
+side-effecting code.
 
 Do not use extracted source as trusted code. Use a doctest runner only when
 execution is intentional and isolated appropriately. Keep sensitive
@@ -296,7 +296,9 @@ match. No finder, runner, `testmod`, compiler, or execution API is used.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid](classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md)
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Classify Interactive Python Source as Complete, Incomplete, or Invalid](classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Find the Canonical Largest Rectangle Under a Bounded Integer Histogram"
+title: "Find the Largest Rectangle in a Histogram"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, histogram]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md
 ---
 
-# Find the Canonical Largest Rectangle Under a Bounded Integer Histogram
+# Find the Largest Rectangle in a Histogram
 
 ## Idea and Problem
 
@@ -194,17 +195,17 @@ entry is pushed and popped at most once, and the stack uses `O(n)` auxiliary
 memory in the worst case. Python integer arithmetic keeps the area exact even
 when `height * width` exceeds the signed 64-bit range.
 
-The function accepts only an exact tuple containing at most 100,000 exact
-integers from zero through `2**63 - 1`. Bars have unit width, the interval is
-half-open, and only positive rectangles compete. The result contains one
-canonical optimum; the function does not support negative or floating-point
-heights, variable bar widths, mutable or streaming updates, two-dimensional
-matrices, or all-optimum enumeration.
+The function accepts only an exact tuple containing at most 100,000 exact integers
+from zero through `2**63 - 1`. Bars have unit width, the interval is half-open, and
+only positive rectangles compete. Bar widths are equal. With variable widths,
+compute each candidate span from cumulative widths rather than index differences.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

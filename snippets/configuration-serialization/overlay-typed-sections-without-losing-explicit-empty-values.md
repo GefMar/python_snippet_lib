@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - data-transformation
+tags: [settings, overrides]
 tested_python:
   - "3.14"
 dependencies: []
@@ -20,7 +21,9 @@ Apply an optional update to a typed section, inheriting missing values but repla
 
 ## When to Use
 
-Use this when an empty label map clears all labels and zero or false disables a feature. Each field has a fixed type; callers pass already validated values.
+An explicit empty mapping should clear all labels, and `False` or `0` should
+override an inherited setting. Each field has a fixed type; callers pass
+already validated values.
 
 ## Implementation
 
@@ -88,6 +91,8 @@ The display copies its labels before exposing a read-only view. This shallow sna
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Resolve Bounded Configuration Layers with Winner Provenance](resolve-bounded-configuration-layers-with-winner-provenance.md)
+- [Resolve Configuration Layers with Winner Provenance](resolve-bounded-configuration-layers-with-winner-provenance.md)
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

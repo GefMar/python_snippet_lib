@@ -1,10 +1,11 @@
 ---
-title: "Transform and Restore Bounded Bytes with a Sentinel-Free Burrows-Wheeler Transform"
+title: "Transform and Restore Bytes with a Sentinel-Free Burrows-Wheeler Transform"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, burrows-wheeler, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md
 ---
 
-# Transform and Restore Bounded Bytes with a Sentinel-Free Burrows-Wheeler Transform
+# Transform and Restore Bytes with a Sentinel-Free Burrows-Wheeler Transform
 
 ## Idea and Problem
 
@@ -33,10 +34,10 @@ block.
 
 ## When to Use
 
-Use this bounded, in-memory transform when experimenting with reversible block
-sorting, building compact reference fixtures, or verifying another BWT
-implementation. Indexed tie-breaking makes forward output reproducible for
-periodic inputs whose rotations can be identical.
+Compare a reversible block sorter with a reference implementation or build
+small, reproducible Burrows-Wheeler fixtures. Indexed tie-breaking makes
+forward output reproducible for periodic inputs whose rotations can be
+identical.
 
 BWT alone does not compress bytes. A practical codec still needs a specified
 container, primary-row encoding, entropy stages, integrity protection, and
@@ -205,7 +206,9 @@ file format is defined here.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text](../algorithms-data-structures/build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](../algorithms-data-structures/find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
-- [Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+- [Build a Unicode Suffix Array and Longest Common Prefix Table](../algorithms-data-structures/build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](../algorithms-data-structures/find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Derive Deterministic Huffman Code Lengths from Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

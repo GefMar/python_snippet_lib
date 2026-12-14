@@ -1,11 +1,12 @@
 ---
-title: "Find the Canonical Farthest Pair of Bounded Integer Points with Rotating Calipers"
+title: "Find the Canonical Farthest Pair of Integer Points with Rotating Calipers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [geometry, rotating-calipers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md
 ---
 
-# Find the Canonical Farthest Pair of Bounded Integer Points with Rotating Calipers
+# Find the Canonical Farthest Pair of Integer Points with Rotating Calipers
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ diameters have the same squared length.
 
 ## When to Use
 
-Use this function for a static bounded set of exact two-dimensional integer
+Use rotating calipers for a static bounded set of exact two-dimensional integer
 coordinates when an all-pairs scan would be unnecessarily quadratic. Squared
 distance is useful for choosing maximally separated locations, measuring a
 point-set diameter, or building deterministic geometry fixtures without a
@@ -251,14 +252,15 @@ non-extreme points are removed. The result therefore identifies coordinate
 values rather than original input positions. A single unique point is paired
 with itself; two unique or wholly collinear extremes need no caliper pass.
 
-The function does not return a square root, retain duplicate identities,
-accept floating-point tolerances, compute a closest pair, maintain a dynamic
-point set, interpret coordinate reference systems, or handle three dimensions.
+The distance is squared. Compare it with the square of a nonnegative threshold, not
+the threshold itself.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
-- [Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
-- [Compute the Signed Shoelace Double Area of a Bounded Integer Vertex Walk](compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Find a Closest Pair of Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
+- [Compute the Signed Shoelace Double Area of an Integer Vertex Walk](compute-the-signed-shoelace-double-area-of-a-bounded-integer-vertex-walk.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

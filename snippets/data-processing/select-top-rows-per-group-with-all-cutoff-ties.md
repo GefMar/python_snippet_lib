@@ -3,6 +3,7 @@ title: "Select Top Rows per Group with All Cutoff Ties"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [grouping-and-ranking, top-k]
 tested_python:
   - "3.14"
 dependencies: []
@@ -81,4 +82,6 @@ records already live there.
 <!-- catalog:related:start -->
 - [Report Competition Ranks for Tied Scores](report-competition-ranks-for-tied-scores.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

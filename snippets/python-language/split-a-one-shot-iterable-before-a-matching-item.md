@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
+tags: [iterators, splitting, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Read until the predicate matches. Chain that one matched item in front of the sa
 
 ## When to Use
 
-Use this to read a small prefix from a nonseekable iterator when the boundary item belongs to the next phase. The remainder is still lazy and should be consumed only once.
+Read a short preamble from a nonseekable stream and leave the first matching
+item for the next parser. The remainder is still lazy and should be consumed
+only once.
 
 ## Implementation
 
@@ -71,4 +74,6 @@ The prefix is materialized and the remainder shares the original iterator. If th
 <!-- catalog:related:start -->
 - [Yield Only Complete Trailing Windows from a One-Shot Iterable](../data-processing/yield-only-complete-trailing-windows-from-a-one-shot-iterable.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

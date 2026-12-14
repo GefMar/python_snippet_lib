@@ -3,6 +3,7 @@ title: "Find a Half-Open Time Slice in Sorted Records with bisect"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [intervals-and-windows, binary-search, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -62,4 +63,6 @@ This assumes the data is already sorted and unchanged. Checking sorted order ins
 <!-- catalog:related:start -->
 - [Find the Matching Range for a Literal Prefix in Sorted Strings](../algorithms-data-structures/find-the-matching-range-for-a-literal-prefix-in-sorted-strings.md)
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

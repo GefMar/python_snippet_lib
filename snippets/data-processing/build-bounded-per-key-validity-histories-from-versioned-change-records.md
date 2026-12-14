@@ -1,9 +1,10 @@
 ---
-title: "Build Bounded Per-Key Validity Histories from Versioned Change Records"
+title: "Build Per-Key Validity Histories from Versioned Change Records"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [intervals-and-windows, validity-intervals]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - compare-ordered-integer-time-series-snapshots-with-explicit-tolerance.md
 ---
 
-# Build Bounded Per-Key Validity Histories from Versioned Change Records
+# Build Per-Key Validity Histories from Versioned Change Records
 
 ## Idea and Problem
 
@@ -244,15 +245,16 @@ intervals. Exact type-and-value comparison deliberately keeps `False`, `0`,
 and `None` as three different states despite ordinary Python equality between
 the first two.
 
-The common finite horizon keeps every result compatible with ordinary
-half-open interval algorithms. Changing that horizon, interpreting versions as
-time, representing deletion, or accepting corrections requires a different
-domain contract rather than a small modification to this one.
+The common finite horizon keeps every result compatible with ordinary half-open
+interval algorithms. Version numbers establish order, not elapsed time. Model
+deletion separately because `None` already represents a value.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Join Non-Overlapping Half-Open Validity Intervals by Exact Overlap](join-non-overlapping-half-open-validity-intervals-by-exact-overlap.md)
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Compare Ordered Integer Time-Series Snapshots with Explicit Tolerance](compare-ordered-integer-time-series-snapshots-with-explicit-tolerance.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - serialization
+tags: [dates-and-times, unix-time]
 tested_python:
   - "3.14"
 dependencies: []
@@ -88,4 +89,6 @@ seconds or finer precision.
 <!-- catalog:related:start -->
 - [Parse a Closed RFC 3339 Timestamp Subset into an Aware Datetime](../configuration-serialization/parse-a-closed-rfc-3339-timestamp-subset-into-an-aware-datetime.md)
 - [Classify a Naive Local Datetime Against an Explicit ZoneInfo Transition](../configuration-serialization/classify-a-naive-local-datetime-against-an-explicit-zoneinfo-transition.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

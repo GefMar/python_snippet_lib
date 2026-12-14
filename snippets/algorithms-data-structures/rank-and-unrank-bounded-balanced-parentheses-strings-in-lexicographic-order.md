@@ -1,10 +1,11 @@
 ---
-title: "Rank and Unrank Bounded Balanced-Parentheses Strings in Lexicographic Order"
+title: "Rank and Unrank Balanced Parentheses in Lexicographic Order"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, balanced-parentheses]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - return-the-next-lexicographic-permutation-of-bounded-integers.md
 ---
 
-# Rank and Unrank Bounded Balanced-Parentheses Strings in Lexicographic Order
+# Rank and Unrank Balanced Parentheses in Lexicographic Order
 
 ## Idea and Problem
 
@@ -233,15 +234,16 @@ string is the sole zero-pair word and has rank zero. Lexicographic order is the
 ordinary Python string order for the two ASCII characters, so an opening
 parenthesis precedes a closing parenthesis.
 
-The functions reject malformed prefixes, unmatched parentheses, other
-characters, subclasses and out-of-range ranks. They do not handle multiple
-bracket types, quotient words by rotation, enumerate the language, sample
-uniformly, rank strings of mixed sizes together, or retain a mutable index.
+The functions reject malformed prefixes, unmatched parentheses, other characters,
+subclasses and out-of-range ranks. The rank is relative to the number of pairs. Save
+that number alongside the rank to reconstruct the same word.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
-- [Rank and Unrank Distinct Permutations of a Bounded Integer Multiset in Lexicographic Order](rank-and-unrank-distinct-permutations-of-a-bounded-integer-multiset-in-lexicographic-order.md)
-- [Return the Next Lexicographic Permutation of Bounded Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
+- [Rank and Unrank Distinct Permutations of an Integer Multiset in Lexicographic Order](rank-and-unrank-distinct-permutations-of-a-bounded-integer-multiset-in-lexicographic-order.md)
+- [Return the Next Lexicographic Permutation of Integers](return-the-next-lexicographic-permutation-of-bounded-integers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

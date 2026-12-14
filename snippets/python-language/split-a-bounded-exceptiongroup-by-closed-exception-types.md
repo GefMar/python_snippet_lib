@@ -1,8 +1,9 @@
 ---
-title: "Split a Bounded ExceptionGroup by Closed Exception Types"
+title: "Split an ExceptionGroup by Exception Type After Checking Its Structure"
 snippet_type: pattern
 use_cases:
   - validation
+tags: [exceptions-and-warnings, exception-groups]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - ../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md
 ---
 
-# Split a Bounded ExceptionGroup by Closed Exception Types
+# Split an ExceptionGroup by Exception Type After Checking Its Structure
 
 ## Idea and Problem
 
@@ -25,10 +26,10 @@ the split algorithm.
 
 ## When to Use
 
-Use this pattern at a trusted in-process boundary when an exception group must
-be divided into handled and unhandled parts and both the accepted classes and
-maximum tree size are policy decisions. The root and every nested group must be
-an exact built-in `BaseExceptionGroup` or `ExceptionGroup`.
+Separate the exceptions a caller can handle from those it must propagate. Set
+limits on the group size and specify which exception types the handler
+accepts. The root and every nested group must be an exact built-in
+`BaseExceptionGroup` or `ExceptionGroup`.
 
 Matching deliberately follows normal `except` semantics, not exact-type
 equality: requesting a base exception class also matches its subclasses. The
@@ -224,4 +225,6 @@ wrapper does not log, format, redact, mutate, raise, or handle either result.
 - [Add Bounded Stage Context Without Replacing an Exception](add-bounded-stage-context-without-replacing-an-exception.md)
 - [Own One External Mount Lease with Exception-Safe Cleanup](../concurrency-lifecycle/own-one-external-mount-lease-with-exception-safe-cleanup.md)
 - [Capture a Bounded Pickle-Friendly Exception Report](../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Merge-Join Bounded Sorted Records with Duplicate-Key Cartesian Matches"
+title: "Merge-Join Sorted Records with Duplicate-Key Cartesian Matches"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, merge-join]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md
 ---
 
-# Merge-Join Bounded Sorted Records with Duplicate-Key Cartesian Matches
+# Merge-Join Sorted Records with Duplicate-Key Cartesian Matches
 
 ## Idea and Problem
 
@@ -215,15 +216,16 @@ by input payloads. A key with large duplicate groups can still reach the limit
 quickly. Payloads remain in the caller-owned inputs and are addressed by stable
 indexes.
 
-This is an inner equality join only. It does not sort or repair inputs, coerce
-keys, copy payloads, emit unmatched records, stop at a partial cap, stream,
-spill, or choose among duplicates. UTF-8 validation provides a bounded text
-profile, not normalization or collation.
+This is an inner equality join only. An unmatched key contributes no rows. A key
+repeated twice on each side contributes four. UTF-8 validation provides a bounded
+text profile, not normalization or collation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Join Two Strictly Increasing Streams by Exact Timestamp](join-two-strictly-increasing-streams-by-exact-timestamp.md)
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](../algorithms-data-structures/merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Rational Reduced Row-Echelon Form and Rank for a Bounded Integer Matrix"
+title: "Compute Exact Rational Reduced Row-Echelon Form and Rank for an Integer Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [polynomials-and-matrices, row-reduction, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md
 ---
 
-# Compute Exact Rational Reduced Row-Echelon Form and Rank for a Bounded Integer Matrix
+# Compute Exact Rational Reduced Row-Echelon Form and Rank for an Integer Matrix
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ reproducible even though the mathematical RREF is already unique.
 
 ## When to Use
 
-Use this algorithm for small exact matrices when rational row relations,
+Use rational row reduction for small exact matrices when rational row relations,
 reproducible rank, or a transparent test oracle matters. It is especially
 useful when all inputs are integers and converting a nearly dependent matrix to
 floating point would make a tolerance part of the result.
@@ -196,15 +197,16 @@ rank under a tolerance, and the result is not Smith or Hermite normal form over
 the integers. Exact zero rows settle at the bottom as a consequence of the
 left-to-right pivot scan.
 
-This function does not return row-operation certificates, determinants,
-inverses, nullspace bases, equation solutions, condition information, or sparse
-representations. Repeated work on large or structured matrices belongs in a
+To solve a linear system, append its right-hand side before reducing and check for
+inconsistent rows. Repeated work on large or structured matrices belongs in a
 specialized exact linear-algebra system.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Solve a Bounded Tridiagonal Integer System Exactly with Thomas Elimination](solve-a-bounded-tridiagonal-integer-system-exactly-with-thomas-elimination.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Solve a Tridiagonal Integer System Exactly with Thomas Elimination](solve-a-bounded-tridiagonal-integer-system-exactly-with-thomas-elimination.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

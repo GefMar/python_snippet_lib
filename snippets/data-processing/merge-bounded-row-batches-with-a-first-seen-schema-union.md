@@ -1,9 +1,10 @@
 ---
-title: "Merge Bounded Row Batches with a First-Seen Schema Union"
+title: "Merge Row Batches with a First-Seen Schema Union"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, schema-union]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md
 ---
 
-# Merge Bounded Row Batches with a First-Seen Schema Union
+# Merge Row Batches with a First-Seen Schema Union
 
 ## Idea and Problem
 
@@ -385,16 +386,17 @@ memory budget.
 
 The union is structural rather than semantic: the first occurrence chooses a
 column's position, but no batch has precedence over another's values. Missing
-columns become nullable even when the affected batch has no rows. Exact Python
-types deliberately reject subclasses, decimals, datetimes, containers,
-non-finite floats, and active objects. Errors abort without a partial return;
-the algorithm does not deduplicate records, coerce types, update its inputs,
-write files, persist results, or remove source data.
+columns become nullable even when the affected batch has no rows. Exact Python types
+deliberately reject subclasses, decimals, datetimes, containers, non-finite floats,
+and active objects. A validation error prevents any partial return. Matching a
+column name does not guarantee that its values have compatible types.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

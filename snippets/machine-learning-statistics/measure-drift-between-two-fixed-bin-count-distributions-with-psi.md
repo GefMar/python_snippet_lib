@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - observability
   - validation
+tags: [distributions, population-stability-index, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -129,4 +130,6 @@ borrowed cutoff into an automatic incident.
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
 - [Compute a Wilson Score Interval for a Binomial Proportion](compute-a-wilson-score-interval-for-a-binomial-proportion.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

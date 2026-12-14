@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - data-transformation
+tags: [precision-and-rounding, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -64,6 +65,8 @@ This guards the constructor call, not all numeric interactions. Explicit convers
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Divide Bounded Decimals under an Explicit Context and Report Signals](divide-bounded-decimals-under-an-explicit-context-and-report-signals.md)
+- [Divide Decimals under an Explicit Context and Report Signals](divide-bounded-decimals-under-an-explicit-context-and-report-signals.md)
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

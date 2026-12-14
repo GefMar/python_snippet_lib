@@ -1,10 +1,11 @@
 ---
-title: "Reconstruct a Unique Bounded Rational from One Modular Residue"
+title: "Reconstruct a Unique Rational from One Modular Residue"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [number-theory, rational-reconstruction, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md
 ---
 
-# Reconstruct a Unique Bounded Rational from One Modular Residue
+# Reconstruct a Unique Rational from One Modular Residue
 
 ## Idea and Problem
 
@@ -193,15 +194,16 @@ guarantees uniqueness only inside the supplied rectangle of numerator and
 denominator bounds. The function deliberately rejects wider bounds instead of
 choosing among possible answers.
 
-This is exact reconstruction from one canonical residue. It does not combine
-several moduli, tolerate corrupt or approximate residues, infer suitable
-bounds, perform lattice reduction, or prove that a recovered value is the
-intended result of an external computation.
+This is exact reconstruction from one canonical residue. A successful reconstruction
+establishes agreement modulo the supplied modulus. An incorrect residue can still
+yield a plausible fraction.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Approximate a Bounded Fraction under a Denominator Limit with Exact Error](approximate-a-bounded-fraction-under-a-denominator-limit-with-exact-error.md)
-- [Compute Canonical Bézout Coefficients for Two Bounded Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Limit a Fraction’s Denominator and Measure the Exact Error](approximate-a-bounded-fraction-under-a-denominator-limit-with-exact-error.md)
+- [Compute Canonical Bézout Coefficients for Two Integers](compute-canonical-bezout-coefficients-for-two-bounded-integers.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

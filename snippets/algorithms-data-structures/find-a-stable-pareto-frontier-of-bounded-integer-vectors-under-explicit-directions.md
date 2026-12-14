@@ -1,10 +1,11 @@
 ---
-title: "Find a Stable Pareto Frontier of Bounded Integer Vectors under Explicit Directions"
+title: "Find a Stable Pareto Frontier of Integer Vectors under Explicit Directions"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [search-and-constraints, pareto-frontier]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-a-canonical-convex-hull-for-bounded-integer-points.md
 ---
 
-# Find a Stable Pareto Frontier of Bounded Integer Vectors under Explicit Directions
+# Find a Stable Pareto Frontier of Integer Vectors under Explicit Directions
 
 ## Idea and Problem
 
@@ -287,14 +288,16 @@ complex index that would help much larger inputs.
 
 Distinct records with identical vectors do not dominate one another and remain
 together unless another vector dominates both. A witness is always an actual
-frontier member, not merely an earlier dominated record. The result is a partial
-order summary: it does not rank frontier members, assign weights, approximate
-floats, apply epsilon dominance, or claim that the frontier is a convex hull.
+frontier member, not merely an earlier dominated record. The remaining choices can
+trade one objective for another. Selecting one winner still requires a preference
+rule.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Select the Stable K Smallest Bounded Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Select the Stable K Smallest Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
+- [Rank Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

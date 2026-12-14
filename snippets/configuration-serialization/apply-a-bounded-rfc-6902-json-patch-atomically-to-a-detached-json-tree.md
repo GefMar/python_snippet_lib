@@ -1,10 +1,11 @@
 ---
-title: "Apply a Bounded RFC 6902 JSON Patch Atomically to a Detached JSON Tree"
+title: "Apply an RFC 6902 JSON Patch Atomically to a Detached JSON Tree"
 snippet_type: pattern
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [json, json-patch]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md
 ---
 
-# Apply a Bounded RFC 6902 JSON Patch Atomically to a Detached JSON Tree
+# Apply an RFC 6902 JSON Patch Atomically to a Detached JSON Tree
 
 ## Idea and Problem
 
@@ -27,7 +28,10 @@ This is a deliberately bounded profile for Python trees, not a permissive adapte
 
 ## When to Use
 
-Use this pattern when a trust boundary has already decoded JSON and an application needs deterministic, in-memory patching without exposing either input to mutation. It is especially useful when a request can contain arbitrary pointer paths or repeated `copy` operations, because pointer, operation, depth, node, and text limits make the accepted workload explicit.
+Apply a list of edits to decoded JSON when the original document must survive
+a failed patch unchanged. Even a short request can duplicate a large subtree
+with repeated `copy` operations. The limits on pointers, operations, depth,
+nodes and text constrain that growth.
 
 Choose the limits for the surrounding protocol. Authentication, authorization for individual paths, JSON decoding, schema validation, persistence, concurrent updates, and HTTP conditional requests remain separate concerns. If clients expect URI-fragment pointers or an unbounded/general Python object walker, this profile is intentionally too narrow.
 
@@ -469,7 +473,9 @@ Cloning is linear in the input size. Pointer traversal is linear in pointer dept
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Apply a Bounded RFC 7396 JSON Merge Patch without Mutating Inputs](apply-a-bounded-rfc-7396-json-merge-patch-without-mutating-inputs.md)
-- [Resolve a Bounded Plain JSON Pointer](resolve-a-bounded-plain-json-pointer.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Apply an RFC 7396 JSON Merge Patch without Mutating Inputs](apply-a-bounded-rfc-7396-json-merge-patch-without-mutating-inputs.md)
+- [Resolve a Plain JSON Pointer](resolve-a-bounded-plain-json-pointer.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

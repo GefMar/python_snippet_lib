@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [search-and-constraints, set-cover]
 tested_python:
   - "3.13"
   - "3.14"
@@ -200,16 +201,15 @@ otherwise identical input can therefore change the witness without changing
 its optimal cost or size. Zero-cost candidates are supported, but an admitted
 candidate that adds no new coverage is never selected because fewer sets win.
 
-This solver covers every universe element at least once. It does not require
-exactly-once coverage, attach weights to universe elements, support negative
-costs, select a candidate repeatedly, enumerate all optima, approximate large
-instances, or prove that an arbitrary real-world requirement model is
-complete.
+This solver covers every universe element at least once. Coverage may overlap. If
+every element must occur exactly once, solve an exact cover problem instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Search a Bounded Exact-Cover System with Algorithm X](search-a-bounded-exact-cover-system-with-algorithm-x.md)
-- [Choose a Deterministic Minimum Point Set Stabbing Bounded Closed Integer Intervals](choose-a-deterministic-minimum-point-set-stabbing-bounded-closed-integer-intervals.md)
-- [Solve a Bounded Zero-One Knapsack with Canonical Item Ties](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+- [Search an Exact-Cover System with Algorithm X](search-a-bounded-exact-cover-system-with-algorithm-x.md)
+- [Choose a Deterministic Minimum Point Set Stabbing Closed Integer Intervals](choose-a-deterministic-minimum-point-set-stabbing-bounded-closed-integer-intervals.md)
+- [Solve Zero-One Knapsack and Break Item Ties Consistently](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - performance-optimization
   - resource-management
   - validation
+tags: [streams-and-buffers, pread]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Read one exact bounded byte range from a POSIX file descriptor without disturbing the descriptor's shared current offset.
+Read a byte range from a POSIX file descriptor without moving its shared offset.
 
 `os.pread` supplies the read position explicitly, so it does not need a
 seek-read-seek sequence that can race with other users of the same open file
@@ -28,10 +29,9 @@ end of file proves that it cannot be completed.
 
 ## When to Use
 
-Use this recipe for a seekable POSIX descriptor when one component needs a
-small random-access byte range but another component owns or observes the
-descriptor's current offset. It is useful for bounded record headers, indexes,
-and format probes that must fail rather than silently accept a truncated range.
+Choose positional reads when other code shares the same seekable descriptor and
+relies on its current offset. For example, read a fixed-size header and fail if
+the file ends partway through it.
 
 Keep descriptor ownership, lifetime, locking, and file-stability policy outside
 the function. Use ordinary sequential reads when there is only one cursor owner,
@@ -159,5 +159,7 @@ I/O, sparse-file interpretation, or a Windows fallback.
 <!-- catalog:related:start -->
 - [Read the Last Bounded Binary Lines with a Read-Only mmap](read-the-last-bounded-binary-lines-with-a-read-only-mmap.md)
 - [Spool a Bounded Byte Iterable into a Scoped Seekable Temporary File](spool-a-bounded-byte-iterable-into-a-scoped-seekable-temporary-file.md)
-- [Read a Bounded Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
+- [Read a Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

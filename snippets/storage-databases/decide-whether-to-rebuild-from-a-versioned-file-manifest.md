@@ -5,6 +5,7 @@ use_cases:
   - caching
   - automation
   - serialization
+tags: [files-and-paths, manifests]
 tested_python:
   - "3.14"
 dependencies: []
@@ -115,7 +116,9 @@ reuse. The manifest is not proof of authenticity.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
 - [Check Whether a Generated File Is Older Than Its Inputs](check-whether-a-generated-file-is-older-than-its-inputs.md)
-- [Derive a Versioned Cache Key from Deterministically Encoded Bounded JSON](../configuration-serialization/derive-a-versioned-cache-key-from-deterministically-encoded-bounded-json.md)
+- [Derive a Versioned Cache Key from Deterministically Encoded JSON](../configuration-serialization/derive-a-versioned-cache-key-from-deterministically-encoded-bounded-json.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

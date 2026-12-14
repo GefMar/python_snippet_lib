@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - data-transformation
   - testing
+tags: [test-data, gray-code]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ assignment.
 
 ## When to Use
 
-Use this for a fixture with independent binary inputs and a supported update
-operation for one input at a time. Bit indexes start at zero for the least
-significant bit. The first case has all switches off and reports `None` for
-the changed bit. Width zero yields one empty assignment.
+Exercise independent binary inputs when the fixture can update one input at a
+time. Bit indexes start at zero for the least significant bit. The first case
+has all switches off and reports `None` for the changed bit. Width zero yields
+one empty assignment.
 
 ## Implementation
 
@@ -77,6 +78,8 @@ works only when the fixture still holds the previous assignment.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Boolean Test Rows for Unique-Cause MC/DC Coverage](audit-bounded-boolean-test-rows-for-unique-cause-mc-dc-coverage.md)
+- [Audit Boolean Test Rows for Unique-Cause MC/DC Coverage](audit-bounded-boolean-test-rows-for-unique-cause-mc-dc-coverage.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

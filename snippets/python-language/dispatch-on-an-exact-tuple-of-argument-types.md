@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [function-dispatch, multiple-dispatch, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,17 +28,18 @@ class, protocol, or best-match behavior.
 
 ## When to Use
 
-Use this pattern when a small set of operations genuinely depends on the exact
-combination of two or more stable runtime types. It can fit conversion or
-interoperability boundaries where subclass matching would be surprising and
-all supported signatures are known during composition.
+Dispatch on a combination of runtime types when knowing the first type alone
+cannot select the correct handler. Register the supported type tuples up front
+when a subclass should not silently inherit its parent's conversion rule.
 
 Prefer direct branching for a few fixed cases. Use `functools.singledispatch`
 when only the first argument controls dispatch and MRO-based subclass matching
 is useful. Use a static overload or a purpose-built visitor when compile-time
 type checking is the main requirement.
 
-For example, route a single row to a vertical card and a collection of rows to a table. Both handlers use one ordered field specification and the same projection, so they cannot silently disagree on column order.
+For example, route a single row to a vertical card and a collection of rows to
+a table. Both handlers use one ordered field specification and the same
+projection, so they cannot silently disagree on column order.
 
 ## Implementation
 
@@ -263,4 +265,6 @@ Exact dispatch sees the tuple, not the types inside it. The projection checks ea
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Type a Narrow Structural Interface with Protocol](type-a-narrow-structural-interface-with-protocol.md)
 - [Collect Decorated Methods in Class Definition Order](collect-decorated-methods-in-class-definition-order.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

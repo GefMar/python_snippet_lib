@@ -1,10 +1,11 @@
 ---
-title: "Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing"
+title: "Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [http-messages, crlf]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - parse-a-bounded-ascii-media-type-value.md
 ---
 
-# Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing
+# Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing
 
 ## Idea and Problem
 
-Parse the bytes after an HTTP/1 start-line into an immutable field tuple while accepting only one small, exact wire-format subset.
+Parse an HTTP/1 field section and reject bare line endings, folded fields and bytes after the terminator.
 
 The input contains only the field section, including its terminal empty CRLF
 line. Scanning literal CRLF pairs keeps bare carriage returns, bare line feeds,
@@ -27,10 +28,9 @@ an ASCII token, and each value contains printable ASCII only.
 
 ## When to Use
 
-Use this recipe for bounded protocol fixtures or a narrow adapter that has
-already isolated the bytes between a start-line and any later message data. An
-empty field section is exactly `b"\r\n"`; one field needs its own CRLF followed
-by that terminal empty line.
+Pass the bytes after the start-line, up to and including the empty line that ends
+the field section. An empty field section is exactly `b"\r\n"`; one field needs
+its own CRLF followed by that terminal empty line.
 
 Choose total-byte, field-count, and line-content limits from the surrounding
 protocol boundary. The parser preserves original name case, order, and
@@ -232,7 +232,9 @@ implementation at a real network boundary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compile a Bounded T-String into SQLite Qmark SQL and Parameters"
+title: "Compile a T-String into SQLite Qmark SQL and Parameters"
 snippet_type: pattern
 use_cases:
   - persistence
   - security
   - validation
+tags: [sqlite-queries, t-strings, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md
 ---
 
-# Compile a Bounded T-String into SQLite Qmark SQL and Parameters
+# Compile a T-String into SQLite Qmark SQL and Parameters
 
 ## Idea and Problem
 
-Turn a trusted Python t-string into SQLite SQL whose interpolated values are always separate positional parameters.
+Bind the values interpolated in a trusted Python t-string as SQLite parameters rather than SQL text.
 
 A t-string preserves its static strings and interpolation objects instead of
 formatting them immediately. Replacing each interpolation with one qmark
@@ -28,10 +29,10 @@ unambiguous: every `?` in the result has exactly one tuple entry.
 
 ## When to Use
 
-Use this pattern with Python 3.14 or newer when application code owns a fixed
-SQLite statement but its values arrive at runtime. The accepted scalar set is
-closed to the primitive values handled directly by SQLite's DB-API binding,
-and explicit byte and item budgets keep the prepared result small.
+On Python 3.14 or later, keep SQL structure in application code and supply runtime
+values through interpolations. The accepted scalar set is closed to the primitive
+values handled directly by SQLite's DB-API binding, and explicit byte and item
+budgets keep the prepared result small.
 
 Use a query builder when identifiers, optional clauses, variable-length
 `IN` lists, or another SQL dialect must be assembled structurally. Keep using
@@ -199,7 +200,9 @@ unsafe even if its value interpolations are later bound correctly.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Flat Placeholder Template](../configuration-serialization/parse-a-bounded-flat-placeholder-template.md)
-- [Plan Bounded Parameterized Backfill Statements by Date Window](plan-bounded-parameterized-backfill-statements-by-date-window.md)
+- [Parse a Flat Placeholder Template](../configuration-serialization/parse-a-bounded-flat-placeholder-template.md)
+- [Plan Parameterized Backfill Statements by Date Window](plan-bounded-parameterized-backfill-statements-by-date-window.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

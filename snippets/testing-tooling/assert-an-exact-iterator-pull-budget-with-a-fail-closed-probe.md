@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, iterators]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,9 @@ changing the count or consulting the budget.
 
 ## When to Use
 
-Use this probe in a focused unit test when laziness is observable behavior: a
-first-match search should stop early, a bounded consumer must not read ahead,
-or complete exhaustion must occur within a known number of pulls. Read the
-`pulls` property after the operation to assert the exact interaction.
+Count calls to `next()` when a successful search must stop immediately or a
+reader must not consume the next record. Read the `pulls` property after the
+operation to assert the exact interaction.
 
 Set the budget from the behavior being tested, not from an arbitrary timeout.
 Fully exhausting `n` tuple items generally needs `n + 1` pulls because one
@@ -158,5 +158,7 @@ source access; create a new probe instead of trying to resume the test.
 
 <!-- catalog:related:start -->
 - [Handle Search Exhaustion with for/else](../python-language/handle-search-exhaustion-with-for-else.md)
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

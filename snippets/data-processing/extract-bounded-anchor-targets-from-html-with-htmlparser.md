@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [parsing, html]
 tested_python:
   - "3.14"
 dependencies: []
@@ -224,16 +225,17 @@ exactly as a browser would build its DOM. The source position is the start of
 the anchor tag, with one-based lines and zero-based columns; it is not the
 position of the href value itself.
 
-Character references in attribute values are decoded by the parser. The
-helper does not preserve original quoting, attribute spelling, or raw entity
-text, and it ignores anchors without `href`. It performs no URL resolution,
-same-origin enforcement, scheme filtering, network access, or document-wide
-link validation.
+Character references in attribute values are decoded by the parser. The helper does
+not preserve original quoting, attribute spelling, or raw entity text, and it
+ignores anchors without `href`. Treat each result as an attribute value, not a
+resolved URL. A relative reference still needs the document's base URL.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
-- [Resolve a Bounded Relative HTTP Reference under a Same-Origin Policy](../security-privacy/resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md)
+- [Parse an XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
+- [Resolve a Relative HTTP Reference under a Same-Origin Policy](../security-privacy/resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md)
 - [Find All Exact Multi-Pattern Text Matches with Aho-Corasick](../algorithms-data-structures/find-all-exact-multi-pattern-text-matches-with-aho-corasick.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

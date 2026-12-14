@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, segment-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Own a bounded integer sequence in a segment tree so point replacements and leftmost half-open range minima both take logarithmic time.
+Replace individual values and find the leftmost minimum in a half-open range in logarithmic time with a segment tree.
 
 Every leaf stores one value and its original position. Each parent stores the
 smaller child, comparing positions when values are equal. A query visits only
@@ -27,7 +28,7 @@ the single path from one leaf to the root.
 
 ## When to Use
 
-Use this structure when one bounded in-memory sequence receives many point
+Use a segment tree when one bounded in-memory sequence receives many point
 replacements interleaved with minimum queries over arbitrary non-empty ranges.
 It is especially useful when equal minima need a stable leftmost position and
 rescanning each requested range would be too expensive.
@@ -185,16 +186,16 @@ Each point replacement and non-empty half-open query takes `O(log n)` time and
 `O(1)` additional working space. Stored values remain signed 64-bit integers;
 comparisons do not perform arithmetic that could overflow.
 
-The tree supports assignments, not point additions. It deliberately excludes
-empty ranges, range updates, lazy propagation, insertion, deletion, persistent
-versions, snapshots, generic comparison keys, and synchronization. The frozen
-result is safe to retain, but the tree itself is mutable; callers must
-serialize concurrent reads and replacements.
+The tree supports assignments, not point additions. An empty range has no minimum
+and is rejected. The frozen result is safe to retain, but the tree itself is
+mutable; callers must serialize concurrent reads and replacements.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

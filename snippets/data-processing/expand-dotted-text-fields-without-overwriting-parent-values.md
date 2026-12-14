@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, dotted-paths]
 tested_python:
   - "3.14"
 dependencies: []
@@ -90,4 +91,6 @@ can contain dots.
 <!-- catalog:related:start -->
 - [Project Nested Records with Explicit Field Paths](project-nested-records-with-explicit-field-paths.md)
 - [Get Nested Values with a Validated Dot Path](../configuration-serialization/get-nested-values-with-a-validated-dot-path.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

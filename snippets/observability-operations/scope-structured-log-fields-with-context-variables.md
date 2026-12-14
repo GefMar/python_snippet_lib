@@ -4,10 +4,14 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - observability
+tags: [logging, contextvars]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - merge-loggeradapter-defaults-with-per-call-logging-fields.md
+  - format-log-records-as-json-with-explicit-extra-fields.md
+  - ../concurrency-lifecycle/isolate-asyncio-completion-callbacks-from-request-context.md
 ---
 
 # Scope Structured Log Fields with Context Variables
@@ -24,13 +28,12 @@ while preserving the context inherited when each task is created.
 
 ## When to Use
 
-Use this pattern when request, operation, or job identifiers should accompany
-many log messages across synchronous and asynchronous call stacks. The logging
-adapter or formatter can call `current_log_fields()` immediately before it
-emits a record. Keep the context small, bounded, safe to disclose, and
-serializable by the chosen log format. Supplied values remain caller-owned and
-must stay stable for the lifetime of the scope; immutable scalar values are the
-safest default.
+Bind request or job identifiers once when the same fields must follow a mixture of
+synchronous and asynchronous calls. The logging adapter or formatter can call
+`current_log_fields()` immediately before it emits a record. Keep the context
+small, bounded, safe to disclose, and serializable by the chosen log format.
+Supplied values remain caller-owned and must stay stable for the lifetime of the
+scope; immutable scalar values are the safest default.
 
 ## Implementation
 
@@ -127,5 +130,9 @@ inherit another thread's context.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Merge LoggerAdapter Defaults with Per-Call Logging Fields](merge-loggeradapter-defaults-with-per-call-logging-fields.md)
+- [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
+- [Isolate asyncio Completion Callbacks from Request Context](../concurrency-lifecycle/isolate-asyncio-completion-callbacks-from-request-context.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

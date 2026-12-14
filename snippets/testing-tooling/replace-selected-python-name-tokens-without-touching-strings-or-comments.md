@@ -5,6 +5,7 @@ use_cases:
   - automation
   - testing
   - validation
+tags: [source-analysis, tokenization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -32,10 +33,10 @@ as `NAME` and are replaced, while f-string literal text remains untouched.
 
 ## When to Use
 
-Use this recipe for a controlled lexical migration, fixture transformation, or
-source experiment where replacing every matching name spelling is precisely
-the desired rule. The input must be trusted only as text: the function
-tokenizes it but never compiles, imports, evaluates, or executes it.
+Choose a token rewrite only if every matching Python name should change,
+regardless of which object it refers to. The input must be trusted only as
+text: the function tokenizes it but never compiles, imports, evaluates, or
+executes it.
 
 Use a concrete-syntax-tree refactoring tool when scope, binding, attribute, or
 keyword-argument meaning matters. Lexical equality deliberately cannot tell
@@ -207,7 +208,9 @@ format code, prove syntax, or claim behavioral equivalence.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode Bounded Python Source Bytes with Python Encoding Detection](decode-bounded-python-source-bytes-with-tokenize-detect-encoding.md)
-- [Compare Bounded Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
-- [Audit Bounded Python Source for Tab-Width-Independent Indentation](audit-bounded-python-source-for-tab-width-independent-indentation.md)
+- [Decode Python Source Bytes with Python Encoding Detection](decode-bounded-python-source-bytes-with-tokenize-detect-encoding.md)
+- [Compare Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
+- [Audit Python Source for Tab-Width-Independent Indentation](audit-bounded-python-source-for-tab-width-independent-indentation.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

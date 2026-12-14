@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - validation
+tags: [search-and-constraints, binary-search]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ convergence.
 
 ## When to Use
 
-Use this algorithm when a remote or otherwise asynchronous measurement is
+Use bisection when a remote or otherwise asynchronous measurement is
 deterministic enough to be treated as a finite, non-decreasing function of one
 finite numeric input. The caller must already know a bracket whose lower
 residual is non-positive and whose upper residual is non-negative. Subtract a
@@ -229,4 +230,6 @@ are stochastic or expensive side effects cannot safely be repeated.
 <!-- catalog:related:start -->
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules"
+title: "Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [http-messages, query-string]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - ../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md
 ---
 
-# Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules
+# Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules
 
 ## Idea and Problem
 
-Parse already isolated query-string bytes into an immutable ordered mapping under one strict percent-decoding and duplicate-name contract.
+Decode a raw query string into ordered fields with explicit rules for percent escapes and duplicate names.
 
 An ampersand separates fields, each field has exactly one literal equals-sign
 separator, and percent-encoded equals signs remain component data. Every
@@ -28,12 +29,11 @@ decoded bytes must form strict UTF-8 before names are compared.
 
 ## When to Use
 
-Use this recipe when a boundary receives only the raw query component, without
-a leading question mark, and all producers can follow this closed form-style
-profile. Choose `REJECT` when every decoded name must occur once, or `COLLECT`
-when repeated values are meaningful and their encounter order must be kept.
-An empty input represents no fields; blank values use the explicit `name=`
-form, while leading, trailing, or adjacent separators are errors.
+Pass the raw query component without a leading question mark. Producers must agree
+on form-style encoding rules. Choose `REJECT` when every decoded name must occur
+once, or `COLLECT` when repeated values are meaningful and their encounter order
+must be kept. An empty input represents no fields; blank values use the explicit
+`name=` form, while leading, trailing, or adjacent separators are errors.
 
 Use a maintained URL or framework parser when extraction from a complete URL,
 scheme-specific behavior, alternate separators, or another query convention
@@ -262,7 +262,9 @@ memory.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded HTTP Request Target from Typed Segments](build-a-bounded-http-request-target-from-typed-segments.md)
-- [Parse a Bounded Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Build an HTTP Request Target from Typed Segments](build-a-bounded-http-request-target-from-typed-segments.md)
+- [Parse a Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

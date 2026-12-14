@@ -1,9 +1,10 @@
 ---
-title: "Build an Exact Kaplan-Meier Curve for Bounded Right-Censored Data"
+title: "Build an Exact Kaplan-Meier Curve for Right-Censored Data"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [survival-analysis, kaplan-meier, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../data-processing/measure-time-in-a-state-within-a-half-open-window.md
 ---
 
-# Build an Exact Kaplan-Meier Curve for Bounded Right-Censored Data
+# Build an Exact Kaplan-Meier Curve for Right-Censored Data
 
 ## Idea and Problem
 
@@ -165,10 +166,8 @@ curve itself falls only at observed event times. When events and censorings
 share a time, all remain in the risk set for that time's event update.
 
 The function assumes a common observation origin and non-informative right
-censoring. It does not support delayed entry, left or interval censoring,
-competing risks, weights, strata, confidence intervals, Greenwood variance,
-hazards, or median-survival inference. For complete uncensored observations, a
-simple descriptive statistic may be a better fit.
+censoring. With delayed entry, counting every subject as at risk from the start
+changes the denominators. Use an estimator that accepts entry times.
 
 ## Related Snippets
 
@@ -176,4 +175,6 @@ simple descriptive statistic may be a better fit.
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
 - [Fit an Exact Unweighted Isotonic Regression with Pool-Adjacent Violators](fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Survival analysis](README.md#survival-analysis)
 <!-- catalog:related:end -->

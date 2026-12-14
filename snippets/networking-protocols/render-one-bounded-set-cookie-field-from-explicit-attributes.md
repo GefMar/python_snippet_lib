@@ -1,10 +1,11 @@
 ---
-title: "Render One Bounded Set-Cookie Field from Explicit Attributes"
+title: "Render One Set-Cookie Field from Explicit Attributes"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - validation
+tags: [http-headers, cookies]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - parse-a-bounded-response-cache-control-field-under-a-closed-profile.md
 ---
 
-# Render One Bounded Set-Cookie Field from Explicit Attributes
+# Render One Set-Cookie Field from Explicit Attributes
 
 ## Idea and Problem
 
-Render one strict bounded Set-Cookie field value from typed attributes without quoting, encoding, or inventing browser policy.
+Render a Set-Cookie field from typed attributes and a value that is already safe to send.
 
 The cookie pair uses a closed ASCII name and cookie-octet grammar. Supported
 attributes appear in one fixed order, and cross-field validation enforces the
@@ -28,10 +29,9 @@ or line framing supplied by the HTTP layer.
 
 ## When to Use
 
-Use this recipe at a small server response boundary when cookie values are
-already encoded into the permitted octets and the application explicitly owns
-Max-Age, Path, Secure, HttpOnly, and SameSite choices. An empty cookie value is
-valid, and omission remains distinct from a present attribute.
+Provide an encoded value and choose Max-Age, Path, Secure, HttpOnly and SameSite
+in the application. An empty cookie value is valid, and omission remains distinct
+from a present attribute.
 
 Use a framework or reviewed cookie policy layer when Domain, Expires,
 Partitioned, public-suffix decisions, browser compatibility, deletion, signing,
@@ -264,7 +264,9 @@ particular deployment.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Cookie Request Field Without Collapsing Duplicate Names](parse-a-bounded-cookie-request-field-without-collapsing-duplicate-names.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Parse a Bounded Response Cache-Control Field Under a Closed Profile](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
+- [Parse a Cookie Request Field Without Collapsing Duplicate Names](parse-a-bounded-cookie-request-field-without-collapsing-duplicate-names.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse Cache-Control Response Headers and Reject Unknown Directives](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

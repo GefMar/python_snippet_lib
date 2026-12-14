@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - serialization
+tags: [json, pruning]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,11 @@ Containers that become empty after their children are pruned are removed too.
 
 ## When to Use
 
-Use this recipe at a generated configuration or payload boundary where absence
-has intentionally different semantics from explicit empty values. Decide the
-empty-string policy for that exact boundary and apply the helper before
-serialization. Do not apply it to arbitrary user data or patch documents where
-`null`, an empty list, or an empty string may be a meaningful instruction.
+Prune a payload before serialization when omitting a field tells the receiver
+something different from sending an empty value. Decide explicitly whether an
+empty string counts as missing. Do not apply it to arbitrary user data or
+patch documents where `null`, an empty list, or an empty string may be a
+meaningful instruction.
 
 ## Implementation
 
@@ -139,4 +140,6 @@ a lossy policy and is unsafe where explicit emptiness carries domain meaning.
 
 <!-- catalog:related:start -->
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

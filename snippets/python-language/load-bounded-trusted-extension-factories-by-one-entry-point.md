@@ -1,9 +1,10 @@
 ---
-title: "Load Bounded Trusted Extension Factories by One Entry Point"
+title: "Load a Named Factory from Each Trusted Module"
 snippet_type: recipe
 use_cases:
   - interoperability
   - validation
+tags: [imports-and-packages, importlib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - load-text-templates-from-package-resources.md
 ---
 
-# Load Bounded Trusted Extension Factories by One Entry Point
+# Load a Named Factory from Each Trusted Module
 
 ## Idea and Problem
 
@@ -26,11 +27,10 @@ any factory.
 
 ## When to Use
 
-Use this recipe at an application composition boundary when a small, fixed set
-of installed extension modules is trusted and configuration selects which of
-them to load. The caller must construct both the specification tuple and the
-allowlist; neither is discovered from directories, packages, or user input.
-Use direct imports when the module set never varies.
+Select extensions from a small, fixed list of trusted modules installed with
+the application. The caller must construct both the specification tuple and
+the allowlist; neither is discovered from directories, packages, or user
+input. Use direct imports when the module set never varies.
 
 ## Implementation
 
@@ -254,14 +254,15 @@ assert (
 Allowlist membership is a configuration check, not proof that a module is
 safe. Importing trusted Python code can perform irreversible side effects, and
 a failure in a later module cannot undo earlier imports. Normal import
-semantics also reuse entries from `sys.modules`, so repeated calls do not imply
-fresh module execution. This recipe provides no discovery, installation,
-user-controlled import paths, sandbox, dependency injection, factory
-invocation, lifecycle management, hot reload, rollback, or mutable registry.
+semantics also reuse entries from `sys.modules`, so repeated calls do not
+imply fresh module execution. The loader returns factories. Callers decide
+when to invoke them and how to release any resources they create.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Load Text Templates from Package Resources](load-text-templates-from-package-resources.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Imports and packages](README.md#imports-and-packages)
 <!-- catalog:related:end -->

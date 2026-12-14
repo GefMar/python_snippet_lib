@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - interoperability
+tags: [json, raw-decode, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,10 @@ Use the end offset returned by the standard decoder, consume only JSON whitespac
 
 ## When to Use
 
-Use this for a trusted, in-memory record format that defines one JSON prefix followed by a semicolon and raw text. Use a standard framing format instead when you control the protocol.
+An existing record format may put a JSON value, a semicolon and free text in
+one string. Parse the JSON prefix first: a semicolon inside a quoted value is
+not a separator. Use a standard framing format instead when you control the
+protocol.
 
 ## Implementation
 
@@ -76,6 +80,8 @@ This is not a general stream splitter or strict policy for untrusted JSON. The s
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
-- [Decode Bounded JSON Lines Across Arbitrary Text Chunks](../data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse JSON Lines Across Text Chunks with Size Limits](../data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

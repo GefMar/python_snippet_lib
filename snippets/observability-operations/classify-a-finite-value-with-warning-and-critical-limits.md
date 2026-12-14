@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - validation
+tags: [health-checks, thresholds]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Classify one finite float as ok, warning, or critical using an explicit direction and strictly ordered inclusive limits.
+Classify a measurement against inclusive warning and critical thresholds in either direction.
 
 Checking the critical condition first makes values exactly on the critical
 limit unambiguous. Higher-is-worse policies require the warning limit below the
@@ -24,10 +25,9 @@ critical limit; lower-is-worse policies require the reverse ordering.
 
 ## When to Use
 
-Use this recipe when one already measured value has two fixed policy limits and
-larger or smaller values consistently represent greater severity. Supply limits
-in the same unit as the observation and choose the direction at the call site
-instead of encoding it through reordered comparisons.
+The signal must get consistently worse as the value rises or consistently worse as
+it falls. Supply limits in the same unit as the observation and choose the
+direction at the call site instead of encoding it through reordered comparisons.
 
 Use a stateful policy when transitions require hysteresis, consecutive samples,
 cooldowns, or missing-data handling. Validate and convert textual configuration
@@ -180,4 +180,6 @@ delivery layers.
 <!-- catalog:related:start -->
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - validation
+tags: [sqlite-queries, like, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -99,4 +100,6 @@ fit SQLite's pattern length limit.
 <!-- catalog:related:start -->
 - [Batch a SQLite IN Query Under the Connection Bind Limit](batch-a-sqlite-in-query-under-the-connection-bind-limit.md)
 - [Find the Matching Range for a Literal Prefix in Sorted Strings](../algorithms-data-structures/find-the-matching-range-for-a-literal-prefix-in-sorted-strings.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

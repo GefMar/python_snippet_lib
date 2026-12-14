@@ -1,9 +1,10 @@
 ---
-title: "Verify That an Async Collaborator Is Called and Awaited Exactly"
+title: "Verify the Exact Call and Await Sequences of an AsyncMock"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [mocking, async-mock, unittest]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - ../concurrency-lifecycle/run-one-async-operation-with-a-bounded-resource-stack.md
 ---
 
-# Verify That an Async Collaborator Is Called and Awaited Exactly
+# Verify the Exact Call and Await Sequences of an AsyncMock
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ proves that every expected invocation reached both lifecycle stages.
 
 ## When to Use
 
-Use this technique for one directly constructed `AsyncMock` that replaces a
-trusted asynchronous collaborator in a small unit test. Keep 1 through 32
-expected `call(...)` records, and assert the unit's meaningful returned state in
-addition to its collaboration sequence.
+Check both calls and awaits when a unit test replaces an asynchronous
+collaborator with an `AsyncMock`. Keep 1 through 32 expected `call(...)`
+records, and assert the unit's meaningful returned state in addition to its
+collaboration sequence.
 
 Use a fake or integration test when the collaborator's state, scheduling,
 cancellation, I/O, or protocol behavior matters. Use autospec separately when
@@ -154,5 +155,7 @@ technique only when the complete sequence is part of the unit's contract.
 <!-- catalog:related:start -->
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Wait for a Cross-Thread Callback with ThreadingMock Instead of Sleeping](wait-for-a-cross-thread-callback-with-threadingmock-instead-of-sleeping.md)
-- [Run One Async Operation with a Bounded Resource Stack](../concurrency-lifecycle/run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](../concurrency-lifecycle/run-one-async-operation-with-a-bounded-resource-stack.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

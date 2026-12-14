@@ -1,9 +1,10 @@
 ---
-title: "Solve a Bounded Tridiagonal Integer System Exactly with Thomas Elimination"
+title: "Solve a Tridiagonal Integer System Exactly with Thomas Elimination"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [polynomials-and-matrices, tridiagonal-systems, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md
 ---
 
-# Solve a Bounded Tridiagonal Integer System Exactly with Thomas Elimination
+# Solve a Tridiagonal Integer System Exactly with Thomas Elimination
 
 ## Idea and Problem
 
@@ -344,15 +345,15 @@ change the storage and algorithmic contract. The signed 64-bit bounds apply to
 inputs, while exact intermediate and output integers can be larger.
 
 The function solves one static square system and returns one complete rational
-solution. It does not handle floating-point tolerances, numerical stability,
-multiple right-hand sides, reusable factorization, cyclic corner entries,
-wider bands, sparse general matrices, underdetermined systems, or approximate
-least-squares solutions.
+solution. A zero pivot can arise even for an invertible matrix. Use an elimination
+method with pivoting when that is possible.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Interpolate a Global Polynomial Exactly from Bounded Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
-- [Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+- [Interpolate a Global Polynomial Exactly from Integer Points](interpolate-a-global-polynomial-exactly-from-bounded-integer-points.md)
+- [Fit an Exact Ordinary Least-Squares Line to Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

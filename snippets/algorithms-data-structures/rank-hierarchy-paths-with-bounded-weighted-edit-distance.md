@@ -1,9 +1,10 @@
 ---
-title: "Rank Hierarchy Paths with Bounded Weighted Edit Distance"
+title: "Rank Hierarchy Paths with Weighted Edit Distance"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dynamic-programming, edit-distance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md
 ---
 
-# Rank Hierarchy Paths with Bounded Weighted Edit Distance
+# Rank Hierarchy Paths with Weighted Edit Distance
 
 ## Idea and Problem
 
@@ -321,9 +322,9 @@ spellings, letter case, punctuation, and whitespace distinct. Duplicate
 candidate paths are rejected; distance ties preserve candidate input order,
 and equal leading/trailing alignments remain visible in `alignments`.
 
-The distance threshold filters rankings but does not stop evaluation early.
-The result is diagnostic only: it performs no confidence calibration,
-statistical matching, mutation, persistence, or automatic remapping.
+The distance threshold filters rankings but does not stop evaluation early. Review
+ambiguous matches before relabeling. A weighted similarity score is not a
+probability that the labels identify the same item.
 
 ## Related Snippets
 
@@ -331,4 +332,6 @@ statistical matching, mutation, persistence, or automatic remapping.
 - [Build a Canonical Unicode Caseless Comparison Key](build-a-canonical-unicode-caseless-comparison-key.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

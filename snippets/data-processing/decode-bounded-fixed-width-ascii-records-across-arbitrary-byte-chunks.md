@@ -1,11 +1,12 @@
 ---
-title: "Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks"
+title: "Parse Fixed-Width ASCII Records Across Chunk Boundaries"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - parsing
   - resource-management
   - validation
+tags: [parsing, fixed-width]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,7 +17,7 @@ related:
   - ../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks
+# Parse Fixed-Width ASCII Records Across Chunk Boundaries
 
 ## Idea and Problem
 
@@ -267,7 +268,9 @@ also bounded by chunk, byte, record, and result-cell caps.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode Bounded JSON Lines Across Arbitrary Text Chunks](decode-bounded-json-lines-across-arbitrary-text-chunks.md)
-- [Assemble Fixed-Width Feature Slots from Bounded Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
+- [Parse JSON Lines Across Text Chunks with Size Limits](decode-bounded-json-lines-across-arbitrary-text-chunks.md)
+- [Assemble Fixed-Width Feature Slots from Named Sources](assemble-fixed-width-feature-slots-from-bounded-named-sources.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

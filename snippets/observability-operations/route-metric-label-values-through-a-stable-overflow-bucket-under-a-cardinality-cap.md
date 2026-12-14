@@ -5,6 +5,7 @@ use_cases:
   - observability
   - resource-management
   - validation
+tags: [metrics, cardinality]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Route the first bounded set of distinct metric label values exactly and collapse later unseen values into one typed overflow outcome.
+Keep the first distinct values of a metric label and route additional values to an overflow bucket.
 
 An immutable state records only admitted values in arrival order. Repeated
 admitted values keep their exact route, while an overflow decision carries no
@@ -27,11 +28,10 @@ types prevent a real label value from being mistaken for an in-band marker.
 
 ## When to Use
 
-Use this pattern for one process-local metric label dimension whose observations
-pass through one serialized owner. Choose the capacity before the state
-lifetime begins, make each returned state the current snapshot before routing
-the next observation, and map the typed overflow outcome to a backend
-representation at a separate integration boundary.
+Send observations for a single label dimension through one serialized owner in one
+process. Choose the capacity before the state lifetime begins, make each returned
+state the current snapshot before routing the next observation, and map the typed
+overflow outcome to a backend representation at a separate integration boundary.
 
 Prefer a fixed label vocabulary when possible. Use a telemetry backend's own
 global controls when cardinality must be coordinated across workers, hosts, or
@@ -176,4 +176,6 @@ collision.
 - [Group Metric Samples by Their Exact Label-Key Shape](group-metric-samples-by-their-exact-label-key-shape.md)
 - [Collect Validated Metric Specifications from Explicit Classes](collect-validated-metric-specifications-from-explicit-classes.md)
 - [Plan One Discrete Token-Bucket Admission from an Explicit Tick Snapshot](../reliability-resilience/plan-one-discrete-token-bucket-admission-from-an-explicit-tick-snapshot.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [joins-and-diffs, tolerance]
 tested_python:
   - "3.13"
   - "3.14"
@@ -266,17 +267,18 @@ deduplicate them. Every index is used at most once, and the returned index pairs
 increase on both sides. An empty side or absence of eligible pairs has the
 valid empty optimum with distance zero.
 
-Subtraction can produce the full unsigned-64 distance between signed-64
-endpoints, and summing several distances can exceed both signed- and
-unsigned-64 ranges. Python integers preserve that exact total. The function
-does not attach payloads, mutate or consume a stream, accept floating-point
-values, allow crossing or many-to-one pairs, or support asymmetric, weighted,
-or application-specific costs.
+Subtraction can produce the full unsigned-64 distance between signed-64 endpoints,
+and summing several distances can exceed both signed- and unsigned-64 ranges. Python
+integers preserve that exact total. Matches preserve order and use each observation
+at most once. Independent nearest-neighbor lookups can reuse the same right
+timestamp and leave another possible match unused.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Match Increasing Timestamps to the Nearest Right Timestamp Within a Tolerance](match-increasing-timestamps-to-the-nearest-right-timestamp-within-a-tolerance.md)
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](../algorithms-data-structures/find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
-- [Align Bounded Integer Sequences with Exact Dynamic Time Warping](../algorithms-data-structures/align-bounded-integer-sequences-with-exact-dynamic-time-warping.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](../algorithms-data-structures/find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Align Integer Sequences with Exact Dynamic Time Warping](../algorithms-data-structures/align-bounded-integer-sequences-with-exact-dynamic-time-warping.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

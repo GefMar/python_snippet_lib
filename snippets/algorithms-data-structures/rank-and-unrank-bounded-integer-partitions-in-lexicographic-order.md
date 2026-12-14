@@ -1,10 +1,11 @@
 ---
-title: "Rank and Unrank Bounded Integer Partitions in Lexicographic Order"
+title: "Rank and Unrank Integer Partitions in Lexicographic Order"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [combinatorics, integer-partitions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - rank-and-unrank-distinct-permutations-of-a-bounded-integer-multiset-in-lexicographic-order.md
 ---
 
-# Rank and Unrank Bounded Integer Partitions in Lexicographic Order
+# Rank and Unrank Integer Partitions in Lexicographic Order
 
 ## Idea and Problem
 
@@ -212,14 +213,15 @@ of the same total. The empty tuple is the sole partition of zero. The
 implementation rejects Booleans, tuple subclasses, malformed ordering and
 out-of-range ranks rather than normalizing them.
 
-The functions do not enumerate the whole space, rank partitions across mixed
-totals, support ascending-part or dominance orders, impose a fixed part count,
-sample randomly, or retain the count table between calls.
+Record the total alongside the rank. Equal ranks for different totals describe
+different partitions.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Rank and Unrank Bounded Balanced-Parentheses Strings in Lexicographic Order](rank-and-unrank-bounded-balanced-parentheses-strings-in-lexicographic-order.md)
+- [Rank and Unrank Balanced Parentheses in Lexicographic Order](rank-and-unrank-bounded-balanced-parentheses-strings-in-lexicographic-order.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
-- [Rank and Unrank Distinct Permutations of a Bounded Integer Multiset in Lexicographic Order](rank-and-unrank-distinct-permutations-of-a-bounded-integer-multiset-in-lexicographic-order.md)
+- [Rank and Unrank Distinct Permutations of an Integer Multiset in Lexicographic Order](rank-and-unrank-distinct-permutations-of-a-bounded-integer-multiset-in-lexicographic-order.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Combinatorics](README.md#combinatorics)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Parse Bounded TOML into an Immutable Typed Tree"
+title: "Parse TOML into an Immutable Typed Tree"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - serialization
   - validation
+tags: [document-formats, toml, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - normalize-a-bounded-json-copy-before-standard-schema-validation.md
 ---
 
-# Parse Bounded TOML into an Immutable Typed Tree
+# Parse TOML into an Immutable Typed Tree
 
 ## Idea and Problem
 
@@ -32,10 +33,10 @@ order does not change equality.
 
 ## When to Use
 
-Use this boundary for small trusted-shape configuration documents when TOML's
-typed dates, times, arrays, and tables are useful but consumers should receive
-an immutable value graph. Exact decimal parsing is helpful when configuration
-numbers must avoid an initial binary-float conversion.
+Load a small TOML configuration when consumers need typed dates, times, arrays
+and tables but must not be able to mutate them. Exact decimal parsing is
+helpful when configuration numbers must avoid an initial binary-float
+conversion.
 
 Apply a separate application schema after parsing. Use a TOML editing library
 when comments, whitespace, key spelling, or round-trip layout must be
@@ -224,27 +225,22 @@ assert non_finite_rejected
 
 ## Trade-offs and Limitations
 
-For `B` input bytes and `N` bounded parsed nodes and text, parsing and freezing
-use `O(B + N log N)` work in the worst case because every table sorts its
-keys. Live parsing plus immutable output uses `O(B + N)` state. The byte cap is
-enforced before `tomllib`; depth, node, expanded text, integer, and typed-value
-limits are necessarily checked after grammar parsing has constructed a tree.
+Only the byte limit applies before `tomllib` parses the document. Depth, node
+count, expanded text and numeric limits are checked after parsing, when the
+full tree is already in memory. Freezing also allocates a second tree and
+sorts the keys of each table. Arrays retain their order.
 
-Table keys are sorted and arrays preserve source order. This creates a stable
-logical value, not a canonical TOML text: comments, whitespace, numeric
-spelling, table declaration style, key order, source locations, and provenance
-are intentionally discarded. Dates, times, and datetimes remain distinct
-standard-library values.
-
-The function does not write TOML, preserve layout, apply an application schema,
-interpolate values, process includes, merge environment variables, resolve
-paths, authenticate configuration, conceal secrets, or make untrusted
-configuration safe for arbitrary downstream behavior.
+A frozen tree preserves TOML dates, times and datetimes as distinct Python
+values but loses comments, whitespace, numeric spelling, source locations and
+table order. Keep the original text if you need to edit it later. Validate the
+settings against the application's schema separately.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded INI Document Under a Closed No-Interpolation Schema](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
-- [Normalize a Bounded JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+- [Parse an INI File Without Interpolation and Reject Unknown Fields](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Normalize a JSON Copy Before Standard Schema Validation](normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

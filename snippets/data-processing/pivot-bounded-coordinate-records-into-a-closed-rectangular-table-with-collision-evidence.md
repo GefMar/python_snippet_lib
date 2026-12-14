@@ -1,9 +1,10 @@
 ---
-title: "Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence"
+title: "Pivot Coordinates into a Table and Report Cell Collisions"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, pivot]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - reshape-repeated-pandas-column-families-with-wide-to-long.md
 ---
 
-# Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence
+# Pivot Coordinates into a Table and Report Cell Collisions
 
 ## Idea and Problem
 
@@ -290,7 +291,9 @@ coordinate.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Reshape Repeated pandas Column Families with Wide-to-Long](reshape-repeated-pandas-column-families-with-wide-to-long.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

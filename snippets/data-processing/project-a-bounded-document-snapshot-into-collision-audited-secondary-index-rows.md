@@ -1,10 +1,11 @@
 ---
-title: "Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows"
+title: "Project a Document Snapshot into Collision-Audited Secondary Index Rows"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [records-and-schemas, secondary-index]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md
 ---
 
-# Project a Bounded Document Snapshot into Collision-Audited Secondary Index Rows
+# Project a Document Snapshot into Collision-Audited Secondary Index Rows
 
 ## Idea and Problem
 
@@ -329,16 +330,16 @@ value-occurrence budget.
 
 Exact `dict` and `list` inputs become private read-only mappings and tuples.
 Repeated references to the same mutable container are rejected even across
-documents, while repeated immutable scalars are safe. Mapping insertion order
-is preserved. The function does not normalize identifiers or text, validate a
-domain schema, decode JSON, or protect against concurrent input mutation. It
-also performs no ORM, SQL, table, insert, delete, transaction, or persistence
-work.
+documents, while repeated immutable scalars are safe. Mapping insertion order is
+preserved. Keep the input stable during projection. If the destination compares text
+under a different collation, check for collisions under that rule too.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Project Bounded Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
-- [Normalize a Bounded JSON Copy Before Standard Schema Validation](../configuration-serialization/normalize-a-bounded-json-copy-before-standard-schema-validation.md)
+- [Project Records into Multiple Closed Output Schemas](project-bounded-records-into-multiple-closed-output-schemas.md)
+- [Normalize a JSON Copy Before Standard Schema Validation](../configuration-serialization/normalize-a-bounded-json-copy-before-standard-schema-validation.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

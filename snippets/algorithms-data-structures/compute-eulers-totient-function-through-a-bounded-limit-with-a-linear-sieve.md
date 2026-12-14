@@ -1,10 +1,11 @@
 ---
-title: "Compute Euler's Totient Function Through a Bounded Limit with a Linear Sieve"
+title: "Compute Euler's Totient Function Through a Limit with a Linear Sieve"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, totient]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md
 ---
 
-# Compute Euler's Totient Function Through a Bounded Limit with a Linear Sieve
+# Compute Euler's Totient Function Through a Limit with a Linear Sieve
 
 ## Idea and Problem
 
@@ -155,7 +156,9 @@ mathematical definition of `phi(0)`.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Enumerate Primes in a Bounded Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
-- [Factor a Bounded Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
+- [Enumerate Primes in a Half-Open Range with a Segmented Sieve](enumerate-primes-in-a-bounded-half-open-range-with-a-segmented-sieve.md)
+- [Factor a Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
 - [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

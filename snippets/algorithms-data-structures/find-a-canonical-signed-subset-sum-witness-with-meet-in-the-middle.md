@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [search-and-constraints, meet-in-the-middle]
 tested_python:
   - "3.13"
   - "3.14"
@@ -249,15 +250,15 @@ subset sums remain exact and may exceed it internally. Equal values and zeros
 remain distinct choices because results identify positions. Target zero always
 returns the empty tuple, which is the unique minimum-cardinality witness.
 
-The right table discards non-canonical witnesses for the same sum. The function
-does not count or enumerate all solutions, expose alternative tie policies,
-approximate a target, reuse an item, handle an unbounded item count, cache work
-between calls, or use a pseudo-polynomial bitset.
+The right table discards non-canonical witnesses for the same sum. Each position can
+appear at most once. Equal values at different positions remain separate choices.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
-- [Solve a Bounded Zero-One Knapsack with Canonical Item Ties](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+- [Decide Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
+- [Solve Zero-One Knapsack and Break Item Ties Consistently](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

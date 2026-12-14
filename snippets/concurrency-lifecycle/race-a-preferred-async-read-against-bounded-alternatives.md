@@ -1,10 +1,11 @@
 ---
-title: "Race a Preferred Async Read Against Bounded Alternatives"
+title: "Race a Preferred Async Read Against Alternatives"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [async-tasks, hedged-requests, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - collect-a-bounded-thread-pool-batch-under-one-deadline.md
 ---
 
-# Race a Preferred Async Read Against Bounded Alternatives
+# Race a Preferred Async Read Against Alternatives
 
 ## Idea and Problem
 
-Give one preferred asynchronous read a short head start, then race it against bounded alternatives without abandoning the still-pending preferred read.
+Give the preferred async read a head start, then keep it in the race when alternatives start.
 
 The helper starts the preferred target once. An ordinary preferred failure or
 the grace deadline starts every alternative, while an overall deadline bounds
@@ -29,11 +30,10 @@ await every owned losing task before the helper finishes.
 
 ## When to Use
 
-Use this pattern only when the caller has certified that every target performs
-the same idempotent read and concurrent attempts cannot create, mutate, or
+Race only equivalent, idempotent reads. Concurrent attempts must not mutate or
 consume remote state. The callback must be trusted, event-loop-local, and
-cancellation-cooperative. Its successful value must remain usable after the
-losing tasks have finished their `finally` blocks.
+cancellation-cooperative. Its successful value must remain usable after the losing
+tasks have finished their `finally` blocks.
 
 Pass one exact tuple containing 1-31 unique alternatives. All target IDs,
 timeouts, and the callback are validated before any callback task is created.
@@ -441,4 +441,6 @@ policy; all of those concerns remain outside the callback race.
 - [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md)
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
 - [Collect a Bounded Thread-Pool Batch Under One Deadline](collect-a-bounded-thread-pool-batch-under-one-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

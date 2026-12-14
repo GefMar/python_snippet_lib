@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - observability
   - validation
+tags: [exceptions-and-warnings, exception-notes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,12 +27,11 @@ boundaries from growing diagnostics without limit.
 
 ## When to Use
 
-Use this idiom around a small synchronous operation when the operation's stage
-is useful diagnostic context and callers must still receive the original
-exception. Stage labels must be stable, non-sensitive identifiers rather than
-request data, paths, user input, or credentials. The context manager catches
-only ordinary `Exception` instances; control-flow exceptions derived directly
-from `BaseException` pass through without annotation.
+Mark which synchronous stage failed when callers still need to catch the
+original exception. Stage labels must be stable, non-sensitive identifiers
+rather than request data, paths, user input, or credentials. The context
+manager catches only ordinary `Exception` instances; control-flow exceptions
+derived directly from `BaseException` pass through without annotation.
 
 Use exception translation when the public API intentionally changes the error
 contract. Use a structured report when diagnostics must cross a process or
@@ -178,4 +178,6 @@ context managers.
 <!-- catalog:related:start -->
 - [Keep Exception Handlers Narrow with try/else](keep-exception-handlers-narrow-with-try-else.md)
 - [Capture a Bounded Pickle-Friendly Exception Report](../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Debugger Function Listing into Canonical Source Locations"
+title: "Parse a Debugger Function Listing into Canonical Source Locations"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [debugging-and-profiling, source-locations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md
 ---
 
-# Parse a Bounded Debugger Function Listing into Canonical Source Locations
+# Parse a Debugger Function Listing into Canonical Source Locations
 
 ## Idea and Problem
 
@@ -28,9 +29,9 @@ text, and map machine-specific absolute prefixes into neutral logical paths.
 
 ## When to Use
 
-Use this parser after a separate trusted process runner has captured the
-relevant file-section subset of GDB output. The accepted subset contains only
-blank lines, `File <POSIX path>:` headers, and positive-line records such as
+Parse the file sections of a GDB function listing captured separately by a
+trusted runner. The accepted subset contains only blank lines,
+`File <POSIX path>:` headers, and positive-line records such as
 `27: void initialize_clock();`. Supply prefix mappings for every allowed
 absolute build root; already-relative canonical paths need no mapping.
 
@@ -229,7 +230,9 @@ source file, imports no target code, reads no symbol value, and writes no report
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Scan Bounded Macro Declarations into a Canonical Event Index](scan-bounded-macro-declarations-into-a-canonical-event-index.md)
-- [Extract Bounded Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
+- [Scan Macro Declarations into a Canonical Event Index](scan-bounded-macro-declarations-into-a-canonical-event-index.md)
+- [Extract Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

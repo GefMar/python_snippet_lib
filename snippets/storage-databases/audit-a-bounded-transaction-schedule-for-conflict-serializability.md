@@ -1,10 +1,11 @@
 ---
-title: "Audit a Bounded Transaction Schedule for Conflict Serializability"
+title: "Audit a Transaction Schedule for Conflict Serializability"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [database-writes, serializability, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md
 ---
 
-# Audit a Bounded Transaction Schedule for Conflict Serializability
+# Audit a Transaction Schedule for Conflict Serializability
 
 ## Idea and Problem
 
-Derive a transaction precedence graph from a bounded read/write schedule, then either produce a deterministic equivalent serial order or expose one concrete cycle.
+Find a serial order equivalent to a transaction schedule or show a cycle of conflicting operations.
 
 Two operations conflict when they belong to different transactions, access the
 same item, and at least one is a write. Their schedule order creates a directed
@@ -29,10 +30,9 @@ canonical earliest evidence.
 
 ## When to Use
 
-Use this audit for small, already captured schedules in teaching tools, model
-tests, or deterministic diagnostics. It is particularly useful when a Boolean
-answer is insufficient: every edge retains its earliest supporting operation
-pair, and a negative result includes a cycle that can be explained.
+Start with a short recorded schedule, for example when diagnosing a
+transaction-ordering test. Each edge retains the earliest pair of operations that
+explains the conflict.
 
 Use a database's concurrency diagnostics for live systems. This model covers
 only single-version reads and writes; it does not model commits, aborts, locks,
@@ -335,6 +335,8 @@ written, isolation levels, or effects outside the supplied schedule.
 
 <!-- catalog:related:start -->
 - [Resolve Stable Ordering Constraints with Topological Sort](../algorithms-data-structures/resolve-stable-ordering-constraints-with-topological-sort.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](../algorithms-data-structures/partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](../algorithms-data-structures/partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Commit One SQLite Item Mutation and Its Checkpoint Atomically](commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Database writes](README.md#database-writes)
 <!-- catalog:related:end -->

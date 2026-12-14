@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
+tags: [source-analysis, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ using AST source locations, which account for multibyte characters.
 
 ## When to Use
 
-Use this for a review tool that compares the defaults of an explicitly named,
-top-level function in trusted Python source. It can report that a default is
-a function call even when importing the module would perform work.
+Compare default arguments of a named top-level function by inspecting trusted
+source rather than importing its module. It can report that a default is a
+function call even when importing the module would perform work.
 
 ## Implementation
 
@@ -98,6 +99,8 @@ before parsing.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
-- [Decode Bounded Python Source Bytes with Python Encoding Detection](decode-bounded-python-source-bytes-with-tokenize-detect-encoding.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Decode Python Source Bytes with Python Encoding Detection](decode-bounded-python-source-bytes-with-tokenize-detect-encoding.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

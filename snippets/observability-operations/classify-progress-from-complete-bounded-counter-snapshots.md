@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - validation
+tags: [health-checks, counters]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Parse two complete bounded counter snapshots and classify every required absolute or interval-progress rule without coupling the decision to metric transport.
+Check whether cumulative counters meet a target value or have advanced enough between two observations.
 
 Each snapshot uses one anchored line grammar and must contain every declared
 counter exactly once. Absolute rules can decide from the first observation,
@@ -27,11 +28,10 @@ negative progress.
 
 ## When to Use
 
-Use this recipe when a caller can fetch a small coherent text snapshot from the
-same cumulative counters before and after a known interval. It fits diagnostic
-checks that need structured evidence rather than one opaque Boolean result.
-Capture both samples with the same monotonic clock and choose thresholds that
-match the expected workload.
+Collect both text snapshots from the same counters over a known interval. Inspect
+each rule separately to identify which counter missed its target. Capture both
+samples with the same monotonic clock and choose thresholds that match the
+expected workload.
 
 Parse a real exposition format before this boundary when it includes labels,
 comments, floats, or escaping. Do not use counter progress as universal
@@ -378,4 +378,6 @@ rate calculation, labels, aggregation, or an exporter-aware parser.
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
 - [Classify Required Health Stamps by Freshness](classify-required-health-stamps-by-freshness.md)
 - [Report Partition Offsets Behind a Fixed Checkpoint](report-partition-offsets-behind-a-fixed-checkpoint.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

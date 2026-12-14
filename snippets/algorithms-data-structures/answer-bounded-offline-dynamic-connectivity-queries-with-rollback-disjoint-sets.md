@@ -1,10 +1,11 @@
 ---
-title: "Answer Bounded Offline Dynamic Connectivity Queries with Rollback Disjoint Sets"
+title: "Answer Offline Dynamic Connectivity Queries with Rollback Disjoint Sets"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, union-find]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md
 ---
 
-# Answer Bounded Offline Dynamic Connectivity Queries with Rollback Disjoint Sets
+# Answer Offline Dynamic Connectivity Queries with Rollback Disjoint Sets
 
 ## Idea and Problem
 
@@ -32,7 +33,7 @@ connected components. Query results retain declaration order.
 
 ## When to Use
 
-Use this algorithm when the complete add, remove, and connectivity-query log is
+Use rollback union-find when the complete add, remove, and connectivity-query log is
 available before any answer is needed. It is especially useful when removals
 make ordinary forward-only union-find insufficient and repeatedly running a
 graph search for every query would revisit too many edges.
@@ -326,14 +327,16 @@ lifecycles fail instead of being normalized. Remaining active edges last to
 the end of the log; queries observe all preceding events, not simultaneous
 batch semantics.
 
-This returns only connectivity booleans. It does not report component sizes,
-paths, or edge witnesses, and it does not support directed edges, dynamic
-vertices, online answers, persistence, or concurrent mutation.
+This returns only connectivity booleans. A positive answer establishes connectivity
+at that point in the log. It does not identify a path that would still work after
+later removals.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Disjoint Sets with Rollback Snapshots](maintain-bounded-disjoint-sets-with-rollback-snapshots.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Maintain Disjoint Sets with Rollback Snapshots](maintain-bounded-disjoint-sets-with-rollback-snapshots.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

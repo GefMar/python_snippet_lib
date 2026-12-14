@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - observability
   - testing
+tags: [debugging-and-profiling, traceback]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ only needs to keep the location.
 
 ## When to Use
 
-Use this for exceptions from trusted code on CPython with debug ranges
-available. Match the coordinates with the same unmodified source that
-produced the code. Preserve the line's indentation while obtaining its
-bytes, since the offsets include that indentation.
+Locate the expression that raised an exception in trusted CPython code
+compiled with debug ranges. Match the coordinates with the same unmodified
+source that produced the code. Preserve the line's indentation while obtaining
+its bytes, since the offsets include that indentation.
 
 ## Implementation
 
@@ -107,5 +108,7 @@ their own tracebacks.
 
 <!-- catalog:related:start -->
 - [Capture a Bounded Pickle-Friendly Exception Report](../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md)
-- [Project a Bounded asyncio Call Graph Without Retaining Live Frames](../observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+- [Project an asyncio Call Graph Without Retaining Live Frames](../observability-operations/project-a-bounded-asyncio-call-graph-without-retaining-live-frames.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
+tags: [async-tasks, singleflight, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -123,4 +124,6 @@ have the reader await its own key.
 <!-- catalog:related:start -->
 - [Coalesce Concurrent Thread Calls by Exact Key with One Shared Result Cell](coalesce-concurrent-thread-calls-by-exact-key-with-one-shared-result-cell.md)
 - [Refresh an Async Value Within a Bounded Stale Window](refresh-an-async-value-within-a-bounded-stale-window.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

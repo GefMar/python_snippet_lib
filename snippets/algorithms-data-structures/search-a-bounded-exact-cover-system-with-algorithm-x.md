@@ -1,10 +1,11 @@
 ---
-title: "Search a Bounded Exact-Cover System with Algorithm X"
+title: "Search an Exact-Cover System with Algorithm X"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [search-and-constraints, algorithm-x]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md
 ---
 
-# Search a Bounded Exact-Cover System with Algorithm X
+# Search an Exact-Cover System with Algorithm X
 
 ## Idea and Problem
 
@@ -283,14 +284,12 @@ row rules. It is deterministic but is not promised to use the fewest rows.
 `BUDGET_EXHAUSTED` means the instance remains unresolved; only a complete
 bounded traversal can return `UNSATISFIABLE`.
 
-This implementation does not use the dancing-links optimization. It provides
-no secondary columns, row weights, minimum-cardinality objective, all-solution
-enumeration, resumable search, parallelism, or proof certificate.
-
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
-- [Find One Deterministic Satisfying Assignment for Bounded 2-CNF](find-one-deterministic-satisfying-assignment-for-bounded-2-cnf.md)
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Find One Deterministic Satisfying Assignment for 2-CNF](find-one-deterministic-satisfying-assignment-for-bounded-2-cnf.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

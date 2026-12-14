@@ -4,6 +4,7 @@ snippet_type: integration
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, z-score, pandas]
 tested_python:
   - "3.14"
 dependencies:
@@ -458,4 +459,6 @@ together.
 - [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
 - [Fit PCA with NumPy and Report Cumulative Explained Variance](fit-pca-with-numpy-and-report-cumulative-explained-variance.md)
 - [Audit pandas Missing-Value Shares Against Column Policies](../data-processing/audit-pandas-missing-value-shares-against-column-policies.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

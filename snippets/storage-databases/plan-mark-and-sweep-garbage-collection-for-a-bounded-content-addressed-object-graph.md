@@ -1,10 +1,11 @@
 ---
-title: "Plan Mark-and-Sweep Garbage Collection for a Bounded Content-Addressed Object Graph"
+title: "Plan Mark-and-Sweep Garbage Collection for a Content-Addressed Object Graph"
 snippet_type: algorithm
 use_cases:
   - persistence
   - resource-management
   - validation
+tags: [snapshots-and-retention, garbage-collection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../configuration-serialization/resolve-a-bounded-configuration-fragment-graph.md
 ---
 
-# Plan Mark-and-Sweep Garbage Collection for a Bounded Content-Addressed Object Graph
+# Plan Mark-and-Sweep Garbage Collection for a Content-Addressed Object Graph
 
 ## Idea and Problem
 
-Partition one complete content-addressed object inventory into objects reachable from declared roots and objects that a later, separately guarded executor may collect.
+Trace objects reachable from retained roots and list the remaining objects as collection candidates.
 
 Marking follows references through a closed snapshot and handles shared objects
 and cycles. Sweeping is deliberately only a calculation: the digest-sorted
@@ -26,10 +27,8 @@ result performs no storage reads or deletion.
 
 ## When to Use
 
-Use this planner after taking a consistent, bounded inventory of an immutable
-object graph. It is useful for offline maintenance previews, deterministic unit
-tests, and small stores where every root and reference must resolve before any
-collection decision is considered.
+Start with a consistent inventory of the immutable object graph. Resolve every
+root and reference before marking anything for collection.
 
 Do not apply the collectible list directly to a live or changing store. Real
 collectors need snapshot coordination, pins or leases, grace periods, failure
@@ -245,5 +244,7 @@ later deletion remains safe.
 <!-- catalog:related:start -->
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
 - [Traverse a Parent Graph with Breadth-First Search](../algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md)
-- [Resolve a Bounded Configuration Fragment Graph](../configuration-serialization/resolve-a-bounded-configuration-fragment-graph.md)
+- [Resolve a Configuration Fragment Graph](../configuration-serialization/resolve-a-bounded-configuration-fragment-graph.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

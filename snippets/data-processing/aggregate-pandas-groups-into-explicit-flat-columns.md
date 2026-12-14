@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [pandas, groupby, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -32,7 +33,7 @@ levels do not create synthetic rows.
 
 ## When to Use
 
-Use this integration when a bounded frame is already in memory and a report or
+Use named aggregation when a bounded frame is already in memory and a report or
 interchange table needs exactly one row per group. The caller must name between
 one and eight group columns and between one and sixty-four aggregations. Source
 dtypes must support their selected pandas operations.
@@ -328,11 +329,10 @@ caller frame to user-defined hashing, comparison, or arithmetic methods.
 
 `count` excludes missing source values, while the other operations follow the
 corresponding pandas null and dtype semantics. Those details may differ from a
-database or another dataframe engine. First appearance is defined by the
-smallest input position in each observed group; it is not a sorted business
-order. The output intentionally collapses every group to one row, so it cannot
-represent list-valued detail, rolling windows, transform-sized results, or
-cross-group calculations.
+database or another dataframe engine. First appearance is defined by the smallest
+input position in each observed group; it is not a sorted business order. The result
+contains one row per group. To keep the original row count, use a transform rather
+than an aggregation.
 
 ## Related Snippets
 
@@ -340,4 +340,6 @@ cross-group calculations.
 - [Audit Candidate pandas Downcasts Before Applying Them](audit-candidate-pandas-downcasts-before-applying-them.md)
 - [Enforce a Many-to-One pandas Left-Merge Contract](enforce-a-many-to-one-pandas-left-merge-contract.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

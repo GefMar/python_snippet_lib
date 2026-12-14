@@ -1,9 +1,10 @@
 ---
-title: "Compute Exact Jaccard Similarity for Bounded Unique Text-Feature Sets"
+title: "Compute Exact Jaccard Similarity for Unique Text-Feature Sets"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [clustering-and-similarity, jaccard, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - build-an-exact-bounded-multiclass-confusion-matrix.md
 ---
 
-# Compute Exact Jaccard Similarity for Bounded Unique Text-Feature Sets
+# Compute Exact Jaccard Similarity for Unique Text-Feature Sets
 
 ## Idea and Problem
 
@@ -173,15 +174,16 @@ of choosing one of the competing empty-set conventions. One empty side and one
 non-empty side produce exact zero. Inputs are case-sensitive and
 normalization-sensitive; no Unicode normalization or case folding is applied.
 
-Duplicate features are rejected rather than treated as frequencies. The
-function does not tokenize input, compare multisets, apply weights, perform
-fuzzy or semantic matching, approximate with MinHash, or make inferential,
-causal, or model-quality claims.
+Duplicate features are rejected rather than treated as frequencies. Repeated
+occurrences have no effect once the input is a set. Use a count-based similarity if
+frequency matters.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Fit and Apply an Exact Categorical Frequency Encoder](fit-and-apply-an-exact-categorical-frequency-encoder.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Clustering and similarity](README.md#clustering-and-similarity)
 <!-- catalog:related:end -->

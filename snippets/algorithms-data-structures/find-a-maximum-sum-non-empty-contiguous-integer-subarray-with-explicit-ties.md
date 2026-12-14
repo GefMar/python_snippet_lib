@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, maximum-subarray]
 tested_python:
   - "3.14"
 dependencies: []
@@ -114,17 +115,18 @@ Complete validation and the scan each take `O(n)` time. The algorithm uses
 fit signed 64-bit integers, while Python calculates running and returned sums
 exactly even when an aggregate leaves that range.
 
-Restarting only on a strictly greater single-value candidate proves the local
-tie rule: an equal extension keeps the earlier start. The global comparison
-then prefers the earliest start and earliest stop among every maximum-sum
-candidate. The function returns one non-empty half-open range; it does not
-support an empty answer, circular ranges, streaming input, mutable updates,
-parallel execution, or enumeration of every optimum.
+Restarting only on a strictly greater single-value candidate proves the local tie
+rule: an equal extension keeps the earlier start. The global comparison then prefers
+the earliest start and earliest stop among every maximum-sum candidate. The range
+must be nonempty. For an all-negative input the best sum is the largest individual
+value, not zero.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

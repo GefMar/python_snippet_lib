@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - serialization
   - validation
+tags: [numbers-and-units, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,9 @@ equivalent encodings converge on the same reader-facing text.
 
 ## When to Use
 
-Use this renderer when an interchange boundary needs stable plain decimal text
-and has already chosen to discard representational scale. It is useful for
-canonical comparison keys, deterministic reports, and narrow formats that
-forbid exponent notation but still require exact numeric round trips.
+Choose plain decimal text for a report or key when `1.20` and `1.2` must have
+the same spelling. The value survives a round trip, but the original scale
+does not.
 
 Use a scale-preserving formatter when trailing zeroes communicate precision or
 significance. Define a format-specific number grammar separately: plain output
@@ -177,4 +177,6 @@ claim compatibility with every JSON-number or protocol grammar.
 - [Convert Decimal Values to Exact Minor Units](convert-decimal-values-to-exact-minor-units.md)
 - [Build Quantized Decimal Views with Deltas at Explicit Scales](../data-processing/build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Numbers and units](README.md#numbers-and-units)
 <!-- catalog:related:end -->

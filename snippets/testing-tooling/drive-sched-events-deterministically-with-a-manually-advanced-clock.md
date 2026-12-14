@@ -5,6 +5,7 @@ use_cases:
   - testing
   - lifecycle-management
   - validation
+tags: [concurrency-tests, fake-clock]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,9 @@ CPython 3.14's sequence-counter tie behavior in original scheduling order.
 
 ## When to Use
 
-Use this technique for deterministic unit tests of a small schedule assembled
-from already-validated event specifications. It lets a test cover distant
-deadlines and pre-run cancellation without depending on machine speed or a
-wall-clock sleep.
+Test a known sequence of scheduled events, including distant deadlines and
+cancellation before execution, by advancing a clock instead of waiting for
+real time to pass.
 
 Use a production clock abstraction, event loop, or concurrency test harness
 when callbacks block, create more work, cross thread boundaries, or observe
@@ -185,21 +185,22 @@ assert empty_trace == ScheduleTrace((), 0)
 
 The function schedules at most 64 events and uses linear result storage plus
 the scheduler's priority queue. Virtual time jumps directly to each next
-deadline; `sched` also calls the delay function with zero after an event, which
-does not change this clock. Cancellation occurs before execution and must name
-a unique admitted event.
+deadline; `sched` also calls the delay function with zero after an event,
+which does not change this clock. Cancellation occurs before execution and
+must name a unique admitted event.
 
 Only fixed, synchronous recording callbacks are installed. The technique does
 not model callback duration, blocking, threads, async tasks, races, clock
-adjustment, or scheduler lag. The public scheduler behavior orders events by
-deadline and priority; relying on insertion order for complete ties requires
-the explicitly tested CPython 3.14 implementation or caller-assigned distinct
-priorities.
+adjustment, or scheduler lag. `sched` orders events first by deadline, then by
+priority. CPython 3.14 preserves insertion order for ties. Assign distinct
+priorities if the order must be portable.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
-- [Refresh Bounded Named Targets at Their Nearest Monotonic Deadline](../concurrency-lifecycle/refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md)
+- [Refresh Named Targets at Their Nearest Monotonic Deadline](../concurrency-lifecycle/refresh-bounded-named-targets-at-their-nearest-monotonic-deadline.md)
 - [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](../concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

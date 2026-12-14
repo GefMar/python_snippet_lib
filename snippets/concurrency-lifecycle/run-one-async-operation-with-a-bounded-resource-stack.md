@@ -1,10 +1,11 @@
 ---
-title: "Run One Async Operation with a Bounded Resource Stack"
+title: "Run One Async Operation with a Resource Stack"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [resource-lifetimes, async-exit-stack, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../python-language/add-bounded-stage-context-without-replacing-an-exception.md
 ---
 
-# Run One Async Operation with a Bounded Resource Stack
+# Run One Async Operation with a Resource Stack
 
 ## Idea and Problem
 
-Enter a small declared set of asynchronous resources for exactly one operation, then release every entered resource in reverse order.
+Acquire async resources for one operation and release them in reverse order, even if a later acquisition fails.
 
 Validating the complete declaration before invoking any factory prevents an
 early side effect from preceding a later configuration error. An
@@ -28,12 +29,11 @@ turning an entry or operation exception into apparent success.
 
 ## When to Use
 
-Use this pattern when one asynchronous operation temporarily owns between one
-and eight independently constructed resources. Resource factories and context
-managers must be trusted local callables: validation checks their declarations,
-not what arbitrary callback code will do. Each factory must return an async
-context manager, and the operation must accept the frozen resource records in
-declaration order.
+Acquire 1 to 8 independently constructed resources for the duration of a single
+asynchronous operation. Resource factories and context managers must be trusted
+local callables: validation checks their declarations, not what arbitrary callback
+code will do. Each factory must return an async context manager, and the operation
+must accept the frozen resource records in declaration order.
 
 Prefer a purpose-built aggregate context manager when resources have coupled
 startup rules or need to outlive one operation. Use a task group separately if
@@ -264,6 +264,8 @@ retry, logging, persistence, transport behavior, or cross-invocation sharing.
 
 <!-- catalog:related:start -->
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
-- [Elect One Final Releaser from Bounded Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
+- [Elect One Final Releaser from Named Leases](elect-one-final-releaser-from-bounded-named-leases.md)
 - [Add Bounded Stage Context Without Replacing an Exception](../python-language/add-bounded-stage-context-without-replacing-an-exception.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

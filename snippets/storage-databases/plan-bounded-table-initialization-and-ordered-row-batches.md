@@ -1,10 +1,11 @@
 ---
-title: "Plan Bounded Table Initialization and Ordered Row Batches"
+title: "Plan Table Initialization and Ordered Row Batches"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [database-writes, batching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - plan-a-bounded-named-posix-layout-under-explicit-roots.md
 ---
 
-# Plan Bounded Table Initialization and Ordered Row Batches
+# Plan Table Initialization and Ordered Row Batches
 
 ## Idea and Problem
 
-Turn an exact schema, an explicit observation of current state, and finite rows into a frozen creation-and-batch plan.
+Check the target schema and every input row before planning table creation and insert batches.
 
 The planner accepts only a closed set of scalar kinds. It validates every column and cell,
 proves all cardinality and logical-byte bounds, and compares a supplied present schema with
@@ -27,11 +28,11 @@ does not depend on hidden state.
 
 ## When to Use
 
-Use this pattern when a caller already has an authoritative, immutable schema description and
-an exact tuple of rows, while a separate executor needs ordered batches with a fixed maximum
-row count. An absent observation always produces a creation description, including when there
-are no rows. A present observation suppresses that description only when its schema is exactly
-equal to the desired schema.
+Supply the desired schema, the current table state and a tuple of rows when the
+executor needs a fixed row limit per batch. An absent observation always produces
+a creation description, including when there are no rows. A present observation
+suppresses that description only when its schema is exactly equal to the desired
+schema.
 
 This deliberately narrow contract suits initialization, not schema evolution. Any difference
 in column order, name, kind, or nullability is rejected instead of being transformed.
@@ -279,5 +280,7 @@ present schema is rejected, with no conversion path.
 <!-- catalog:related:start -->
 - [Project a Dataclass into a Validated Insert Row](project-a-dataclass-into-a-validated-insert-row.md)
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
-- [Plan a Bounded Named POSIX Layout Under Explicit Roots](plan-a-bounded-named-posix-layout-under-explicit-roots.md)
+- [Plan a Named POSIX Layout Under Explicit Roots](plan-a-bounded-named-posix-layout-under-explicit-roots.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Database writes](README.md#database-writes)
 <!-- catalog:related:end -->

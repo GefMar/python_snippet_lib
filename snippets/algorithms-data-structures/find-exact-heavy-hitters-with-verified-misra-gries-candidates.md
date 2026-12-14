@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [hashing-and-sketches, misra-gries]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ tuple verifies the candidates and removes false positives.
 
 ## When to Use
 
-Use this algorithm when the input is bounded and replayable, only keys above a
+Use Misra-Gries when the input is bounded and replayable, only keys above a
 strict frequency threshold matter, and auxiliary state should depend on `k`
 rather than the number of distinct keys. The final entries are exact even
 though the candidate counters are not frequency estimates.
@@ -168,4 +169,6 @@ behavior. A key occurring exactly `n / k` times is deliberately excluded.
 - [Estimate Stream Frequencies with a Count-Min Sketch](estimate-stream-frequencies-with-a-count-min-sketch.md)
 - [Find a Strict Majority with Boyer-Moore Voting](find-a-strict-majority-with-boyer-moore-voting.md)
 - [Estimate Distinct Byte Strings with a Mergeable HyperLogLog](estimate-distinct-byte-strings-with-a-mergeable-hyperloglog.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

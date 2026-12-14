@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [precision-and-rounding, floating-point]
 tested_python:
   - "3.13"
   - "3.14"
@@ -94,13 +95,12 @@ floating result without adding a remainder-rounding step. The endpoint and
 signed-zero rules are additional application conventions that make the output
 range canonical.
 
-This is normalization of values that have already been rounded to `float`, not
-exact symbolic modular arithmetic. Information about completed cycles is not
-recoverable, and very large source quantities may already have lost low-order
-information before the function is called. The helper does not convert units,
-unwrap a sequence, compare with a tolerance, interpolate across the boundary,
-or accept integers, float subclasses, infinities, NaNs, zero, negative, or
-subnormal periods.
+This is normalization of values that have already been rounded to `float`, not exact
+symbolic modular arithmetic. Information about completed cycles is not recoverable,
+and very large source quantities may already have lost low-order information before
+the function is called. For a series crossing the boundary, subtracting two
+normalized positions can exaggerate the change. Unwrap the series first if
+continuity matters.
 
 ## Related Snippets
 
@@ -108,4 +108,6 @@ subnormal periods.
 - [Encode Cyclic Positions with Sine and Cosine](../machine-learning-statistics/encode-cyclic-positions-with-sine-and-cosine.md)
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](../networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
 - [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](../concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

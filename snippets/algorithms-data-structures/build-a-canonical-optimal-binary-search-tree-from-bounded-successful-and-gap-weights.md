@@ -1,9 +1,10 @@
 ---
-title: "Build a Canonical Optimal Binary Search Tree from Bounded Successful and Gap Weights"
+title: "Build a Canonical Optimal Binary Search Tree from Successful and Gap Weights"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [trees, binary-search-tree, functools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md
 ---
 
-# Build a Canonical Optimal Binary Search Tree from Bounded Successful and Gap Weights
+# Build a Canonical Optimal Binary Search Tree from Successful and Gap Weights
 
 ## Idea and Problem
 
@@ -262,14 +263,16 @@ Gap leaves influence the weighted cost but are not returned as ordinary key
 nodes. The objective is classical weighted external-path depth, not a claim
 about measured comparison counts or cache behavior.
 
-The result is a static shape over already sorted key positions. It does not
-store keys or values, maintain balance after updates, infer future access
-frequencies, or protect against adversarial changes in workload.
+The result is a static shape over already sorted key positions. The optimum depends
+on the supplied frequencies. Recompute the tree if the balance of successful lookups
+and misses changes.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Plan a Minimum-Cost Parenthesization for a Bounded Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
-- [Build a Bounded Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
-- [Build a Canonical Min-Cartesian-Tree Parent Map for Bounded Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
+- [Plan a Minimum-Cost Parenthesization for a Matrix Chain](plan-a-minimum-cost-parenthesization-for-a-bounded-matrix-chain.md)
+- [Build an Immutable Text Trie for Longest-Prefix Lookup](build-a-bounded-immutable-text-trie-for-longest-prefix-lookup.md)
+- [Build a Canonical Min-Cartesian-Tree Parent Map for Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - observability
   - performance-optimization
   - testing
+tags: [debugging-and-profiling, cprofile]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ calls than primitive calls, which are entries not induced by recursion.
 
 ## When to Use
 
-Use this for a small, synchronous, single-threaded CPython diagnostic with
-no other profiler active. The helper below looks up plain Python functions
-whose code names are unique in the report. It checks the retained row's file
-and line before accepting its counts.
+Collect call counts for a short synchronous CPython workload on one thread
+when no other profiler is active. The helper below looks up plain Python
+functions whose code names are unique in the report. It checks the retained
+row's file and line before accepting its counts.
 
 ## Implementation
 
@@ -102,4 +103,6 @@ path. Use the results to investigate call patterns, not as a benchmark.
 <!-- catalog:related:start -->
 - [Capture Executed Lines for One Code Object with sys.monitoring](capture-executed-lines-for-one-code-object-with-sys-monitoring.md)
 - [Measure Wall and Thread CPU Time for One Synchronous Operation](../observability-operations/measure-wall-and-thread-cpu-time-for-one-synchronous-operation.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Debugging and profiling](README.md#debugging-and-profiling)
 <!-- catalog:related:end -->

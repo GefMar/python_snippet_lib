@@ -1,10 +1,11 @@
 ---
-title: "Parse and Render One Bounded WebSocket Close Payload"
+title: "Parse and Render One WebSocket Close Payload"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [websocket, close-frame]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,27 +15,23 @@ related:
   - yield-bounded-sse-frames-with-serialized-comment-keepalives.md
 ---
 
-# Parse and Render One Bounded WebSocket Close Payload
+# Parse and Render One WebSocket Close Payload
 
 ## Idea and Problem
 
-Validate the application-data portion of one WebSocket Close control frame and give its empty form an explicit model.
+Distinguish an empty WebSocket Close payload from a status code with an optional UTF-8 reason.
 
 A Close payload is either empty or starts with a two-byte unsigned status code
 in network byte order. Any remaining bytes are one strict UTF-8 reason. A
 one-byte payload cannot contain a complete code, and the complete control-frame
 payload may not exceed 125 bytes.
 
-The status-code policy below is intentionally frozen: it admits the currently
-registered codes used by this profile and the private-use range, while
-rejecting reserved and unassigned values.
+The accepted status codes are fixed in the implementation. A registry update does
+not automatically change what the parser accepts.
 
 ## When to Use
 
-Use this recipe at a small protocol boundary that already separated the Close
-frame's payload bytes from its frame header and masking. It is useful in
-protocol tests, diagnostic adapters, or a deliberately narrow WebSocket
-implementation whose status-code policy must be reviewable.
+Pass the unmasked Close payload without its frame header.
 
 Use a maintained WebSocket library for a complete connection. Parsing one
 payload does not implement the opening handshake, frame state machine,
@@ -179,7 +176,9 @@ a socket, or decide whether the peer closed cleanly.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Yield Bounded SSE Frames with Serialized Comment Keepalives](yield-bounded-sse-frames-with-serialized-comment-keepalives.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [WebSocket](README.md#websocket)
 <!-- catalog:related:end -->

@@ -4,10 +4,13 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - validation
+tags: [numbers-and-units, decimal]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - ../data-processing/guard-decimal-conversion-against-implicit-binary-floats.md
+  - ../data-processing/build-quantized-decimal-views-with-deltas-at-explicit-scales.md
 ---
 
 # Convert Decimal Values to Exact Minor Units
@@ -23,11 +26,10 @@ scale. Using the value's exact integer ratio makes divisibility explicit.
 
 ## When to Use
 
-Use this conversion at a boundary that requires exact scaled integers and
-already has an authoritative scale, such as a schema field with two or three
-decimal places. Keep scale lookup and domain rules outside the helper. Accept
-a `Decimal` created from exact text or integer input rather than a binary
-floating-point value.
+Convert a decimal to an integer only after the field schema has fixed the
+number of decimal places. Keep scale lookup and domain rules outside the
+helper. Accept a `Decimal` created from exact text or integer input rather
+than a binary floating-point value.
 
 ## Implementation
 
@@ -122,5 +124,8 @@ large integers; an untrusted scale also needs an upper bound because
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Guard Decimal Conversion Against Implicit Binary Floats](../data-processing/guard-decimal-conversion-against-implicit-binary-floats.md)
+- [Build Quantized Decimal Views with Deltas at Explicit Scales](../data-processing/build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Numbers and units](README.md#numbers-and-units)
 <!-- catalog:related:end -->

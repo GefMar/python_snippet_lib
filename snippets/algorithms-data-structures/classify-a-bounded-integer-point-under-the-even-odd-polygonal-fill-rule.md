@@ -1,10 +1,11 @@
 ---
-title: "Classify a Bounded Integer Point Under the Even-Odd Polygonal Fill Rule"
+title: "Classify an Integer Point Under the Even-Odd Polygonal Fill Rule"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [geometry, polygon]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md
 ---
 
-# Classify a Bounded Integer Point Under the Even-Odd Polygonal Fill Rule
+# Classify an Integer Point Under the Even-Odd Polygonal Fill Rule
 
 ## Idea and Problem
 
@@ -161,14 +162,15 @@ backtracking segments; every edge contributes with its declared multiplicity.
 Repeated and zero-length edges are allowed, and a point on any such closed
 edge is boundary. These semantics may differ from a nonzero winding rule.
 
-The result is only a point predicate. It does not calculate area, normalize
-orientation, model multiple rings or holes, repair intersections, accelerate
-many queries with a spatial index, or accept floating-point coordinates.
+The result is only a point predicate. The test handles one ring. For a polygon with
+holes, classify against the outer ring and each inner boundary separately.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Classify the Exact Intersection of Two Closed Integer Line Segments](classify-the-exact-intersection-of-two-closed-integer-line-segments.md)
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
-- [Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Find a Closest Pair of Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - resource-management
+tags: [fixtures, file-io]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,8 @@ a missing key into the exception expected by the consumer.
 
 ## When to Use
 
-Use this for code that accepts a callable from a logical name to a text
-stream and owns each returned stream. It works for repeated reads,
-overlapping handles and cleanup tests without a temporary directory.
+Give each call to a text opener an independent cursor so a test can overlap
+reads and verify that the caller closes every stream without creating files.
 
 ## Implementation
 
@@ -86,4 +86,6 @@ those contracts.
 <!-- catalog:related:start -->
 - [Test Short Reads with a Fragmented In-Memory Stream](test-short-reads-with-a-fragmented-in-memory-stream.md)
 - [Copy a Test Fixture Tree with an Explicit Symlink Policy](copy-a-test-fixture-tree-with-an-explicit-symlink-policy.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - observability
   - data-transformation
   - validation
+tags: [metrics, labels]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Partition immutable metric samples into table plans whose columns are defined by exactly the same label names.
+Group metric samples into tables by their label names, regardless of the order of those labels.
 
 Label order should not create a different schema: `service, zone` and `zone,
 service` describe the same pair of columns. Canonicalizing every sample by
@@ -28,11 +29,11 @@ sample enters.
 
 ## When to Use
 
-Use this algorithm after samples for one metric family have been collected in
-memory and a downstream writer needs one homogeneous label schema per table or
-batch. Inputs are frozen records containing exact label tuples, native numeric
-measurements, and optional numeric timestamps. Empty label sets are supported,
-and samples retain their arrival order inside each plan.
+Choose this when a writer requires one column layout per table or batch but
+samples from the same metric family carry different label sets. Inputs are frozen
+records containing exact label tuples, native numeric measurements, and optional
+numeric timestamps. Empty label sets are supported, and samples retain their
+arrival order inside each plan.
 
 Keep metric-family identity outside this function, or include it in a separate
 partitioning step. Use a schema-union transform instead when absent labels
@@ -235,4 +236,6 @@ labels, or contact a monitoring backend.
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](../data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
 - [Group a One-Dimensional NumPy Structured Array into Stable Index Sets](../algorithms-data-structures/group-a-one-dimensional-numpy-structured-array-into-stable-index-sets.md)
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

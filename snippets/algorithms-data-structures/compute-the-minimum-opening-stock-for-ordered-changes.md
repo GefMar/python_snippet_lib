@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - resource-management
   - validation
+tags: [scheduling, prefix-sums]
 tested_python:
   - "3.14"
 dependencies: []
@@ -72,5 +73,7 @@ negative net change eventually exhausts every finite starting stock.
 
 <!-- catalog:related:start -->
 - [Sum Signed Integer Loads Across Sparse Half-Open Intervals](sum-signed-integer-loads-across-sparse-half-open-intervals.md)
-- [Report Exact Capacity Deficits for Bounded Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+- [Report Exact Capacity Deficits for Resource Profiles](report-exact-capacity-deficits-for-bounded-resource-profiles.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

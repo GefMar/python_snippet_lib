@@ -3,6 +3,7 @@ title: "Inject a Selected Failure While Delegating Other Calls to a Real Functio
 snippet_type: testing-technique
 use_cases:
   - testing
+tags: [mocking, fault-injection, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,9 +24,9 @@ at its default, those other calls reach the wrapped function.
 
 ## When to Use
 
-Use this for a synchronous batch where the caller should report a failed
-item and continue. Wrap only a dependency that is safe to run for every
-other key, such as a write to an isolated in-memory collection.
+Fail one item in a synchronous batch to check that the caller reports the
+failure and continues with later items. Wrap only a dependency that is safe to
+run for every other key, such as a write to an isolated in-memory collection.
 
 ## Implementation
 
@@ -77,4 +78,6 @@ the call signature is the main goal.
 <!-- catalog:related:start -->
 - [Inject One Failure at Every Ordered Checkpoint](inject-one-failure-at-every-ordered-checkpoint.md)
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

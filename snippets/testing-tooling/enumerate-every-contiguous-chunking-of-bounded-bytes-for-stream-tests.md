@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, chunking, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,8 @@ the all-single-byte case comes last.
 
 ## When to Use
 
-Use this generator for a small, already materialized fixture when a decoder,
-parser, hash accumulator, or other stream consumer must behave identically for
-every placement of chunk boundaries. It is especially useful for exposing
-incorrect assumptions that a character, field, or protocol token always fits
-inside one input chunk.
+Split a short byte fixture at every possible combination of boundaries to
+check whether a stream parser mishandles a split character, field or token.
 
 The thirteen-byte limit is intentionally small because the result count doubles
 with every additional byte. Use selected boundary cases, seeded random
@@ -191,6 +189,8 @@ fixed combinatorial limit.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
-- [Encode a Bounded HTTP/1.1 Chunked Body for Protocol Tests](../networking-protocols/encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+- [Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+- [Encode an HTTP/1.1 Chunked Body for Protocol Tests](../networking-protocols/encode-a-bounded-http-1-1-chunked-body-for-protocol-tests.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

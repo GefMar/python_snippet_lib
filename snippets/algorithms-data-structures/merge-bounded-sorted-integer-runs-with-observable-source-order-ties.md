@@ -1,10 +1,11 @@
 ---
-title: "Merge Bounded Sorted Integer Runs with Observable Source-Order Ties"
+title: "Merge Sorted Integer Runs with Observable Source-Order Ties"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, heap-merge, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/aggregate-consecutive-values-into-weighted-runs.md
 ---
 
-# Merge Bounded Sorted Integer Runs with Observable Source-Order Ties
+# Merge Sorted Integer Runs with Observable Source-Order Ties
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ merge begins.
 
 ## When to Use
 
-Use this algorithm when a small set of bounded, in-memory runs is already
+Use a heap merge when a small set of bounded, in-memory runs is already
 non-decreasing and downstream code needs a deterministic merged snapshot with
 source provenance. The returned indexes are useful for audit-friendly
 reconciliation, deterministic fixtures, or later access to parallel metadata
@@ -158,14 +159,16 @@ inside one run retain their original item order. Empty runs and an all-empty
 aggregate are valid, but the outer run tuple itself must be non-empty.
 
 The function accepts only exact signed 64-bit integers and non-decreasing exact
-tuples. It provides no arbitrary key, reverse ordering, custom heap, lazy public
-iterator, file handling, externally sorted stream validation, or mutable
-incremental state.
+tuples. The returned tuple contains every record. For streams too large to
+materialize, merge lazily with `heapq.merge` and preserve the source index in each
+record.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Sort Newline-Terminated Binary Records with Bounded Merge Passes](sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Sort Newline-Terminated Binary Records with Merge Passes](sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Aggregate Consecutive Values into Weighted Runs](../data-processing/aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

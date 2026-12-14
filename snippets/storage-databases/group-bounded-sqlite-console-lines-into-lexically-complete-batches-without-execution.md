@@ -1,10 +1,11 @@
 ---
-title: "Group Bounded SQLite Console Lines into Lexically Complete Batches Without Execution"
+title: "Group SQLite Console Lines into Lexically Complete Batches Without Execution"
 snippet_type: recipe
 use_cases:
   - parsing
   - validation
   - automation
+tags: [sqlite-queries, sql-parsing, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - page-bounded-sqlite-rows-with-a-composite-keyset-cursor.md
 ---
 
-# Group Bounded SQLite Console Lines into Lexically Complete Batches Without Execution
+# Group SQLite Console Lines into Lexically Complete Batches Without Execution
 
 ## Idea and Problem
 
-Collect bounded SQLite console lines until each buffer is lexically complete, preserving completed batches and an unfinished tail without opening a database or executing SQL.
+Collect complete SQLite statements from console lines while keeping an unfinished tail for the next prompt.
 
 The result preserves every completed batch and one optional unfinished tail.
 Lexical completeness is deliberately weaker than SQL validity: `nonsense;` is
@@ -26,11 +27,9 @@ complete, while a valid prefix without its terminating semicolon is not.
 
 ## When to Use
 
-Use this for a bounded interactive SQLite prompt, migration-file editor,
-syntax-aware input collector, or test fixture that needs to decide when to hand
-text to a separate trusted execution layer. It is appropriate when newline
-insertion between caller-provided physical lines is the intended reconstruction
-rule.
+An interactive prompt can use this to decide when to hand a buffer to a separate
+execution step. It is appropriate when newline insertion between caller-provided
+physical lines is the intended reconstruction rule.
 
 Do not use it to split arbitrary SQL into individual statements, validate a
 schema, bind parameters, or enforce transaction policy. A completed batch may
@@ -187,7 +186,9 @@ be rechecked when the supported SQLite/Python build changes.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compile a Bounded T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+- [Compile a T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
 - [Page Bounded SQLite Rows with a Composite Keyset Cursor](page-bounded-sqlite-rows-with-a-composite-keyset-cursor.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

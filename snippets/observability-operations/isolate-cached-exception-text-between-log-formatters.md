@@ -3,6 +3,7 @@ title: "Isolate Cached Exception Text Between Log Formatters"
 snippet_type: recipe
 use_cases:
   - observability
+tags: [logging, formatters]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,4 +90,6 @@ If several custom formatters mutate records, isolate each of them.
 <!-- catalog:related:start -->
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Redact One LogRecord Field for One Handler Without Mutating Sibling Handlers](redact-one-logrecord-field-for-one-handler-without-mutating-sibling-handlers.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

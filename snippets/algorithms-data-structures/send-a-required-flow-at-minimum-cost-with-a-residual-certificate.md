@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [flows-and-matching, min-cost-flow]
 tested_python:
   - "3.13"
   - "3.14"
@@ -564,17 +565,17 @@ positions always follow the caller's arc order. The implementation retains
 separate residual identities for antiparallel originals and their cancellation
 arcs instead of combining them into one net capacity.
 
-Capacities must be positive integers, and original unit costs must be
-non-negative. The function has no negative-cost inputs, lower bounds, node
-supplies, multiple sources or sinks, floating-point costs, persistent state,
-incremental updates, or concurrency control. Bellman-Ford is intentionally
-transparent at this scale; a production optimizer can use reduced-cost
-Dijkstra searches and stronger presolve for larger workloads.
+Capacities must be positive integers, and original unit costs must be non-negative.
+Only a single source and sink are supported, and input costs must be nonnegative.
+Bellman-Ford is intentionally transparent at this scale; a production optimizer can
+use reduced-cost Dijkstra searches and stronger presolve for larger workloads.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
-- [Find a Deterministic Minimum-Cost Assignment and Dual Certificate with the Hungarian Algorithm](find-a-deterministic-minimum-cost-perfect-assignment-and-dual-certificate-with-the-hungarian-algorithm.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Solve the Assignment Problem with the Hungarian Algorithm and a Dual Certificate](find-a-deterministic-minimum-cost-perfect-assignment-and-dual-certificate-with-the-hungarian-algorithm.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

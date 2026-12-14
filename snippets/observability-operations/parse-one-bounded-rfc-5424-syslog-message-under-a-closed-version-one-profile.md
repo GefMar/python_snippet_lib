@@ -1,10 +1,11 @@
 ---
-title: "Parse One Bounded RFC 5424 Syslog Message under a Closed Version-One Profile"
+title: "Parse One RFC 5424 Syslog Message under a Closed Version-One Profile"
 snippet_type: recipe
 use_cases:
   - observability
   - parsing
   - validation
+tags: [log-files, syslog]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../data-processing/split-quoted-and-bracketed-log-fields.md
 ---
 
-# Parse One Bounded RFC 5424 Syslog Message under a Closed Version-One Profile
+# Parse One RFC 5424 Syslog Message under a Closed Version-One Profile
 
 ## Idea and Problem
 
-Parse one already-isolated RFC 5424 message from exact immutable bytes while preserving the distinctions that a whitespace split would erase.
+Parse an RFC 5424 message without collapsing significant spaces or confusing missing fields with empty values.
 
 The header uses one canonical priority spelling, version `1`, and exact spaces.
 Structured-data elements and their parameters remain ordered immutable tuples,
@@ -29,10 +30,9 @@ message at all.
 
 ## When to Use
 
-Use this parser after a transport-specific layer has isolated one complete
-message of 1 through 8,192 bytes. It fits bounded ingestion, protocol fixtures,
-and diagnostics that deliberately require this exact version-one profile and
-need typed header and structured-data values before applying local policy.
+Remove transport framing first. Supply exactly one message of 1 to 8,192 bytes.
+The parser requires the version-one format and separates structured data from the
+message.
 
 The parser enforces the RFC's uniqueness rule for structured-data identifiers.
 Its closed profile is narrower by also requiring unique parameter names within
@@ -492,7 +492,9 @@ profile, so invalid bytes after that marker reject the complete input.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded PROXY Protocol Version 1 Line](../networking-protocols/parse-one-bounded-proxy-protocol-version-one-line.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](../networking-protocols/parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Parse One PROXY Protocol Version 1 Line](../networking-protocols/parse-one-bounded-proxy-protocol-version-one-line.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](../networking-protocols/parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
 - [Split Quoted and Bracketed Log Fields](../data-processing/split-quoted-and-bracketed-log-fields.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Log files](README.md#log-files)
 <!-- catalog:related:end -->

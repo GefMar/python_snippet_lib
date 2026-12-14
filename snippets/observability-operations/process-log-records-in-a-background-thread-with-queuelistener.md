@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - observability
+tags: [logging, queue-listener]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Move target-handler work from producer threads to one standard-library QueueListener thread with an explicit scoped lifecycle.
+Move slow log handling to a QueueListener thread and shut it down when the logging scope ends.
 
 `QueueHandler` prepares each record on the producer thread and enqueues it,
 while `QueueListener` passes it to the caller-owned target handler. When that
@@ -28,12 +29,11 @@ already in the FIFO queue so those records are processed before return.
 
 ## When to Use
 
-Use this recipe when in-process threads share a target handler whose formatting
-or I/O should not run on their hot paths; message preparation still runs there.
-Finish and join every producer before leaving the scope, and choose target-handler
-levels deliberately. Use a durable logging transport when records must survive
-process failure; this queue is only an in-memory handoff and does not acknowledge
-storage.
+Choose a listener when formatting or writing a record would slow the producing
+threads. Producers still prepare the message. Finish and join every producer
+before leaving the scope, and choose target-handler levels deliberately. Use a
+durable logging transport when records must survive process failure; this queue is
+only an in-memory handoff and does not acknowledge storage.
 
 ## Implementation
 
@@ -148,4 +148,6 @@ own internal logs can recurse or deadlock.
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
 - [Stop a Polling Worker Cooperatively with an Event](../concurrency-lifecycle/stop-a-polling-worker-cooperatively-with-an-event.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

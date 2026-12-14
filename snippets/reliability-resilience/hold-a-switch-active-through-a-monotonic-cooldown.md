@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - observability
   - resource-management
+tags: [flow-control, cooldown]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Keep a threshold-activated switch on until a full quiet cooldown has elapsed, without embedding clocks or side effects in the state transition.
+Keep a switch active until a full cooldown has passed since the last high reading.
 
 A high observation activates the switch or extends its deadline. A low
 observation leaves it active before that deadline and deactivates it at or
@@ -25,11 +26,11 @@ external transition once while tests use synthetic monotonic timestamps.
 
 ## When to Use
 
-Use this pattern when noisy measurements control a protective or degraded mode
-and turning it off too quickly is harmful. Supply timestamps from one
-non-decreasing monotonic clock and persist the returned state only within that
-clock's lifetime. Use dual thresholds when genuine hysteresis is required, or a
-scheduler when deactivation must happen without a new observation.
+A noisy measurement may briefly fall below a threshold even when leaving
+protective mode would be premature. Supply timestamps from one non-decreasing
+monotonic clock and persist the returned state only within that clock's lifetime.
+Use dual thresholds when genuine hysteresis is required, or a scheduler when
+deactivation must happen without a new observation.
 
 ## Implementation
 
@@ -243,4 +244,6 @@ restart. The rule also reacts to one value at a time and performs no smoothing.
 <!-- catalog:related:start -->
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [snapshots-and-retention, snapshot-restore]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Make the restore-or-skip decision from exact immutable snapshot identities before any filesystem or archive operation begins.
+Compare snapshot identities before opening an archive or writing restored files.
 
 An identity contains a neutral format identifier, a positive schema version,
 and a lowercase SHA-256-shaped digest supplied by an earlier trusted boundary.
@@ -28,10 +29,10 @@ candidate can never be accepted as current by accident.
 
 ## When to Use
 
-Use this algorithm as a pure preflight step after another component has
-authenticated or calculated snapshot metadata. A caller can execute a returned
-`restore` plan with its own bounded extraction, atomic replacement, rollback,
-and durability policy, or avoid that work for an exactly current identity.
+Calculate or authenticate the snapshot metadata separately before deciding whether
+a restore is needed. A caller can execute a returned `restore` plan with its own
+bounded extraction, atomic replacement, rollback, and durability policy, or avoid
+that work for an exactly current identity.
 
 Do not treat a digest-shaped string as proof of integrity. Use a cryptographic
 verification boundary before this decision when metadata or snapshot bytes can
@@ -220,5 +221,7 @@ safe or complete.
 <!-- catalog:related:start -->
 - [Plan an Incremental Cumulative Snapshot from Partition Dates](plan-an-incremental-cumulative-snapshot-from-partition-dates.md)
 - [Select Snapshot Representatives by UTC Calendar Buckets](select-snapshot-representatives-by-utc-calendar-buckets.md)
-- [Fingerprint a Bounded Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+- [Fingerprint a Flat File Set with Framed SHA-256](fingerprint-a-bounded-flat-file-set-with-framed-sha-256.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

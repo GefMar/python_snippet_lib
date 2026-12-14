@@ -3,6 +3,7 @@ title: "Choose Nice Linear Axis Bounds and Tick Step"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [search-and-constraints, axis-ticks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -190,4 +191,6 @@ misleading visual scales.
 
 <!-- catalog:related:start -->
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

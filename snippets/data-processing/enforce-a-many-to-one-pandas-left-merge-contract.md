@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [pandas, merge, itertools]
 tested_python:
   - "3.14"
 dependencies:
@@ -251,11 +252,10 @@ intentionally mutable; callers that share it still need their own ownership
 discipline.
 
 This contract rejects null keys because pandas matches nulls with nulls, unlike
-ordinary SQL equality. It also rejects all same-name payload columns rather
-than applying suffixes. The operation preserves left values and order but not
-the original index labels. It provides no database isolation, referential
-integrity across later changes, fuzzy matching, many-to-many expansion, or
-out-of-core execution.
+ordinary SQL equality. It also rejects all same-name payload columns rather than
+applying suffixes. The operation preserves left values and order but not the
+original index labels. A duplicate lookup key is an error. Choosing one of several
+matches would require a rule for resolving conflicts.
 
 ## Related Snippets
 
@@ -263,4 +263,6 @@ out-of-core execution.
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Merge Nested Mappings Without Mutating Inputs](../configuration-serialization/merge-nested-mappings-without-mutating-inputs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [pandas](README.md#pandas)
 <!-- catalog:related:end -->

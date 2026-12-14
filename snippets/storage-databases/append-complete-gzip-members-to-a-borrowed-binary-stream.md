@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - resource-management
   - serialization
+tags: [archives-and-checksums, gzip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -73,4 +74,6 @@ trusted inputs for the in-memory decompression checks.
 <!-- catalog:related:start -->
 - [Create Reproducible gzip Bytes with an Explicit Zero Modification Time](../configuration-serialization/create-reproducible-gzip-bytes-with-an-explicit-zero-modification-time.md)
 - [Decompress Gzip Bytes with an Explicit Output Limit](../configuration-serialization/decompress-gzip-bytes-with-an-explicit-output-limit.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [hashing-and-sketches, boyer-moore]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - find-exact-heavy-hitters-with-verified-misra-gries-candidates.md
+  - estimate-stream-frequencies-with-a-count-min-sketch.md
 ---
 
 # Find a Strict Majority with Boyer-Moore Voting
@@ -23,7 +26,7 @@ majority from a valid majority whose value is `None`.
 
 ## When to Use
 
-Use this algorithm for a reiterable sequence when equality is available but
+Use Boyer-Moore voting for a reiterable sequence when equality is available but
 building a frequency dictionary would be undesirable or values may be
 unhashable. The requirement must be a strict majority, not merely the most
 common value. For a one-shot iterator, either materialize it deliberately or
@@ -99,14 +102,18 @@ assert (
 
 ## Trade-offs and Limitations
 
-The algorithm makes two passes and therefore requires a stable, reiterable
-sequence. It uses constant auxiliary state but still performs linear equality
-work, which can be costly for complex values. It does not find a plurality,
-handle weighted votes, describe ties, or protect against values that mutate
-between passes. The verification pass must not be removed.
+The algorithm makes two passes and therefore requires a stable, reiterable sequence.
+It uses constant auxiliary state but still performs linear equality work, which can
+be costly for complex values. It does not find a plurality, handle weighted votes,
+describe ties, or protect against values that mutate between passes. A candidate can
+survive cancellation even when no value has a majority. Verify its count against the
+same input.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Find Exact Heavy Hitters with Verified Misra-Gries Candidates](find-exact-heavy-hitters-with-verified-misra-gries-candidates.md)
+- [Estimate Stream Frequencies with a Count-Min Sketch](estimate-stream-frequencies-with-a-count-min-sketch.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - validation
   - performance-optimization
+tags: [sequences-and-windows, partial-sorting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -80,6 +81,8 @@ ordered runs. The reverse scan needs random access, not a one-shot iterator.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
-- [Find Each Next Strictly Greater Index in a Bounded Integer Sequence](find-each-next-strictly-greater-index-in-a-bounded-integer-sequence.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Find Each Next Strictly Greater Index in an Integer Sequence](find-each-next-strictly-greater-index-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

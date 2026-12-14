@@ -1,10 +1,11 @@
 ---
-title: "Project Bounded Records into Multiple Closed Output Schemas"
+title: "Project Records into Multiple Closed Output Schemas"
 snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [records-and-schemas, projection]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md
 ---
 
-# Project Bounded Records into Multiple Closed Output Schemas
+# Project Records into Multiple Closed Output Schemas
 
 ## Idea and Problem
 
@@ -152,19 +153,21 @@ assert outputs == {
 
 ## Trade-offs and Limitations
 
-The result is fully materialized and deep-copies every selected cell, including
-a value selected by more than one target. That prevents aliasing but can be
-expensive, and `copy.deepcopy` may invoke methods on user-defined objects; use
-this helper only with trusted in-memory values or narrow the accepted value
-model. The cell limit does not bound byte size. Extra input fields are silently
-ignored, value types are not checked, and concurrent mutation of custom
-mappings is unsupported. The function performs no normalization, enrichment,
-streaming, sink writes, or transaction management.
+The result is fully materialized and deep-copies every selected cell, including a
+value selected by more than one target. That prevents aliasing but can be expensive,
+and `copy.deepcopy` may invoke methods on user-defined objects; use this helper only
+with trusted in-memory values or narrow the accepted value model. The cell limit
+does not bound byte size. Extra input fields are silently ignored, value types are
+not checked, and concurrent mutation of custom mappings is unsupported. The
+projections are built together in memory. Publishing them to separate destinations
+still needs a failure policy for partial writes.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Project Nested Records with Explicit Field Paths](project-nested-records-with-explicit-field-paths.md)
-- [Merge Bounded Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
+- [Merge Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

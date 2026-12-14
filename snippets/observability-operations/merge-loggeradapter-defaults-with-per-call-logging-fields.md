@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - observability
+tags: [logging, logger-adapter]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,4 +96,6 @@ of a field should differ between destinations.
 <!-- catalog:related:start -->
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

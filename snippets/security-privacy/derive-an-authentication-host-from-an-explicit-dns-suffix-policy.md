@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - security
   - validation
+tags: [authorization, dns, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
 
 ## Idea and Problem
 
-Derive a companion authentication hostname by replacing one validated source suffix with the longest supported suffix of a validated target hostname.
+Keep a service prefix while moving it to the longest supported DNS suffix of a target host.
 
 The policy is immutable and explicit: supported suffixes are data supplied by
 the caller, and a subset can disable authentication-host derivation. Malformed
@@ -24,11 +25,10 @@ unsupported or disabled target produces a distinct immutable refusal result.
 
 ## When to Use
 
-Use this recipe when one service prefix, such as `login`, is reused across a
-small, reviewed set of regional DNS suffixes. Both inputs must already be
-lowercase ASCII DNS hostnames without a scheme, port, user information,
-brackets, or trailing root dot. Every supported match must leave at least one
-label before the suffix.
+A regional service may reuse a prefix such as `login` across a small set of
+approved DNS suffixes. Both inputs must already be lowercase ASCII DNS hostnames
+without a scheme, port, user information, brackets, or trailing root dot. Every
+supported match must leave at least one label before the suffix.
 
 Do not use this helper to parse URLs, discover public suffixes, decide cookie
 scope, authorize requests, or prove that two hostnames have the same owner.
@@ -274,4 +274,6 @@ authentication, authorization, TLS identity, or service ownership.
 
 <!-- catalog:related:start -->
 - [Build a Canonical HTTP Origin Key](../networking-protocols/build-a-canonical-http-origin-key.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authorization](README.md#authorization)
 <!-- catalog:related:end -->

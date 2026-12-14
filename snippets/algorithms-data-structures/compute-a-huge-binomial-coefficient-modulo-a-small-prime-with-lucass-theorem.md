@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [number-theory, lucas-theorem]
 tested_python:
   - "3.13"
   - "3.14"
@@ -218,5 +219,7 @@ Lucas digits.
 <!-- catalog:related:start -->
 - [Rank and Unrank Index Combinations in itertools.combinations Order](rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
 - [Test Unsigned 64-Bit Integers for Primality with Deterministic Miller-Rabin](test-unsigned-64-bit-integers-for-primality-with-deterministic-miller-rabin.md)
-- [Compute a Monic GCD of Two Bounded Prime-Field Polynomials](compute-a-monic-gcd-of-two-bounded-prime-field-polynomials.md)
+- [Compute a Monic GCD of Two Prime-Field Polynomials](compute-a-monic-gcd-of-two-bounded-prime-field-polynomials.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [hypothesis-tests, fisher-exact, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,14 +25,14 @@ For a table `((a, b), (c, d))`, hold its row and column totals fixed and let
 feasible `X` has one hypergeometric probability. Enumerating that finite
 support gives inclusive lower and upper tails without floating-point rounding.
 
-This page defines the two-sided p-value by summing every feasible table whose
-exact null probability is less than or equal to the observed table's
-probability. That probability ordering is explicit because other two-sided
-conventions can return different values for discrete data.
+The two-sided p-value sums the probabilities of all feasible tables whose null
+probability is at most that of the observed table. That probability ordering is
+explicit because other two-sided conventions can return different values for
+discrete data.
 
 ## When to Use
 
-Use this calculation for a pre-specified 2-by-2 contingency table when exact
+Use Fisher's exact test for a pre-specified 2-by-2 contingency table when exact
 conditional inference is appropriate, the four cells are non-negative counts,
 and both margins are treated as fixed. The exact `Fraction` results are useful
 for reproducible validation and for later multiple-test adjustment without an
@@ -158,15 +159,15 @@ field includes all probability ties. It is not twice the smaller tail, a mid-p
 value, an odds ratio, an effect size, or a confidence interval.
 
 An exact calculation does not make the fixed-margin null model or the sampling
-design appropriate. This function handles only one 2-by-2 table, does not
-choose a significance threshold, and does not adjust a family of p-values.
-Large or repeated analyses may be better served by established statistical
-software with broader diagnostics and optimized numerical methods.
+design appropriate. This function handles only one 2-by-2 table, does not choose a
+significance threshold, and does not adjust a family of p-values.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
-- [Adjust Bounded Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
+- [Adjust Exact P-Values with Holm's Step-Down Method](adjust-bounded-exact-p-values-with-holms-step-down-method.md)
 - [Compute a Wilson Score Interval for a Binomial Proportion](compute-a-wilson-score-interval-for-a-binomial-proportion.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

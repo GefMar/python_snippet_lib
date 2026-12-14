@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - parsing
   - data-transformation
+tags: [sorting-and-selection, version-sorting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -152,4 +153,6 @@ safe basis for dependency compatibility decisions.
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Parse Explicit Decimal and Binary Byte Sizes](../configuration-serialization/parse-explicit-decimal-and-binary-byte-sizes.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

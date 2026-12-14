@@ -1,10 +1,11 @@
 ---
-title: "Compute a Canonical Convex Hull for Bounded Integer Points"
+title: "Compute a Canonical Convex Hull for Integer Points"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, convex-hull]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md
 ---
 
-# Compute a Canonical Convex Hull for Bounded Integer Points
+# Compute a Canonical Convex Hull for Integer Points
 
 ## Idea and Problem
 
@@ -152,18 +153,18 @@ hull passes take `O(n)` time. The unique-point set, sorted list, partial hulls,
 and returned tuple use `O(n)` memory. Coordinate subtraction and cross products
 can exceed signed 64-bit range, but Python integers preserve the exact result.
 
-Duplicate coordinates are coalesced, and collinear points inside a hull edge
-are intentionally removed. A one-point hull contains that point; a two-point
-or wholly collinear hull contains only its sorted endpoints. The result does
-not repeat its first point. The function excludes floating-point tolerance,
-coordinate reference systems, polygon validation, area, triangulation,
-three-dimensional points, incremental updates, and retention of every
-collinear boundary point.
+Duplicate coordinates are coalesced, and collinear points inside a hull edge are
+intentionally removed. A one-point hull contains that point; a two-point or wholly
+collinear hull contains only its sorted endpoints. The result does not repeat its
+first point. Collinear points inside a hull edge disappear. Keep a separate index if
+every original boundary observation must be recovered.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Map Points Between Rectangular Coordinate Spaces](map-points-between-rectangular-coordinate-spaces.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
-- [Extract a Finite 2D Bounding Box from Bounded WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+- [Extract a Finite 2D Bounding Box from WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

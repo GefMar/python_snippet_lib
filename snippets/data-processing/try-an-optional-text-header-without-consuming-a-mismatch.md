@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - parsing
+tags: [parsing, lookahead]
 tested_python:
   - "3.14"
 dependencies: []
@@ -87,4 +88,6 @@ together with the rest of the stream.
 <!-- catalog:related:start -->
 - [Limit Text Lines Across Arbitrary Chunks](limit-text-lines-across-arbitrary-chunks.md)
 - [Spool a Bounded Byte Iterable into a Scoped Seekable Temporary File](../storage-databases/spool-a-bounded-byte-iterable-into-a-scoped-seekable-temporary-file.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Pool Exact Within-Group Sample Variance from Summaries"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [descriptive-statistics, pooled-variance, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -68,4 +69,6 @@ Do not combine population variance and sample variance summaries with this formu
 
 <!-- catalog:related:start -->
 - [Accumulate and Merge Finite Mean and Variance Statistics Under a Count Limit](accumulate-and-merge-finite-mean-and-variance-statistics-under-a-count-limit.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

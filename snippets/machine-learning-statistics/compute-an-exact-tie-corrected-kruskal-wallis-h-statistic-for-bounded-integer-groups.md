@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Tie-Corrected Kruskal-Wallis H Statistic for Bounded Integer Groups"
+title: "Compute an Exact Tie-Corrected Kruskal-Wallis H Statistic for Integer Groups"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, kruskal-wallis, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - compute-exact-squared-spearman-rank-correlation-with-direction.md
 ---
 
-# Compute an Exact Tie-Corrected Kruskal-Wallis H Statistic for Bounded Integer Groups
+# Compute an Exact Tie-Corrected Kruskal-Wallis H Statistic for Integer Groups
 
 ## Idea and Problem
 
@@ -33,15 +34,14 @@ whose corrected statistic is numerically zero.
 
 ## When to Use
 
-Use this calculation when three or more small independent groups contain
-ordinally comparable integer observations and exact reproducible rank evidence
-is useful in tests, reports, or a separately governed analysis. The returned
-doubled rank sums expose enough intermediate state to audit the calculation.
+Use this for three or more independent groups when their integer observations can be
+ranked together. The returned doubled rank sums expose enough intermediate state to
+audit the calculation.
 
-This page computes a statistic only. Choose and validate an appropriate null
+The calculation stops at the test statistic. Choose and validate an appropriate null
 distribution, p-value method, multiple-testing policy, and effect-size measure
-outside this helper. Use Friedman-style methods for blocked or repeated
-measurements instead of treating dependent groups as independent.
+outside this helper. Use Friedman-style methods for blocked or repeated measurements
+instead of treating dependent groups as independent.
 
 ## Implementation
 
@@ -192,16 +192,16 @@ aggregation are linear, with `O(N + K)` state for `K` groups. Exact fractions
 make boundary cases reviewable but can cost more than floating-point arithmetic
 for repeated calculations.
 
-The result is not a p-value, an exact test, or a significance decision. It
-does not choose between asymptotic and permutation null distributions, correct
-for multiple comparisons, quantify effect size, or justify the independence
-and comparability assumptions. `corrected_h=None` means the tie factor is zero,
-not that the groups have been shown equivalent.
+The result is not a p-value, an exact test, or a significance decision. Choose a
+null distribution separately to obtain a p-value. `corrected_h=None` means the tie
+factor is zero, not that the groups have been shown equivalent.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Bounded Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
-- [Compute an Exact Friedman Rank-Randomization Test for Bounded Integer Blocks](compute-an-exact-friedman-rank-randomization-test-for-bounded-integer-blocks.md)
+- [Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Integer Samples](compute-an-exact-two-sided-mann-whitney-u-permutation-test-for-bounded-integer-samples.md)
+- [Compute an Exact Friedman Rank-Randomization Test for Integer Blocks](compute-an-exact-friedman-rank-randomization-test-for-bounded-integer-blocks.md)
 - [Compute Exact Squared Spearman Rank Correlation with Direction](compute-exact-squared-spearman-rank-correlation-with-direction.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

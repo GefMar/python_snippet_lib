@@ -1,9 +1,10 @@
 ---
-title: "Audit a Bounded Test Matrix for Complete Pairwise Coverage"
+title: "Audit a Test Matrix for Complete Pairwise Coverage"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, pairwise-testing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md
 ---
 
-# Audit a Bounded Test Matrix for Complete Pairwise Coverage
+# Audit a Test Matrix for Complete Pairwise Coverage
 
 ## Idea and Problem
 
@@ -27,10 +28,9 @@ in declaration order.
 
 ## When to Use
 
-Use this audit when a bounded test plan already exists and its intended
-criterion is complete pairwise coverage across closed parameter values. The
-explicit missing-pair result is useful in review or as a deterministic gate for
-a separately generated matrix.
+Check a proposed test matrix against a fixed set of allowed values. The
+missing pairs tell you which interactions still need a test before you can
+claim complete pairwise coverage.
 
 Keep generation separate from verification so a generator cannot silently
 certify its own output. Use exhaustive combinations, higher-strength
@@ -237,7 +237,9 @@ coverage, test quality, independence, randomness, or application correctness.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Expand a Bounded Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
+- [Expand a Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
 - [Generate a Seeded Metric with Bounded Flapping Runs](generate-a-seeded-metric-with-bounded-flapping-runs.md)
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

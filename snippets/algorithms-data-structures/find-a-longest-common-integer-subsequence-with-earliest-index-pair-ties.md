@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [dynamic-programming, longest-common-subsequence]
 tested_python:
   - "3.14"
 dependencies: []
@@ -163,16 +164,16 @@ lexicographically smallest complete tuple of `(left_index, right_index)` pairs,
 not the lexicographically smallest value tuple. Values and indexes are returned
 as immutable tuples.
 
-Inputs may be empty and contain duplicate values, but every value must be an
-exact signed 64-bit integer. The function returns a subsequence rather than a
-contiguous substring and does not produce an edit script, score gaps, accept
-generic mutable values, stream inputs, use reduced-memory Hirschberg
-reconstruction, or enumerate every optimum.
+Inputs may be empty and contain duplicate values, but every value must be an exact
+signed 64-bit integer. A subsequence can skip elements on both sides. For a common
+contiguous block, reset the match length at each mismatch instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Longest Strictly Increasing Integer Subsequence with Earliest-Index Ties](find-a-longest-strictly-increasing-integer-subsequence-with-earliest-index-ties.md)
-- [Rank Hierarchy Paths with Bounded Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
-- [Merge Bounded Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+- [Rank Hierarchy Paths with Weighted Edit Distance](rank-hierarchy-paths-with-bounded-weighted-edit-distance.md)
+- [Merge Sorted Integer Runs with Observable Source-Order Ties](merge-bounded-sorted-integer-runs-with-observable-source-order-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

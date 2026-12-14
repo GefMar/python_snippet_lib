@@ -1,10 +1,11 @@
 ---
-title: "Build and Verify a Bounded SHA-256 Merkle Inclusion Proof"
+title: "Build and Verify a SHA-256 Merkle Inclusion Proof"
 snippet_type: recipe
 use_cases:
   - security
   - serialization
   - validation
+tags: [integrity-and-keys, merkle-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../storage-databases/store-bytes-by-their-content-digest.md
 ---
 
-# Build and Verify a Bounded SHA-256 Merkle Inclusion Proof
+# Build and Verify a SHA-256 Merkle Inclusion Proof
 
 ## Idea and Problem
 
-Commit to an ordered bounded tuple of byte leaves and prove that one exact leaf occupies one exact position without sending the full tuple.
+Prove that a particular leaf occupies a given position in a batch without sending all the other leaves.
 
 The tree uses byte-exact domain separation and four-byte unsigned big-endian
 lengths. Odd-width levels duplicate their final digest, while a root envelope
@@ -28,10 +29,9 @@ node.
 
 ## When to Use
 
-Use this recipe for a small immutable batch when a verifier already possesses
-an independently trusted root and needs one positional membership check. All
-producers and verifiers must use this exact framing, ordering, odd-node rule,
-and count envelope.
+The verifier must already have a trusted root for the immutable batch. All
+producers and verifiers must use this exact framing, ordering, odd-node rule, and
+count envelope.
 
 Use a reviewed authenticated protocol when roots must be distributed, signed,
 rotated, or associated with an identity. Use a purpose-built persistent Merkle
@@ -255,7 +255,9 @@ persistence, or remote proof exchange.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

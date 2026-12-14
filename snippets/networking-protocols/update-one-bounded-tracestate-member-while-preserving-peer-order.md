@@ -1,10 +1,11 @@
 ---
-title: "Update One Bounded tracestate Member While Preserving Peer Order"
+title: "Update One tracestate Member While Preserving Peer Order"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - validation
+tags: [trace-context, tracestate]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md
 ---
 
-# Update One Bounded tracestate Member While Preserving Peer Order
+# Update One tracestate Member While Preserving Peer Order
 
 ## Idea and Problem
 
-Update one validated member of a bounded canonical tracestate while keeping every peer in its existing relative order.
+Update a tracestate member without reordering the other entries.
 
 The input is already structured into frozen key-value members rather than raw
 HTTP text. The replacement is moved to the left. Replacing an existing key
@@ -29,10 +30,9 @@ rightmost member. The result is either complete and within the local
 
 ## When to Use
 
-Use this recipe at a tracing propagation boundary after another layer has
-selected and parsed canonical Trace Context Level 2 state under this exact key
-and value profile. It is useful when one participant owns one member and must
-prepend its updated value without reordering other participants.
+Supply canonical Trace Context Level 2 state already parsed into the supported key
+and value format. Prepend the updated member and preserve the relative order of
+the rest.
 
 Use a maintained tracing SDK when raw header parsing, multiple HTTP fields,
 optional whitespace, compatibility with broader key grammars, `traceparent`
@@ -204,6 +204,8 @@ may cross a trust or privacy boundary.
 
 <!-- catalog:related:start -->
 - [Parse and Format a Strict W3C traceparent Version 00 Value](parse-and-format-a-strict-w3c-traceparent-version-00-value.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Trace context](README.md#trace-context)
 <!-- catalog:related:end -->

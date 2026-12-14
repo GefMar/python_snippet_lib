@@ -1,10 +1,11 @@
 ---
-title: "Compute the Exact Union Perimeter of Bounded Axis-Aligned Integer Rectangles"
+title: "Compute the Exact Union Perimeter of Axis-Aligned Integer Rectangles"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, union-perimeter]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md
 ---
 
-# Compute the Exact Union Perimeter of Bounded Axis-Aligned Integer Rectangles
+# Compute the Exact Union Perimeter of Axis-Aligned Integer Rectangles
 
 ## Idea and Problem
 
@@ -225,15 +226,15 @@ returned Python integer can therefore exceed the signed-64 input range.
 Half-open edges make overlap unambiguous: edge-touching covered cells share an
 internal interface, while corner touching removes no positive boundary length.
 
-Only total union perimeter is returned. The function does not return area,
-boundary segments, polygon rings, holes as objects, connected components, or
-source-rectangle attribution. Degenerate, floating-point, rotated, curved, and
-large sparse geometries are outside this bounded representation.
+The total includes inner boundaries. To measure only the outer perimeter,
+distinguish holes from exterior space before counting exposed edges.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute the Exact Union Area of Bounded Axis-Aligned Integer Rectangles](compute-the-exact-union-area-of-bounded-axis-aligned-integer-rectangles.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Compute the Exact Union Area of Axis-Aligned Integer Rectangles](compute-the-exact-union-area-of-bounded-axis-aligned-integer-rectangles.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

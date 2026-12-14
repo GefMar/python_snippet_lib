@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
+tags: [async-tasks, deadlines, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -110,4 +111,6 @@ Timeout delivery is cooperative: blocking work or code that suppresses cancellat
 <!-- catalog:related:start -->
 - [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](reuse-one-pending-future-across-non-cancelling-poll-timeouts.md)
 - [Propagate a Monotonic Deadline with ContextVar](../reliability-resilience/propagate-a-monotonic-deadline-with-contextvar.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

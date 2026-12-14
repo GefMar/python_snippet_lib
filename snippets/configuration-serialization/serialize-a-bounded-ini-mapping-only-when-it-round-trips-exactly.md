@@ -1,10 +1,11 @@
 ---
-title: "Serialize a Bounded INI Mapping Only When It Round-Trips Exactly"
+title: "Serialize an INI Mapping Only When It Round-Trips Exactly"
 snippet_type: recipe
 use_cases:
   - configuration
   - serialization
   - validation
+tags: [document-formats, ini]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - round-trip-a-bounded-nullable-string-table-with-csv-quote-notnull.md
 ---
 
-# Serialize a Bounded INI Mapping Only When It Round-Trips Exactly
+# Serialize an INI Mapping Only When It Round-Trips Exactly
 
 ## Idea and Problem
 
@@ -28,11 +29,10 @@ format into a narrow serialization boundary.
 
 ## When to Use
 
-Use this recipe when a small in-memory mapping must be emitted as deterministic
-INI text and both producer and consumer follow the same closed profile. The
-profile preserves insertion order and case, uses only `=`, disables defaults
-and interpolation, and permits printable single-line values without boundary
-whitespace.
+Write a small settings mapping as reproducible INI text for a reader that uses
+the same dialect. The profile preserves insertion order and case, uses only
+`=`, disables defaults and interpolation, and permits printable single-line
+values without boundary whitespace.
 
 Choose a round-trip editing library when comments and original layout must be
 retained. Choose a schema-aware format when values need native types, nested
@@ -303,7 +303,9 @@ behavior.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded INI Document Under a Closed No-Interpolation Schema](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
-- [Parse Bounded TOML into an Immutable Typed Tree](parse-bounded-toml-into-an-immutable-typed-tree.md)
-- [Round-Trip a Bounded Nullable String Table with CSV Quote-Not-Null](round-trip-a-bounded-nullable-string-table-with-csv-quote-notnull.md)
+- [Parse an INI File Without Interpolation and Reject Unknown Fields](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
+- [Parse TOML into an Immutable Typed Tree](parse-bounded-toml-into-an-immutable-typed-tree.md)
+- [Round-Trip Nullable Strings with CSV and Unquoted Nulls](round-trip-a-bounded-nullable-string-table-with-csv-quote-notnull.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

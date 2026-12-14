@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - networking
   - resource-management
+tags: [clients-and-pagination, cursor-pagination]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,10 @@ a caller-selected page limit before issuing another request.
 
 ## When to Use
 
-Use this adapter for a finite cursor-based API when consumers benefit from an
-ordinary iterator and should not materialize every page. It is especially
-useful when consumers may stop early. Define cursor equality and page-limit
-policy before calling, and let the client callback own transport concerns such
-as authentication, timeouts, retries, and response decoding.
+Fetch pages on demand when the consumer might stop after the first few items.
+Define cursor equality and page-limit policy before calling, and let the client
+callback own transport concerns such as authentication, timeouts, retries, and
+response decoding.
 
 ## Implementation
 
@@ -169,4 +169,6 @@ retries, and rate-limit handling need separate policies.
 <!-- catalog:related:start -->
 - [Batch Any Iterable Lazily with itertools.batched](../python-language/batch-any-iterable-lazily-with-itertools-batched.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

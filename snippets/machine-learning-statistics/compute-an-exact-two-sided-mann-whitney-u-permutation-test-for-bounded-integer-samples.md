@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Bounded Integer Samples"
+title: "Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Integer Samples"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [hypothesis-tests, mann-whitney, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-an-exact-paired-two-sided-sign-test.md
 ---
 
-# Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Bounded Integer Samples
+# Compute an Exact Two-Sided Mann-Whitney U Permutation Test for Integer Samples
 
 ## Idea and Problem
 
@@ -235,16 +236,17 @@ Computing one U statistic takes `O(LR)` time. Exact testing takes
 allocation cap controls that combinatorial cost rather than relying only on a
 sample-size limit. Pooled positions remain distinct even when values tie.
 
-This is a conditional permutation test under label exchangeability. Its
-inclusive absolute-distance tail is fully specified but is not claimed to
-match every package's option named "exact" or "two-sided". The result contains
-no effect-size interval, normal approximation, continuity adjustment, or
-multiple-testing correction.
+This is a conditional permutation test under label exchangeability. Its inclusive
+absolute-distance tail is fully specified but is not claimed to match every
+package's option named "exact" or "two-sided". For small samples, even the most
+extreme ordering may have a p-value above the chosen threshold.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Two-Sample Permutation Test for a Mean Difference](compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md)
-- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Bounded Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
+- [Compute an Exact Two-Sample Kolmogorov-Smirnov Distance and Witness for Integer Samples](compute-an-exact-two-sample-kolmogorov-smirnov-distance-and-witness-for-bounded-integer-samples.md)
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Hypothesis tests](README.md#hypothesis-tests)
 <!-- catalog:related:end -->

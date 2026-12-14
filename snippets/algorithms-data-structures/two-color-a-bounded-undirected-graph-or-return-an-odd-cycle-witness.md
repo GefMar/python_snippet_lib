@@ -1,9 +1,10 @@
 ---
-title: "Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness"
+title: "Two-Color an Undirected Graph or Return an Odd-Cycle Witness"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, bipartite-graphs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness
+# Two-Color an Undirected Graph or Return an Odd-Cycle Witness
 
 ## Idea and Problem
 
@@ -262,15 +263,17 @@ rotation and direction are canonical, but it is not promised to be the
 shortest or globally lexicographically smallest odd cycle. A self-edge is the
 valid one-edge witness `(node, node)`.
 
-The function accepts exact node strings and an undirected edge set with no
-parallel endpoint pairs; registered self-edges remain valid odd cycles. It does
-not normalize Unicode, model directed edges, return every coloring or odd
-cycle, process updates, or maintain an incremental index.
+The function accepts exact node strings and an undirected edge set with no parallel
+endpoint pairs; registered self-edges remain valid odd cycles. Each disconnected
+component can have its colors swapped independently. A different valid coloring need
+not indicate an error.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

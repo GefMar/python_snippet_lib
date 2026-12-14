@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [scheduling, apportionment]
 tested_python:
   - "3.14"
 dependencies: []
@@ -98,4 +99,6 @@ rotation, unequal weights or minimum guarantees require a different policy.
 <!-- catalog:related:start -->
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
 - [Generate Smooth Weighted Round-Robin Slots for Fixed Consumers](generate-smooth-weighted-round-robin-slots-for-fixed-consumers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

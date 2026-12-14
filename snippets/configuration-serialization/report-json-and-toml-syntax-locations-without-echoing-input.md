@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [document-formats, syntax-errors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,10 @@ Both decoders expose structured positions on Python 3.14. Extract just those int
 
 ## When to Use
 
-Use this for small, already decoded text when the caller knows the format and wants a syntax check, not the parsed value. The returned line and column are one-based as reported by the parser. `None` means the parser accepted the input.
+Check the syntax of a short, decoded string when the format is known and the
+caller only needs an error location. The returned line and column are
+one-based as reported by the parser. `None` means the parser accepted the
+input.
 
 ## Implementation
 
@@ -60,6 +64,8 @@ The parser may notice a problem after its cause, and columns need not match visu
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse Bounded TOML into an Immutable Typed Tree](parse-bounded-toml-into-an-immutable-typed-tree.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse TOML into an Immutable Typed Tree](parse-bounded-toml-into-an-immutable-typed-tree.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

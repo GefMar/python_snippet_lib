@@ -5,6 +5,7 @@ use_cases:
   - retry-recovery
   - automation
   - validation
+tags: [checkpointing, resumption]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,13 +19,16 @@ related:
 
 ## Idea and Problem
 
-Derive an immutable resume decision only when recorded completion is an exact prefix of the current ordered stage plan.
+Resume a workflow only if completed stages exactly match the beginning of the current plan.
 
 A stale, reordered, or unfamiliar completion history must not be treated as progress. Validating the complete plan and its recorded prefix before selecting the next stage makes that boundary explicit and keeps the decision deterministic.
 
 ## When to Use
 
-Use this algorithm when a caller already has a canonical ordered plan and a separately loaded completion record. Stage identifiers must be stable conservative ASCII tokens, and changing the order or inserting an earlier stage must deliberately invalidate an old record. Handle plan-version migration outside this function.
+Compare the saved completion record with the current ordered stage names before
+running any more work. Stage identifiers must be stable conservative ASCII tokens,
+and changing the order or inserting an earlier stage must deliberately invalidate
+an old record. Handle plan-version migration outside this function.
 
 To execute a single stage, also require an explicit ready signal for the exact next identifier. Paused and running are both nonterminal, but neither grants permission to start work.
 
@@ -184,4 +188,6 @@ The optional executor treats normal return as completion. A callback failure pro
 - [Commit a Source Checkpoint Only After the Sink Accepts a Batch](commit-a-source-checkpoint-only-after-the-sink-accepts-a-batch.md)
 - [Run a Pipeline with Lazy Conversion Between Two Views](../data-processing/run-a-pipeline-with-lazy-conversion-between-two-views.md)
 - [Decide Whether to Restore a Versioned Snapshot](../storage-databases/decide-whether-to-restore-a-versioned-snapshot.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

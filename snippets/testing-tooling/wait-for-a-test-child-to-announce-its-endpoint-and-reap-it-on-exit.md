@@ -5,6 +5,7 @@ use_cases:
   - testing
   - lifecycle-management
   - resource-management
+tags: [concurrency-tests, subprocess]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,12 +27,12 @@ dedicated channel owned by this launch.
 
 ## When to Use
 
-Use this in a synchronous test fixture with a process adapter.
-The only message is `READY <host> <port>` followed by a single LF.
-Accept the loopback literals `127.0.0.1` and `::1`. The adapter must
-bound reads by the supplied timeout and return at most 64 bytes per
-read, with empty bytes for end of input. It must not block waiting
-for an entire line.
+Start a test child through a synchronous adapter that exposes a dedicated
+readiness channel. The only message is `READY <host> <port>` followed by a
+single LF. Accept the loopback literals `127.0.0.1` and `::1`. The adapter
+must bound reads by the supplied timeout and return at most 64 bytes per read,
+with empty bytes for end of input. It must not block waiting for an entire
+line.
 
 ## Implementation
 
@@ -177,4 +178,6 @@ the fixture cannot promise that a faulty adapter released the child.
 <!-- catalog:related:start -->
 - [Wait for Every Named Connector Under One Shared Deadline](wait-for-every-named-connector-under-one-shared-deadline.md)
 - [Stream Bounded stdout and stderr Lines from a POSIX Process](../concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

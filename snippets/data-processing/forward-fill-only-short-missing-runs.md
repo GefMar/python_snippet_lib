@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, forward-fill]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ policy needs a future reading and is not an immediate online estimate.
 <!-- catalog:related:start -->
 - [Report Missing Grid-Tick Runs Without Enumerating the Grid](report-missing-grid-tick-runs-without-enumerating-the-grid.md)
 - [Interpolate Increasing Integer Time-Series Points Exactly](interpolate-increasing-integer-time-series-points-exactly.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

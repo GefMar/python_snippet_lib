@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - lifecycle-management
   - observability
+tags: [logging, buffering]
 tested_python:
   - "3.14"
 dependencies: []
@@ -128,4 +129,6 @@ be retained for inspection.
 <!-- catalog:related:start -->
 - [Capture a Scoped Tail of Log Messages for a Failing Test](capture-a-scoped-tail-of-log-messages-for-a-failing-test.md)
 - [Process Log Records in a Background Thread with QueueListener](process-log-records-in-a-background-thread-with-queuelistener.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

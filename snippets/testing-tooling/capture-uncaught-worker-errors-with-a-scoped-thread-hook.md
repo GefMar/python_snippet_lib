@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - concurrency-control
   - testing
+tags: [concurrency-tests, threading, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ target by identity and delegate other failures to the previous hook.
 
 ## When to Use
 
-Use this for one unstarted, short-lived thread in an isolated test.
-Keep a reference to the thread in the caller so the test can release and
-join it if the wait times out. Supply a finite positive timeout in seconds.
+Observe uncaught errors from one short-lived thread in an isolated test.
+Install the hook before starting the thread. Keep a reference to the thread in
+the caller so the test can release and join it if the wait times out. Supply a
+finite positive timeout in seconds.
 
 ## Implementation
 
@@ -80,4 +82,6 @@ Exception names alone cannot distinguish classes with the same name.
 <!-- catalog:related:start -->
 - [Capture Unraisable Exception Types in a Scoped Test](capture-unraisable-exception-types-in-a-scoped-test.md)
 - [Wait for a Cross-Thread Callback with ThreadingMock Instead of Sleeping](wait-for-a-cross-thread-callback-with-threadingmock-instead-of-sleeping.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Concurrency tests](README.md#concurrency-tests)
 <!-- catalog:related:end -->

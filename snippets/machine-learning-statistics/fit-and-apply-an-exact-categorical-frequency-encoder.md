@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, frequency-encoding, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -167,4 +168,6 @@ and missing values need a separate explicit representation before fitting.
 - [Encode Categories with Out-of-Fold Smoothed Target Means](encode-categories-with-out-of-fold-smoothed-target-means.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

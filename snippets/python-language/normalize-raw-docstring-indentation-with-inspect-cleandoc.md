@@ -3,6 +3,7 @@ title: "Normalize Raw Docstring Indentation with inspect.cleandoc"
 snippet_type: idiom
 use_cases:
   - data-transformation
+tags: [typing-and-introspection, docstrings, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -21,7 +22,9 @@ Clean the string already in hand instead of looking up documentation on a live o
 
 ## When to Use
 
-Use this in documentation rendering when the input is a raw docstring or follows the same indentation convention. Keep an explicit distinction between an absent docstring and a present but empty one.
+Clean a raw docstring before rendering it outside the source file, where
+indentation from the enclosing class or function no longer belongs. Keep an
+explicit distinction between an absent docstring and a present but empty one.
 
 ## Implementation
 
@@ -52,6 +55,8 @@ This treats tabs as indentation, removes empty lines at the outer edges and can 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract Bounded Doctest Examples Without Executing Them](../testing-tooling/extract-bounded-doctest-examples-without-executing-them.md)
+- [Extract Doctest Examples Without Executing Them](../testing-tooling/extract-bounded-doctest-examples-without-executing-them.md)
 - [Extract Function Default Expressions from Python Source](../testing-tooling/extract-function-default-expressions-from-python-source.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - data-transformation
   - testing
+tags: [text-and-diffs, difflib]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,10 @@ when repetitions should participate in the alignment.
 
 ## When to Use
 
-Use this for a test or diagnostic that compares two small, fixed sequences of
-hashable tokens, such as two versions of an event trace. The resulting
-triples give the start index in each sequence and their shared span length.
-Inspect those slices to explain which portions match.
+Compare two short sequences of hashable tokens, such as event traces in which
+a repeated event still carries information. The resulting triples give the
+start index in each sequence and their shared span length. Inspect those
+slices to explain which portions match.
 
 ## Implementation
 
@@ -85,6 +86,8 @@ the zero-length sentinel that `get_matching_blocks()` appends.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
-- [Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts](../algorithms-data-structures/build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Reconstruct a Levenshtein Edit Script Between Unicode Strings](../algorithms-data-structures/build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Text and diffs](README.md#text-and-diffs)
 <!-- catalog:related:end -->

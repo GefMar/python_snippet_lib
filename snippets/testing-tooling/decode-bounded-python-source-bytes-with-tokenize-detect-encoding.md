@@ -1,10 +1,11 @@
 ---
-title: "Decode Bounded Python Source Bytes with Python Encoding Detection"
+title: "Decode Python Source Bytes with Python Encoding Detection"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [source-analysis, encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../configuration-serialization/register-and-unregister-a-bounded-single-byte-charmap-codec.md
 ---
 
-# Decode Bounded Python Source Bytes with Python Encoding Detection
+# Decode Python Source Bytes with Python Encoding Detection
 
 ## Idea and Problem
 
@@ -27,10 +28,9 @@ stream while respecting Python-specific encoding declarations.
 
 ## When to Use
 
-Use this boundary before static source inspection, test-fixture analysis, or a
-tool that receives Python files as bytes and must honor their declared source
-encoding. The explicit total and detection-line limits keep malformed inputs
-from turning the small prefix check into an unbounded read.
+Honor the encoding declared by a Python source file before inspecting its
+bytes as text. The explicit total and detection-line limits keep malformed
+inputs from turning the small prefix check into an unbounded read.
 
 Do not use this as generic encoding detection. It implements Python source
 rules only, and decoding text does not prove that the result is valid Python or
@@ -143,21 +143,23 @@ Detection reads at most two bounded physical lines, and decoding is linear in
 the source size with another complete text allocation. The input is capped at
 one MiB, while either line consulted during detection is capped at 4096 bytes.
 The returned `consumed_lines` are the exact non-empty source lines supplied to
-`tokenize.detect_encoding`, before that API can remove a UTF-8 BOM from its own
-returned prefix. Replaying the captured raw lines preserves the original bytes;
-decoding them with the selected `utf-8-sig` codec removes the signature only
-from the resulting text.
+`tokenize.detect_encoding`, before that API can remove a UTF-8 BOM from its
+own returned prefix. Replaying the captured raw lines preserves the original
+bytes; decoding them with the selected `utf-8-sig` codec removes the signature
+only from the resulting text.
 
 Cookie/BOM disagreement, unknown codecs, and invalid encoded bytes share one
-value-free domain error so untrusted source fragments are not copied into logs.
-Type, total-size, and detection-line-limit failures remain distinct programmer
-or admission errors. The function does not normalize newlines, validate Python
+value-free domain error so untrusted source fragments are not copied into
+logs. The caller can distinguish a bad input type or size limit violation from
+a decoding failure. The function does not normalize newlines, validate Python
 syntax, tokenize the body, inspect an AST, follow imports, or execute code.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
-- [Index Bounded Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
-- [Register and Unregister a Bounded Single-Byte Charmap Codec](../configuration-serialization/register-and-unregister-a-bounded-single-byte-charmap-codec.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Index Python Scope Bindings with symtable without Execution](index-bounded-python-scope-bindings-with-symtable-without-execution.md)
+- [Register and Unregister a Single-Byte Charmap Codec](../configuration-serialization/register-and-unregister-a-bounded-single-byte-charmap-codec.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

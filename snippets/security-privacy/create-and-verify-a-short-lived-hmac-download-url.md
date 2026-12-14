@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - security
   - networking
+tags: [authentication, signed-urls, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Issue a replayable HTTPS capability URL whose exact endpoint, resource, audience, issuance time, expiry, and key ID are authenticated together.
+Sign a time-limited HTTPS download URL that can be used more than once before expiry.
 
 A versioned, length-framed HMAC payload prevents field-boundary ambiguity, and
 a canonical fixed query grammar prevents alternate encodings from representing
@@ -27,11 +28,11 @@ time.
 
 ## When to Use
 
-Use this pattern for a small trusted issuer and verifier that share a bounded
-set of high-entropy HMAC keys and expose one fixed HTTPS download endpoint.
-Treat the resource ID as an opaque authorization identity rather than deriving
-it from a filename stem. Rotate by selecting a new active signing key ID while
-retaining an old key for verification only until its last URL expires.
+The issuer and verifier must share high-entropy HMAC keys and agree on a single
+HTTPS download endpoint. Treat the resource ID as an opaque authorization identity
+rather than deriving it from a filename stem. Rotate by selecting a new active
+signing key ID while retaining an old key for verification only until its last URL
+expires.
 
 Use a standard capability service or managed signing system when several trust
 domains, per-token revocation, audit trails, asymmetric verification, or remote
@@ -478,7 +479,9 @@ retired IDs.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Build a Canonical HTTP Origin Key](../networking-protocols/build-a-canonical-http-origin-key.md)
 - [Resume a Bounded HTTP Byte Stream with Validated Range Responses](../networking-protocols/resume-a-bounded-http-byte-stream-with-validated-range-responses.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authentication](README.md#authentication)
 <!-- catalog:related:end -->

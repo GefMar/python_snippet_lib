@@ -1,10 +1,11 @@
 ---
-title: "Negotiate One Supported Media Type from a Bounded Accept Field"
+title: "Negotiate One Supported Media Type from an Accept Field"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [http-headers, content-negotiation]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - extract-bounded-singleton-http-headers-with-explicit-rules.md
 ---
 
-# Negotiate One Supported Media Type from a Bounded Accept Field
+# Negotiate One Supported Media Type from an Accept Field
 
 ## Idea and Problem
 
-Choose one concrete server-supported media type from a strict bounded HTTP Accept field without using binary floating point for quality values.
+Select a supported media type from an HTTP Accept field using exact integer quality weights.
 
 Each supported offer first receives the quality of its most-specific matching
 range. This ordering matters: an exact `q=0` exclusion overrides a positive
@@ -27,10 +28,9 @@ server offer order break equal positive-quality ties.
 
 ## When to Use
 
-Use this recipe at a small HTTP boundary whose supported representations have
-parameter-free concrete media types and whose accepted request profile needs
-only exact ranges, type wildcards, global wildcards and qvalues. Pass offers in
-the server's preferred order.
+Offer concrete media types without parameters. The client can express exact types,
+type wildcards, global wildcards and quality weights. Pass offers in the server's
+preferred order.
 
 Use a standards-complete negotiation library when media parameters,
 extensions, repeated field combination, structured suffix policy, client
@@ -249,7 +249,9 @@ Returning a representation still requires the surrounding HTTP response logic.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
-- [Parse and Rank a Bounded Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse an ASCII Media Type Value](parse-a-bounded-ascii-media-type-value.md)
+- [Parse and Rank an Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

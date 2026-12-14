@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - networking
   - validation
+tags: [ip-addressing, ipv6, ipaddress]
 tested_python:
   - "3.13"
   - "3.14"
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Normalize an exact IP literal into one text key while deliberately treating IPv4-mapped IPv6 addresses as equivalent to their embedded IPv4 address.
+Give an IPv4 address and its IPv4-mapped IPv6 spelling the same lookup key.
 
 Dual-stack APIs can report the same IPv4 endpoint as `192.0.2.128`,
 `::ffff:192.0.2.128`, or `::ffff:c000:280`. `IPv6Address.ipv4_mapped`
@@ -28,9 +29,8 @@ avoids three keys for the same address without merging ordinary IPv6 values.
 
 ## When to Use
 
-Use this normalization only when a cache, counter, or deduplication boundary
-has an explicit policy that IPv4 and IPv4-mapped IPv6 observations represent
-the same address identity. Pass one already-separated ASCII address literal,
+Merge the spellings only if the cache, counter or deduplication policy explicitly
+treats them as the same address. Pass one already-separated ASCII address literal,
 not an authority, URL, hostname, or user-facing label.
 
 Keep the original observation when family and spelling are audit-relevant. DNS
@@ -131,7 +131,9 @@ transport security.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
-- [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
-- [Subtract a Bounded Disjoint CIDR Exclusion Set from One Parent Network](subtract-a-bounded-disjoint-cidr-exclusion-set-from-one-parent-network.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+- [Subtract a Disjoint CIDR Exclusion Set from One Parent Network](subtract-a-bounded-disjoint-cidr-exclusion-set-from-one-parent-network.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [IP addressing](README.md#ip-addressing)
 <!-- catalog:related:end -->

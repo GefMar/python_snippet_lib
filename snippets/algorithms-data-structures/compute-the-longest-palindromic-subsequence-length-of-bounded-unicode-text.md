@@ -1,10 +1,11 @@
 ---
-title: "Compute the Longest Palindromic Subsequence Length of Bounded Unicode Text"
+title: "Compute the Longest Palindromic Subsequence Length of Unicode Text"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, palindromes]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md
 ---
 
-# Compute the Longest Palindromic Subsequence Length of Bounded Unicode Text
+# Compute the Longest Palindromic Subsequence Length of Unicode Text
 
 ## Idea and Problem
 
@@ -156,14 +157,15 @@ sequence and a precomposed character are different, and one displayed grapheme
 may contain several code points. Lone surrogate code points are rejected. The
 2,048-code-point cap bounds quadratic work rather than encoded byte size.
 
-The function returns only a length. It does not reconstruct a subsequence,
-define ties among equal-length witnesses, require contiguity, normalize or
-case-fold text, segment graphemes, stream input, or update after text changes.
+The function returns only a length. The row retains lengths but not the choices that
+produced them. Use a reconstruction algorithm if the actual subsequence matters.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find the Leftmost Longest Exact Text Palindrome with Manacher's Algorithm](find-the-leftmost-longest-exact-text-palindrome-with-manachers-algorithm.md)
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
-- [Build a Canonical Minimum Unit-Cost Edit Script Between Bounded Unicode Texts](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+- [Reconstruct a Levenshtein Edit Script Between Unicode Strings](build-a-canonical-minimum-unit-cost-edit-script-between-bounded-unicode-texts.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

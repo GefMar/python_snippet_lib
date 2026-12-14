@@ -5,6 +5,7 @@ use_cases:
   - automation
   - configuration
   - testing
+tags: [typing-and-introspection, annotated]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,9 +27,8 @@ container element is not mistaken for metadata on the whole field.
 
 ## When to Use
 
-Use this when a class you control declares units, display labels, or other
-field information in `Annotated`, and a documentation or testing tool
-needs that information alongside the type.
+Keep units and display labels alongside field types when a documentation tool
+or test reads a trusted class's `Annotated` hints.
 
 ## Implementation
 
@@ -80,4 +80,6 @@ metadata. Give metadata semantics to a separate consumer.
 <!-- catalog:related:start -->
 - [Inspect Trusted Runtime Annotations while Preserving Unresolved Names](inspect-trusted-runtime-annotations-while-preserving-unresolved-names.md)
 - [Build Configuration Help from Dataclass Field Docs](../testing-tooling/build-configuration-help-from-dataclass-field-docs.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

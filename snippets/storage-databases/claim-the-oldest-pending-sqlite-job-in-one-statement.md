@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - persistence
   - concurrency-control
+tags: [sqlite-transactions, job-queue, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -69,4 +70,6 @@ A returned ID is not a commit receipt. Commit successfully before starting exter
 <!-- catalog:related:start -->
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Skip Unchanged SQLite Upserts with a Null-Safe WHERE Clause](skip-unchanged-sqlite-upserts-with-a-null-safe-where-clause.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

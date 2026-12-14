@@ -1,8 +1,9 @@
 ---
-title: "Compute a Relative Path Between Absolute POSIX Paths Without IO"
+title: "Compute a Relative Path Between Absolute POSIX Paths Without I/O"
 snippet_type: recipe
 use_cases:
   - interoperability
+tags: [paths-and-buffers, posix-paths]
 tested_python:
   - "3.14"
 dependencies: []
@@ -11,7 +12,7 @@ related:
   - ../configuration-serialization/parse-a-canonical-empty-authority-file-uri-into-a-native-path.md
 ---
 
-# Compute a Relative Path Between Absolute POSIX Paths Without IO
+# Compute a Relative Path Between Absolute POSIX Paths Without I/O
 
 ## Idea and Problem
 
@@ -23,9 +24,9 @@ parent references first. Upward components in the result are intentional.
 
 ## When to Use
 
-Use this for a virtual directory tree with a single leading slash, no
-symbolic links and case-sensitive names. The start argument is a directory;
-for a link from a document, pass its containing directory.
+Compute paths within a virtual tree that uses one leading slash, has no
+symbolic links and treats names as case-sensitive. The start argument is a
+directory; for a link from a document, pass its containing directory.
 
 ## Implementation
 
@@ -62,6 +63,8 @@ parent component.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Match Bounded Relative POSIX Paths with glob.translate](../configuration-serialization/match-bounded-relative-posix-paths-with-glob-translate.md)
+- [Match Relative POSIX Paths with glob.translate](../configuration-serialization/match-bounded-relative-posix-paths-with-glob-translate.md)
 - [Parse a Canonical Empty-Authority File URI into a Native Path](../configuration-serialization/parse-a-canonical-empty-authority-file-uri-into-a-native-path.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Paths and buffers](README.md#paths-and-buffers)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - performance-optimization
+tags: [timing, cpu-time]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ small performance differences.
 <!-- catalog:related:start -->
 - [Measure and Freeze Elapsed Time in a Context](measure-and-freeze-elapsed-time-in-a-context.md)
 - [Compute a Process CPU Rate from Two Linux procfs Samples](compute-a-process-cpu-rate-from-two-linux-procfs-samples.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Timing](README.md#timing)
 <!-- catalog:related:end -->

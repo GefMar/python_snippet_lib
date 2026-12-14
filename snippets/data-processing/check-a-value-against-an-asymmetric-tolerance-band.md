@@ -3,6 +3,7 @@ title: "Check a Value Against an Asymmetric Tolerance Band"
 snippet_type: algorithm
 use_cases:
   - validation
+tags: [precision-and-rounding, tolerance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -163,18 +164,19 @@ assert (
 
 ## Trade-offs and Limitations
 
-Relative margins use the reference magnitude, and the absolute tolerance is a
-floor via `max`, not an additional amount. Ratios above one are allowed because
-some domains intentionally permit changes larger than the baseline. This is a
+Relative margins use the reference magnitude, and the absolute tolerance is a floor
+via `max`, not an additional amount. Ratios above one are allowed because some
+domains intentionally permit changes larger than the baseline. This is a
 single-point deterministic rule, not a confidence interval, trend detector, or
-missing-reference policy. Floating-point rounding can affect values extremely
-close to a boundary; use `Decimal` or integer minor units when exact business
-arithmetic is required. Configuration lookup and per-key overrides should stay
-outside this numeric primitive.
+missing-reference policy. Floating-point rounding can affect values extremely close
+to a boundary; use `Decimal` or integer minor units when exact business arithmetic
+is required. Use the same units for both measurements and the absolute tolerance.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Calculate a Symmetrically Trimmed Mean](../machine-learning-statistics/calculate-a-symmetrically-trimmed-mean.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

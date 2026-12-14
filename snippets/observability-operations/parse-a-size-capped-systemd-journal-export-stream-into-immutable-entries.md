@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [log-files, systemd]
 tested_python:
   - "3.13"
   - "3.14"
@@ -20,7 +21,7 @@ related:
 
 ## Idea and Problem
 
-Parse one complete bounded systemd Journal Export byte stream while preserving field order, duplicate names, binary values, and transport metadata.
+Read systemd Journal Export records without losing repeated fields, binary values or field order.
 
 Journal Export uses readable `NAME=VALUE` lines for valid non-control UTF-8
 values and length-framed records for other bytes. A blank LF line closes each
@@ -29,10 +30,8 @@ truncated framing or resource-limit failures from exposing a partial prefix.
 
 ## When to Use
 
-Use this parser after a trusted acquisition boundary has captured one complete
-`journalctl --output=export` stream of at most one MiB. It fits deterministic
-fixtures, small diagnostic transfers, and adapters that must retain repeated
-fields or distinguish their original text and binary encodings.
+Capture the complete `journalctl --output=export` stream first. The size limit is
+one MiB. Repeated fields and binary values retain their original encoding.
 
 This is the Journal Export transfer format, not the native journal file format.
 Use systemd's supported readers when files must be discovered, followed,
@@ -255,5 +254,7 @@ entries into the journal.
 <!-- catalog:related:start -->
 - [Read a Bounded Log Delta Across One Rename-Based Rotation](read-a-bounded-log-delta-across-one-rename-based-rotation.md)
 - [Recover a Verified Prefix from a Bounded CRC-Framed Byte Log](../storage-databases/recover-a-verified-prefix-from-a-bounded-crc-framed-byte-log.md)
-- [Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks](../data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
+- [Parse Fixed-Width ASCII Records Across Chunk Boundaries](../data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Log files](README.md#log-files)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - persistence
   - testing
+tags: [fixtures, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,12 @@ failed, while a query after the action checks which rows remain.
 
 ## When to Use
 
-Use this with a dedicated, short-lived connection and synthetic data. Reserve
-the connection's empty trace callback slot for one scope and keep the
-connection open until the scope ends. The example selects `autocommit=False`,
-so a commit or rollback starts another transaction. Tests with a different
-transaction mode need different trace expectations.
+Trace transaction boundaries on a short-lived SQLite connection dedicated to a
+test with synthetic data. Reserve the connection's empty trace callback slot
+for one scope and keep the connection open until the scope ends. The example
+selects `autocommit=False`, so a commit or rollback starts another
+transaction. Tests with a different transaction mode need different trace
+expectations.
 
 ## Implementation
 
@@ -107,4 +109,6 @@ succeeded or provide an audit log.
 <!-- catalog:related:start -->
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](../storage-databases/scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
 - [Commit One SQLite Item Mutation and Its Checkpoint Atomically](../storage-databases/commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - configuration
   - persistence
+tags: [sqlite-transactions, upsert, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -96,4 +97,6 @@ existing value even if a caller has stale information.
 <!-- catalog:related:start -->
 - [Compare Direct and Triggered SQLite Row Changes for One Write](compare-direct-and-triggered-sqlite-row-changes-for-one-write.md)
 - [Enforce One Active SQLite Row per Key with a Partial Unique Index](enforce-one-active-sqlite-row-per-key-with-a-partial-unique-index.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

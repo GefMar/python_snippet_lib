@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, manhattan-distance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,6 +90,8 @@ distance require different optimization rules.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Select the Lower Weighted Median of Bounded Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
+- [Select the Lower Weighted Median of Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
 - [Compute an Exact Area Centroid for a Simple Integer Polygon](compute-an-exact-area-centroid-for-a-simple-integer-polygon.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

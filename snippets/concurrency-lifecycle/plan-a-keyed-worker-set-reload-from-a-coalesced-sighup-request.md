@@ -5,6 +5,7 @@ use_cases:
   - automation
   - concurrency-control
   - lifecycle-management
+tags: [processes, sighup]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Turn one level-triggered reload request and two bounded worker-name snapshots into a frozen plan without reading configuration or touching any worker.
+Compare worker names before and after a reload request to plan membership changes without stopping any workers.
 
 A module boolean lets a minimal SIGHUP handler record intent without acquiring
 a Python lock. Several requests before the main-thread coordinator reaches a
@@ -27,12 +28,11 @@ names that must stop.
 
 ## When to Use
 
-Use this pattern in a Unix daemon whose worker membership is keyed by stable
-names and reconciled by one lifecycle owner. The owner keeps the exact current
-tuple, but it must load and validate the desired tuple only after
-`take_coalesced_reload_request()` returns true. The configuration publisher
-must complete its atomic replacement before sending SIGHUP. The owner must
-also define how workers start, become visible, stop, and report failures.
+In a Unix daemon, let one coordinator reconcile membership by stable worker names.
+The owner keeps the exact current tuple, but it must load and validate the desired
+tuple only after `take_coalesced_reload_request()` returns true. The configuration
+publisher must complete its atomic replacement before sending SIGHUP. The owner
+must also define how workers start, become visible, stop, and report failures.
 
 Use a queue or counter when every request must be processed separately. Use a
 supervisor or service manager when the safer reload policy is to replace the
@@ -199,5 +199,7 @@ retry. Those policies cannot be made safe by this pure plan alone.
 
 <!-- catalog:related:start -->
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

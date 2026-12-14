@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, nested-fields]
 tested_python:
   - "3.14"
 dependencies: []
@@ -195,15 +196,13 @@ assert (
 
 ## Trade-offs and Limitations
 
-The result is materialized and rows can have different keys because missing
-columns are omitted. Required omissions are audited rather than raised; the
-caller decides whether the batch may proceed. A list, scalar, or `None`
-encountered before the end of a path counts as missing, while a list at the end
-is retained as one leaf. Mapping containers are read without mutation, but
-selected leaves are shared by reference and may remain mutable. The recipe
-does not validate leaf types, parse string paths, traverse arrays, flatten
-arbitrary structures, preserve mapping subclasses, or detect changes to a
-custom mapping during iteration.
+The result is materialized and rows can have different keys because missing columns
+are omitted. Required omissions are audited rather than raised; the caller decides
+whether the batch may proceed. A list, scalar, or `None` encountered before the end
+of a path counts as missing, while a list at the end is retained as one leaf.
+Mapping containers are read without mutation, but selected leaves are shared by
+reference and may remain mutable. Only mappings can supply intermediate keys. Use an
+explicit list operation for paths that cross an array.
 
 ## Related Snippets
 
@@ -211,4 +210,6 @@ custom mapping during iteration.
 - [Get Nested Values with a Validated Dot Path](../configuration-serialization/get-nested-values-with-a-validated-dot-path.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
 - [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](../python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

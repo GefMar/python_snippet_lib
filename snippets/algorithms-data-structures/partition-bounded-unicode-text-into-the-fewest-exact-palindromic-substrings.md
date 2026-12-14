@@ -1,9 +1,10 @@
 ---
-title: "Partition Bounded Unicode Text into the Fewest Exact Palindromic Substrings"
+title: "Partition Unicode Text into the Fewest Exact Palindromic Substrings"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [string-matching, palindromes]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md
 ---
 
-# Partition Bounded Unicode Text into the Fewest Exact Palindromic Substrings
+# Partition Unicode Text into the Fewest Exact Palindromic Substrings
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ produces the lexicographically smallest complete tuple of end offsets.
 
 ## When to Use
 
-Use this algorithm when every code point must belong to exactly one contiguous
+Use palindrome partitioning when every code point must belong to exactly one contiguous
 piece, each piece must read identically in both directions, and reproducible
 ties matter. Returning both half-open spans and substrings is convenient for
 small text-segmentation diagnostics, exact test fixtures, and later processing
@@ -187,16 +188,17 @@ time. The byte-backed palindrome table uses `O(n²)` bytes; the DP arrays,
 spans, and detached substrings add `O(n)` bounded storage. This is appropriate
 for the explicit 1,024-code-point limit, but not for large or streaming text.
 
-The tie rule minimizes the tuple of exclusive code-point ends only after
-minimizing piece count. It does not minimize substring values or byte offsets.
-The result is case-sensitive and normalization-sensitive, rejects lone
-surrogates, and does not enumerate every optimum, operate on grapheme clusters,
-or perform approximate palindrome matching.
+The tie rule minimizes the tuple of exclusive code-point ends only after minimizing
+piece count. It does not minimize substring values or byte offsets. Matching is
+case-sensitive and rejects lone surrogates. Normalizing the string first may change
+both the optimal cuts and their offsets.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find the Leftmost Longest Exact Text Palindrome with Manacher's Algorithm](find-the-leftmost-longest-exact-text-palindrome-with-manachers-algorithm.md)
-- [Count Distinct Non-Empty Palindromic Substrings of Bounded Unicode Text with a Palindromic Tree](count-distinct-non-empty-palindromic-substrings-of-bounded-unicode-text-with-a-palindromic-tree.md)
-- [Compute the Longest Palindromic Subsequence Length of Bounded Unicode Text](compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md)
+- [Count Distinct Non-Empty Palindromic Substrings of Unicode Text with a Palindromic Tree](count-distinct-non-empty-palindromic-substrings-of-bounded-unicode-text-with-a-palindromic-tree.md)
+- [Compute the Longest Palindromic Subsequence Length of Unicode Text](compute-the-longest-palindromic-subsequence-length-of-bounded-unicode-text.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Inspect Declared Overload Signatures Without Calling the Implementation"
 snippet_type: recipe
 use_cases:
   - interoperability
+tags: [typing-and-introspection, overload, inspect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,9 +24,9 @@ signature. Request annotations as strings for display.
 
 ## When to Use
 
-Use this for documentation or diagnostics on trusted Python functions with
-overloads declared at runtime. The implementation and declarations must
-already be loaded. No call to the function body is needed.
+Generate documentation or diagnostics for trusted functions whose overload
+declarations are available at runtime. The implementation and declarations
+must already be loaded. No call to the function body is needed.
 
 ## Implementation
 
@@ -85,4 +86,6 @@ The annotation format used here requires Python 3.14.
 <!-- catalog:related:start -->
 - [Inspect Trusted Runtime Annotations while Preserving Unresolved Names](inspect-trusted-runtime-annotations-while-preserving-unresolved-names.md)
 - [Bind Call Arguments and Materialize Defaults from a Signature](bind-call-arguments-and-materialize-defaults-from-a-signature.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

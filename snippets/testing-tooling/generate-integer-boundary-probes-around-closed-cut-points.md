@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, boundary-values]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ irrelevant.
 
 ## When to Use
 
-Use these probes when a bounded integer function has reviewed cut points where
-validation, classification, or calculation behavior can change. The returned
-tuple is useful as one input axis for focused unit tests, especially when the
-full signed range is too large to enumerate.
+Probe the integers just below, at and above each point where a validator or
+classifier changes behavior. The returned tuple is useful as one input axis
+for focused unit tests, especially when the full signed range is too large to
+enumerate.
 
 Keep expected results in an independent test oracle. Add representative
 interior values when behavior can vary away from the declared boundaries, and
@@ -167,7 +168,9 @@ boundaries, property-based strategies, or combinatorial cross-products.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
 - [Generate a Seeded Metric with Bounded Flapping Runs](generate-a-seeded-metric-with-bounded-flapping-runs.md)
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
+tags: [iterators, lookahead, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -88,4 +89,6 @@ it yourself, including on early exit.
 <!-- catalog:related:start -->
 - [Split a One-Shot Iterable Before a Matching Item](split-a-one-shot-iterable-before-a-matching-item.md)
 - [Preview a Finite Stream with Disjoint Head and Tail Samples](../data-processing/preview-a-finite-stream-with-disjoint-head-and-tail-samples.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

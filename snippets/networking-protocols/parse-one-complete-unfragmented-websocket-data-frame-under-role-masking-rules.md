@@ -6,6 +6,7 @@ use_cases:
   - networking
   - parsing
   - validation
+tags: [websocket, masking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Decode exactly one complete WebSocket text or binary frame while enforcing the sender's masking direction and the canonical wire length.
+Decode an unfragmented WebSocket data frame and check that masking matches the sender's role.
 
 The parser admits a deliberately closed no-extensions profile: `FIN` is set,
 reserved bits are clear, and the opcode is text or binary. It validates the
@@ -28,10 +29,10 @@ Client frames require a four-byte mask; server frames must not carry one.
 
 ## When to Use
 
-Use this recipe in protocol tests, diagnostic tooling, or a small boundary that
-already knows the sender role and receives exactly one materialized data frame.
-It handles the RFC 6455 length encodings through a locally capped 64 KiB
-payload and validates a complete text message as strict UTF-8.
+Start with the complete data frame and the sender's role, for example when
+diagnosing a masking error. It handles the RFC 6455 length encodings through a
+locally capped 64 KiB payload and validates a complete text message as strict
+UTF-8.
 
 Use a maintained WebSocket implementation for a live connection. Real peers
 need HTTP upgrade handling, incremental reads, fragmentation, control-frame
@@ -236,7 +237,9 @@ message's trustworthiness or application semantics.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse and Render One Bounded WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md)
+- [Parse and Render One WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md)
 - [Encode and Decode One Canonical Size-Capped Netstring](encode-and-decode-one-canonical-size-capped-netstring.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [WebSocket](README.md#websocket)
 <!-- catalog:related:end -->

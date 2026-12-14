@@ -1,10 +1,11 @@
 ---
-title: "Drain Bounded Deferred Writes Outside the Queue Lock"
+title: "Drain Deferred Writes Outside the Queue Lock"
 snippet_type: pattern
 use_cases:
   - concurrency-control
   - networking
   - resource-management
+tags: [queues-and-scheduling, deferred-writes, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md
 ---
 
-# Drain Bounded Deferred Writes Outside the Queue Lock
+# Drain Deferred Writes Outside the Queue Lock
 
 ## Idea and Problem
 
@@ -248,4 +249,6 @@ enqueue later frames, but it must not re-enter `drain()`.
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
 - [Process Log Records in a Background Thread with QueueListener](../observability-operations/process-log-records-in-a-background-thread-with-queuelistener.md)
 - [Wait for Named Queue Conditions Under One Monotonic Deadline](../testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Interpolate a Global Polynomial Exactly from Bounded Integer Points"
+title: "Interpolate a Global Polynomial Exactly from Integer Points"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [polynomials-and-matrices, interpolation, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md
 ---
 
-# Interpolate a Global Polynomial Exactly from Bounded Integer Points
+# Interpolate a Global Polynomial Exactly from Integer Points
 
 ## Idea and Problem
 
@@ -275,17 +276,18 @@ x-coordinates; multiplication, division, and GCD reduction therefore cost more
 as their operands widen. Signed 64-bit input bounds do not bound the exact
 coefficient widths to 64 bits.
 
-One point produces a constant polynomial. Internal zero coefficients remain in
-their degree positions, while high trailing zeroes are removed and the zero
-polynomial is represented as `(Fraction(0),)`. Input order does not affect the
-result. The function does not evaluate separate query points, accept duplicate
-x-coordinates or floating values, construct piecewise curves or splines, fit
-noisy data, or make high-degree interpolation and extrapolation a sound model.
+One point produces a constant polynomial. Internal zero coefficients remain in their
+degree positions, while high trailing zeroes are removed and the zero polynomial is
+represented as `(Fraction(0),)`. Input order does not affect the result. Exact
+interpolation reproduces any noise in the observations. Between points, a
+high-degree polynomial can swing well outside the observed range.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Interpolate Increasing Integer Time-Series Points Exactly](../data-processing/interpolate-increasing-integer-time-series-points-exactly.md)
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
-- [Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+- [Fit an Exact Ordinary Least-Squares Line to Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute Bounded HTTP Current Age and Explicit Freshness from Parsed Metadata"
+title: "Compute HTTP Current Age and Explicit Freshness from Parsed Metadata"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - validation
+tags: [http-caching, freshness]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - build-a-canonical-http-origin-key.md
 ---
 
-# Compute Bounded HTTP Current Age and Explicit Freshness from Parsed Metadata
+# Compute HTTP Current Age and Explicit Freshness from Parsed Metadata
 
 ## Idea and Problem
 
-Compute the HTTP current-age equation and one explicit freshness lifetime from already parsed response metadata while preserving every intermediate value for inspection.
+Compute the age and freshness lifetime of an HTTP response and keep the intermediate values for diagnostics.
 
 The age calculation adds response delay to a received `Age` value, compares
 that corrected value with apparent age, and then adds resident time. Freshness
@@ -29,10 +30,9 @@ indeterminate freshness result instead of a guessed heuristic.
 
 ## When to Use
 
-Use this recipe after a strict HTTP parser has converted the relevant dates and
-delta-seconds into bounded integer seconds. It is useful in a small cache
-adapter, a conformance fixture, or a diagnostic path that needs to show exactly
-how a response age and explicit lifetime were derived.
+Parse dates and delta-seconds into integer seconds before comparing cached
+responses. Inspect the intermediate age calculation when two caches disagree about
+freshness.
 
 Keep cacheability, request directives, validators, warning generation, stale
 serving, clock acquisition, and field parsing outside this function. Those
@@ -402,7 +402,9 @@ honor request controls, perform validation, or authorize serving stale content.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Response Cache-Control Field Under a Closed Profile](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
+- [Parse Cache-Control Response Headers and Reject Unknown Directives](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
 - [Apply an HTTP Patch Only When a Strong ETag Still Matches](apply-an-http-patch-only-when-a-strong-etag-still-matches.md)
 - [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP caching](README.md#http-caching)
 <!-- catalog:related:end -->

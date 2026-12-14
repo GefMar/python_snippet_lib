@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - validation
+tags: [sqlite-schema, unique-index, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ check.
 
 ## When to Use
 
-Use this pattern for a SQLite table where each row belongs to a non-null key
-and one explicit row predicate defines whether it is active. Use a connection
-with default result converters and a linked SQLite version of at least 3.35
-for `RETURNING`. The caller controls commits and rollbacks.
+The key must be non-null, and a single row predicate must identify active
+assignments. Use a connection with default result converters and a linked SQLite
+version of at least 3.35 for `RETURNING`. The caller controls commits and
+rollbacks.
 
 ## Implementation
 
@@ -134,4 +135,6 @@ should be unique across the whole table.
 <!-- catalog:related:start -->
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite schema](README.md#sqlite-schema)
 <!-- catalog:related:end -->

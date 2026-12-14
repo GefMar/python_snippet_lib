@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [flows-and-matching, nearest-neighbors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -202,4 +203,6 @@ and does not provide cosine, approximate, or learned-distance semantics.
 
 <!-- catalog:related:start -->
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

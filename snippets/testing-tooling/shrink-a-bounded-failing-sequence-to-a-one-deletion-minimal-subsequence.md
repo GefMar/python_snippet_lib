@@ -1,9 +1,10 @@
 ---
-title: "Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence"
+title: "Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, shrinking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - extract-bounded-native-test-failure-highlights.md
 ---
 
-# Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence
+# Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence
 
 ## Idea and Problem
 
@@ -26,10 +27,10 @@ back onto the supplied sequence.
 
 ## When to Use
 
-Use this reducer for small, immutable sequences whose failure depends on an
-interaction among steps, such as a state-machine trace or a generated command
-sequence. The predicate must be pure, deterministic, and safe to call repeatedly
-with candidate tuples, including the empty tuple.
+Minimize a short failing trace when a bug depends on interactions between
+steps, such as a sequence of state transitions. The predicate must be pure,
+deterministic, and safe to call repeatedly with candidate tuples, including
+the empty tuple.
 
 Preserve the complete original failure separately. This routine is a bounded
 diagnostic aid, not a replacement for a precise test oracle, and its result is
@@ -161,6 +162,8 @@ outside this contract.
 
 <!-- catalog:related:start -->
 - [Isolate Independently Failing Items by Bisecting a Bounded Batch](../data-processing/isolate-independently-failing-items-by-bisecting-a-bounded-batch.md)
-- [Compare a Bounded Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
-- [Extract Bounded Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
+- [Compare a Text Capture Against a Golden Fixture](compare-a-bounded-text-capture-against-a-golden-fixture.md)
+- [Extract Native-Test Failure Highlights](extract-bounded-native-test-failure-highlights.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

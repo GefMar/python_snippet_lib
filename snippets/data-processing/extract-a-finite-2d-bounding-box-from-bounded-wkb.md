@@ -1,10 +1,11 @@
 ---
-title: "Extract a Finite 2D Bounding Box from Bounded WKB"
+title: "Extract a Finite 2D Bounding Box from WKB"
 snippet_type: integration
 use_cases:
   - data-transformation
   - parsing
   - validation
+tags: [parsing, wkb, shapely]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,7 +17,7 @@ related:
   - ../algorithms-data-structures/map-points-between-rectangular-coordinate-spaces.md
 ---
 
-# Extract a Finite 2D Bounding Box from Bounded WKB
+# Extract a Finite 2D Bounding Box from WKB
 
 ## Idea and Problem
 
@@ -29,7 +30,7 @@ before constructing the result.
 
 ## When to Use
 
-Use this integration after a transport or record parser has isolated exactly
+Use the WKB reader after a transport or record parser has isolated exactly
 one binary WKB value in memory. The payload must be an exact non-empty `bytes`
 object no larger than the fixed cap. Both little-endian and big-endian WKB are
 accepted when Shapely 2.1.2 supports the encoded geometry type.
@@ -160,6 +161,8 @@ buffers, hexadecimal strings, and `bytes` subclasses are rejected.
 
 <!-- catalog:related:start -->
 - [Collect Expected Parse Failures Without Stopping a Batch](collect-expected-parse-failures-without-stopping-a-batch.md)
-- [Read a Bounded Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
+- [Read a Range from Non-Overlapping Byte Segments](../algorithms-data-structures/read-a-bounded-range-from-non-overlapping-byte-segments.md)
 - [Map Points Between Rectangular Coordinate Spaces](../algorithms-data-structures/map-points-between-rectangular-coordinate-spaces.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

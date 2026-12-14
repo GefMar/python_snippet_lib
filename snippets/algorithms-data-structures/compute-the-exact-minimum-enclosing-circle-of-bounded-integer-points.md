@@ -1,9 +1,10 @@
 ---
-title: "Compute the Exact Minimum Enclosing Circle of Bounded Integer Points"
+title: "Compute the Exact Minimum Enclosing Circle of Integer Points"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, enclosing-circle, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md
 ---
 
-# Compute the Exact Minimum Enclosing Circle of Bounded Integer Points
+# Compute the Exact Minimum Enclosing Circle of Integer Points
 
 ## Idea and Problem
 
@@ -199,16 +200,17 @@ and each candidate performs an `O(U)` containment scan. The resulting
 and candidate storage use `O(U)` auxiliary memory.
 
 Rational arithmetic can produce large numerators and denominators near the
-coordinate bounds. The function returns squared radius because an exact radius
-would often require an irrational representation. It does not expose boundary
-support points, approximate tolerances, a streaming update, randomized
-expected-linear performance, weighted disks, three-dimensional spheres, or a
-large-input spatial optimization.
+coordinate bounds. The function returns squared radius because an exact radius would
+often require an irrational representation. The disk describes the whole set. A
+single distant outlier can determine its radius, so this is not a robust estimate of
+the central spread.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
-- [Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
-- [Find the Canonical Farthest Pair of Bounded Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Find a Closest Pair of Integer Points with Earliest Index-Pair Ties](find-a-closest-pair-of-bounded-integer-points-with-earliest-index-pair-ties.md)
+- [Find the Canonical Farthest Pair of Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

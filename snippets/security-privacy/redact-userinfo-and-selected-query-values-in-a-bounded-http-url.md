@@ -1,10 +1,11 @@
 ---
-title: "Redact Userinfo and Selected Query Values in a Bounded HTTP URL"
+title: "Redact Userinfo and Selected Query Values in an HTTP URL"
 snippet_type: recipe
 use_cases:
   - observability
   - security
   - validation
+tags: [redaction, query-string, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - create-and-verify-a-short-lived-hmac-download-url.md
 ---
 
-# Redact Userinfo and Selected Query Values in a Bounded HTTP URL
+# Redact Userinfo and Selected Query Values in an HTTP URL
 
 ## Idea and Problem
 
-Produce bounded diagnostic text for a strict HTTP(S) URL without retaining authority credentials, a fragment, or values of explicitly sensitive query fields.
+Prepare an HTTP or HTTPS URL for logging by removing credentials and fragments and masking selected query values.
 
 The boundary validates a closed visible-ASCII URI profile before separating
 components. Query names are percent-decoded as strict UTF-8 only for policy
@@ -28,10 +29,9 @@ space semantics.
 
 ## When to Use
 
-Use this recipe immediately before bounded diagnostic logging when callers
-already know which query names are sensitive. It handles absolute `http` and
-`https` text, bracketed IPv6 authorities, optional numeric ports, duplicate
-query fields, and percent-encoded UTF-8 names.
+Decide which query names may contain secrets before logging a URL. The parser
+handles absolute `http` and `https` text, bracketed IPv6 authorities, optional
+numeric ports, duplicate query fields, and percent-encoded UTF-8 names.
 
 The returned string is a diagnostic view, not a URL to authorize, compare,
 store as identity, or send in a request. The policy cannot discover secrets in
@@ -297,7 +297,9 @@ query fields, secret discovery, request execution, or canonicalization policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](../networking-protocols/parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
+- [Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](../networking-protocols/parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
 - [Separate Executable and Redacted Views of a Command Argument Vector](separate-executable-and-redacted-views-of-a-command-argument-vector.md)
 - [Create and Verify a Short-Lived HMAC Download URL](create-and-verify-a-short-lived-hmac-download-url.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

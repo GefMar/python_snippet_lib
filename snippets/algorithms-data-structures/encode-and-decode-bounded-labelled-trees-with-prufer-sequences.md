@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode Bounded Labelled Trees with Prüfer Sequences"
+title: "Encode and Decode Labelled Trees with Prüfer Sequences"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [trees, prufer-code, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-exact-unweighted-distance-sums-for-every-vertex-of-a-bounded-tree.md
 ---
 
-# Encode and Decode Bounded Labelled Trees with Prüfer Sequences
+# Encode and Decode Labelled Trees with Prüfer Sequences
 
 ## Idea and Problem
 
@@ -297,7 +298,9 @@ updates or unlabelled-tree equivalence.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Canonical Diameter Path in a Bounded Undirected Tree](find-a-canonical-diameter-path-in-a-bounded-undirected-tree.md)
-- [Find Every Centroid of a Bounded Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
-- [Compute Exact Unweighted Distance Sums for Every Vertex of a Bounded Tree](compute-exact-unweighted-distance-sums-for-every-vertex-of-a-bounded-tree.md)
+- [Find a Canonical Diameter Path in an Undirected Tree](find-a-canonical-diameter-path-in-a-bounded-undirected-tree.md)
+- [Find Every Centroid of an Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
+- [Compute Exact Unweighted Distance Sums for Every Vertex of a Tree](compute-exact-unweighted-distance-sums-for-every-vertex-of-a-bounded-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

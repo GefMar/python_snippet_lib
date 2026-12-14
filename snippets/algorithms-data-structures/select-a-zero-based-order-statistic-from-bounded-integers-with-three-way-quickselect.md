@@ -1,10 +1,11 @@
 ---
-title: "Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect"
+title: "Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, quickselect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md
 ---
 
-# Select a Zero-Based Order Statistic from Bounded Integers with Three-Way Quickselect
+# Select a Zero-Based Order Statistic from Integers with Three-Way Quickselect
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ immediately instead of repeatedly partitioning equal values.
 
 ## When to Use
 
-Use this function when one order statistic is needed from a bounded snapshot
+Use quickselect when one order statistic is needed from a bounded snapshot
 of integers and record identity or stable ordering does not matter. Typical
 examples include selecting a raw percentile rank, a threshold candidate, or a
 median value before a separate domain-specific calculation.
@@ -167,19 +168,19 @@ active region and uses constant state beyond the working copy. The copy uses
 `O(n)` memory and preserves the caller's tuple.
 
 The middle-position pivot is deterministic; it is not a randomized or
-median-of-medians guarantee. Some input arrangements can repeatedly produce
-highly unbalanced partitions, making total running time `O(n**2)`. This page
-therefore makes no unconditional expected-linear-time claim.
+median-of-medians guarantee. Some input arrangements can repeatedly produce highly
+unbalanced partitions, making total running time `O(n**2)`.
 
-The function accepts 1-65,536 exact signed 64-bit non-Boolean integers and one
-valid exact rank. It returns a value, not a particular equal record. It does
-not preserve stable identities, select multiple ranks in one pass, accept a
-key function, mutate the input, or protect against adversarial worst cases.
+The function accepts 1-65,536 exact signed 64-bit non-Boolean integers and one valid
+exact rank. It returns a value, not a particular equal record. Sorting once may be
+preferable when you need several ranks from the same input.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Select the Stable K Smallest Bounded Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
+- [Select the Stable K Smallest Records with a Max-Heap](select-the-stable-k-smallest-bounded-records-with-a-max-heap.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](../machine-learning-statistics/compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
-- [Select the Lower Weighted Median of Bounded Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
+- [Select the Lower Weighted Median of Integer Observations](../machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

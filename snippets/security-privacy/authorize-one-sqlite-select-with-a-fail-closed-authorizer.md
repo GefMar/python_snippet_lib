@@ -5,6 +5,7 @@ use_cases:
   - persistence
   - security
   - validation
+tags: [authorization, sqlite]
 tested_python:
   - "3.13"
   - "3.14"
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Execute one bounded SQLite SELECT while a fail-closed authorizer permits only named main-database columns and optional named functions.
+Restrict a SQLite SELECT to approved columns and functions using a connection authorizer.
 
 SQLite calls an authorizer while it prepares operations. The callback below
 returns `SQLITE_OK` only for `SQLITE_SELECT`, explicitly listed
@@ -35,13 +36,13 @@ and SQLite scalar values bounded.
 
 ## When to Use
 
-Use this recipe for one direct read over a trusted SQLite schema when a closed
-table-column policy is more appropriate than reviewing every possible query
-shape. The caller must own a dedicated, non-concurrent connection with no
-active transaction, no previous authorizer, and the default tuple-row and text
-factories. The function also verifies that `main` is the connection's only
-database, excluding pre-attached and temporary schemas whose synthetic
-no-column read events SQLite cannot always distinguish by database name.
+Choose this for a direct read over a trusted schema when access depends on which
+columns are read rather than which rows match. The caller must own a dedicated,
+non-concurrent connection with no active transaction, no previous authorizer, and
+the default tuple-row and text factories. The function also verifies that `main`
+is the connection's only database, excluding pre-attached and temporary schemas
+whose synthetic no-column read events SQLite cannot always distinguish by database
+name.
 
 An empty column name can authorize a table read such as `count(*)` over an
 explicitly `main`-qualified table, but only when that exact `(table, "")` pair
@@ -463,11 +464,9 @@ excluded by the connection precondition. Custom collations and hostile or
 virtual-table schemas can execute code through mechanisms that this closed
 opcode list does not model.
 
-An authorizer is not a CPU, elapsed-time, recursion, temporary-storage, or
-memory sandbox. This helper deliberately has no progress handler or SQLite
-connection hardening profile; those are separate policies taught by the
-related snippets. It also accepts only a direct `SELECT` prefix, so comments,
-`WITH`, `EXPLAIN`, and other top-level forms are outside the contract.
+An authorizer is not a CPU, elapsed-time, recursion, temporary-storage, or memory
+sandbox. Set execution limits separately. The query must start with `SELECT`, so
+comments, `WITH`, `EXPLAIN`, and other top-level forms are outside the contract.
 
 SQLite exposes no getter for a connection's current authorizer. The caller
 must therefore supply a connection with no prior authorizer: this function
@@ -482,5 +481,7 @@ event cannot cross a schema boundary.
 <!-- catalog:related:start -->
 - [Execute a Trusted SQLite Query Under Progress-Callback and Row Caps](../storage-databases/execute-a-trusted-sqlite-query-under-progress-callback-and-row-caps.md)
 - [Open a Verified Read-Only SQLite Connection Under a Closed Hardening Profile](../storage-databases/open-a-verified-read-only-sqlite-connection-under-a-closed-hardening-profile.md)
-- [Compile a Bounded T-String into SQLite Qmark SQL and Parameters](../storage-databases/compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+- [Compile a T-String into SQLite Qmark SQL and Parameters](../storage-databases/compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authorization](README.md#authorization)
 <!-- catalog:related:end -->

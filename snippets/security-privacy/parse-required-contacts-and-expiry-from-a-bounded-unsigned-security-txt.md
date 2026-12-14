@@ -1,11 +1,12 @@
 ---
-title: "Parse Required Contacts and Expiry from a Bounded Unsigned security.txt"
+title: "Parse Required Contacts and Expiry from an Unsigned security.txt"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - security
   - validation
+tags: [files-and-paths, security-txt, expiry]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - verify-a-bounded-byte-stream-before-returning-its-payload.md
 ---
 
-# Parse Required Contacts and Expiry from a Bounded Unsigned security.txt
+# Parse Required Contacts and Expiry from an Unsigned security.txt
 
 ## Idea and Problem
 
-Extract the required contact and expiry evidence from one bounded unsigned security.txt document while preserving its ordered fields.
+Read contact and expiry fields from an unsigned security.txt document without losing field order.
 
 RFC 9116 requires at least one `Contact` field and exactly one `Expires` field.
 This closed ASCII subset of UTF-8 validates complete LF or CRLF framing, field
@@ -29,10 +30,9 @@ contact order remains significant.
 
 ## When to Use
 
-Use this parser after a caller has retrieved one small unsigned `security.txt`
-resource and needs deterministic core fields before presenting disclosure
-options. It is suitable for inventory, validation, and diagnostics where a
-closed accepted subset is preferable to permissive text splitting.
+Fetch the document separately before displaying its disclosure contacts and expiry
+date. It is suitable for inventory, validation, and diagnostics where a closed
+accepted subset is preferable to permissive text splitting.
 
 Use a standards-complete implementation when OpenPGP cleartext signatures,
 full Net-Unicode, every RFC 3986 URI edge case, or complete BCP 47 language-tag
@@ -425,6 +425,8 @@ retrieval and trust policy succeeds.
 
 <!-- catalog:related:start -->
 - [Parse a Closed RFC 3339 Timestamp Subset into an Aware Datetime](../configuration-serialization/parse-a-closed-rfc-3339-timestamp-subset-into-an-aware-datetime.md)
-- [Resolve a Bounded Relative HTTP Reference under a Same-Origin Policy](resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md)
+- [Resolve a Relative HTTP Reference under a Same-Origin Policy](resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md)
 - [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

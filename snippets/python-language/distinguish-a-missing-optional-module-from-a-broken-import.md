@@ -3,6 +3,7 @@ title: "Distinguish a Missing Optional Module from a Broken Import"
 snippet_type: recipe
 use_cases:
   - configuration
+tags: [imports-and-packages, optional-imports]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,8 +24,8 @@ their original traceback. Other import failures propagate normally.
 
 ## When to Use
 
-Use this for trusted, known top-level module names when the application
-has an explicit fallback. The name is an import name, not necessarily
+Provide a fallback for a known optional top-level module without masking
+failures inside the module itself. The name is an import name, not necessarily
 the name of an installable distribution.
 
 ## Implementation
@@ -87,5 +88,7 @@ different module; this policy rejects dotted paths.
 
 <!-- catalog:related:start -->
 - [Find a Top-Level Module Candidate Without Importing It](../testing-tooling/find-a-top-level-module-candidate-without-importing-it.md)
-- [Load Bounded Trusted Extension Factories by One Entry Point](load-bounded-trusted-extension-factories-by-one-entry-point.md)
+- [Load a Named Factory from Each Trusted Module](load-bounded-trusted-extension-factories-by-one-entry-point.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Imports and packages](README.md#imports-and-packages)
 <!-- catalog:related:end -->

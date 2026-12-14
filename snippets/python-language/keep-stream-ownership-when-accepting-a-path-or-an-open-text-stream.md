@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - resource-management
+tags: [paths-and-buffers, context-managers]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,9 @@ and the borrowed stream stays open even if the reading operation raises.
 
 ## When to Use
 
-Use this when a reader accepts either a UTF-8 file path or a text stream
-managed by its caller. Enter the scope for each read and give the reader
-exclusive access to the supplied stream while it reads.
+Accept either a UTF-8 path or a caller-owned text stream without closing a
+stream the caller plans to reuse. Enter the scope for each read and give the
+reader exclusive access to the supplied stream while it reads.
 
 ## Implementation
 
@@ -106,5 +107,7 @@ The caller remains responsible for eventually closing borrowed streams.
 
 <!-- catalog:related:start -->
 - [Read CSV from a Borrowed Binary Stream Without Closing It](../data-processing/read-csv-from-a-borrowed-binary-stream-without-closing-it.md)
-- [Hand Off Bounded Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+- [Hand Off Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Paths and buffers](README.md#paths-and-buffers)
 <!-- catalog:related:end -->

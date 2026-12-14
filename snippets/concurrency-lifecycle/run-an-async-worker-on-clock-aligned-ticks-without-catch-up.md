@@ -5,6 +5,7 @@ use_cases:
   - automation
   - concurrency-control
   - lifecycle-management
+tags: [queues-and-scheduling, periodic-jobs, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Run one asynchronous worker on shared wall-clock boundaries while skipping missed slots instead of replaying a burst after an overrun.
+Align an async worker to wall-clock boundaries and skip missed ticks after a slow run.
 
 Each call receives the timestamp of its scheduled boundary. The loop waits for
 the first future boundary, invokes at most one worker at a time, then computes
@@ -27,12 +28,11 @@ ends idle waiting, and the returned report makes skipped slots visible.
 
 ## When to Use
 
-Use this pattern for cooperative in-process maintenance whose executions must
-align across processes or hosts, such as a lightweight sample or refresh every
-minute. The worker must tolerate occasional skipped slots, and the system wall
-clock must be an acceptable source of alignment. Use a durable scheduler when
-every occurrence must run, survives process restarts, or needs distributed
-ownership.
+For example, several hosts can sample a metric on the minute without replaying
+samples after a pause. The worker must tolerate occasional skipped slots, and the
+system wall clock must be an acceptable source of alignment. Use a durable
+scheduler when every occurrence must run, survives process restarts, or needs
+distributed ownership.
 
 ## Implementation
 
@@ -225,4 +225,6 @@ timing semantics.
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

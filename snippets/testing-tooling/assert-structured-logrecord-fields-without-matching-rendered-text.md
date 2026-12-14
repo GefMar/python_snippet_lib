@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - observability
   - testing
+tags: [behavioral-checks, logging]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,10 @@ structured field passed through `extra`, rather than a rendered string.
 
 ## When to Use
 
-Use this when a test controls a dedicated logger and needs to verify a
-structured event. For example, check that a retry retains its job identifier
-and attempt number even if someone changes the human-readable message.
+Assert fields on a `LogRecord` rather than matching a formatted message when a
+test controls a dedicated logger. For example, check that a retry retains its
+job identifier and attempt number even if someone changes the human-readable
+message.
 
 ## Implementation
 
@@ -101,4 +103,6 @@ them.
 <!-- catalog:related:start -->
 - [Capture a Scoped Tail of Log Messages for a Failing Test](../observability-operations/capture-a-scoped-tail-of-log-messages-for-a-failing-test.md)
 - [Scope Structured Log Fields with Context Variables](../observability-operations/scope-structured-log-fields-with-context-variables.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

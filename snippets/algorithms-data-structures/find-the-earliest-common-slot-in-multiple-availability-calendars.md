@@ -5,6 +5,7 @@ use_cases:
   - automation
   - data-transformation
   - resource-management
+tags: [intervals, calendars, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -118,6 +119,8 @@ meetings need additional scheduling policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Join Non-Overlapping Half-Open Validity Intervals by Exact Overlap](../data-processing/join-non-overlapping-half-open-validity-intervals-by-exact-overlap.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

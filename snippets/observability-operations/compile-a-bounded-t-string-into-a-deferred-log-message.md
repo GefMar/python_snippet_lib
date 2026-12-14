@@ -1,9 +1,10 @@
 ---
-title: "Compile a Bounded T-String into a Deferred Log Message"
+title: "Compile a T-String into a Deferred Log Message"
 snippet_type: pattern
 use_cases:
   - observability
   - validation
+tags: [logging, t-strings]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - process-log-records-in-a-background-thread-with-queuelistener.md
 ---
 
-# Compile a Bounded T-String into a Deferred Log Message
+# Compile a T-String into a Deferred Log Message
 
 ## Idea and Problem
 
-Compile a trusted t-string into an immutable percent-style logging message whose values are formatted only when the logging system renders the record.
+Convert a trusted t-string into a logging format string and arguments so rendering can wait until the record is emitted.
 
 A t-string separates its static strings from captured interpolation values.
 Escaping percent signs in the static strings and replacing each interpolation
@@ -27,11 +28,10 @@ remain unchanged.
 
 ## When to Use
 
-Use this pattern on Python 3.14 or newer when application-owned logging calls
-need a small, closed set of scalar values and should avoid formatting those
-values before a log record is rendered. Pass the returned format string and
-arguments separately to a logger, for example with
-`logger.info(message.format_string, *message.arguments)`.
+On Python 3.14 or later, pass simple scalar values when log handlers may discard a
+record before formatting it. Pass the returned format string and arguments
+separately to a logger, for example with `logger.info(message.format_string,
+*message.arguments)`.
 
 Use a structured logging adapter when downstream systems need named fields or
 typed values. Apply separate redaction and line-sanitization policies before
@@ -177,4 +177,6 @@ scalar profile.
 - [Format Log Records as JSON with Explicit Extra Fields](format-log-records-as-json-with-explicit-extra-fields.md)
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
 - [Process Log Records in a Background Thread with QueueListener](process-log-records-in-a-background-thread-with-queuelistener.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Logging](README.md#logging)
 <!-- catalog:related:end -->

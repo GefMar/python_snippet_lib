@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - validation
+tags: [iterators, for-else]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,11 @@ defines it.
 
 ## When to Use
 
-Use this idiom when a search loop performs enough work that a generator passed
-to `next()` would be less clear, and when the team recognizes Python's loop
-`else` semantics. It fits a first-match search that should stop consuming a
-lazy source immediately. Use `next((item for item in items if ...), sentinel)`
-for a simple one-expression lookup.
+Put the not-found path in the loop's `else` clause when a search has several
+steps and a successful match ends with `break`. The loop leaves any remaining
+items in a one-shot iterator untouched. Use
+`next((item for item in items if ...), sentinel)` for a simple one-expression
+lookup.
 
 ## Implementation
 
@@ -119,4 +120,6 @@ an infinite source without a match never returns.
 <!-- catalog:related:start -->
 - [Keep Exception Handlers Narrow with try/else](keep-exception-handlers-narrow-with-try-else.md)
 - [Batch Any Iterable Lazily with itertools.batched](batch-any-iterable-lazily-with-itertools-batched.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

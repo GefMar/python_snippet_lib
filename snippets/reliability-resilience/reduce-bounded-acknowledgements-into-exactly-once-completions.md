@@ -1,9 +1,10 @@
 ---
-title: "Reduce Bounded Acknowledgements into Exactly-Once Completions"
+title: "Reduce Acknowledgements into Exactly-Once Completions"
 snippet_type: algorithm
 use_cases:
   - retry-recovery
   - validation
+tags: [checkpointing, acknowledgements]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,11 +14,11 @@ related:
   - ../concurrency-lifecycle/elect-one-final-releaser-from-bounded-named-leases.md
 ---
 
-# Reduce Bounded Acknowledgements into Exactly-Once Completions
+# Reduce Acknowledgements into Exactly-Once Completions
 
 ## Idea and Problem
 
-Reconcile a complete bounded acknowledgement log into one completion per item and an exact account of what remains missing.
+Reconcile acknowledgements by item and source to find which items are complete and which confirmations are missing.
 
 Acknowledgements can be repeated when a producer retries or a log contains
 duplicates. Treating each item-source pair as a fact makes replay idempotent,
@@ -26,11 +27,10 @@ preserves a deterministic completion order.
 
 ## When to Use
 
-Use this algorithm after a finite acknowledgement history has been collected
-and the complete sets of expected items and required sources are known. IDs
-must be stable conservative ASCII tokens, and input order must be meaningful:
-event order determines first completion, while declaration order determines
-pending and missing-source order.
+Start with the complete acknowledgement history and the sets of expected items and
+required sources. IDs must be stable conservative ASCII tokens, and input order
+must be meaningful: event order determines first completion, while declaration
+order determines pending and missing-source order.
 
 This reducer classifies the supplied log only. Use a separate coordination
 mechanism when callers must wait for acknowledgements that have not arrived.
@@ -229,5 +229,7 @@ must define that boundary separately.
 <!-- catalog:related:start -->
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
 - [Model Independent Blocking Reasons as an Immutable Set](model-independent-blocking-reasons-as-an-immutable-set.md)
-- [Elect One Final Releaser from Bounded Named Leases](../concurrency-lifecycle/elect-one-final-releaser-from-bounded-named-leases.md)
+- [Elect One Final Releaser from Named Leases](../concurrency-lifecycle/elect-one-final-releaser-from-bounded-named-leases.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Checkpointing](README.md#checkpointing)
 <!-- catalog:related:end -->

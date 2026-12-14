@@ -1,10 +1,11 @@
 ---
-title: "Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp"
+title: "Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [flows-and-matching, max-flow]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md
 ---
 
-# Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp
+# Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ flow without requiring a per-edge flow representation.
 
 ## When to Use
 
-Use this algorithm for a small, fully materialized integer-capacity network
+Use Edmonds-Karp for a small, fully materialized integer-capacity network
 when the maximum transferable amount and one canonical minimum-cut partition
 are sufficient. It is useful for bounded allocation, reachability under
 capacity constraints, and deterministic checks where declaration order should
@@ -286,14 +287,16 @@ not retain enough information to report a separate flow for each original
 edge.
 
 The function rejects self-edges, repeated ordered endpoint pairs, zero or float
-capacities, unknown nodes, and equal terminals. It provides no lower bounds,
-costs, multiple terminals, edge-flow decomposition, augmenting paths, dynamic
-updates, persistence, or concurrency control.
+capacities, unknown nodes, and equal terminals. The maximum throughput says nothing
+about the cost of routing it. If two feasible routes have different prices, solve a
+minimum-cost flow problem.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

@@ -3,6 +3,7 @@ title: "Find the Largest Drop and Its First Recovery"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [time-series, drawdown]
 tested_python:
   - "3.14"
 dependencies: []
@@ -65,4 +66,6 @@ The two scans take linear time with constant auxiliary space. The input must rem
 <!-- catalog:related:start -->
 - [Locate Flat and Single-Sample Peaks in an Integer Series](locate-flat-and-single-sample-peaks-in-an-integer-series.md)
 - [Measure Time Above a Threshold Between Linear Samples](measure-time-above-a-threshold-between-linear-samples.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

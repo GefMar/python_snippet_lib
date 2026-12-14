@@ -1,10 +1,11 @@
 ---
-title: "Extract Bounded Field Violations from a google.rpc Status Payload"
+title: "Extract Field Violations from a google.rpc Status Payload"
 snippet_type: integration
 use_cases:
   - networking
   - parsing
   - validation
+tags: [rpc-and-messaging, protobuf]
 tested_python:
   - "3.14"
 dependencies:
@@ -18,11 +19,11 @@ related:
   - ../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md
 ---
 
-# Extract Bounded Field Violations from a google.rpc Status Payload
+# Extract Field Violations from a google.rpc Status Payload
 
 ## Idea and Problem
 
-Decode field-level validation failures from one size-capped serialized Google RPC status value without depending on a live RPC object.
+Extract field-level validation errors from a serialized Google RPC status without a live RPC object.
 
 The parser recognizes at most one packed `google.rpc.BadRequest` detail and
 returns its field violations in wire order. Every other detail is reported by
@@ -31,10 +32,9 @@ visible without dynamic message lookup or accidental interpretation.
 
 ## When to Use
 
-Use this integration after a trusted transport adapter has already extracted a
-serialized status payload and the caller needs structured field problems. Keep
-the returned values as protocol data; decide separately how much text is safe
-to display or log.
+Pass the serialized status extracted by the transport when callers need structured
+violations for individual fields. Keep the returned values as protocol data;
+decide separately how much text is safe to display or log.
 
 Keep transport metadata extraction, retry policy, authentication, localization,
 and user-interface rendering outside this parser. If an API uses a different
@@ -328,7 +328,9 @@ operation should be retried.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md)
+- [Parse a Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [RPC and messaging](README.md#rpc-and-messaging)
 <!-- catalog:related:end -->

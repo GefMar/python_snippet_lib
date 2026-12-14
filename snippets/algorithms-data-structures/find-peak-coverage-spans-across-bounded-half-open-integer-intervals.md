@@ -1,10 +1,11 @@
 ---
-title: "Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals"
+title: "Find Peak Coverage Spans Across Half-Open Integer Intervals"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, sweep-line]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - select-a-maximum-weight-set-of-non-overlapping-half-open-integer-intervals.md
 ---
 
-# Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals
+# Find Peak Coverage Spans Across Half-Open Integer Intervals
 
 ## Idea and Problem
 
@@ -143,15 +144,16 @@ Validation is complete before any endpoint events are created. Sorting at most
 memory. The result is frozen, ascending, disjoint, non-empty, and has a positive
 peak because the contract requires at least one non-empty interval.
 
-The sweep measures coverage depth, not the identities responsible for it.
-Weighted coverage, point-only endpoints, dynamic updates, calendars, capacity
-assignment, resource selection, and conversions from closed or floating-point
-intervals are outside this contract.
+The sweep measures coverage depth, not the identities responsible for it. One
+interval contributes one unit of demand. If bookings need different capacities, sum
+their signed load changes at the endpoints.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
 - [Select a Maximum-Weight Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-weight-set-of-non-overlapping-half-open-integer-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

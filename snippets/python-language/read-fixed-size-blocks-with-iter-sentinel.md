@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - resource-management
   - performance-optimization
+tags: [iterators, sentinel, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,9 @@ and termination logic.
 
 ## When to Use
 
-Use this form with a synchronous binary stream whose `read(size)` method returns
-`b""` only when no more data is available. It is useful when the consumer can
-process one block at a time and should not load the complete payload into
-memory. The caller retains ownership of the stream and decides when to close
+Read a synchronous binary stream in blocks when `read(size)` returns `b""`
+only at EOF. Process each block as it arrives to avoid retaining the complete
+payload. The caller retains ownership of the stream and decides when to close
 it.
 
 ## Implementation
@@ -81,4 +81,6 @@ not close the stream.
 
 <!-- catalog:related:start -->
 - [Walk a Tree Recursively with yield from](walk-a-tree-recursively-with-yield-from.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Iterators](README.md#iterators)
 <!-- catalog:related:end -->

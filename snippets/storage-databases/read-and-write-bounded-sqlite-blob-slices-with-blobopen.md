@@ -1,10 +1,11 @@
 ---
-title: "Read and Write Bounded SQLite BLOB Slices with blobopen"
+title: "Read and Write SQLite BLOB Slices with blobopen"
 snippet_type: pattern
 use_cases:
   - persistence
   - resource-management
   - validation
+tags: [sqlite-files, blob-io, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md
 ---
 
-# Read and Write Bounded SQLite BLOB Slices with blobopen
+# Read and Write SQLite BLOB Slices with blobopen
 
 ## Idea and Problem
 
-Transfer one bounded slice of a fixed-size SQLite BLOB without materializing the complete value or taking ownership of the caller's transaction.
+Read or overwrite a slice of a fixed-size SQLite BLOB without loading the entire value or committing the transaction.
 
 `sqlite3.Connection.blobopen` exposes a seekable handle to one BLOB in a rowid
 table. The helper opens only a fixed database, table, and column, validates the
@@ -31,10 +32,9 @@ explicitly caller-owned.
 
 ## When to Use
 
-Use this pattern with the fixed `main.blob_items` schema when an application
-needs a small range from a larger stored BLOB or must replace bytes in place.
-It is useful for bounded headers, blocks, or checkpoints inside an otherwise
-fixed-size binary value.
+Use the fixed `main.blob_items` schema when a large value needs a small read or an
+in-place update. For example, update a header without copying the rest of the
+value.
 
 Use ordinary parameterized SQL for small values. Use an external object store
 or a purpose-built streaming design when values must grow, shrink, be accessed
@@ -215,10 +215,9 @@ type and one-mebibyte length checks. Incremental BLOB handles require a rowid
 table, cannot resize a value, and can fail if the row is missing or database
 state changes invalidate the handle.
 
-The helper does not create the schema, allocate `zeroblob` values, choose
-isolation, begin or end transactions, retry lock failures, schedule chunks,
-coordinate concurrent handles, manage the connection, accept dynamic
-identifiers, support `WITHOUT ROWID`, or provide cross-database portability.
+Allocate the BLOB first, for example with `zeroblob`. The caller owns the
+connection, transaction, locking and coordination between open handles. `WITHOUT
+ROWID` tables are not supported.
 
 ## Related Snippets
 
@@ -226,4 +225,6 @@ identifiers, support `WITHOUT ROWID`, or provide cross-database portability.
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
 - [Commit One SQLite Item Mutation and Its Checkpoint Atomically](commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

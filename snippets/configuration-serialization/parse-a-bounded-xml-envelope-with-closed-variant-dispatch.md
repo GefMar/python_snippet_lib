@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded XML Envelope with Closed Variant Dispatch"
+title: "Parse an XML Envelope with Closed Variant Dispatch"
 snippet_type: integration
 use_cases:
   - parsing
   - security
   - validation
+tags: [document-formats, xml, defusedxml]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,7 +17,7 @@ related:
   - parse-a-bounded-nested-bracket-tree.md
 ---
 
-# Parse a Bounded XML Envelope with Closed Variant Dispatch
+# Parse an XML Envelope with Closed Variant Dispatch
 
 ## Idea and Problem
 
@@ -30,10 +31,9 @@ attributes, individual text nodes, and total text before variant dispatch.
 
 ## When to Use
 
-Use this integration when a complete small XML envelope is already available as
-immutable bytes and every producer follows the same fixed version-one contract.
-Catch `XmlEnvelopeError` at the input boundary, then handle the returned closed
-union explicitly.
+Read a small XML message supplied as a complete byte string when every writer
+uses the same version-one envelope. Catch `XmlEnvelopeError` at the input
+boundary, then handle the returned closed union explicitly.
 
 Keep document acquisition, trust decisions, and application behavior outside
 this parser. Define a new namespace or versioned parser when the grammar changes;
@@ -300,7 +300,9 @@ than preserving lexical XML syntax.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Three-State JSON Response Envelope](../networking-protocols/parse-a-bounded-three-state-json-response-envelope.md)
-- [Load a Bounded Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
-- [Parse a Bounded Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
+- [Parse a Three-State JSON Response Envelope](../networking-protocols/parse-a-bounded-three-state-json-response-envelope.md)
+- [Load a Protobuf Descriptor Set in Dependency Order](load-a-bounded-protobuf-descriptor-set-in-dependency-order.md)
+- [Parse a Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

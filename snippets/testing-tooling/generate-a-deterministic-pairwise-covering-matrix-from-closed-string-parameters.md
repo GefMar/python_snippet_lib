@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, pairwise-testing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,16 +27,15 @@ matrix reproducible and straightforward to review.
 
 ## When to Use
 
-Use this generator when each parameter has a small, closed set of valid string
-values, every cross-parameter combination is permitted, and two-way interaction
-coverage is an appropriate test-plan target. It is useful when a full Cartesian
-matrix is too large but a deterministic, dependency-free construction matters
-more than finding the fewest possible rows.
+Generate pairwise cases when every combination of parameter values is valid,
+each parameter has a short list of strings and testing interactions between
+two parameters is sufficient. The matrix omits rows with three or more
+non-default values, but does not guarantee the fewest possible rows.
 
 Use a constraint-aware covering-array tool when some combinations are invalid,
-or a higher-strength design when failures may require three or more interacting
-parameters. Audit the returned matrix independently when pairwise coverage is a
-release or compliance requirement.
+or a higher-strength design when failures may require three or more
+interacting parameters. Audit the returned matrix independently when pairwise
+coverage is a release or compliance requirement.
 
 ## Implementation
 
@@ -219,12 +219,12 @@ assert (
 
 ## Trade-offs and Limitations
 
-For `D` parameters, `V` declared values, and `R` returned rows, validation takes
-expected `O(V)` set work plus UTF-8 encoding time. Building the matrix takes
-`O(R * D)` time and output-proportional memory because every row contains one
-value for every parameter. The temporary row list and returned tuple briefly
-coexist at return. The preflight rejects a result above 4,096 rows before any
-rows are materialized.
+For `D` parameters, `V` declared values, and `R` returned rows, validation
+takes expected `O(V)` set work plus UTF-8 encoding time. Building the matrix
+takes `O(R * D)` time and output-proportional memory because every row
+contains one value for every parameter. The temporary row list and returned
+tuple briefly coexist at return. The preflight rejects a result above 4,096
+rows before any rows are materialized.
 
 This construction is deterministic and complete but not minimal. Most rows
 retain defaults in every unrelated parameter, so the result is deliberately
@@ -233,14 +233,14 @@ their full Cartesian product; with more parameters it can use fewer rows than
 that product, but an optimized covering array can often use fewer still.
 
 The generator cannot express forbidden combinations, conditional parameters,
-wildcards, parameter names, or mutable values. Pairwise coverage does not cover
-higher-order interactions and does not demonstrate test quality or application
-correctness. The function materializes the complete matrix and offers no
-streaming or randomized mode.
+wildcards, parameter names, or mutable values. A fault triggered only by a
+particular triple of values can go undetected.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
-- [Expand a Bounded Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Expand a Plan Matrix with Explicit Target Overrides](../configuration-serialization/expand-a-bounded-plan-matrix-with-explicit-target-overrides.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

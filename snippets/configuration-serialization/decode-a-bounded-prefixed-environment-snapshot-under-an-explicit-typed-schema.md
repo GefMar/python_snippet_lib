@@ -1,10 +1,11 @@
 ---
-title: "Decode a Bounded Prefixed Environment Snapshot under an Explicit Typed Schema"
+title: "Decode a Prefixed Environment Snapshot under an Explicit Typed Schema"
 snippet_type: recipe
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [settings, environment-variables]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md
 ---
 
-# Decode a Bounded Prefixed Environment Snapshot under an Explicit Typed Schema
+# Decode a Prefixed Environment Snapshot under an Explicit Typed Schema
 
 ## Idea and Problem
 
@@ -27,9 +28,9 @@ Boolean, and enum values use closed case-sensitive grammars.
 
 ## When to Use
 
-Use this recipe after a bootstrap layer has frozen environment strings into an
-immutable bounded tuple. It fits small flat application settings whose prefix,
-field order, types, requiredness, and enum choices are known before decoding.
+Capture the environment once as a bounded tuple of strings. Decode it against
+a flat list of settings with a known prefix, field order, types, required
+fields and allowed choices.
 
 Keep secret acquisition, redaction, default layering, interpolation, nested
 configuration, reloads, and direct `os.environ` access outside this boundary.
@@ -371,7 +372,9 @@ responsible for protecting every input and decoded value elsewhere.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Normalize Bounded Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
-- [Resolve Bounded Configuration Through Dependent Adapters](resolve-bounded-configuration-through-dependent-adapters.md)
-- [Parse a Bounded INI Document Under a Closed No-Interpolation Schema](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
+- [Normalize Named Options with Explicit Default Semantics](normalize-bounded-named-options-with-explicit-default-semantics.md)
+- [Load Settings in Dependency Order](resolve-bounded-configuration-through-dependent-adapters.md)
+- [Parse an INI File Without Interpolation and Reject Unknown Fields](parse-a-bounded-ini-document-under-a-closed-no-interpolation-schema.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

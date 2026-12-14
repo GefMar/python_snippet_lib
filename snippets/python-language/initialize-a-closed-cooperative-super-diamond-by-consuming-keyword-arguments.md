@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - interoperability
   - validation
+tags: [data-model, inheritance]
 tested_python:
   - "3.13"
   - "3.14"
@@ -32,9 +33,9 @@ misspelled or unsupported option from disappearing silently.
 
 ## When to Use
 
-Use this pattern for a small hierarchy that the same codebase owns completely
-and whose mixins contribute independent validated state. It is useful when
-either cooperative base order should initialize the shared root exactly once.
+Combine two independently validated mixins when either base order must
+initialize their shared root exactly once. Keep all classes in the hierarchy
+under your control.
 
 Every class that can appear in the MRO must follow the same convention: accept
 cooperative keyword arguments, consume only its own keyword, and delegate once.
@@ -154,8 +155,8 @@ assert not hasattr(unfinished, "priority")
 Construction visits each participating initializer once in C3 MRO order, so
 the delegation cost is linear in the bounded hierarchy depth. Reversing the
 two cooperative bases changes which validator runs first and which field is
-assigned first, but both orders reach the common root once and produce the same
-two fields for valid input.
+assigned first, but both orders reach the common root once and produce the
+same two fields for valid input.
 
 Validating before delegation rejects a bad value early. Assigning only after
 delegation means an error deeper in the chain cannot leave an earlier layer's
@@ -163,17 +164,19 @@ field behind, as the partially initialized example demonstrates. This is not a
 general transaction: setters, descriptors, or side effects added by another
 class can still fail after a deeper layer has returned.
 
-The name is an exact `str` of 1 through 64 Python characters and is not trimmed,
-normalized, or encoded. Priority is an exact `int` from 0 through 100, so
-booleans are rejected. Positional relays, non-cooperative third-party bases,
-metaclasses, runtime class synthesis, extension-type layout conflicts, slots,
-and dataclass-generated initialization are outside this closed teaching
-pattern.
+The name is an exact `str` of 1 through 64 Python characters and is not
+trimmed, normalized, or encoded. Priority is an exact `int` from 0 through
+100, so booleans are rejected. Passing a positional argument through the chain
+can bind it to a different parameter when the base order changes. Prefer
+keyword arguments and verify that every initializer forwards the remaining
+keywords.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute C3 Linearizations for a Bounded Indexed Class Hierarchy](compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md)
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Compute C3 Linearizations for an Indexed Class Hierarchy](compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
 - [Pass Constructor-Only Context with dataclasses.InitVar](pass-constructor-only-context-with-initvar.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

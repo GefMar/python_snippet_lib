@@ -1,9 +1,10 @@
 ---
-title: "Find the Lexicographically First Shortest Word Distinguishing Two States of a Bounded Complete DFA"
+title: "Find the Lexicographically First Shortest Word Distinguishing Two States of a Complete DFA"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, automata, breadth-first-search]
 tested_python:
   - "3.13"
   - "3.14"
@@ -13,7 +14,7 @@ related:
   - find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md
 ---
 
-# Find the Lexicographically First Shortest Word Distinguishing Two States of a Bounded Complete DFA
+# Find the Lexicographically First Shortest Word Distinguishing Two States of a Complete DFA
 
 ## Idea and Problem
 
@@ -32,10 +33,10 @@ without storing a complete word in every queue entry. Exhausting at most
 
 ## When to Use
 
-Use this search in bounded automata tests when a Boolean inequality is not
-enough and a compact counterexample should appear in a failure report. It is
-especially useful when reviewing DFA transformations, minimizers, generated
-transition tables, or state-merging decisions.
+Find a short input that demonstrates why two automaton states cannot be
+merged, rather than reporting only that they differ. It is especially useful
+when reviewing DFA transformations, minimizers, generated transition tables,
+or state-merging decisions.
 
 Use an automata library for partial or nondeterministic machines, epsilon
 transitions, symbolic alphabets, regular-expression compilation, very large
@@ -300,6 +301,8 @@ transitions, or generalize to NFAs and epsilon transitions.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Minimize a Bounded Complete DFA into a Canonical Reachable Form](../algorithms-data-structures/minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
-- [Find a Shortest Invariant Violation in a Bounded Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+- [Minimize a Complete DFA into a Canonical Reachable Form](../algorithms-data-structures/minimize-a-bounded-complete-dfa-into-a-canonical-reachable-form.md)
+- [Find a Shortest Invariant Violation in a Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

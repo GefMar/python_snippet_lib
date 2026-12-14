@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, sparse-table]
 tested_python:
   - "3.13"
   - "3.14"
@@ -234,16 +235,16 @@ At the maximum size, 15 levels retain 491,520 product positions in addition
 to the source tuple and container overhead. This is a larger memory commitment
 than a segment tree, and rebuilding is required after any source change.
 
-Only exact tuples of canonical residues and non-empty one-dimensional ranges
-are accepted. The class does not normalize negative integers, supply an
-empty-range identity, support updates, change moduli, compact values into
-native arrays, or generalize the table to caller-provided associative
-operations.
+Only exact tuples of canonical residues and non-empty one-dimensional ranges are
+accepted. Changing an input or the modulus invalidates the stored products. Reduce
+signed values modulo the chosen modulus before indexing.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

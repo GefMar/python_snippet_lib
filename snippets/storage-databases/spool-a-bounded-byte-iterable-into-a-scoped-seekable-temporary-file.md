@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - data-transformation
   - performance-optimization
+tags: [streams-and-buffers, temporary-files]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Consume one finite iterable of byte chunks into a seekable temporary file while keeping small payloads in memory and moving larger payloads to temporary storage.
+Turn incoming byte chunks into a seekable file that spills to disk above a memory threshold.
 
 The context manager validates every chunk and the configured count, chunk,
 total, and in-memory threshold limits. It writes a chunk only after that chunk
@@ -28,10 +29,9 @@ consumption, or the caller's work inside the context fails.
 
 ## When to Use
 
-Use this recipe when a downstream library needs a blocking seekable binary
-file, but the upstream boundary naturally produces a small bounded sequence of
-byte chunks. It is useful for parsers, archive readers, or upload adapters that
-may seek and reread input during one local operation.
+Choose this when a library needs a blocking, seekable file but the producer
+supplies byte chunks. A parser can rewind and read a header again without asking
+the producer to restart.
 
 Keep the producer finite and treat the yielded file as scoped to the `with`
 block. Use direct streaming when the consumer does not need seeking, and use an
@@ -178,5 +178,7 @@ is propagated rather than hidden.
 <!-- catalog:related:start -->
 - [Split a Binary Stream into Exclusively Created Numbered Parts](split-a-binary-stream-into-exclusively-created-numbered-parts.md)
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
-- [Sort Newline-Terminated Binary Records with Bounded Merge Passes](../algorithms-data-structures/sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+- [Sort Newline-Terminated Binary Records with Merge Passes](../algorithms-data-structures/sort-newline-terminated-binary-records-with-bounded-merge-passes.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

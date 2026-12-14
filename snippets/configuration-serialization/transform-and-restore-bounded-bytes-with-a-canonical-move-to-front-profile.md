@@ -1,10 +1,11 @@
 ---
-title: "Transform and Restore Bounded Bytes with a Canonical Move-to-Front Profile"
+title: "Encode and Decode Bytes with Move-to-Front"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - serialization
+tags: [archives-and-compression, move-to-front]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - encode-and-decode-bounded-bytes-with-a-canonical-packbits-profile.md
 ---
 
-# Transform and Restore Bounded Bytes with a Canonical Move-to-Front Profile
+# Encode and Decode Bytes with Move-to-Front
 
 ## Idea and Problem
 
@@ -32,10 +33,9 @@ similar contexts, while the move-to-front step itself remains lossless.
 
 ## When to Use
 
-Use this closed profile as an in-memory preprocessing stage when both sides
-agree on the fixed full-byte alphabet and another stage will encode the rank
-distribution. It is useful for experiments, deterministic fixtures, and small
-compression pipelines paired with a Burrows-Wheeler transform.
+Apply move-to-front after a Burrows-Wheeler transform to turn runs of repeated
+bytes into small ranks. Both sides must start with the same full byte
+alphabet. A separate encoder handles the ranks.
 
 Do not use the output as if it were compressed: it has exactly the same byte
 length as the input. A custom alphabet, reset marker, streaming state, or
@@ -196,7 +196,9 @@ move-to-front convention are deliberately outside its scope.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transform and Restore Bounded Bytes with a Sentinel-Free Burrows-Wheeler Transform](transform-and-restore-bounded-bytes-with-a-sentinel-free-burrows-wheeler-transform.md)
-- [Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
-- [Encode and Decode Bounded Bytes with a Canonical PackBits Profile](encode-and-decode-bounded-bytes-with-a-canonical-packbits-profile.md)
+- [Transform and Restore Bytes with a Sentinel-Free Burrows-Wheeler Transform](transform-and-restore-bounded-bytes-with-a-sentinel-free-burrows-wheeler-transform.md)
+- [Derive Deterministic Huffman Code Lengths from Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+- [Encode and Decode Bytes with PackBits](encode-and-decode-bounded-bytes-with-a-canonical-packbits-profile.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

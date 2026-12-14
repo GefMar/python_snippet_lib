@@ -1,10 +1,11 @@
 ---
-title: "Encode One Bounded Raw-Label DNS Name Without Compression"
+title: "Encode One Raw-Label DNS Name Without Compression"
 snippet_type: recipe
 use_cases:
   - networking
   - serialization
   - validation
+tags: [network-packets, dns]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - read-and-write-size-capped-varint-frames.md
 ---
 
-# Encode One Bounded Raw-Label DNS Name Without Compression
+# Encode One Raw-Label DNS Name Without Compression
 
 ## Idea and Problem
 
-Encode one already separated tuple of raw DNS labels as a complete uncompressed wire-format name.
+Turn raw DNS labels into an uncompressed wire-format name.
 
 Each non-root label is preceded by one length octet, and one zero octet
 terminates the name. The empty tuple therefore has the single-byte root
@@ -29,10 +30,9 @@ preserves every admitted payload octet unchanged.
 
 ## When to Use
 
-Use this recipe for bounded protocol fixtures or as one small component of a
-DNS message encoder after another boundary has already produced exact raw
-labels. It is useful when deterministic uncompressed output is preferable to
-coordinating compression pointers with the offsets of a surrounding message.
+Start with raw label bytes, for example when constructing a DNS fixture without
+name compression. Uncompressed names do not depend on offsets elsewhere in the
+message.
 
 Raw labels are bytes, not dot-separated text. Perform hostname policy, text
 decoding, IDNA conversion, and label splitting before this boundary when those
@@ -160,7 +160,9 @@ build a DNS header, question, resource record, packet, lookup, or network I/O.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode One Bounded DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md)
+- [Decode One DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md)
 - [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md)
 - [Read and Write Size-Capped Varint Frames](read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

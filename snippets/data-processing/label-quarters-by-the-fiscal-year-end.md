@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [dates-and-times, fiscal-year]
 tested_python:
   - "3.14"
 dependencies: []
@@ -59,4 +60,6 @@ The result is a pair of integer labels, not a date range. Near the upper limit o
 <!-- catalog:related:start -->
 - [Split a Half-Open Date Range into Clipped ISO Weeks](split-a-half-open-date-range-into-clipped-iso-weeks.md)
 - [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - parsing
   - performance-optimization
   - resource-management
+tags: [streams-and-buffers, mmap]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Read a bounded number of final binary lines newest first without loading or scanning an already size-capped regular file from the beginning.
+Read the last few lines of a binary file in reverse order without scanning forward from the beginning.
 
 A read-only `mmap` searches backward for newline bytes inside a bounded window.
 The function removes only the synthetic empty record after one terminal
@@ -27,11 +28,9 @@ selected result before closing the mapping and file.
 
 ## When to Use
 
-Use this recipe for a stable local regular file whose complete size is below a
-trusted cap, when callers need only a few final byte records and will decide
-how to decode them separately. It fits bounded diagnostics and small log-tail
-operations. Use a streaming reverse reader or an indexed format when mapping
-the complete file is undesirable.
+Choose this for a stable regular file below a known size limit. Decode the
+returned lines separately. Use a streaming reverse reader or an indexed format
+when mapping the complete file is undesirable.
 
 ## Implementation
 
@@ -169,4 +168,6 @@ silently truncated.
 - [Split a Binary Stream into Exclusively Created Numbered Parts](split-a-binary-stream-into-exclusively-created-numbered-parts.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

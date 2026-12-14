@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - retry-recovery
   - validation
+tags: [retry-and-backoff, idempotency]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,10 @@ the conditional pin update that must precede a retry.
 
 ## When to Use
 
-Use this algorithm when a completed attempt has already been classified as
-successful, definitely retryable, terminal, or ambiguous, and retry permission
-for the idempotent operation is an explicit boolean. The key must be the same
-nonempty key used for the completed attempt, and both times must come from the
-same monotonic clock epoch.
+Classify the last attempt as successful, definitely retryable, terminal or
+ambiguous. Supply explicit retry permission for the idempotent operation. The key
+must be the same nonempty key used for the completed attempt, and both times must
+come from the same monotonic clock epoch.
 
 The current target must equal the pinned target when a pin exists, or the
 initial target otherwise. No hint means stay on that current target. For a
@@ -404,20 +404,14 @@ being interpreted as a retry decision. The table accepts at most 32 unique
 hint tokens naming at most 16 targets; IDs, hints, and the key are conservative
 bounded ASCII tokens.
 
-The function does not rewrite a URL, parse a header, consult proxy state, call
-a transport, sleep, calculate backoff, or perform a network request. It also
-cannot prove that the operation is idempotent, that the service honors the key,
-or that any attempt was delivered. A stable idempotency key is not an
-exactly-once guarantee, and an ambiguous completion always fails even when a
-repeat might eventually be safe under a richer protocol.
+A stable idempotency key is not an exactly-once guarantee, and an ambiguous
+completion always fails even when a repeat might eventually be safe under a richer
+protocol.
 
 Before executing `RETRY`, storage must atomically compare the pin against the
 expected revision and replace it with `new_pin`; `None` means create only if no
 pin exists. On a comparison miss, discard the advice and replan rather than
-sending. Test all four outcomes, authorization denial, attempt and deadline
-equality, absent and present pins, maximum revision, inconsistent identity,
-duplicate and over-limit tables, no hint, malformed hints, unknown hints, and
-every declared hint target.
+sending.
 
 ## Related Snippets
 
@@ -425,4 +419,6 @@ every declared hint target.
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
 - [Retry Only Eligible Items in a Bounded Batch](retry-only-eligible-items-in-a-bounded-batch.md)
 - [Plan Recovery Across Object and Metadata Publication States](plan-recovery-across-object-and-metadata-publication-states.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

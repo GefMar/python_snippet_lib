@@ -1,10 +1,11 @@
 ---
-title: "Authenticate Bounded Payloads with Versioned HMAC Keys"
+title: "Authenticate Payloads with Versioned HMAC Keys"
 snippet_type: pattern
 use_cases:
   - security
   - serialization
   - validation
+tags: [authentication, hmac]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../storage-databases/store-bytes-by-their-content-digest.md
 ---
 
-# Authenticate Bounded Payloads with Versioned HMAC Keys
+# Authenticate Payloads with Versioned HMAC Keys
 
 ## Idea and Problem
 
-Authenticate a bounded payload with the key assigned to the current time epoch while retaining older versioned keys for verification.
+Authenticate a payload with the key for the current time period and verify older messages with retained keys.
 
 The canonical token carries an integer key ID, visible payload, and fixed
 HMAC-SHA-256 tag. The authenticated frame includes the key ID and explicit
@@ -28,14 +29,13 @@ a bounded coverage check reports missing keys before a future epoch begins.
 
 ## When to Use
 
-Use this pattern for compact application tokens when all issuers and verifiers
-share a pre-provisioned finite key schedule and the payload may remain visible.
-Inject one trusted wall clock, choose an epoch duration that matches operational
-rotation, provision independently generated high-entropy keys from a
-cryptographically secure source before cutover, and retain old keys for as
-long as their tokens must verify. Dedicate each registry to one token purpose;
-other purposes need independent keys or a different authenticated domain.
-Key length alone does not provide entropy.
+Choose this for small tokens whose payload may be visible and whose issuers and
+verifiers share a key schedule. Use a trusted wall clock and align the epoch
+duration with the key rotation schedule. Provision independent, cryptographically
+generated high-entropy keys before cutover. Retain old keys while their tokens
+must still verify. Dedicate each registry to one token purpose; other purposes
+need independent keys or a different authenticated domain. Key length alone does
+not provide entropy.
 
 Use a standard protocol or managed key service when keys must be fetched,
 revoked, audited, shared across trust domains, or backed by hardware. Add
@@ -315,4 +315,6 @@ version syntax requires a new format version rather than a permissive parser.
 - [Verify an RFC 7636 S256 PKCE Challenge](verify-an-rfc-7636-s256-pkce-challenge.md)
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authentication](README.md#authentication)
 <!-- catalog:related:end -->

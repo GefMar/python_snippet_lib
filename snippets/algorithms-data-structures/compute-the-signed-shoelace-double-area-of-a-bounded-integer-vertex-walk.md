@@ -1,10 +1,11 @@
 ---
-title: "Compute the Signed Shoelace Double Area of a Bounded Integer Vertex Walk"
+title: "Compute the Signed Shoelace Double Area of an Integer Vertex Walk"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [geometry, shoelace-formula]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - classify-the-exact-intersection-of-two-closed-integer-line-segments.md
 ---
 
-# Compute the Signed Shoelace Double Area of a Bounded Integer Vertex Walk
+# Compute the Signed Shoelace Double Area of an Integer Vertex Walk
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ has an unambiguous geometric meaning.
 
 ## When to Use
 
-Use this function for bounded geometry fixtures, lattice calculations, or a
+Use the shoelace formula for bounded geometry fixtures, lattice calculations, or a
 validated polygon pipeline that needs an exact signed area primitive. For a
 simple, non-degenerate polygon in ordinary Cartesian coordinates with the
 positive y-axis pointing upward, a positive result means counterclockwise
@@ -165,7 +166,9 @@ itself a diagnosis of the input geometry.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
-- [Classify a Bounded Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Classify an Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
 - [Classify the Exact Intersection of Two Closed Integer Line Segments](classify-the-exact-intersection-of-two-closed-integer-line-segments.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

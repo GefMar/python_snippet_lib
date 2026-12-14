@@ -1,10 +1,11 @@
 ---
-title: "Compute the Exact Union Area of Bounded Axis-Aligned Integer Rectangles"
+title: "Compute the Exact Union Area of Axis-Aligned Integer Rectangles"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, union-area]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md
 ---
 
-# Compute the Exact Union Area of Bounded Axis-Aligned Integer Rectangles
+# Compute the Exact Union Area of Axis-Aligned Integer Rectangles
 
 ## Idea and Problem
 
@@ -224,15 +225,15 @@ The returned Python integer can exceed signed 64-bit range. Duplicates and
 nested rectangles increase event work but not area. Touching half-open edges
 have zero overlap, and the result is independent of input order.
 
-Only union area is returned. The function does not compute perimeter, overlap
-depth, connected components, contributing rectangles, or a geometric shape.
-It accepts neither degenerate nor rotated rectangles and does not define a
-tolerance for floating-point coordinates.
+The covered length records only whether coverage is positive. Recovering the area
+covered twice requires tracking additional coverage levels.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
-- [Classify a Bounded Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Classify an Integer Point Under the Even-Odd Polygonal Fill Rule](classify-a-bounded-integer-point-under-the-even-odd-polygonal-fill-rule.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

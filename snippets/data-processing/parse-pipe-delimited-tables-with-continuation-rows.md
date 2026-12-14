@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - parsing
   - data-transformation
+tags: [parsing, continuation-lines]
 tested_python:
   - "3.14"
 dependencies: []
@@ -167,4 +168,6 @@ iterable and materializes all rows and extra lines in memory.
 <!-- catalog:related:start -->
 - [Split Quoted and Bracketed Log Fields](split-quoted-and-bracketed-log-fields.md)
 - [Normalize Optional CSV Columns in a Single Pass](normalize-optional-csv-columns-in-a-single-pass.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

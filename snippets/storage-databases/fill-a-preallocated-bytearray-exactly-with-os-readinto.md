@@ -5,6 +5,7 @@ use_cases:
   - performance-optimization
   - resource-management
   - validation
+tags: [streams-and-buffers, readinto]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Fill one caller-owned bytearray in place from a blocking file descriptor, preserving both short-read progress and partial state when the transfer fails.
+Fill a bytearray from a blocking file descriptor and report the number of bytes read on early EOF.
 
 `os.readinto` writes directly into a writable buffer and may return fewer bytes
 than requested. Repeatedly exposing only the unfilled memoryview suffix prevents
@@ -28,11 +29,10 @@ early-end condition rather than successful completion.
 
 ## When to Use
 
-Use this recipe on Python 3.14 or later when the caller already owns an open,
-blocking file descriptor and an exact `bytearray` of the required final size.
-The bytearray must contain between 1 and 1,048,576 bytes, and the caller must
-accept visible prefix mutation and descriptor-offset advancement if the read
-ends early or raises.
+On Python 3.14 or later, start with an open blocking descriptor and an allocated
+`bytearray` of the final size. The bytearray must contain between 1 and 1,048,576
+bytes, and the caller must accept visible prefix mutation and descriptor-offset
+advancement if the read ends early or raises.
 
 Use `os.pread` when the shared descriptor offset must not move. Use a file
 object's `readinto` method when the caller owns a buffered file-object contract,
@@ -163,4 +163,6 @@ result never exceeds the writable suffix supplied by the function.
 - [Read an Exact POSIX Byte Range with os.pread Without Moving the File Descriptor Offset](read-an-exact-posix-byte-range-with-os-pread-without-moving-the-file-descriptor-offset.md)
 - [Split a Binary Stream into Exclusively Created Numbered Parts](split-a-binary-stream-into-exclusively-created-numbered-parts.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

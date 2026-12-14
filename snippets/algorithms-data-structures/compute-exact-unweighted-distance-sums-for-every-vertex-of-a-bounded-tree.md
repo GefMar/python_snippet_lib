@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Unweighted Distance Sums for Every Vertex of a Bounded Tree"
+title: "Compute Exact Unweighted Distance Sums for Every Vertex of a Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, rerooting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md
 ---
 
-# Compute Exact Unweighted Distance Sums for Every Vertex of a Bounded Tree
+# Compute Exact Unweighted Distance Sums for Every Vertex of a Tree
 
 ## Idea and Problem
 
@@ -262,16 +263,16 @@ Python integers keep every sum exact. The largest possible answer is
 `V * (V - 1) / 2`, attained at a path endpoint, but addition cost still grows
 with integer width rather than remaining a unit-cost machine operation.
 
-This function accepts one complete simple undirected unweighted tree. It does
-not process a forest, directed or cyclic graph, use edge weights, return paths
-or a pairwise matrix, maintain dynamic edges, find a diameter or
-minimum-eccentricity center, or select a centroid. Minimizing total distance is
-a different objective from minimizing the largest component after removal.
+For an unweighted tree, moving across an edge lowers the sum exactly when the far
+side contains more than half the vertices. A vertex with the smallest total distance
+is therefore a centroid, but need not minimize the longest distance.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Every Centroid of a Bounded Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
+- [Find Every Centroid of an Undirected Tree](find-every-centroid-of-a-bounded-undirected-tree.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

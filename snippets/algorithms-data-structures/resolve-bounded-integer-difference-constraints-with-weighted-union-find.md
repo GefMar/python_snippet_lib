@@ -1,9 +1,10 @@
 ---
-title: "Resolve Bounded Integer Difference Constraints with Weighted Union-Find"
+title: "Resolve Integer Difference Constraints with Weighted Union-Find"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [search-and-constraints, union-find]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md
 ---
 
-# Resolve Bounded Integer Difference Constraints with Weighted Union-Find
+# Resolve Integer Difference Constraints with Weighted Union-Find
 
 ## Idea and Problem
 
@@ -315,16 +316,18 @@ accumulate exact root offsets, so a valid chain and its returned difference may 
 that range. Absolute potentials remain intentionally undetermined within each connected
 component, and queries across components return `None`.
 
-The complete batch is validated and processed in declaration order. Repeated, reversed,
-and self observations are accepted when consistent; the first contradiction raises
-`ValueError` without an explanatory cycle witness. The function does not support
-floating-point tolerances, modular differences, inequality constraints, observation
-removal, rollback, or concurrent mutation.
+The complete batch is validated and processed in declaration order. Repeated,
+reversed, and self observations are accepted when consistent; the first
+contradiction raises `ValueError` without an explanatory cycle witness. A
+contradictory observation is not a rounding issue here: differences are exact
+integers. Use an error model for noisy measurements.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
-- [Answer Bounded Offline Dynamic Connectivity Queries with Rollback Disjoint Sets](answer-bounded-offline-dynamic-connectivity-queries-with-rollback-disjoint-sets.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Answer Offline Dynamic Connectivity Queries with Rollback Disjoint Sets](answer-bounded-offline-dynamic-connectivity-queries-with-rollback-disjoint-sets.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Search and constraints](README.md#search-and-constraints)
 <!-- catalog:related:end -->

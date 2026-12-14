@@ -1,10 +1,11 @@
 ---
-title: "Build a Bounded HTTP Request Target from Typed Segments"
+title: "Build an HTTP Request Target from Typed Segments"
 snippet_type: recipe
 use_cases:
   - networking
   - serialization
   - validation
+tags: [http-messages, request-target]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../configuration-serialization/parse-a-bounded-component-options-expression.md
 ---
 
-# Build a Bounded HTTP Request Target from Typed Segments
+# Build an HTTP Request Target from Typed Segments
 
 ## Idea and Problem
 
-Build one deterministic HTTP request target from explicitly typed path segments and one closed cursor-pagination and ordering specification.
+Build an HTTP request target from path segments, a cursor and sort options without confusing data with URL separators.
 
 The segment types select separate grammars instead of relying on positions in
 an untyped list. Text is encoded as a path component, integers receive one
@@ -27,10 +28,9 @@ Every input and output budget is checked before the immutable plan is returned.
 
 ## When to Use
 
-Use this recipe when application code already owns a small route vocabulary
-but must safely combine caller-supplied segment values with fixed pagination
-and ordering fields. It fits boundaries where the result will later be passed
-to a reviewed HTTP client as its path and query target.
+Choose this format when the application controls the routes but callers supply
+path segments, cursor values and ordering options. Pass the resulting path and
+query to the HTTP client separately from the origin.
 
 Use a URI-template or framework router when route expansion must follow that
 tool's semantics. This helper deliberately builds only a request target; an
@@ -280,5 +280,7 @@ network behavior. An HTTP client still owns those concerns.
 <!-- catalog:related:start -->
 - [Build a Canonical HTTP Origin Key](build-a-canonical-http-origin-key.md)
 - [Collect Matching Cursor Pages with an Explicit Page Budget](collect-matching-cursor-pages-with-an-explicit-page-budget.md)
-- [Parse a Bounded Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
+- [Parse a Component Options Expression](../configuration-serialization/parse-a-bounded-component-options-expression.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

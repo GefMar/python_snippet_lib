@@ -1,10 +1,11 @@
 ---
-title: "Select the Stable K Smallest Bounded Records with a Max-Heap"
+title: "Select the Stable K Smallest Records with a Max-Heap"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sorting-and-selection, top-k, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/sample-a-weighted-stream-with-a-fixed-size-reservoir.md
 ---
 
-# Select the Stable K Smallest Bounded Records with a Max-Heap
+# Select the Stable K Smallest Records with a Max-Heap
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ always better than a later one, even when identifiers are duplicated.
 
 ## When to Use
 
-Use this algorithm when the complete bounded input is available for validation
+Use a max-heap when the complete bounded input is available for validation
 but only a small exact prefix by score should be retained. It is useful for
 candidate shortlists, lowest-cost records, and deterministic diagnostic
 samples where `k` is much smaller than the number of records.
@@ -193,7 +194,9 @@ state is important.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Rank Records with Stable Ties and Neighbor Windows](rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
 - [Find Exact Heavy Hitters with Verified Misra-Gries Candidates](find-exact-heavy-hitters-with-verified-misra-gries-candidates.md)
 - [Sample a Weighted Stream with a Fixed-Size Reservoir](../data-processing/sample-a-weighted-stream-with-a-fixed-size-reservoir.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

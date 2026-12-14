@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - resource-management
   - validation
+tags: [flow-control, token-bucket]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Reduce one immutable integer token-bucket snapshot and one explicit tick into a closed admission outcome and a revision-bound successor state.
+Refill an integer token bucket, decide whether to admit a request and return the new revision to store.
 
 Refill saturates at capacity without multiplying a very large elapsed interval.
 Every outcome fixes the state at `now_tick` and advances its revision, allowing
@@ -26,11 +27,10 @@ the caller to conditionally store the successor before starting admitted work.
 
 ## When to Use
 
-Use this algorithm when one token represents one indivisible unit of capacity
-and a caller can read and conditionally replace a coherent bucket snapshot.
-All quantities use exact nonnegative integers in a signed 64-bit range. Ticks
-must share one caller-defined monotonic epoch; wall-clock timestamps and mixed
-epochs are unsuitable.
+Each token represents one indivisible unit of capacity. The caller must be able to
+replace a bucket snapshot conditionally. All quantities use exact nonnegative
+integers in a signed 64-bit range. Ticks must share one caller-defined monotonic
+epoch; wall-clock timestamps and mixed epochs are unsuitable.
 
 Admission is closed to `ADMIT`, `REJECT_INSUFFICIENT`, and
 `REJECT_COST_EXCEEDS_CAPACITY`. A cost exactly equal to the refilled token count
@@ -240,4 +240,6 @@ does not make the external work transactional or retry-safe after a crash.
 - [Plan One Periodic-Service Step from an Explicit Monotonic Snapshot](plan-one-periodic-service-step-from-an-explicit-monotonic-snapshot.md)
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](../storage-databases/compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

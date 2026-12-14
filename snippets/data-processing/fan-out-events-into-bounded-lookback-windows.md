@@ -1,10 +1,11 @@
 ---
-title: "Fan Out Events into Bounded Lookback Windows"
+title: "Fan Out Events into Lookback Windows"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [intervals-and-windows, lookback-windows, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - aggregate-consecutive-values-into-weighted-runs.md
 ---
 
-# Fan Out Events into Bounded Lookback Windows
+# Fan Out Events into Lookback Windows
 
 ## Idea and Problem
 
@@ -192,11 +193,10 @@ multiplicative worst case before constructing memberships, even when the
 actual timestamps would produce a smaller result. This conservative rule keeps
 the memory contract independent of input values.
 
-Declared window order is preserved rather than sorted. Duplicate events are
-allowed and remain distinguishable by `event_index`, but window sizes must be
-unique. The helper does not aggregate memberships, parse timestamps, assign
-an event-time watermark, handle late arrivals, persist results, or deduplicate
-event identifiers.
+Declared window order is preserved rather than sorted. Duplicate events are allowed
+and remain distinguishable by `event_index`, but window sizes must be unique. A
+record can contribute to multiple lookbacks. Adding the bucket counts can therefore
+count the same record more than once.
 
 ## Related Snippets
 
@@ -204,4 +204,6 @@ event identifiers.
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
 - [Aggregate Consecutive Values into Weighted Runs](aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

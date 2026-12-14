@@ -1,10 +1,11 @@
 ---
-title: "Select a Canonical Maximum-Weight Independent Set in a Bounded Forest"
+title: "Select a Canonical Maximum-Weight Independent Set in a Forest"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, independent-set]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md
 ---
 
-# Select a Canonical Maximum-Weight Independent Set in a Bounded Forest
+# Select a Canonical Maximum-Weight Independent Set in a Forest
 
 ## Idea and Problem
 
@@ -374,16 +375,16 @@ rule. As a consequence, a zero-weight vertex is never selected, and an
 all-zero forest returns the empty set.
 
 Endpoint orientation and edge declaration order do not affect the result, but
-renumbering vertices can change equal-weight choices. Weight aggregation uses
-exact Python integers. The function accepts only static simple forests with
-nonnegative signed-32-bit vertex weights; it rejects cycles and parallel
-undirected edges, and it does not solve maximum-weight independent set in a
-general graph, support updates, or enumerate alternative optima.
+renumbering vertices can change equal-weight choices. Weight aggregation uses exact
+Python integers. Only simple forests with nonnegative signed 32-bit weights qualify.
+A cycle breaks the independence of the subtrees.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Minimum Vertex Cover in a Bounded Bipartite Graph](find-a-deterministic-minimum-vertex-cover-in-a-bounded-bipartite-graph.md)
+- [Find a Deterministic Minimum Vertex Cover in a Bipartite Graph](find-a-deterministic-minimum-vertex-cover-in-a-bounded-bipartite-graph.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
-- [Solve a Bounded Zero-One Knapsack with Canonical Item Ties](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+- [Solve Zero-One Knapsack and Break Item Ties Consistently](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks"
+title: "Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks"
 snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
   - validation
+tags: [text-encoding, utf-8]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../networking-protocols/parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md
 ---
 
-# Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks
+# Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks
 
 ## Idea and Problem
 
@@ -27,10 +28,10 @@ discarding it.
 
 ## When to Use
 
-Use this recipe when one finite byte stream has already been collected as
-arbitrary chunks and the caller needs strict UTF-8 text only after the entire
-stream succeeds. Empty input and empty chunks are valid, and a UTF-8 byte-order
-mark is retained as the `\ufeff` character rather than removed.
+Collect the chunks of one finite stream first if no text should reach the
+caller until the entire UTF-8 input is valid. Empty input and empty chunks are
+valid, and a UTF-8 byte-order mark is retained as the `\ufeff` character
+rather than removed.
 
 Use `codecs.iterdecode` directly when a consumer can process text before
 the source ends and can tolerate a later failure. The example contrasts
@@ -144,7 +145,9 @@ error. Text already delivered cannot be recalled.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
 - [Limit Text Lines Across Arbitrary Chunks](../data-processing/limit-text-lines-across-arbitrary-chunks.md)
-- [Parse a Bounded Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](../networking-protocols/parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
+- [Parse a Percent-Encoded Query String as Strict UTF-8 with Explicit Duplicate Rules](../networking-protocols/parse-a-bounded-percent-encoded-query-string-as-strict-utf-8-with-explicit-duplicate-rules.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

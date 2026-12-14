@@ -1,10 +1,11 @@
 ---
-title: "Find the Leftmost Shortest Unicode Window Covering a Bounded Required Multiset"
+title: "Find the Leftmost Shortest Unicode Window Covering a Required Multiset"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, sliding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,16 +15,16 @@ related:
   - find-the-leftmost-shortest-non-empty-contiguous-integer-span-reaching-a-sum-threshold.md
 ---
 
-# Find the Leftmost Shortest Unicode Window Covering a Bounded Required Multiset
+# Find the Leftmost Shortest Unicode Window Covering a Required Multiset
 
 ## Idea and Problem
 
 Find the shortest contiguous text window that contains every required Unicode code point with its requested multiplicity.
 
-A sliding window expands until it covers the complete multiset and then shrinks
-from the left while coverage remains valid. Tracking a single missing-
-multiplicity count makes the coverage test constant expected time. Each source
-position enters and leaves the window at most once.
+A sliding window expands until it covers the complete multiset and then shrinks from
+the left while coverage remains valid. Tracking a single missing-multiplicity count
+makes the coverage test constant expected time. Each source position enters and
+leaves the window at most once.
 
 Repeated requirements matter: a window covering `"aab"` needs two `"a"` code
 points, not merely the set `{"a", "b"}`. Equal-length solutions are resolved by
@@ -164,9 +165,9 @@ returned half-open indices slice the original Python string directly without
 constructing each candidate substring.
 
 Matching is exact and normalization-sensitive. A precomposed character and a
-visually similar combining sequence are different code-point multisets.
-Likewise, the algorithm does not case-fold, segment grapheme clusters, tokenize
-words, apply locale rules, or perform approximate matching.
+visually similar combining sequence are different code-point multisets. Case folding
+can change string length, so offsets in a folded copy need not line up with the
+original text.
 
 Both code-point and UTF-8 byte caps are enforced because storage and traversal
 budgets can differ. The function materializes the complete inputs and is not a
@@ -176,7 +177,9 @@ boundary as an equally short zero-width solution.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Every Anagram Window in Bounded Unicode Text](find-every-anagram-window-in-bounded-unicode-text.md)
+- [Find Every Anagram Window in Unicode Text](find-every-anagram-window-in-bounded-unicode-text.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
 - [Find the Leftmost Shortest Non-Empty Contiguous Integer Span Reaching a Sum Threshold](find-the-leftmost-shortest-non-empty-contiguous-integer-span-reaching-a-sum-threshold.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

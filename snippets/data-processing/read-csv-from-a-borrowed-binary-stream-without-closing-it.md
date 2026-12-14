@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [csv, binary-stream]
 tested_python:
   - "3.14"
 dependencies: []
@@ -92,4 +93,6 @@ operation during detachment. An error raised by detachment itself propagates.
 <!-- catalog:related:start -->
 - [Decode Strict CSV Records Across Arbitrary Text Chunks](decode-strict-csv-records-across-arbitrary-text-chunks.md)
 - [Try an Optional Text Header Without Consuming a Mismatch](try-an-optional-text-header-without-consuming-a-mismatch.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [CSV](README.md#csv)
 <!-- catalog:related:end -->

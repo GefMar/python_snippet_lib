@@ -1,10 +1,11 @@
 ---
-title: "Expand and Merge Bounded Structured Key Pairs with Stable Deduplication"
+title: "Expand and Merge Structured Key Pairs with Stable Deduplication"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [records-and-schemas, deduplication, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,7 +17,7 @@ related:
   - group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md
 ---
 
-# Expand and Merge Bounded Structured Key Pairs with Stable Deduplication
+# Expand and Merge Structured Key Pairs with Stable Deduplication
 
 ## Idea and Problem
 
@@ -37,10 +38,9 @@ bytes, or fixed-width Unicode fields. Existing rows, when supplied, must match
 the exact combined dtype. There are no implicit or reserved fields: the two
 declared name tuples exhaust the combined output schema.
 
-An empty left or right array generates no pairs, but stable unique existing
-rows are still returned. With no existing rows, either empty side produces a
-newly owned read-only empty array with the combined dtype. This operation does
-not rank, recommend, invoke a model, fetch records, or persist its result.
+An empty left or right array generates no pairs, but stable unique existing rows are
+still returned. With no existing rows, either empty side produces a newly owned
+read-only empty array with the combined dtype.
 
 ## Implementation
 
@@ -321,19 +321,19 @@ NumPy payload uses `O(f * w)` bytes for record width `w`. The prospective byte
 limit covers NumPy payload bytes; bounded prospective rows, field counts, and
 field widths separately limit Python bookkeeping overhead.
 
-Schema validation intentionally rejects ndarray subclasses, masked arrays,
-object fields, floats, complex numbers, datetime-like values, nested records,
-subarrays, dtype metadata, titles, padding, and overlapping fields. Fixed-width
-byte and Unicode values are compared by their logical NumPy scalar values
-rather than raw padding bytes. Inputs are only read, but concurrent mutation is
-unsupported. The read-only flag prevents ordinary result assignment, not
-hostile memory tampering. No ranking, recommendation, model execution,
-fetching, or persistence is performed.
+Schema validation intentionally rejects ndarray subclasses, masked arrays, object
+fields, floats, complex numbers, datetime-like values, nested records, subarrays,
+dtype metadata, titles, padding, and overlapping fields. Fixed-width byte and
+Unicode values are compared by their logical NumPy scalar values rather than raw
+padding bytes. Inputs are only read, but concurrent mutation is unsupported. The
+read-only flag prevents ordinary result assignment, not hostile memory tampering.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Group a One-Dimensional NumPy Structured Array into Stable Index Sets](../algorithms-data-structures/group-a-one-dimensional-numpy-structured-array-into-stable-index-sets.md)
-- [Merge Bounded Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
+- [Merge Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Assign Bounded Half-Open Integer Intervals to the Minimum Number of Reusable Rooms"
+title: "Assign Half-Open Integer Intervals to the Minimum Number of Reusable Rooms"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [intervals, interval-partitioning, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - partition-tagged-items-into-minimum-stable-conflict-free-groups.md
 ---
 
-# Assign Bounded Half-Open Integer Intervals to the Minimum Number of Reusable Rooms
+# Assign Half-Open Integer Intervals to the Minimum Number of Reusable Rooms
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ final room count is minimal.
 
 ## When to Use
 
-Use this algorithm when every interval must be retained, overlapping intervals
+Use interval partitioning when every interval must be retained, overlapping intervals
 need distinct reusable resources, and half-open integer endpoints already share
 one timeline. The stable assignment is useful for reproducible schedules,
 lanes, fixtures, or visual layouts where touching intervals may reuse a room.
@@ -238,15 +239,16 @@ Room identifiers are deterministic for one declared input: intervals are
 processed by `(start, stop, declaration_index)` and the smallest available id
 wins. Reordering tied declarations can therefore relabel their assignments.
 
-The function assigns every interval but returns no per-room schedule. It does
-not support capacities, weights, setup gaps, preemption, online arrivals,
-resource affinities, mutable updates, or alternative globally optimized label
-policies.
+The function assigns every interval but returns no per-room schedule. Resources must
+be interchangeable. If every booking needs cleanup time, extend each end time by
+that gap before allocating resources.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Select a Maximum-Cardinality Set of Non-Overlapping Half-Open Integer Intervals](select-a-maximum-cardinality-set-of-non-overlapping-half-open-integer-intervals.md)
-- [Find Peak Coverage Spans Across Bounded Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
+- [Find Peak Coverage Spans Across Half-Open Integer Intervals](find-peak-coverage-spans-across-bounded-half-open-integer-intervals.md)
 - [Partition Tagged Items into Minimum Stable Conflict-Free Groups](partition-tagged-items-into-minimum-stable-conflict-free-groups.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

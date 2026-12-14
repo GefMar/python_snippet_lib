@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [binary-formats, cbor]
 tested_python:
   - "3.13"
   - "3.14"
@@ -35,9 +36,9 @@ an array or a sequence of pairs.
 
 ## When to Use
 
-Use this codec when a small interoperability value, signed input, fixture, or
-cache-key component must have one inspectable CBOR representation. Both sides
-must agree on this exact text-keyed profile and its resource limits.
+Choose a single CBOR encoding when a signed value, fixture or cache key must
+compare byte for byte. Both sides must agree on this exact text-keyed profile
+and its resource limits.
 
 Use a maintained CBOR implementation for streams, CBOR sequences, tags,
 bignums, floating-point values, arbitrary map-key types, schema integration,
@@ -448,11 +449,11 @@ assert encoding_rejects(cyclic)
 ## Trade-offs and Limitations
 
 Decoding is linear in the encoded byte count. Encoding is linear except for
-sorting each map's `k` encoded keys: that takes `O(k log k)` comparisons and up
-to `O(B log k)` compared-byte work for `B` total encoded key bytes. The
-complete input, returned tree, and encoded output remain in memory. The root is
-depth one; nodes include map keys, and the cumulative string budget includes
-byte strings and UTF-8 bytes for text values and map keys.
+sorting each map's `k` encoded keys: that takes `O(k log k)` comparisons and
+up to `O(B log k)` compared-byte work for `B` total encoded key bytes. The
+complete input, returned tree, and encoded output remain in memory. The root
+is depth one; nodes include map keys, and the cumulative string budget
+includes byte strings and UTF-8 bytes for text values and map keys.
 
 This is the RFC 8949 core deterministic ordering, not the alternate
 length-first compatibility profile. The decoder rejects otherwise valid CBOR
@@ -461,14 +462,15 @@ or misordered keys, concatenated values, and every configured resource excess.
 The encoder accepts maps in any item order, but decoded `CborMap.items` are in
 canonical wire order.
 
-No Unicode normalization, tag interpretation, float normalization, schema
-validation, checksum, signature, encryption, streaming, or incremental output
-is provided. A protocol must define those concerns separately.
+Text is not normalized. If two spellings should compare equal, normalize them
+before encoding and check for key collisions.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Encode and Decode Canonical Bencode Under Structural Limits](encode-and-decode-canonical-bencode-under-structural-limits.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
-- [Derive a Versioned Cache Key from Deterministically Encoded Bounded JSON](derive-a-versioned-cache-key-from-deterministically-encoded-bounded-json.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Derive a Versioned Cache Key from Deterministically Encoded JSON](derive-a-versioned-cache-key-from-deterministically-encoded-bounded-json.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - retry-recovery
+tags: [sqlite-transactions, checkpoints, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,11 @@ operation version is an explicit conflict.
 
 ## When to Use
 
-Use this pattern for resumable bounded work when both the output and checkpoint
-live in one SQLite database. The caller must own an idle connection and provide
-a short trusted callback whose only effects are SQL statements on that exact
-connection. A stable operation version should change whenever replaying an
-item would use meaningfully different mutation semantics.
+Keep the output and checkpoint in the same SQLite database for work that must
+resume after interruption. The caller must own an idle connection and provide a
+short trusted callback whose only effects are SQL statements on that exact
+connection. A stable operation version should change whenever replaying an item
+would use meaningfully different mutation semantics.
 
 Use an outbox, a remote idempotency key, or reconciliation when processing
 also sends a request, writes another database, publishes a message, or changes
@@ -221,5 +222,7 @@ external workflow ran exactly once or that its inputs can never change.
 <!-- catalog:related:start -->
 - [Commit a Source Checkpoint Only After the Sink Accepts a Batch](../reliability-resilience/commit-a-source-checkpoint-only-after-the-sink-accepts-a-batch.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
-- [Reduce Bounded Acknowledgements into Exactly-Once Completions](../reliability-resilience/reduce-bounded-acknowledgements-into-exactly-once-completions.md)
+- [Reduce Acknowledgements into Exactly-Once Completions](../reliability-resilience/reduce-bounded-acknowledgements-into-exactly-once-completions.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

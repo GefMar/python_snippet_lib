@@ -1,11 +1,12 @@
 ---
-title: "Clone a Bounded In-Memory SQLite Fixture with Connection.backup"
+title: "Clone an In-Memory SQLite Fixture with Connection.backup"
 snippet_type: recipe
 use_cases:
   - persistence
   - resource-management
   - testing
   - validation
+tags: [sqlite-files, backup, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,11 +16,11 @@ related:
   - read-and-write-bounded-sqlite-blob-slices-with-blobopen.md
 ---
 
-# Clone a Bounded In-Memory SQLite Fixture with Connection.backup
+# Clone an In-Memory SQLite Fixture with Connection.backup
 
 ## Idea and Problem
 
-Clone a small, caller-owned in-memory SQLite fixture into a new independent in-memory connection while enforcing page, byte, and observed progress-call budgets.
+Copy an in-memory SQLite fixture into an independent connection under explicit page and byte limits.
 
 `Connection.backup()` copies a coherent database through SQLite's backup API.
 The `pages` argument controls pages attempted per step; it is not a total-work
@@ -29,10 +30,10 @@ every failure.
 
 ## When to Use
 
-Use this to fan out a trusted, read-only test template into isolated in-memory
-fixtures. The caller must have created the source as a private pure-memory
-database, own the connection exclusively, commit all setup work, and keep the
-source quiescent for the entire clone.
+Prepare a read-only template once and give each test its own writable copy. The
+caller must have created the source as a private pure-memory database, own the
+connection exclusively, commit all setup work, and keep the source quiescent for
+the entire clone.
 
 Use a temporary file, serialized fixture, migration tool, or disposable
 database service when provenance, cross-process sharing, large datasets, or
@@ -245,6 +246,8 @@ triggers, virtual tables, extensions, sensitive values, or later queries.
 
 <!-- catalog:related:start -->
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
-- [Replace a Complete Bounded SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
-- [Read and Write Bounded SQLite BLOB Slices with blobopen](read-and-write-bounded-sqlite-blob-slices-with-blobopen.md)
+- [Replace a Complete SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
+- [Read and Write SQLite BLOB Slices with blobopen](read-and-write-bounded-sqlite-blob-slices-with-blobopen.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite files](README.md#sqlite-files)
 <!-- catalog:related:end -->

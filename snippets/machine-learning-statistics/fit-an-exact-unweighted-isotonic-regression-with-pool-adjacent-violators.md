@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [regression, isotonic-regression, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ canonical maximal block for every fitted level.
 
 ## When to Use
 
-Use this algorithm when observations have a fixed meaningful order, every
+Use isotonic regression when observations have a fixed meaningful order, every
 observation has equal weight, and the fitted values must not decrease. Exact
 `Fraction` levels are useful when deterministic comparisons matter and rounding
 to binary floating point would obscure equal fitted blocks.
@@ -145,15 +146,16 @@ and `Fraction` construction costs still depend on operand bit length. Merging
 on greater-than-or-equal means makes neighboring final levels strictly
 increasing and therefore makes equal-level blocks maximal.
 
-This fit is one-dimensional and unweighted. It does not accept floats or
-missing values, compute a decreasing fit, impose multidimensional constraints,
-support online updates, quantify statistical uncertainty, or choose a later
-float-conversion or rounding policy.
+This fit is one-dimensional and unweighted. A decreasing fit can be obtained by
+negating the observations and then negating the fitted values, provided the
+transformed inputs still meet the integer bounds.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Accumulate and Merge Finite Mean and Variance Statistics Under a Count Limit](accumulate-and-merge-finite-mean-and-variance-statistics-under-a-count-limit.md)
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
-- [Rank Bounded Records with Stable Ties and Neighbor Windows](../algorithms-data-structures/rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+- [Rank Records with Stable Ties and Neighbor Windows](../algorithms-data-structures/rank-bounded-records-with-stable-ties-and-neighbor-windows.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Regression](README.md#regression)
 <!-- catalog:related:end -->

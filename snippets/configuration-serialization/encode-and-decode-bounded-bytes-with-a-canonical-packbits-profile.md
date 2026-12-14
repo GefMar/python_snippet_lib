@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode Bounded Bytes with a Canonical PackBits Profile"
+title: "Encode and Decode Bytes with PackBits"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, packbits]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../data-processing/aggregate-consecutive-values-into-weighted-runs.md
 ---
 
-# Encode and Decode Bounded Bytes with a Canonical PackBits Profile
+# Encode and Decode Bytes with PackBits
 
 ## Idea and Problem
 
@@ -34,10 +35,9 @@ noncanonical alternatives such as two literal packets where one is sufficient.
 
 ## When to Use
 
-Use this profile for deterministic fixtures, compact blocks with long runs, or
-an instructional example of optimal packetization under a small byte grammar.
-It is useful when inputs fit in memory and one exact canonical representation
-is more important than streaming or sophisticated compression ratios.
+For a small block with long runs of equal bytes, compare the cost of a repeat
+packet with the cost of keeping those bytes inside a literal packet. This
+encoder favors a reproducible minimum-size packet sequence over streaming.
 
 Use an established compression or container format for exchanged data. This
 profile intentionally defines no framing, version field, integrity check, or
@@ -289,7 +289,9 @@ implementation or file format.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Encode and Decode a Bounded Byte Block with a Canonical Greedy LZ77 Profile](encode-and-decode-a-bounded-byte-block-with-a-canonical-greedy-lz77-profile.md)
-- [Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+- [Compress and Restore Bytes with Greedy LZ77](encode-and-decode-a-bounded-byte-block-with-a-canonical-greedy-lz77-profile.md)
+- [Derive Deterministic Huffman Code Lengths from Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
 - [Aggregate Consecutive Values into Weighted Runs](../data-processing/aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [worker-pools, futures, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Poll one owned future repeatedly without starting duplicate work when a bounded wait expires before the future finishes.
+Keep polling the same future after a wait times out instead of submitting duplicate work.
 
 `Future.result(timeout=...)` uses `TimeoutError` both for an expired wait and
 for a completed operation that raised that exception. The helper retains the
@@ -28,11 +29,10 @@ distinct from a successful `None` payload.
 
 ## When to Use
 
-Use this pattern when one lifecycle owner starts at most one exact
-`concurrent.futures.Future` at a time and checks it through short synchronous
-waits. The factory must transfer ownership of a newly created future to the
-helper, and a new future should represent new work only after the previous one
-has reached or left terminal handling.
+Keep one `concurrent.futures.Future` active while a synchronous caller checks for
+completion in short intervals. The factory must transfer ownership of a newly
+created future to the helper, and a new future should represent new work only
+after the previous one has reached or left terminal handling.
 
 Keep executor shutdown and callable-specific stopping policy outside this
 class. The nonblocking lifecycle lock detects overlapping calls; it is a guard
@@ -217,4 +217,6 @@ waits only; they neither cancel the future nor change the underlying work.
 - [Collect a Bounded Thread-Pool Batch Under One Deadline](collect-a-bounded-thread-pool-batch-under-one-deadline.md)
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
 - [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

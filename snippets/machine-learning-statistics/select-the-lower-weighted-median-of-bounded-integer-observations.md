@@ -1,9 +1,10 @@
 ---
-title: "Select the Lower Weighted Median of Bounded Integer Observations"
+title: "Select the Lower Weighted Median of Integer Observations"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [descriptive-statistics, weighted-median, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - calculate-a-symmetrically-trimmed-mean.md
 ---
 
-# Select the Lower Weighted Median of Bounded Integer Observations
+# Select the Lower Weighted Median of Integer Observations
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ expanded observations differ.
 
 ## When to Use
 
-Use this algorithm for a finite in-memory set of exact integer observations
+Use a weighted median for a finite in-memory set of exact integer observations
 when weights represent counts or another non-negative integral importance
 measure. It is useful when expanding large multiplicities would waste memory
 and a reproducible lower-median tie policy is required.
@@ -194,14 +195,15 @@ returns the first value that reaches the central threshold. For an even total
 weight this intentionally differs from averaging the two central expanded
 observations or choosing the upper one.
 
-The function does not accept fractional or negative weights, interpolate
-quantiles, calculate a weighted MAD, maintain a rolling window, mutate stored
-state, or provide an approximate streaming summary.
+With unit weights on `2` and `8`, the lower weighted median is `2`, not the midpoint
+`5`.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer Median and Unscaled Median Absolute Deviation](compute-an-exact-integer-median-and-unscaled-median-absolute-deviation.md)
-- [Compute Exact Full-Window Trailing Medians for Bounded Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
+- [Compute Exact Full-Window Trailing Medians for Integers](compute-exact-full-window-trailing-medians-for-bounded-integers.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Descriptive statistics](README.md#descriptive-statistics)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, key-renaming]
 tested_python:
   - "3.14"
 dependencies: []
@@ -78,5 +79,7 @@ once a list of rules has been converted to a dictionary.
 
 <!-- catalog:related:start -->
 - [Reorder Positional Rows to Match an Exact Header](reorder-positional-rows-to-match-an-exact-header.md)
-- [Three-Way Merge Bounded Flat String Mappings with Conflict Evidence](merge-three-way-bounded-flat-string-mappings-with-conflict-evidence.md)
+- [Three-Way Merge Flat String Mappings with Conflict Evidence](merge-three-way-bounded-flat-string-mappings-with-conflict-evidence.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

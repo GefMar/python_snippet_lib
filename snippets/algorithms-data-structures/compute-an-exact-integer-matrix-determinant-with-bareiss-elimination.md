@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [polynomials-and-matrices, determinant]
 tested_python:
   - "3.14"
 dependencies: []
@@ -31,7 +32,7 @@ row exists, the determinant is zero.
 
 ## When to Use
 
-Use this algorithm for a small, dense integer matrix when an exact determinant
+Use Bareiss elimination for a small, dense integer matrix when an exact determinant
 is required and floating-point conditioning or rounding is unacceptable. It is
 useful for reproducible algebraic checks, orientation tests, and bounded
 integer transforms whose invertibility is determined by a non-zero
@@ -285,17 +286,17 @@ but bigint multiplication and division become more expensive as those values
 grow. The explicit remainder check protects the exact-division invariant rather
 than silently accepting floor division after an implementation error.
 
-The determinant of the empty matrix is defined as one. A zero pivot triggers
-the first usable later-row swap, and a column with no usable pivot proves the
-determinant is zero. This dense algorithm does not accept floats or symbolic
-values, assess numerical conditioning, calculate rank or an inverse, solve a
-linear system, exploit sparsity, use modular reconstruction, or return
-intermediate elimination state.
+The determinant of the empty matrix is defined as one. A zero pivot triggers the
+first usable later-row swap, and a column with no usable pivot proves the
+determinant is zero. A zero determinant detects singularity but does not tell you
+the rank. Use row reduction to identify independent rows.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build and Evaluate a Bounded Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Build and Evaluate a Binary Assignment Constraint System](build-and-evaluate-a-bounded-binary-assignment-constraint-system.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
 - [Fit PCA with NumPy and Report Cumulative Explained Variance](../machine-learning-statistics/fit-pca-with-numpy-and-report-cumulative-explained-variance.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Polynomials and matrices](README.md#polynomials-and-matrices)
 <!-- catalog:related:end -->

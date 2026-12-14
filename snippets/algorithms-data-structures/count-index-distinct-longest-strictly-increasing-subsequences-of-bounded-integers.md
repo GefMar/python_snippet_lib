@@ -1,10 +1,11 @@
 ---
-title: "Count Index-Distinct Longest Strictly Increasing Subsequences of Bounded Integers"
+title: "Count Index-Distinct Longest Strictly Increasing Subsequences of Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, increasing-subsequence]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md
 ---
 
-# Count Index-Distinct Longest Strictly Increasing Subsequences of Bounded Integers
+# Count Index-Distinct Longest Strictly Increasing Subsequences of Integers
 
 ## Idea and Problem
 
@@ -33,11 +34,10 @@ allowed, and different tuples of source indexes must count as different
 subsequences even when their value tuples are equal. It avoids enumerating an
 answer set whose size can be exponential.
 
-Use the canonical-witness snippet when one reproducible subsequence is needed
-instead of the number of optima. Choose a non-decreasing variant when equal
-successive values are admissible, or a quadratic dynamic program when the
-input is small and direct recurrence code is preferable to coordinate
-compression.
+For an actual sequence, retain predecessor indexes during the search. Choose a
+non-decreasing variant when equal successive values are admissible, or a quadratic
+dynamic program when the input is small and direct recurrence code is preferable to
+coordinate compression.
 
 ## Implementation
 
@@ -193,15 +193,16 @@ another, but occurrences at different indexes contribute separate witnesses.
 The empty input's one empty index tuple is its unique optimum, so it returns
 `(0, 1)`.
 
-The function returns no indexes or values from a witness and does not
-enumerate optimal subsequences. It does not count distinct value tuples,
-accept custom comparison keys, admit equal successive values, process a
-stream, support updates, or provide fixed-width overflow behavior.
+The function returns no indexes or values from a witness and does not enumerate
+optimal subsequences. For example, `[1, 1, 2]` has two longest strictly increasing
+subsequences by position, but both spell the same pair of values.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Longest Strictly Increasing Integer Subsequence with Earliest-Index Ties](find-a-longest-strictly-increasing-integer-subsequence-with-earliest-index-ties.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

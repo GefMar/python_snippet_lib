@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode a Bounded Full-Block Z85 Frame"
+title: "Encode and Decode a Full-Block Z85 Frame"
 snippet_type: recipe
 use_cases:
   - interoperability
   - serialization
   - validation
+tags: [text-encoding, z85]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md
 ---
 
-# Encode and Decode a Bounded Full-Block Z85 Frame
+# Encode and Decode a Full-Block Z85 Frame
 
 ## Idea and Problem
 
@@ -29,10 +30,9 @@ to one canonical spelling.
 
 ## When to Use
 
-Use this recipe when a closed application format explicitly selects Z85 for a
-small non-empty binary field and requires complete blocks. The binary side is
-limited to 65,536 bytes, and the corresponding text side is limited to 81,920
-ASCII characters before codec work begins.
+Encode a nonempty binary field as Z85 when the format requires whole blocks.
+The binary side is limited to 65,536 bytes, and the corresponding text side is
+limited to 81,920 ASCII characters before codec work begins.
 
 Choose a different encoding when existing consumers require base64, hexadecimal
 text, another Base85 alphabet, padding, arbitrary byte lengths, or URL-safe
@@ -145,5 +145,7 @@ stricter fixed lengths, typed fields, versioning, or authenticated framing.
 <!-- catalog:related:start -->
 - [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md)
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](../security-privacy/authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Model Newest-Wins Lookups with Bounded Immutable LSM Segments"
+title: "Model Newest-Wins Lookups with Immutable LSM Segments"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - resource-management
+tags: [sorting-and-selection, lsm-tree, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - ../storage-databases/build-and-apply-a-deterministic-mapping-delta.md
 ---
 
-# Model Newest-Wins Lookups with Bounded Immutable LSM Segments
+# Model Newest-Wins Lookups with Immutable LSM Segments
 
 ## Idea and Problem
 
@@ -284,17 +285,18 @@ at most 512 stored entries and sorts the remaining distinct keys; it compacts
 only flushed segments, so flush first when current memtable changes must be
 included.
 
-The fixed bounds intentionally make capacity failure part of the example. A
-failed write or flush leaves the existing state unchanged, while compaction
-can free superseded physical entries and segment slots. Tombstones may expose
-an older value if callers discard newer segments, so segments are not
-independent snapshots. This educational in-memory model has no files,
-write-ahead log, durability, concurrency control, crash recovery, partial or
-background compaction, Bloom filters, or production performance guarantees.
+The fixed bounds intentionally make capacity failure part of the example. A failed
+write or flush leaves the existing state unchanged, while compaction can free
+superseded physical entries and segment slots. Tombstones may expose an older value
+if callers discard newer segments, so segments are not independent snapshots. The
+segments live only in memory. Dropping a tombstone during partial compaction can
+expose an older value in a segment that was not merged.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build a Capacity-Sized Bloom Filter](build-a-capacity-sized-bloom-filter.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

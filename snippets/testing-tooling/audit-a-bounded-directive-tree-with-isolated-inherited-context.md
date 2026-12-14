@@ -1,10 +1,11 @@
 ---
-title: "Audit a Bounded Directive Tree with Isolated Inherited Context"
+title: "Audit a Directive Tree with Isolated Inherited Context"
 snippet_type: pattern
 use_cases:
   - configuration
   - testing
   - validation
+tags: [text-and-diffs, inheritance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../python-language/walk-a-tree-recursively-with-yield-from.md
 ---
 
-# Audit a Bounded Directive Tree with Isolated Inherited Context
+# Audit a Directive Tree with Isolated Inherited Context
 
 ## Idea and Problem
 
@@ -28,10 +29,9 @@ one directive cannot leak to that directive's later siblings.
 
 ## When to Use
 
-Use this pattern after a parser has produced a small immutable tree whose root
-and child tuples are already in source order. It fits linters and policy checks
-for declarative test specifications, build descriptions, and similar nested
-inputs where bindings have lexical, forward-only visibility.
+Check a parsed directive tree in source order when a binding should affect
+later directives and nested blocks, but must not leak back from a child to its
+parent. Supply a small immutable tree with ordered child tuples.
 
 Supply a closed ordered tuple of trusted rules. Their order determines issue
 order at each directive. Zero-based tuple paths identify roots and descendants
@@ -483,7 +483,9 @@ policy functions, and their exceptions propagate to the caller.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
-- [Evaluate a Bounded Boolean Rule Tree from Closed JSON](../configuration-serialization/evaluate-a-bounded-boolean-rule-tree-from-closed-json.md)
+- [Parse a Space-Indented Test Outline into Leaf Paths](parse-a-bounded-space-indented-test-outline-into-leaf-paths.md)
+- [Evaluate Boolean Rules from a JSON Tree](../configuration-serialization/evaluate-a-bounded-boolean-rule-tree-from-closed-json.md)
 - [Walk a Tree Recursively with yield from](../python-language/walk-a-tree-recursively-with-yield-from.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Text and diffs](README.md#text-and-diffs)
 <!-- catalog:related:end -->

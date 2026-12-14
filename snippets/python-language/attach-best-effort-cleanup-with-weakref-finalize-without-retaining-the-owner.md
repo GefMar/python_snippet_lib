@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - lifecycle-management
   - resource-management
+tags: [caching-and-weakrefs, finalizers, weakref]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,8 +28,8 @@ at-most-once cleanup attempt.
 
 ## When to Use
 
-Use this pattern as a fallback for a small noncritical in-process resource that
-already has a preferred explicit cleanup path. The cleanup callback must be
+Register a finalizer as a fallback for a noncritical local resource that
+callers should normally release explicitly. The cleanup callback must be
 short, synchronous, safe to call without the owner, and able to identify the
 external resource from the immutable identifier alone.
 
@@ -148,5 +149,7 @@ must be observed.
 <!-- catalog:related:start -->
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Own One External Mount Lease with Exception-Safe Cleanup](../concurrency-lifecycle/own-one-external-mount-lease-with-exception-safe-cleanup.md)
-- [Run One Async Operation with a Bounded Resource Stack](../concurrency-lifecycle/run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](../concurrency-lifecycle/run-one-async-operation-with-a-bounded-resource-stack.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - serialization
+tags: [tables-and-columns, categorical-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -77,4 +78,6 @@ Share a fixed vocabulary when different extracts must use identical codes.
 <!-- catalog:related:start -->
 - [Report Unicode NFC Collisions Before Importing Keys](report-unicode-nfc-collisions-before-importing-keys.md)
 - [Align Uneven Nullable Columns Without Losing the Presence Bit](align-uneven-nullable-columns-without-losing-the-presence-bit.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

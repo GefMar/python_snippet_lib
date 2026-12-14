@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - security
   - validation
+tags: [integrity-and-keys, sha256]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Verify a bounded iterable of exact byte chunks against a trusted length and canonical SHA-256 digest before returning any payload bytes.
+Verify the expected length and SHA-256 digest before releasing bytes assembled from chunks.
 
 Chunk count, individual chunk size, and cumulative byte limits are enforced as
 the iterable is consumed in order. The function retains bytes privately while
@@ -27,9 +28,8 @@ overflow, length mismatch, and digest mismatch.
 
 ## When to Use
 
-Use this recipe at an in-memory boundary where a producer supplies chunks but
-the caller independently knows the exact byte length and a trusted SHA-256
-digest. The complete payload must fit the chosen total limit, and consuming the
+Obtain both the expected byte length and digest independently from a trusted
+source. The complete payload must fit the chosen total limit, and consuming the
 iterable once must be acceptable.
 
 Set all three resource limits from the receiving boundary's policy. An
@@ -218,6 +218,8 @@ does not acquire content, retain verified values, or manage recovery policy.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
+- [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Integrity and keys](README.md#integrity-and-keys)
 <!-- catalog:related:end -->

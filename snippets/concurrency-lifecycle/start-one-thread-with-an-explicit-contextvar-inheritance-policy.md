@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - observability
   - resource-management
+tags: [context-and-ordering, contextvars, threading]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Start one owned thread with either a snapshot of the caller's current context or a deliberately empty context, without depending on build-specific inheritance defaults.
+Choose whether a new thread inherits the caller's context variables or starts with an empty context.
 
 Python 3.14 lets `Thread` receive a `context` explicitly. Creating a fresh
 `copy_context()` carries the values visible at the helper boundary, while a
@@ -148,4 +149,6 @@ parallelism control, an executor, deep isolation, or a security boundary.
 - [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md)
 - [Scope Structured Log Fields with Context Variables](../observability-operations/scope-structured-log-fields-with-context-variables.md)
 - [Propagate a Monotonic Deadline with ContextVar](../reliability-resilience/propagate-a-monotonic-deadline-with-contextvar.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Context and ordering](README.md#context-and-ordering)
 <!-- catalog:related:end -->

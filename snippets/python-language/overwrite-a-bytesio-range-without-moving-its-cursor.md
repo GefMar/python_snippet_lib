@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - resource-management
+tags: [paths-and-buffers, bytesio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ A writable buffer view targets a slice by absolute offset. Validate the full rep
 
 ## When to Use
 
-Use this to fill a fixed-size slot or repair an in-memory record while preserving a caller-owned stream's read or write position. The stream must be open, and no other actor should mutate it during the operation.
+Patch a fixed-width field in memory without disturbing the stream position
+used by another reader or writer. The stream must be open, and no other actor
+should mutate it during the operation.
 
 ## Implementation
 
@@ -81,4 +84,6 @@ This changes bytes in place, not the stream length, and does not synchronize con
 <!-- catalog:related:start -->
 - [Update Native Unsigned Integers In Place Through a Cast memoryview](update-native-unsigned-integers-in-place-through-a-cast-memoryview.md)
 - [Read CSV from a Borrowed Binary Stream Without Closing It](../data-processing/read-csv-from-a-borrowed-binary-stream-without-closing-it.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Paths and buffers](README.md#paths-and-buffers)
 <!-- catalog:related:end -->

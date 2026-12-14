@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - concurrency-control
   - lifecycle-management
+tags: [async-tasks, taskgroup, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -117,6 +118,8 @@ of siblings has already happened.
 
 <!-- catalog:related:start -->
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
-- [Correlate Bounded Async Results by Original Task as They Complete](correlate-bounded-async-results-by-original-task-as-they-complete.md)
-- [Split a Bounded ExceptionGroup by Closed Exception Types](../python-language/split-a-bounded-exceptiongroup-by-closed-exception-types.md)
+- [Correlate Async Results by Original Task as They Complete](correlate-bounded-async-results-by-original-task-as-they-complete.md)
+- [Split an ExceptionGroup by Exception Type After Checking Its Structure](../python-language/split-a-bounded-exceptiongroup-by-closed-exception-types.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

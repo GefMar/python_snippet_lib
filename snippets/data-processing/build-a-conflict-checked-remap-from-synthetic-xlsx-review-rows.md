@@ -1,10 +1,11 @@
 ---
-title: "Build a Conflict-Checked Remap from Synthetic XLSX Review Rows"
+title: "Turn XLSX Review Rows into Keep, Remap and Delete Decisions"
 snippet_type: integration
 use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [tables-and-columns, xlsx, openpyxl]
 tested_python:
   - "3.14"
 dependencies:
@@ -16,7 +17,7 @@ related:
   - ../storage-databases/build-and-apply-a-deterministic-mapping-delta.md
 ---
 
-# Build a Conflict-Checked Remap from Synthetic XLSX Review Rows
+# Turn XLSX Review Rows into Keep, Remap and Delete Decisions
 
 ## Idea and Problem
 
@@ -293,15 +294,15 @@ resolved. Formula cells and merged ranges are rejected rather than evaluated
 or expanded. The caller-supplied ARGB marker is matched exactly, including its
 alpha digits and letter case.
 
-This is a read-only decision builder for a caller-owned in-memory worksheet.
-It does not open or save files, preserve or execute macros, mutate workbook
-cells, apply remaps or deletions, interact with a spreadsheet application, or
-provide audit storage, persistence, or transactional publication.
+The worksheet is read without applying the decisions. Check item revisions again
+before committing any remap or deletion.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
 - [Select One Record per Key with an Explicit Ranking Rule](select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

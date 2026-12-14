@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - persistence
+tags: [sqlite-transactions, compare-and-swap, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,11 @@ distinct from an ordinary compare-and-swap miss.
 
 ## When to Use
 
-Use this recipe for a fixed local SQLite schema when multiple writers may base
-changes on the same earlier value and every writer follows the version
-protocol. The caller should read the value and version through its normal data
-access path, compute replacement bytes, then submit the observed version. Use
-a richer transaction when one decision spans multiple rows or invariants.
+Every writer must check the version before replacing a setting, especially when
+two writers may have read the same value. The caller should read the value and
+version through its normal data access path, compute replacement bytes, then
+submit the observed version. Use a richer transaction when one decision spans
+multiple rows or invariants.
 
 ## Implementation
 
@@ -179,4 +180,6 @@ conflict retry policy are outside this primitive.
 - [Build and Apply a Deterministic Mapping Delta](build-and-apply-a-deterministic-mapping-delta.md)
 - [Replace a File Atomically with a Sibling Temporary File](replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

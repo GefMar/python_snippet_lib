@@ -3,6 +3,7 @@ title: "Suppress Only Expected Leaves of a Nested Exception Group"
 snippet_type: idiom
 use_cases:
   - resource-management
+tags: [exceptions-and-warnings, exception-groups]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,9 +25,9 @@ the tree.
 
 ## When to Use
 
-Use this when an existing cleanup operation reports all its errors together
-and a missing file already satisfies the desired outcome. Keep unrelated
-operations outside the block. For a single known path, prefer
+Ignore a missing file during batch cleanup when absence is the desired result,
+but let other errors in the same group propagate. Keep unrelated operations
+outside the block. For a single known path, prefer
 `Path.unlink(missing_ok=True)`.
 
 ## Implementation
@@ -88,5 +89,7 @@ handling instead. Use `except*` when matched failures need reporting.
 
 <!-- catalog:related:start -->
 - [Report Multiple Invalid Options in One ExceptionGroup](report-multiple-invalid-options-in-one-exceptiongroup.md)
-- [Split a Bounded ExceptionGroup by Closed Exception Types](split-a-bounded-exceptiongroup-by-closed-exception-types.md)
+- [Split an ExceptionGroup by Exception Type After Checking Its Structure](split-a-bounded-exceptiongroup-by-closed-exception-types.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

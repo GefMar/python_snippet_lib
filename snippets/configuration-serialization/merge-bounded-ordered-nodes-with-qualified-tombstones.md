@@ -1,10 +1,11 @@
 ---
-title: "Merge Bounded Ordered Nodes with Qualified Tombstones"
+title: "Merge Ordered Nodes with Qualified Tombstones"
 snippet_type: algorithm
 use_cases:
   - configuration
   - data-transformation
   - validation
+tags: [settings, tombstones]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - parse-a-bounded-nested-bracket-tree.md
 ---
 
-# Merge Bounded Ordered Nodes with Qualified Tombstones
+# Merge Ordered Nodes with Qualified Tombstones
 
 ## Idea and Problem
 
@@ -28,12 +29,12 @@ order is part of the result.
 
 ## When to Use
 
-Use this algorithm when configuration has already been modeled as scalar and
-branch nodes, overlays need explicit removal, and both producers agree that
-qualified identity and stable order are meaningful. Roots and child collections
-must be tuples. The base and overlay together may contain at most 128 nodes,
-with nodes nested at most eight levels deep; every tree is validated completely
-before merge construction begins.
+Merge an ordered tree of settings when an overlay can remove a specific node
+and the same name can occur under different parents. Model values as scalar or
+branch nodes first. Roots and child collections must be tuples. The base and
+overlay together may contain at most 128 nodes, with nodes nested at most
+eight levels deep; every tree is validated completely before merge
+construction begins.
 
 ## Implementation
 
@@ -285,5 +286,7 @@ graph resolution, and publication of the merged configuration are out of scope.
 <!-- catalog:related:start -->
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
 - [Merge Nested Mappings Without Mutating Inputs](merge-nested-mappings-without-mutating-inputs.md)
-- [Parse a Bounded Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
+- [Parse a Nested Bracket Tree](parse-a-bounded-nested-bracket-tree.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Settings](README.md#settings)
 <!-- catalog:related:end -->

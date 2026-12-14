@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [resource-lifetimes, state-machine, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Serialize asynchronous start and stop transitions so callers can observe and enforce one explicit resource lifecycle.
+Serialize async starts and stops so two callers cannot initialize or close the same resource at once.
 
 A pair of booleans cannot distinguish an operation in progress from one that
 failed. This guard moves through named states, rejects invalid or overlapping
@@ -28,12 +29,11 @@ safe to reuse.
 
 ## When to Use
 
-Use this guard when one event-loop-owned resource has separate asynchronous
-start and stop callbacks, concurrent lifecycle calls are possible, and retrying
-after a partial transition would be unsafe. The callbacks must cooperate with
-cancellation and own any rollback needed after a partial failure. Prefer the
-resource's native context manager when it already defines equivalent states,
-timeouts, and cleanup behavior.
+Choose this guard when an event-loop resource has separate start and stop
+callbacks and retrying an incomplete transition could corrupt its state. The
+callbacks must cooperate with cancellation and own any rollback needed after a
+partial failure. Prefer the resource's native context manager when it already
+defines equivalent states, timeouts, and cleanup behavior.
 
 ## Implementation
 
@@ -218,4 +218,6 @@ forced termination, retries, health checks, or dependency ordering.
 - [Gather Async Results with Bounded Concurrency](gather-async-results-with-bounded-concurrency.md)
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

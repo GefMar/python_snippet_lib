@@ -1,9 +1,10 @@
 ---
-title: "Register and Unregister a Bounded Single-Byte Charmap Codec"
+title: "Register and Unregister a Single-Byte Charmap Codec"
 snippet_type: integration
 use_cases:
   - interoperability
   - serialization
+tags: [text-encoding, codecs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - parse-explicit-decimal-and-binary-byte-sizes.md
 ---
 
-# Register and Unregister a Bounded Single-Byte Charmap Codec
+# Register and Unregister a Single-Byte Charmap Codec
 
 ## Idea and Problem
 
@@ -25,11 +26,10 @@ same function during teardown so the registry cache is cleared as well.
 
 ## When to Use
 
-Use this integration at a controlled application composition point when a
-documented legacy byte encoding has a fixed one-to-one mapping and existing
-code expects a normal Python encoding name. Register it once during
-single-threaded setup and remove it during matching teardown. Prefer an
-existing standard codec whenever one accurately describes the format.
+Register a codec when existing callers need to use a documented, one-to-one
+legacy byte encoding by name. Register it once during single-threaded setup
+and remove it during matching teardown. Prefer an existing standard codec
+whenever one accurately describes the format.
 
 ## Implementation
 
@@ -200,4 +200,6 @@ machine and should not be forced into this charmap pattern.
 <!-- catalog:related:start -->
 - [Build a Canonical Unicode Caseless Comparison Key](../algorithms-data-structures/build-a-canonical-unicode-caseless-comparison-key.md)
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

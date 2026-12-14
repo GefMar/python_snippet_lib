@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - parsing
   - validation
+tags: [identifiers-and-versions, uuid]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,9 @@ explicit integer bounds.
 
 ## When to Use
 
-Use this helper at a protocol or storage boundary that declares canonical
-UUIDv7 text and a concrete admissible timestamp range. Returning the parsed
-`UUID` together with the original text and millisecond value avoids repeated
-parsing and makes the checked claims visible to the caller.
+Check both the spelling and embedded time of a UUIDv7 before accepting it. The
+caller gets the original string, parsed `UUID` and millisecond timestamp
+without parsing the identifier twice.
 
 Choose a generic UUID parser when alternate spellings or versions are valid.
 Authenticate the surrounding message when the timestamp is security-sensitive;
@@ -144,4 +144,6 @@ parser.
 - [Embed a Small Routing Hint in a Random UUIDv8](embed-a-small-routing-hint-in-a-random-uuidv8.md)
 - [Parse a Closed RFC 3339 Timestamp Subset into an Aware Datetime](parse-a-closed-rfc-3339-timestamp-subset-into-an-aware-datetime.md)
 - [Append a Fixed-Width CRC Check to a Human-Readable Identifier](append-a-fixed-width-crc-check-to-a-human-readable-identifier.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Identifiers and versions](README.md#identifiers-and-versions)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Read a Bounded Range from Non-Overlapping Byte Segments"
+title: "Read a Range from Non-Overlapping Byte Segments"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [intervals, byte-ranges, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../storage-databases/read-the-last-bounded-binary-lines-with-a-read-only-mmap.md
 ---
 
-# Read a Bounded Range from Non-Overlapping Byte Segments
+# Read a Range from Non-Overlapping Byte Segments
 
 ## Idea and Problem
 
@@ -196,10 +197,9 @@ was checked against `_MAX_READ_BYTES`. Converting the working byte array to
 `bytes` briefly requires a second output-sized allocation.
 
 The index treats addresses as unsigned 63-bit coordinates and does not merge
-adjacent segments. It provides no file-format parsing, file access, lazy I/O,
-checksums, authentication, signing, or provenance guarantees. Caller changes
-cannot affect segment content because exact immutable `bytes` values are
-required.
+adjacent segments. If a segment came from external storage, verify its contents
+before treating it as part of the byte image. Caller changes cannot affect segment
+content because exact immutable `bytes` values are required.
 
 ## Related Snippets
 
@@ -207,4 +207,6 @@ required.
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
 - [Cover a Half-Open Integer Range with Dyadic Intervals](cover-a-half-open-integer-range-with-dyadic-intervals.md)
 - [Read the Last Bounded Binary Lines with a Read-Only mmap](../storage-databases/read-the-last-bounded-binary-lines-with-a-read-only-mmap.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

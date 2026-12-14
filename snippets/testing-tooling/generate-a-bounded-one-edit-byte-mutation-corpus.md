@@ -1,9 +1,10 @@
 ---
-title: "Generate a Bounded One-Edit Byte Mutation Corpus"
+title: "Generate a One-Edit Byte Mutation Corpus"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [test-data, mutation-testing, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Generate a Bounded One-Edit Byte Mutation Corpus
+# Generate a One-Edit Byte Mutation Corpus
 
 ## Idea and Problem
 
@@ -27,10 +28,10 @@ the sole retained record, keeping repetitive seeds predictable.
 
 ## When to Use
 
-Use this corpus for focused parser, decoder, framing, and validation tests when
-a reviewed seed is at most 128 bytes and a small closed alphabet represents the
-byte classes worth perturbing. The frozen records let a failing test report the
-edit kind, original position, participating byte value, and exact mutated body.
+Start from a reviewed input of up to 128 bytes and choose a small alphabet of
+representative bytes to test a parser, frame reader or validator. The frozen
+records let a failing test report the edit kind, original position,
+participating byte value, and exact mutated body.
 
 Choose the alphabet deliberately: it may contain delimiters, boundary byte
 values, or a few format-specific symbols. A maximum of 16 alphabet values keeps
@@ -196,6 +197,8 @@ security-adversarial input generation.
 
 <!-- catalog:related:start -->
 - [Generate Integer Boundary Probes Around Closed Cut Points](generate-integer-boundary-probes-around-closed-cut-points.md)
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

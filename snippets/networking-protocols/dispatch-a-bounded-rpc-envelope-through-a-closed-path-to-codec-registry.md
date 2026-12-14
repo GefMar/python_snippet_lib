@@ -1,10 +1,11 @@
 ---
-title: "Dispatch a Bounded RPC Envelope Through a Closed Path-to-Codec Registry"
+title: "Dispatch an RPC Envelope Through a Closed Path-to-Codec Registry"
 snippet_type: integration
 use_cases:
   - networking
   - serialization
   - validation
+tags: [rpc-and-messaging, rpc]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md
 ---
 
-# Dispatch a Bounded RPC Envelope Through a Closed Path-to-Codec Registry
+# Dispatch an RPC Envelope Through a Closed Path-to-Codec Registry
 
 ## Idea and Problem
 
-Dispatch one bounded RPC request by exact path, decode it with that path's trusted codec, and invoke one method from a separate closed dispatcher.
+Select a trusted RPC decoder by path before dispatching the decoded request to a handler.
 
 The path is never normalized and the request body never selects its own codec.
 The decoded envelope must contain exactly `method` and `arguments`; the method
@@ -28,10 +29,10 @@ one fixed, value-free code with an empty body.
 
 ## When to Use
 
-Use this integration at an in-process protocol boundary after transport code has
-already selected a request path and collected an immutable byte body. Construct
-the dispatcher once from small tuples of trusted decoder/encoder pairs, trusted
-handlers, and narrowly declared application exception classes.
+Let the transport select the request path and collect the immutable body before
+calling the dispatcher. Construct the dispatcher once from small tuples of trusted
+decoder/encoder pairs, trusted handlers, and narrowly declared application
+exception classes.
 
 Keep network I/O, authentication, authorization, TLS, timeouts, duplicate-key
 rules inside each concrete decoder, and transport status mapping outside this
@@ -468,8 +469,8 @@ become `handler`, while control-flow `BaseException` instances still propagate.
 All request errors discard exception text and values, which is predictable but
 intentionally offers little diagnostic detail.
 
-The frozen decoded tree rejects aliases and cycles and accepts only exact JSON-
-like built-in values. Decoder-specific concerns such as duplicate members must
+The frozen decoded tree rejects aliases and cycles and accepts only exact
+JSON-like built-in values. Decoder-specific concerns such as duplicate members must
 still be enforced before a dictionary loses that information. The limits are
 process-wide constants in this example; a production composition root may need
 reviewed per-protocol limits while preserving the same closed dispatch rules.
@@ -477,7 +478,9 @@ reviewed per-protocol limits while preserving the same closed dispatch rules.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md)
-- [Parse a Bounded XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
+- [Parse a Three-State JSON Response Envelope](parse-a-bounded-three-state-json-response-envelope.md)
+- [Parse an XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](../python-language/dispatch-named-strategies-with-an-explicit-function-mapping.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [RPC and messaging](README.md#rpc-and-messaging)
 <!-- catalog:related:end -->

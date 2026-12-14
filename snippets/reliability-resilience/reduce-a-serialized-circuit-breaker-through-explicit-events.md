@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [flow-control, circuit-breaker]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Represent one serialized, single-flight circuit breaker as validated frozen state and reduce explicit request and outcome events without owning a clock or invoking an operation.
+Model a circuit breaker that admits one operation at a time and allows a recovery probe after the cooldown.
 
 Closed requests reserve the sole operation. Consecutive failures eventually
 open the breaker, open requests remain denied until a declared tick, and the
@@ -28,11 +29,10 @@ rejected without partially changing caller-owned state.
 
 ## When to Use
 
-Use this reducer when one caller already serializes operation admission and
-completion, can supply nondecreasing ticks from one integer time domain, and
-wants state-machine policy separated from I/O. The explicit reservation makes
-it suitable only when every admitted request receives one success or failure
-event before another operation is admitted.
+Serialize admission and completion in one owner and supply nondecreasing integer
+ticks from the same clock. The explicit reservation makes it suitable only when
+every admitted request receives one success or failure event before another
+operation is admitted.
 
 Use a concurrency-aware circuit-breaker implementation when several operations
 may overlap. Keep retries, timeouts, exception classification, persistence,
@@ -371,4 +371,6 @@ timeouts, cancellation, persistence, distribution, or metrics.
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
 - [Plan Readiness Recovery Through a Monotonic Reset Cooldown](plan-readiness-recovery-through-a-monotonic-reset-cooldown.md)
 - [Poll a Remote Operation Within Deadline and Failure Budgets](poll-a-remote-operation-within-deadline-and-failure-budgets.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Flow control](README.md#flow-control)
 <!-- catalog:related:end -->

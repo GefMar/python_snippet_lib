@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [mocking, mutable-arguments, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,10 @@ available. Returning `DEFAULT` preserves the configured mock return value.
 
 ## When to Use
 
-Use this in a synchronous unit test when the code under test reuses a mutable
-buffer and the values passed to a dependency are part of the contract. Pick the
-fields that matter to the assertion and express them as immutable values. An
-ordinary call assertion is sufficient for arguments that remain unchanged for
-the life of the test.
+Capture mutable arguments at call time if the code under test reuses a buffer
+before you can inspect the mock. Pick the fields that matter to the assertion
+and express them as immutable values. An ordinary call assertion is sufficient
+for arguments that remain unchanged for the life of the test.
 
 ## Implementation
 
@@ -98,4 +98,6 @@ separate synchronization.
 <!-- catalog:related:start -->
 - [Verify Calls to a Standalone Function with Autospec](verify-calls-to-a-standalone-function-with-create-autospec.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](../python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

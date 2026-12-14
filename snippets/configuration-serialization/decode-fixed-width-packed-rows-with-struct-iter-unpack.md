@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - interoperability
+tags: [binary-formats, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Compile an explicit wire layout once, reject a partial trailing record, and chec
 
 ## When to Use
 
-Use this for a finite in-memory block with one repeated layout. This example reads an unsigned 16-bit channel and a signed 32-bit reading in big-endian order.
+Decode a complete block of fixed-size records in memory. Each record here
+contains a big-endian unsigned 16-bit channel followed by a big-endian signed
+32-bit reading.
 
 ## Implementation
 
@@ -73,4 +76,6 @@ The iterator retains the input bytes until exhausted or discarded. The record li
 <!-- catalog:related:start -->
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
 - [Read a Fixed-Width Byte Record with the Index Protocol](../python-language/read-a-fixed-width-byte-record-with-the-index-protocol.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

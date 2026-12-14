@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [sequences-and-windows, sliding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -69,6 +70,8 @@ no intervening record may be skipped.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find the Leftmost Shortest Unicode Window Covering a Bounded Required Multiset](find-the-leftmost-shortest-unicode-window-covering-a-bounded-required-multiset.md)
-- [Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+- [Find the Leftmost Shortest Unicode Window Covering a Required Multiset](find-the-leftmost-shortest-unicode-window-covering-a-bounded-required-multiset.md)
+- [Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree](count-distinct-values-in-bounded-half-open-ranges-offline-with-a-fenwick-tree.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

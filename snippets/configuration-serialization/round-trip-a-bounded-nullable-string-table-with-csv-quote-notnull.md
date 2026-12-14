@@ -1,11 +1,12 @@
 ---
-title: "Round-Trip a Bounded Nullable String Table with CSV Quote-Not-Null"
+title: "Round-Trip Nullable Strings with CSV and Unquoted Nulls"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - serialization
   - validation
+tags: [document-formats, csv]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - ../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md
 ---
 
-# Round-Trip a Bounded Nullable String Table with CSV Quote-Not-Null
+# Round-Trip Nullable Strings with CSV and Unquoted Nulls
 
 ## Idea and Problem
 
@@ -29,10 +30,9 @@ escaping rule, quoting policy, and line ending.
 
 ## When to Use
 
-Use this codec when two Python 3.14 endpoints exchange a small rectangular
-table containing only exact strings and `None`, and the wire format must retain
-nullable-versus-empty semantics without a separate sentinel string. The
-producer and consumer must agree on this exact canonical profile.
+Exchange a small rectangular table between Python 3.14 programs when empty
+strings and `None` must survive a CSV round trip. Both programs must agree on
+how quoting distinguishes those values.
 
 This is not a general CSV importer. It does not discover encodings or dialects,
 infer schema types, convert numbers, or accept alternate null spellings. CSV
@@ -216,8 +216,8 @@ assert decode_nullable_string_table("") == ()
 
 ## Trade-offs and Limitations
 
-For `B` CSV bytes and `C` cells, encoding or decoding uses `O(B + C)` time
-and state. Decoding retains both the input string and immutable result, then
+For `B` CSV bytes and `C` cells, encoding or decoding uses `O(B + C)` time and
+state. Decoding retains both the input string and immutable result, then
 performs a second linear encoding pass to enforce canonical representation.
 
 Python's CSV parser consults the process-global `csv.field_size_limit`. The
@@ -229,15 +229,16 @@ the parser fail with `NullableCsvError`.
 The empty table encodes as empty text. Non-empty tables must be rectangular,
 and a one-column row cannot contain `None`: the standard writer rejects its
 ambiguous empty-record representation. Embedded commas, quotes, CRLF, and
-empty strings are safe only because all non-null fields are quoted. The codec
-returns text rather than performing file I/O, does not select an external
-character encoding, and offers no formula injection defense or domain-specific
-schema validation.
+empty strings are safe only because all non-null fields are quoted. Choose a
+file encoding separately. Before exporting to a spreadsheet, account for cells
+that spreadsheet software might interpret as formulas.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Read Bounded CSV Text into pandas Under an Explicit Schema](../data-processing/read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
+- [Read CSV Text into pandas Under an Explicit Schema](../data-processing/read-bounded-csv-text-into-pandas-under-an-explicit-schema.md)
 - [Normalize Optional CSV Columns in a Single Pass](../data-processing/normalize-optional-csv-columns-in-a-single-pass.md)
-- [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+- [Transpose Ragged Exact-String Rows with None for Missing Cells](../data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Build an Exact Nelson-Aalen Cumulative Hazard Table for Bounded Right-Censored Data"
+title: "Build an Exact Nelson-Aalen Cumulative Hazard Table for Right-Censored Data"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [survival-analysis, nelson-aalen, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md
 ---
 
-# Build an Exact Nelson-Aalen Cumulative Hazard Table for Bounded Right-Censored Data
+# Build an Exact Nelson-Aalen Cumulative Hazard Table for Right-Censored Data
 
 ## Idea and Problem
 
@@ -31,10 +32,9 @@ returned table accounts for every risk-set reduction.
 
 ## When to Use
 
-Use this estimator when independent observations share a common origin and
-each record contains either an observed event time or a last event-free
-right-censoring time. It is useful for reproducible small-sample calculations,
-teaching, fixtures, and audits that need exact life-table arithmetic.
+Use this estimator when independent observations share a common origin and each
+record contains either an observed event time or a last event-free right-censoring
+time. Use the risk counts and increments to inspect the contribution of tied events.
 
 Right censoring must be non-informative for the intended analysis. Use a
 survival-analysis library for delayed entry, weights, strata, competing risks,
@@ -170,16 +170,15 @@ Kaplan-Meier product-limit calculation. Although `exp(-cumulative_hazard)` is
 often used to derive a survival estimate, it must not be claimed equal to the
 Kaplan-Meier sample curve; their formulas and finite-sample values differ.
 
-The result describes an empirical estimate under common-origin, independent-
-observation, and non-informative right-censoring assumptions. The function does
-not handle delayed entry, left or interval censoring, weights, strata,
-competing risks, variance or confidence intervals, smoothing, regression, or
-population-level causal conclusions.
+Delayed entry would change the risk set at each event time. The table assumes that
+everyone enters at the common origin.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Kaplan-Meier Curve for Bounded Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
-- [Compute an Exact Poisson-Binomial PMF from Bounded Rational Probabilities](compute-an-exact-poisson-binomial-pmf-from-bounded-rational-probabilities.md)
+- [Build an Exact Kaplan-Meier Curve for Right-Censored Data](build-an-exact-kaplan-meier-curve-for-bounded-right-censored-data.md)
+- [Compute an Exact Poisson-Binomial PMF from Rational Probabilities](compute-an-exact-poisson-binomial-pmf-from-bounded-rational-probabilities.md)
 - [Fit an Exact Unweighted Isotonic Regression with Pool-Adjacent Violators](fit-an-exact-unweighted-isotonic-regression-with-pool-adjacent-violators.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Survival analysis](README.md#survival-analysis)
 <!-- catalog:related:end -->

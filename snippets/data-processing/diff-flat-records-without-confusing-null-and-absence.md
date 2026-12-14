@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [joins-and-diffs, missing-values]
 tested_python:
   - "3.14"
 dependencies: []
@@ -83,4 +84,6 @@ comparison rules and are rejected.
 <!-- catalog:related:start -->
 - [Profile Absent, Null and Populated Fields in Sparse Records](profile-absent-null-and-populated-fields-in-sparse-records.md)
 - [Render a Stable Unified Diff for Nested JSON Values](../configuration-serialization/render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

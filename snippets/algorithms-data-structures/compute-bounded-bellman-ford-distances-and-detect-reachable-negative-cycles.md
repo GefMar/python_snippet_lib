@@ -1,9 +1,10 @@
 ---
-title: "Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles"
+title: "Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [shortest-paths, bellman-ford]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles
+# Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ reachable from the source and finite shortest distances are not returned.
 
 ## When to Use
 
-Use this algorithm for a small, fully materialized directed graph with signed
+Use Bellman-Ford for a small, fully materialized directed graph with signed
 integer weights when distances from one source are required and negative edges
 cannot be excluded. It is useful for bounded dependency costs, difference-like
 constraints, and deterministic validation where unreachable negative cycles
@@ -235,15 +236,16 @@ A negative self-edge at a reachable node produces the marker; a negative cycle
 in an unreachable component does not. Node names are exact UTF-8 strings and
 are not Unicode-normalized.
 
-The marker intentionally discards partial distances and carries no cycle
-witness or affected-node set. The algorithm does not return paths or
-predecessors, classify every negative-cycle descendant, answer all-pairs
-queries, accept parallel edges or floats, or maintain a graph across updates.
+The marker intentionally discards partial distances and carries no cycle witness or
+affected-node set. A cycle reachable from the source can spoil distances even to
+vertices beyond the cycle.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

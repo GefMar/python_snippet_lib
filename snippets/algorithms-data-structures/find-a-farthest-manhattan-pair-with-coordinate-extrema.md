@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [geometry, manhattan-distance]
 tested_python:
   - "3.14"
 dependencies: []
@@ -94,5 +95,7 @@ share the maximum distance.
 
 <!-- catalog:related:start -->
 - [Find the Canonical Manhattan-Distance Center of Integer Points](find-the-canonical-manhattan-distance-center-of-integer-points.md)
-- [Find the Canonical Farthest Pair of Bounded Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+- [Find the Canonical Farthest Pair of Integer Points with Rotating Calipers](find-the-canonical-farthest-pair-of-bounded-integer-points-with-rotating-calipers.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

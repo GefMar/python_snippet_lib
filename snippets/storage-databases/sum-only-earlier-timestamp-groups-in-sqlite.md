@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - persistence
+tags: [sqlite-queries, window-functions, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -69,5 +70,7 @@ An empty frame contributes zero. The query may sort the input, and integer sums 
 
 <!-- catalog:related:start -->
 - [Group Consecutive Activity Days per Key in SQLite](group-consecutive-activity-days-per-key-in-sqlite.md)
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](../data-processing/join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

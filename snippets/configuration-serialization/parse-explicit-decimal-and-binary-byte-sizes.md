@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - parsing
   - validation
+tags: [numbers-and-units, byte-sizes, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,10 @@ fraction of a byte.
 
 ## When to Use
 
-Use this parser for configuration that deliberately exposes the supported
-suffixes `B`, `kB`, `MB`, `GB`, `TB`, `KiB`, `MiB`, `GiB`, and `TiB`.
-Surrounding whitespace is allowed, but signs, exponent notation, implicit
-units, and case variants are not. Keep a separate maximum-size policy at the
-boundary that consumes the result.
+Accept byte limits written with explicit units: `B`, `kB`, `MB`, `GB`, `TB`,
+`KiB`, `MiB`, `GiB` or `TiB`. Surrounding whitespace is allowed, but signs,
+exponent notation, implicit units, and case variants are not. Keep a separate
+maximum-size policy at the boundary that consumes the result.
 
 ## Implementation
 
@@ -119,4 +119,6 @@ and rounding are presentation policies.
 <!-- catalog:related:start -->
 - [Convert Decimal Values to Exact Minor Units](convert-decimal-values-to-exact-minor-units.md)
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Numbers and units](README.md#numbers-and-units)
 <!-- catalog:related:end -->

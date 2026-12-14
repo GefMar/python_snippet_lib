@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
+tags: [scheduling, round-robin]
 tested_python:
   - "3.14"
 dependencies: []
@@ -81,6 +82,8 @@ a scheduler that accounts for those conditions.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Apportion a Bounded Integer Total by Exact Weights with Largest Remainders](apportion-a-bounded-integer-total-by-exact-weights-with-largest-remainders.md)
-- [Interleave Bounded Finite Tuple Sources Round-Robin Until Exhausted](../data-processing/interleave-bounded-finite-tuple-sources-round-robin-until-exhausted.md)
+- [Apportion an Integer Total by Exact Weights with Largest Remainders](apportion-a-bounded-integer-total-by-exact-weights-with-largest-remainders.md)
+- [Interleave Finite Tuple Sources Round-Robin Until Exhausted](../data-processing/interleave-bounded-finite-tuple-sources-round-robin-until-exhausted.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Scheduling](README.md#scheduling)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - automation
   - validation
+tags: [typing-and-introspection, annotations]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,10 @@ labels rather than the original values.
 
 ## When to Use
 
-Use this recipe at a trusted runtime extension boundary where one exact Python
-function is already authorized and a small adapter needs its direct parameter
-and return annotations. The identity allowlist makes recognized runtime
-objects explicit, while unresolved names can be handed to a separate registry
-or diagnostic layer without evaluation.
+Inspect the parameter and return annotations of a trusted Python function,
+even if some referenced names are not yet available. The identity allowlist
+makes recognized runtime objects explicit, while unresolved names can be
+handed to a separate registry or diagnostic layer without evaluation.
 
 **Runtime annotation introspection may execute arbitrary Python code.** The
 annotation thunk runs before this helper can inspect or cap its result, so the
@@ -252,27 +252,27 @@ assert (
 
 After `get_annotations` returns, validation handles at most 64 direct entries
 and 64 allowlist identities. Identity matching costs `O(A × N)` time for
-allowlist size `A` and annotation count `N`, while sorting costs
-`O(N log N)`; all retained names and labels have explicit character bounds.
-No annotation value is hashed, compared for equality, evaluated as a
-`ForwardRef`, or passed to `repr`.
+allowlist size `A` and annotation count `N`, while sorting costs `O(N log N)`;
+all retained names and labels have explicit character bounds. No annotation
+value is hashed, compared for equality, evaluated as a `ForwardRef`, or passed
+to `repr`.
 
-Those post-call limits do not constrain annotation-thunk execution, including
-repeated execution while `annotationlib` falls back to unresolved-name mode,
-or the temporary objects, imports, side effects, runtime, and memory used before
-the dictionary is returned. `eval_str=False` prevents explicitly quoted
-strings from being evaluated; such strings are rejected rather than treated as
-unresolved names. Stored forward-reference text is a runtime representation,
-not a guarantee of exact source spelling; use static analysis when source
-fidelity is required.
-Nested references such as `list[Missing]`, unions, generic aliases, subclasses
-of `ForwardRef`, non-ASCII names, and resolved objects absent from the identity
-allowlist are also rejected. This is trusted runtime introspection, not static
-type checking, sandboxing, authorization, or an untrusted-code safety boundary.
+The limits only apply after Python has computed the annotations. A fallback to
+unresolved names can run annotation code more than once, including imports and
+other side effects. `eval_str=False` prevents explicitly quoted strings from
+being evaluated; such strings are rejected rather than treated as unresolved
+names. Stored forward-reference text is a runtime representation, not a
+guarantee of exact source spelling; use static analysis when source fidelity
+is required. Nested references such as `list[Missing]`, unions, generic
+aliases, subclasses of `ForwardRef`, non-ASCII names, and resolved objects
+absent from the identity allowlist are also rejected. Inspect only trusted
+functions.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](../testing-tooling/extract-a-bounded-static-python-annotation-index-without-evaluation.md)
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Extract a Static Python Annotation Index without Evaluation](../testing-tooling/extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Typing and introspection](README.md#typing-and-introspection)
 <!-- catalog:related:end -->

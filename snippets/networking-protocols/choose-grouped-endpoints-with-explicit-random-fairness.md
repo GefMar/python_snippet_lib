@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - networking
   - validation
+tags: [clients-and-pagination, load-balancing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Choose one endpoint from a frozen grouped snapshot while making endpoint-uniform and nonempty-group-uniform randomness separate explicit policies.
+Choose whether every endpoint or every nonempty group should have the same chance of selection.
 
 Flattening every endpoint gives each endpoint the same probability. Choosing a
 group first gives each nonempty group the same probability, so endpoints in a
@@ -27,10 +28,8 @@ code.
 
 ## When to Use
 
-Use this algorithm after another component has produced a bounded, immutable
-snapshot whose endpoint identifiers are already validated and equally healthy.
-It fits replayable planning or tests that need either equal treatment of every
-endpoint or equal treatment of every nonempty group.
+Start with a fixed set of validated endpoints that are equally healthy. Unequal
+group sizes make the two selection policies differ.
 
 Use consistent hashing when choices must remain sticky across membership
 changes, weighted sampling when endpoints have explicit capacities, and a
@@ -218,4 +217,6 @@ connections, or observe live load.
 - [Map Keys with an Immutable Consistent Hash Ring](../algorithms-data-structures/map-keys-with-an-immutable-consistent-hash-ring.md)
 - [Sample Weighted Negative Items Outside Explicit User Histories](../machine-learning-statistics/sample-weighted-negative-items-outside-explicit-user-histories.md)
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Clients and pagination](README.md#clients-and-pagination)
 <!-- catalog:related:end -->

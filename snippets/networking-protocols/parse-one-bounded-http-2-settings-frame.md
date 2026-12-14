@@ -1,11 +1,12 @@
 ---
-title: "Parse One Bounded HTTP/2 SETTINGS Frame"
+title: "Parse One HTTP/2 SETTINGS Frame"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [http-messages, http2]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - parse-and-format-a-strict-w3c-traceparent-version-00-value.md
 ---
 
-# Parse One Bounded HTTP/2 SETTINGS Frame
+# Parse One HTTP/2 SETTINGS Frame
 
 ## Idea and Problem
 
-Parse exactly one complete HTTP/2 SETTINGS frame while preserving every setting in wire order.
+Parse an HTTP/2 SETTINGS frame while preserving the order of its settings.
 
 [RFC 9113 Section 6.5](https://www.rfc-editor.org/rfc/rfc9113.html#section-6.5)
 processes settings in their declared order, so a later occurrence of an
@@ -34,10 +35,9 @@ setting is still validated before the immutable ordered result is returned.
 
 ## When to Use
 
-Use this recipe in protocol tests, capture analysis, or a bounded HTTP/2
-boundary that has already isolated one complete frame and knows the sender's
-client-or-server role. Pass the frame-size limit currently enforced by the
-receiver; the default represents the mandatory initial 16,384-byte limit.
+Isolate the SETTINGS frame and identify whether the client or server sent it. Pass
+the frame-size limit currently enforced by the receiver; the default represents
+the mandatory initial 16,384-byte limit.
 
 Use a maintained HTTP/2 implementation for a live connection. A complete
 endpoint must manage the connection preface, incremental reads, setting
@@ -326,6 +326,8 @@ effects of accepted settings.
 
 <!-- catalog:related:start -->
 - [Parse One Complete Unfragmented WebSocket Data Frame Under Role Masking Rules](parse-one-complete-unfragmented-websocket-data-frame-under-role-masking-rules.md)
-- [Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
+- [Parse One PROXY Protocol Version Two TCP Header Without TLVs](parse-one-bounded-proxy-protocol-version-two-tcp-header-without-tlvs.md)
 - [Parse and Format a Strict W3C traceparent Version 00 Value](parse-and-format-a-strict-w3c-traceparent-version-00-value.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP messages](README.md#http-messages)
 <!-- catalog:related:end -->

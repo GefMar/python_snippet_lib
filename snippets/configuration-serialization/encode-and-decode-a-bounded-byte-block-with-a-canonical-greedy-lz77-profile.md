@@ -1,10 +1,11 @@
 ---
-title: "Encode and Decode a Bounded Byte Block with a Canonical Greedy LZ77 Profile"
+title: "Compress and Restore Bytes with Greedy LZ77"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - serialization
   - validation
+tags: [archives-and-compression, lz77, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../data-processing/aggregate-consecutive-values-into-weighted-runs.md
 ---
 
-# Encode and Decode a Bounded Byte Block with a Canonical Greedy LZ77 Profile
+# Compress and Restore Bytes with Greedy LZ77
 
 ## Idea and Problem
 
@@ -32,9 +33,8 @@ defined relation `data[position + k] == data[position + k - distance]`.
 
 ## When to Use
 
-Use this profile to demonstrate or test dictionary-style parsing, inspect
-repeated-substring choices, build deterministic compression fixtures, or feed
-an explicitly separate token serializer. It is most useful when the 64-KiB
+Inspect how a dictionary compressor chooses between repeated substrings, or
+feed its tokens into a separate serializer. It is most useful when the 64-KiB
 input cap and deliberately simple worst-case search are acceptable.
 
 Use a standard compression library for stored or exchanged data. A production
@@ -262,7 +262,9 @@ before these tokens can be constructed.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transform and Restore Bounded Bytes with a Sentinel-Free Burrows-Wheeler Transform](transform-and-restore-bounded-bytes-with-a-sentinel-free-burrows-wheeler-transform.md)
-- [Derive Deterministic Huffman Code Lengths from Bounded Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
+- [Transform and Restore Bytes with a Sentinel-Free Burrows-Wheeler Transform](transform-and-restore-bounded-bytes-with-a-sentinel-free-burrows-wheeler-transform.md)
+- [Derive Deterministic Huffman Code Lengths from Byte Frequencies](derive-deterministic-huffman-code-lengths-from-bounded-byte-frequencies.md)
 - [Aggregate Consecutive Values into Weighted Runs](../data-processing/aggregate-consecutive-values-into-weighted-runs.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

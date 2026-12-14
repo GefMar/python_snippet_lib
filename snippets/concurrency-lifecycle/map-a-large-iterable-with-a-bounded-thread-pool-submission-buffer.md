@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - resource-management
+tags: [worker-pools, backpressure]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Use Python 3.14's thread-pool map buffer to consume a large iterable gradually while yielding results in input order and raising worker failures at their input positions.
+Use the Python 3.14 thread-pool map buffer to limit lookahead while keeping results and errors in input order.
 
 Without `buffersize`, executor mapping collects input eagerly. A positive
 buffer limits submitted calls whose results have not yet been yielded, so input
@@ -27,11 +28,10 @@ closed, without custom queues, daemon threads, or adaptive worker creation.
 
 ## When to Use
 
-Use this recipe for a finite or long synchronous iterable of independent,
-I/O-bound calls when `map` ordering is part of the consumer contract. The
-worker and its arguments must be safe to use concurrently. A worker exception
-is raised when iteration reaches that input position, after every earlier
-result has been yielded.
+Choose buffered mapping for long sequences of independent I/O calls when consumers
+require ordered delivery. The worker and its arguments must be safe to use
+concurrently. A worker exception is raised when iteration reaches that input
+position, after every earlier result has been yielded.
 
 Use completion-order futures when slow earlier work must not block ready later
 results. Use an async concurrency primitive for native async work and a
@@ -133,6 +133,8 @@ completion-order policy.
 
 <!-- catalog:related:start -->
 - [Collect Thread-Pool Results and Errors as Futures Complete](collect-thread-pool-results-and-errors-as-futures-complete.md)
-- [Run Bounded Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
+- [Run Thread Work by Priority and Submission Order](run-bounded-thread-work-by-priority-and-submission-order.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

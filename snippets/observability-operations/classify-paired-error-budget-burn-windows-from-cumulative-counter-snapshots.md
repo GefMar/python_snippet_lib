@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - observability
   - validation
+tags: [health-checks, error-budget, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -17,7 +18,7 @@ related:
 
 ## Idea and Problem
 
-Compare exact error-budget burn in nested long and short counter windows without hiding resets, empty traffic, or threshold ties behind floating-point arithmetic.
+Compare error-budget burn across nested windows without rounding threshold ties or treating missing traffic as success.
 
 Three coherent cumulative snapshots define both windows: a long-window start, a
 later short-window start, and one shared end. Each error ratio is divided by the
@@ -27,10 +28,9 @@ contribute to one explicit classification.
 
 ## When to Use
 
-Use this calculation after a metrics system has captured coherent monotonic
-request and failure counters for two nested observation windows. Exact
-`Fraction` inputs are useful in tests, alert-rule evaluation, and configuration
-validation where equality at a threshold must be deterministic.
+Capture coherent request and failure counters at the boundaries of both windows.
+Exact `Fraction` inputs are useful in tests, alert-rule evaluation, and
+configuration validation where equality at a threshold must be deterministic.
 
 Keep collection, window duration, threshold selection, multi-instance
 aggregation, and notification outside this function. Counter resets or
@@ -264,4 +264,6 @@ samples, forecast budget exhaustion, or deliver an alert.
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
 - [Compute an Exact Apdex Score from Already Classified Counts](compute-an-exact-apdex-score-from-already-classified-counts.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

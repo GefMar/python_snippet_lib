@@ -1,10 +1,11 @@
 ---
-title: "Plan a Bounded Named POSIX Layout Under Explicit Roots"
+title: "Plan a Named POSIX Layout Under Explicit Roots"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - persistence
   - validation
+tags: [files-and-paths, posix-paths]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../security-privacy/validate-a-conservative-unicode-filename-component.md
 ---
 
-# Plan a Bounded Named POSIX Layout Under Explicit Roots
+# Plan a Named POSIX Layout Under Explicit Roots
 
 ## Idea and Problem
 
-Turn one immutable profile of logical roots and named roles into a complete, ordered POSIX layout plan.
+Plan an ordered set of related POSIX paths from named roots and roles.
 
 Validating one rendered path at a time misses conflicts created through
 overlapping roots. This planner first validates every declaration, renders every
@@ -27,10 +28,10 @@ file. Only a globally consistent tuple of frozen records is returned.
 
 ## When to Use
 
-Use this algorithm when a small trusted profile declares several related paths
-under explicit logical POSIX roots. Role suffixes are exact tuples of
-conservative ASCII components, and each role states whether its rendered path
-represents a file or directory. Declaration order becomes output order.
+Describe paths under logical POSIX roots when the layout must be checked before
+anything is created. Role suffixes are exact tuples of conservative ASCII
+components, and each role states whether its rendered path represents a file or
+directory. Declaration order becomes output order.
 
 The roots and suffixes are lexical configuration, not host filesystem paths
 that this function discovers. Raw strings are not coerced into enum members,
@@ -326,6 +327,8 @@ the caller owns those policies and any later resource lifecycle.
 
 <!-- catalog:related:start -->
 - [Map a Namespaced POSIX Path Beneath a Logical Local Root](map-a-namespaced-posix-path-beneath-a-logical-local-root.md)
-- [Build a Bounded File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
+- [Build a File Manifest with Internal Symlink Aliases](build-a-bounded-file-manifest-with-internal-symlink-aliases.md)
 - [Validate a Conservative Unicode Filename Component](../security-privacy/validate-a-conservative-unicode-filename-component.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

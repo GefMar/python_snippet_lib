@@ -6,6 +6,7 @@ use_cases:
   - lifecycle-management
   - resource-management
   - validation
+tags: [resource-lifetimes, leases]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Select one lease snapshot whose exact capabilities and inclusive remaining lifetime satisfy a caller-supplied horizon.
+Choose a lease whose capabilities match exactly and whose expiry reaches the end of the required interval.
 
 Every input is validated before eligibility is evaluated. A lease is eligible
 only when it has started by `observed_at`, its capability set exactly equals
@@ -29,11 +30,9 @@ lexicographically smallest lease ID breaking equal-start ties.
 
 ## When to Use
 
-Use this pure selection step when one component already holds a complete,
-immutable snapshot of at most 256 neutral leases and must make a deterministic
-advisory choice among leases that have already started. Supply the exact `UTC`
-observation value used to build the decision and an exact positive `timedelta`
-no greater than 366 days.
+Select from at most 256 leases in a complete snapshot. Only leases that have
+already started are eligible. Supply the exact `UTC` observation value used to
+build the decision and an exact positive `timedelta` no greater than 366 days.
 
 The snapshot can become stale immediately. Before use, another component must
 atomically revalidate the authoritative lease identity, capability set, and
@@ -318,7 +317,9 @@ release, or cleanup behavior, and it performs no mutation or I/O.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
+- [Report Equal-Share Lease Ownership Excess from a Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
 - [Choose the First Eligible Candidate from Ordered Priority Groups](../algorithms-data-structures/choose-the-first-eligible-candidate-from-ordered-priority-groups.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

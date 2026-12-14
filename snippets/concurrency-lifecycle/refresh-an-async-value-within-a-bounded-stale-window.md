@@ -6,6 +6,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - retry-recovery
+tags: [queues-and-scheduling, stale-while-revalidate, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,7 +20,7 @@ related:
 
 ## Idea and Problem
 
-Keep serving one immutable async-produced value while a single background task refreshes it, but never serve that stale value beyond an explicit monotonic age limit.
+Serve a stale snapshot during one background refresh, but stop serving it at the age limit.
 
 A cold read waits for initialization. A read inside the stale window starts at
 most one refresh and returns immediately, while a read beyond the hard boundary
@@ -28,11 +29,11 @@ owns its task and provides explicit asynchronous shutdown.
 
 ## When to Use
 
-Use this pattern for event-loop-local snapshots such as feature data, discovery
-results, or immutable configuration whose brief staleness is acceptable. The
-factory must return a self-contained value that does not require disposal, and
-all callers must agree on one freshness policy. Inject a monotonic clock in
-tests and choose a refresh timeout shorter than the operational deadline.
+Choose this for immutable configuration or discovery data that can tolerate brief
+staleness on a single event loop. The factory must return a self-contained value
+that does not require disposal, and all callers must agree on one freshness
+policy. Inject a monotonic clock in tests and choose a refresh timeout shorter
+than the operational deadline.
 
 Do not use this wrapper for connections, clients, file handles, or other
 resources that need leases and coordinated retirement. Refresh synchronously
@@ -301,4 +302,6 @@ why this contract is restricted to immutable values.
 - [Initialize One Shared Resource Lazily with Serialized Retries](initialize-one-shared-resource-lazily-with-serialized-retries.md)
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

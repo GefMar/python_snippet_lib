@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [sequences-and-windows, monotonic-queue]
 tested_python:
   - "3.14"
 dependencies: []
@@ -161,16 +162,17 @@ leaves the deque at most once. The prefix list, deque, and returned result use
 unit-cost operations for arbitrary-precision integers, but the declared input
 limits keep every prefix sum and returned total to roughly 80 bits.
 
-The result is a non-empty half-open span. It first minimizes length and then
-start index; once those are fixed, the stop and total are fixed as well. The
-function returns one witness and does not support circular spans, exact-sum-only
-matching, maximum-sum selection, all-witness enumeration, mutable updates, or
-bounded-memory streaming.
+The result is a non-empty half-open span. It first minimizes length and then start
+index; once those are fixed, the stop and total are fixed as well. The winning span
+may overshoot the threshold. For equality, look up an exact prefix-sum difference
+instead.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find the First Non-Empty Contiguous Integer Span with an Exact Sum](find-the-first-non-empty-contiguous-integer-span-with-an-exact-sum.md)
 - [Find a Maximum-Sum Non-Empty Contiguous Integer Subarray with Explicit Ties](find-a-maximum-sum-non-empty-contiguous-integer-subarray-with-explicit-ties.md)
-- [Compute Full-Window Trailing Maxima with a Monotonic Index Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+- [Track Sliding Window Maxima with a Monotonic Deque](compute-full-window-trailing-maxima-with-a-monotonic-index-deque.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

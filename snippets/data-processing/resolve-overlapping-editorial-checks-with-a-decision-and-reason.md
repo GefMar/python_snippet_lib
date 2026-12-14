@@ -1,9 +1,10 @@
 ---
-title: "Resolve Overlapping Editorial Checks with a Decision and Reason"
+title: "Resolve Conflicting Editorial Rules Before Applying an Edit"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - validation
+tags: [records-and-schemas, conflict-resolution]
 tested_python:
   - "3.14"
 dependencies: []
@@ -12,7 +13,7 @@ related:
   - ../algorithms-data-structures/choose-the-first-eligible-candidate-from-ordered-priority-groups.md
 ---
 
-# Resolve Overlapping Editorial Checks with a Decision and Reason
+# Resolve Conflicting Editorial Rules Before Applying an Edit
 
 ## Idea and Problem
 
@@ -99,4 +100,6 @@ verify that the edit labels actually describe the underlying text.
 <!-- catalog:related:start -->
 - [Route Estimated Work by Ordered Source and Size Rules](route-estimated-work-by-ordered-source-and-size-rules.md)
 - [Choose the First Eligible Candidate from Ordered Priority Groups](../algorithms-data-structures/choose-the-first-eligible-candidate-from-ordered-priority-groups.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Records and schemas](README.md#records-and-schemas)
 <!-- catalog:related:end -->

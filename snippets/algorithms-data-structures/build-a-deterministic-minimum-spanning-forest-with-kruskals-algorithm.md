@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, kruskal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ current components, which is Kruskal's greedy rule.
 
 ## When to Use
 
-Use this algorithm for a fully available bounded undirected graph snapshot when
+Use Kruskal's algorithm for a fully available bounded undirected graph snapshot when
 every original connected component needs a minimum-cost acyclic connection.
 Signed weights are valid, isolated declared nodes remain zero-edge components,
 and the caller must accept node declaration order as the equal-weight policy.
@@ -241,14 +242,16 @@ node declaration order can change equal-weight choices. Node strings are
 compared exactly without Unicode normalization.
 
 The function rejects self-edges, parallel endpoint pairs, unknown nodes, float
-weights, directed edges, and an empty node declaration. It does not connect
-originally disconnected components, return paths, support updates or degree
-constraints, or enumerate every minimum forest.
+weights, directed edges, and an empty node declaration. Existing components stay
+separate. If the result must be one connected tree, check that it contains exactly
+`V - 1` edges for a nonempty graph.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Partition a Bounded Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Partition a Directed Graph into Deterministic Strongly Connected Components](partition-a-bounded-directed-graph-into-deterministic-strongly-connected-components.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

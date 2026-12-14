@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - validation
+tags: [archives-and-compression, gzip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,10 @@ reader checks the trailer before the function returns the result.
 
 ## When to Use
 
-Use this when the caller already has a small gzip payload in memory and
-needs an all-or-nothing decoded value. Choose limits from the expected
-compressed and decoded sizes. This recipe accepts the concatenated members
-and zero padding understood by Python's gzip reader.
+Decode a small gzip payload in memory when the consumer must receive either
+the whole result or an error. Choose limits from the expected compressed and
+decoded sizes. This recipe accepts the concatenated members and zero padding
+understood by Python's gzip reader.
 
 ## Implementation
 
@@ -93,4 +94,6 @@ of accumulating the result.
 <!-- catalog:related:start -->
 - [Create Reproducible gzip Bytes with an Explicit Zero Modification Time](create-reproducible-gzip-bytes-with-an-explicit-zero-modification-time.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

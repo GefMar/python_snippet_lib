@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - validation
   - configuration
+tags: [expressions-and-templates, placeholders]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,8 @@ Check the template grammar and ask the template for its recognized names. Return
 
 ## When to Use
 
-Use this for short trusted templates using the standard dollar-sign placeholders and for string values that are inserted as literal text. It helps a caller report omissions together instead of raising on the first missing key.
+Check a short, trusted `string.Template` before substituting literal text. A
+caller can then list all missing names instead of fixing them one at a time.
 
 ## Implementation
 
@@ -71,6 +73,8 @@ The supported grammar has flat names and escaping but no format expressions, con
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
+- [Parse a Flat Placeholder Template](parse-a-bounded-flat-placeholder-template.md)
 - [Substitute Typed Values into a JSON-Like Template](substitute-typed-values-into-a-json-like-template.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

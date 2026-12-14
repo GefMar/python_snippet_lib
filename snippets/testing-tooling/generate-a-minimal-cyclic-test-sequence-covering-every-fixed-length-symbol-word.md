@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - testing
   - validation
+tags: [test-data, de-bruijn-sequence]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,11 @@ without searching the exponentially larger space of candidate cycles.
 
 ## When to Use
 
-Use this construction when a cyclic test driver must exercise every possible
-fixed-length history over a small closed alphabet. It can compactly cover state
-machine inputs, rolling decoders, or transition fixtures when wraparound is an
-intentional part of the test contract. Declared alphabet order, rather than
-Unicode code-point order, determines the canonical result.
+Drive a cyclic test through every possible fixed-length history over a small
+alphabet. It can compactly cover state machine inputs, rolling decoders, or
+transition fixtures when wraparound is an intentional part of the test
+contract. Declared alphabet order, rather than Unicode code-point order,
+determines the canonical result.
 
 Use an ordinary Cartesian product when each word must be an independent test
 case. Use a constraint-aware generator when some adjacent symbols are invalid,
@@ -193,7 +194,9 @@ orientation, approximate coverage, weighted symbols, or unbounded spaces.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
+- [Audit a Test Matrix for Complete Pairwise Coverage](audit-a-bounded-test-matrix-for-complete-pairwise-coverage.md)
 - [Rank and Unrank Index Combinations in itertools.combinations Order](../algorithms-data-structures/rank-and-unrank-index-combinations-in-itertools-combinations-order.md)
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](../algorithms-data-structures/find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](../algorithms-data-structures/find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Test data](README.md#test-data)
 <!-- catalog:related:end -->

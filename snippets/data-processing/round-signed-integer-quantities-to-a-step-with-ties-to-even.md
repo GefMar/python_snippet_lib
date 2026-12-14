@@ -3,6 +3,7 @@ title: "Round Signed Integer Quantities to a Step with Ties to Even"
 snippet_type: recipe
 use_cases:
   - data-transformation
+tags: [precision-and-rounding, rounding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -70,4 +71,6 @@ The even choice refers to the integer index of the multiple, not the rounded val
 <!-- catalog:related:start -->
 - [Build Quantized Decimal Views with Deltas at Explicit Scales](build-quantized-decimal-views-with-deltas-at-explicit-scales.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](../algorithms-data-structures/apportion-a-non-negative-integer-total-without-rounding-drift.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

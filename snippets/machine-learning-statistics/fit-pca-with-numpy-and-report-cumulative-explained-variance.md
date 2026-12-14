@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, pca, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -167,7 +168,9 @@ selection remains a separate, domain-specific decision.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Score Feature Importances Against Bounded Null Runs](score-feature-importances-against-bounded-null-runs.md)
+- [Score Feature Importances Against Null Runs](score-feature-importances-against-bounded-null-runs.md)
 - [Fit and Apply Fixed Quantile Clipping Bounds](fit-and-apply-fixed-quantile-clipping-bounds.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Negotiate One Supported Content Coding from a Bounded Accept-Encoding Field"
+title: "Negotiate One Supported Content Coding from an Accept-Encoding Field"
 snippet_type: recipe
 use_cases:
   - interoperability
   - parsing
   - validation
+tags: [http-headers, accept-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - extract-bounded-singleton-http-headers-with-explicit-rules.md
 ---
 
-# Negotiate One Supported Content Coding from a Bounded Accept-Encoding Field
+# Negotiate One Supported Content Coding from an Accept-Encoding Field
 
 ## Idea and Problem
 
-Choose one server-supported content coding from a strict bounded HTTP Accept-Encoding field while preserving absence, empty-value, wildcard, and identity semantics.
+Negotiate a content coding while distinguishing an absent Accept-Encoding field from an empty one.
 
 Every quality is represented as exact integer thousandths. An explicit coding
 member overrides the wildcard. The unencoded `identity` representation remains
@@ -28,11 +29,11 @@ as the deterministic tie break.
 
 ## When to Use
 
-Use this recipe after HTTP field combination at a boundary that supports a
-small fixed set of content codings and can always serve `identity`. Pass offers
-in server-preference order and include `identity` exactly once. The return value
-tells representation-selection code which coding is acceptable; it does not
-perform compression.
+Combine the field lines first. The server must support a fixed set of codings and
+be able to serve the unencoded representation. Pass offers in server-preference
+order and include `identity` exactly once. The return value tells
+representation-selection code which coding is acceptable; it does not perform
+compression.
 
 Use a full HTTP framework when repeated-field combination, representation
 metadata, content transformation, cache variation, response construction, or
@@ -275,7 +276,9 @@ manage `Vary`, select transfer codings, or construct an HTTP response.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Negotiate One Supported Media Type from a Bounded Accept Field](negotiate-one-supported-media-type-from-a-bounded-accept-field.md)
-- [Parse and Rank a Bounded Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Negotiate One Supported Media Type from an Accept Field](negotiate-one-supported-media-type-from-a-bounded-accept-field.md)
+- [Parse and Rank an Accept-Language Value](parse-and-rank-a-bounded-accept-language-value.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

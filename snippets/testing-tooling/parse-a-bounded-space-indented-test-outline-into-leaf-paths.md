@@ -1,10 +1,11 @@
 ---
-title: "Parse a Bounded Space-Indented Test Outline into Leaf Paths"
+title: "Parse a Space-Indented Test Outline into Leaf Paths"
 snippet_type: algorithm
 use_cases:
   - parsing
   - testing
   - validation
+tags: [text-and-diffs, outline]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md
 ---
 
-# Parse a Bounded Space-Indented Test Outline into Leaf Paths
+# Parse a Space-Indented Test Outline into Leaf Paths
 
 ## Idea and Problem
 
@@ -27,11 +28,10 @@ paths that would otherwise create an ambiguous execution target.
 
 ## When to Use
 
-Use this adapter for a trusted command whose documented listing format uses a
-fixed number of ASCII spaces per level and whose output must be converted into
-individual test selectors. Preserve tuple components until the target runner
-defines an escaping or joining rule. Prefer JSON, XML, or another machine
-format whenever the runner provides one.
+Turn a trusted test runner's listing into individual test selectors when it
+uses a fixed number of ASCII spaces per indentation level. Preserve tuple
+components until the target runner defines an escaping or joining rule. Prefer
+JSON, XML, or another machine format whenever the runner provides one.
 
 ## Implementation
 
@@ -167,7 +167,9 @@ still exists in the target binary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
+- [Parse a Nested Bracket Tree](../configuration-serialization/parse-a-bounded-nested-bracket-tree.md)
 - [Parse Pipe-Delimited Tables with Continuation Rows](../data-processing/parse-pipe-delimited-tables-with-continuation-rows.md)
 - [Collect Expected Parse Failures Without Stopping a Batch](../data-processing/collect-expected-parse-failures-without-stopping-a-batch.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Text and diffs](README.md#text-and-diffs)
 <!-- catalog:related:end -->

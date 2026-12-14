@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - interoperability
+tags: [geometry, coordinates]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - clip-an-integer-segment-to-a-closed-rectangle-exactly.md
+  - project-an-integer-point-onto-a-closed-segment-exactly.md
 ---
 
 # Map Points Between Rectangular Coordinate Spaces
@@ -168,5 +171,8 @@ meaningful domain-specific operation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Clip an Integer Segment to a Closed Rectangle Exactly](clip-an-integer-segment-to-a-closed-rectangle-exactly.md)
+- [Project an Integer Point onto a Closed Segment Exactly](project-an-integer-point-onto-a-closed-segment-exactly.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

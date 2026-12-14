@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [parsing, xml]
 tested_python:
   - "3.14"
 dependencies: []
@@ -106,5 +107,7 @@ record boundary. Do not use this recipe as a parser for untrusted XML.
 
 <!-- catalog:related:start -->
 - [Canonicalize Trusted Size-Capped XML for Stable UTF-8 Comparison](../configuration-serialization/canonicalize-trusted-size-capped-xml-for-stable-utf-8-comparison.md)
-- [Parse a Bounded XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
+- [Parse an XML Envelope with Closed Variant Dispatch](../configuration-serialization/parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

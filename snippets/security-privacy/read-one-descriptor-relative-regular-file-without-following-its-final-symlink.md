@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - security
   - validation
+tags: [files-and-paths, symlinks]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Read one bounded regular file relative to a trusted directory descriptor without following a final-component symbolic link.
+Read a regular file by name relative to an open directory without following a final symlink.
 
 The helper accepts one bounded ASCII basename, verifies that the
 caller-owned root descriptor still names a directory, and opens the leaf with
@@ -29,11 +30,10 @@ closed.
 
 ## When to Use
 
-Use this recipe on a POSIX platform when trusted code already owns an open
-descriptor for the intended directory and needs to read one small leaf by
-name. The name must be an exact ASCII basename from 1 through 255 bytes, and
-the accepted payload limit must be an exact integer from 1 through 1,048,576
-bytes.
+Use a trusted directory descriptor when the caller can supply a single filename
+instead of an arbitrary path. The name must be an exact ASCII basename from 1
+through 255 bytes, and the accepted payload limit must be an exact integer from 1
+through 1,048,576 bytes.
 
 Treat acquisition and lifetime of the root descriptor as a separate trusted
 operation. This helper is useful when path replacement must not redirect a
@@ -224,7 +224,9 @@ decoding, checksum verification, locking, or retry.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Symlinks in a Bounded Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
+- [Audit Symlinks in a Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md)
 - [Publish a New POSIX File Without Replacement and Sync Directory Entries](../storage-databases/publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md)
 - [Validate a Conservative Unicode Filename Component](validate-a-conservative-unicode-filename-component.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Files and paths](README.md#files-and-paths)
 <!-- catalog:related:end -->

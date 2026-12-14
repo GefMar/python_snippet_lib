@@ -5,6 +5,7 @@ use_cases:
   - testing
   - resource-management
   - validation
+tags: [fixtures, zip, http]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,11 +27,11 @@ the server itself.
 
 ## When to Use
 
-Use this for a short local test with trusted, non-sensitive HTML,
-CSS and text fixtures. Require a flat, uncompressed ZIP with
-`index.html`. Filenames use lowercase ASCII letters, digits,
-hyphens and underscores before a single extension. No directories,
-links, extra fields or optional ZIP flags are supported.
+Preview trusted, non-sensitive HTML, CSS and text fixtures during a short
+local test. Require a flat, uncompressed ZIP with `index.html`. Filenames use
+lowercase ASCII letters, digits, hyphens and underscores before a single
+extension. No directories, links, extra fields or optional ZIP flags are
+supported.
 
 ## Implementation
 
@@ -183,6 +184,8 @@ production web server.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
+- [Audit a ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
 - [Read an Archive Subtree with zipfile.Path Without Extraction](../storage-databases/read-an-archive-subtree-with-zipfile-path-without-extraction.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

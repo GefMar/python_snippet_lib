@@ -1,10 +1,11 @@
 ---
-title: "Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties"
+title: "Find a Closest Pair of Integer Points with Earliest Index-Pair Ties"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [geometry, closest-pair]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - classify-the-exact-intersection-of-two-closed-integer-line-segments.md
 ---
 
-# Find a Closest Pair of Bounded Integer Points with Earliest Index-Pair Ties
+# Find a Closest Pair of Integer Points with Earliest Index-Pair Ties
 
 ## Idea and Problem
 
@@ -265,15 +266,15 @@ pair. Python integers keep coordinate differences, squares, and their sum exact
 even when signed 64-bit input coordinates produce a result wider than 64 bits.
 
 Input order is semantically significant because indexes identify observations.
-The function does not return every tied pair, mutate or deduplicate the input,
-accept floating-point coordinates, apply tolerance or coordinate-system rules,
-support dimensions other than two, maintain a dynamic point set, or answer a
-nearest-neighbor query for every point.
+Duplicate points at different positions give distance zero. The result identifies
+one closest pair, not a nearest neighbor for each point.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute a Canonical Convex Hull for Bounded Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
+- [Compute a Canonical Convex Hull for Integer Points](compute-a-canonical-convex-hull-for-bounded-integer-points.md)
 - [Match Strict Mutual Nearest Neighbors with a Comparison Budget](match-strict-mutual-nearest-neighbors-with-a-comparison-budget.md)
 - [Classify the Exact Intersection of Two Closed Integer Line Segments](classify-the-exact-intersection-of-two-closed-integer-line-segments.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

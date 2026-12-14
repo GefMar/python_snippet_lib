@@ -1,9 +1,10 @@
 ---
-title: "Assemble Fixed-Width Feature Slots from Bounded Named Sources"
+title: "Assemble Fixed-Width Feature Slots from Named Sources"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [tables-and-columns, feature-vectors]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - validate-parsed-csv-rows-with-bounded-structured-problems.md
 ---
 
-# Assemble Fixed-Width Feature Slots from Bounded Named Sources
+# Assemble Fixed-Width Feature Slots from Named Sources
 
 ## Idea and Problem
 
@@ -284,6 +285,8 @@ frozen inputs.
 
 <!-- catalog:related:start -->
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
-- [Merge Bounded Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
-- [Validate Parsed CSV Rows with Bounded Structured Problems](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+- [Merge Row Batches with a First-Seen Schema Union](merge-bounded-row-batches-with-a-first-seen-schema-union.md)
+- [Validate CSV Rows and Limit the Number of Reported Errors](validate-parsed-csv-rows-with-bounded-structured-problems.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Tables and columns](README.md#tables-and-columns)
 <!-- catalog:related:end -->

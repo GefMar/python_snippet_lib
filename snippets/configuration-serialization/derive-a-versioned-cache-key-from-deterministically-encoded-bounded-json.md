@@ -1,11 +1,12 @@
 ---
-title: "Derive a Versioned Cache Key from Deterministically Encoded Bounded JSON"
+title: "Derive a Versioned Cache Key from Deterministically Encoded JSON"
 snippet_type: algorithm
 use_cases:
   - caching
   - configuration
   - serialization
   - validation
+tags: [json, cache-keys]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - ../storage-databases/store-bytes-by-their-content-digest.md
 ---
 
-# Derive a Versioned Cache Key from Deterministically Encoded Bounded JSON
+# Derive a Versioned Cache Key from Deterministically Encoded JSON
 
 ## Idea and Problem
 
@@ -29,11 +30,11 @@ the complete hashing contract inspectable.
 
 ## When to Use
 
-Use this algorithm when a small in-memory configuration determines reusable
-work and equivalent mappings must produce the same local cache key. Treat the
-algorithm label, token grammars, defaults, bounds, and encoder settings as one
-versioned contract. The two input roots count as depth one; node and mapping-key
-budgets are cumulative across both trees, including overridden defaults.
+A cache for a configuration-dependent computation should hit even if the same
+settings arrive in a different key order. Treat the algorithm label, token
+grammars, defaults, bounds, and encoder settings as one versioned contract.
+The two input roots count as depth one; node and mapping-key budgets are
+cumulative across both trees, including overridden defaults.
 
 Use an explicit identity projection when only selected fields define identity,
 a set-like array fingerprint when array order should not matter, or a digest of
@@ -313,4 +314,6 @@ Returning encoded bytes does not store either those bytes or a cache value.
 - [Derive a Versioned Record Key from Explicit Identity Fields](derive-a-versioned-record-key-from-explicit-identity-fields.md)
 - [Fingerprint a Set-Like JSON Array Deterministically](fingerprint-a-set-like-json-array-deterministically.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

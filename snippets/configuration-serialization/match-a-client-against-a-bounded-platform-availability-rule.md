@@ -1,10 +1,11 @@
 ---
-title: "Match a Client Against a Bounded Platform Availability Rule"
+title: "Match a Client Against a Platform Availability Rule"
 snippet_type: recipe
 use_cases:
   - configuration
   - interoperability
   - validation
+tags: [rules-and-schemas, platform-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/sort-dotted-release-labels-with-an-explicit-last-marker.md
 ---
 
-# Match a Client Against a Bounded Platform Availability Rule
+# Match a Client Against a Platform Availability Rule
 
 ## Idea and Problem
 
@@ -26,10 +27,9 @@ inclusive and the upper bound is exclusive.
 
 ## When to Use
 
-Use this recipe for local feature or content targeting whose complete rule is
-small, trusted, and available as structured data. Ordered reason codes are
-useful when callers need a stable explanation without logging raw client
-values.
+Evaluate a feature or content rule locally from a small, trusted
+configuration. Ordered reason codes are useful when callers need a stable
+explanation without logging raw client values.
 
 Use a reviewed policy engine when rules require expressions, delegation, or
 independent administration. Client-reported platform fields and tags are
@@ -300,6 +300,8 @@ proof that client-supplied attributes are truthful.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Evaluate a Bounded Boolean Tag Expression with an AST Allowlist](evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
+- [Evaluate a Boolean Tag Expression with an AST Allowlist](evaluate-a-bounded-boolean-tag-expression-with-an-ast-allowlist.md)
 - [Sort Dotted Release Labels with an Explicit Last Marker](../algorithms-data-structures/sort-dotted-release-labels-with-an-explicit-last-marker.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Rules and schemas](README.md#rules-and-schemas)
 <!-- catalog:related:end -->

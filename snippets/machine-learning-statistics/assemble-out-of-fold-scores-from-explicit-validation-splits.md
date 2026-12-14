@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [sampling-and-splits, out-of-fold]
 tested_python:
   - "3.14"
 dependencies: []
@@ -192,6 +193,8 @@ Preserve the split evidence separately when that provenance must be audited.
 
 <!-- catalog:related:start -->
 - [Encode Categories with Out-of-Fold Smoothed Target Means](encode-categories-with-out-of-fold-smoothed-target-means.md)
-- [Score Feature Importances Against Bounded Null Runs](score-feature-importances-against-bounded-null-runs.md)
+- [Score Feature Importances Against Null Runs](score-feature-importances-against-bounded-null-runs.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Sampling and splits](README.md#sampling-and-splits)
 <!-- catalog:related:end -->

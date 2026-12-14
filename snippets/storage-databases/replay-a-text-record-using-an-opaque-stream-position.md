@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - resource-management
+tags: [streams-and-buffers, seek]
 tested_python:
   - "3.14"
 dependencies: []
@@ -70,4 +71,6 @@ error. For pipes, retain the previewed line explicitly instead.
 <!-- catalog:related:start -->
 - [Keep Stream Ownership When Accepting a Path or an Open Text Stream](../python-language/keep-stream-ownership-when-accepting-a-path-or-an-open-text-stream.md)
 - [Read from a Borrowed File Descriptor Without Closing or Reading Ahead](read-from-a-borrowed-file-descriptor-without-closing-or-reading-ahead.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Streams and buffers](README.md#streams-and-buffers)
 <!-- catalog:related:end -->

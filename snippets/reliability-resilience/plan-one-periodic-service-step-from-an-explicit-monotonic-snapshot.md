@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [deadlines-and-scheduling, periodic-jobs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,28 +19,25 @@ related:
 
 ## Idea and Problem
 
-Reduce one immutable periodic-service snapshot to one revision-bound piece of advice without reading a clock or starting work.
+Decide whether a periodic service should wait, start, stop or expire at a given monotonic time.
 
-The lifecycle is closed to `IDLE`, `ACTIVE`, and `STOPPED`, and the result is
-closed to `WAIT`, `START`, `STOP`, and `EXPIRED`. A successful `START` plan
+The service can be `IDLE`, `ACTIVE` or `STOPPED`. A successful `START` plan
 contains the complete successor state, including its next due time and active
 deadline, so that state can be conditionally accepted before external work is
 started.
 
 ## When to Use
 
-Use this algorithm when a caller already has one coherent service snapshot and
-one finite reading from the same monotonic clock epoch. The interval is the
-maximum active window and also the delay from an accepted start to the next due
-boundary. A completion path outside this planner may replace an `ACTIVE` state
-with an `IDLE` state while preserving that `next_due` value.
+Take the current time and the service timestamps from the same monotonic clock.
+The interval is the maximum active window and also the delay from an accepted
+start to the next due boundary. A completion path outside this planner may replace
+an `ACTIVE` state with an `IDLE` state while preserving that `next_due` value.
 
-Advice has exact precedence: an already stopped state returns `STOP`; otherwise
-a stop request returns `STOP`; otherwise an active state at or beyond its
-deadline returns `EXPIRED`; otherwise an active state returns `WAIT`; otherwise
-an idle state at or beyond `next_due` returns `START`; the remaining idle case
-returns `WAIT`. Thus equality is due for `IDLE` and expired for `ACTIVE`, while
-a stop request wins both boundaries.
+A stop request or an already stopped service takes precedence and returns `STOP`.
+An active service returns `EXPIRED` at or after its deadline and `WAIT` before it.
+An idle service returns `START` at or after `next_due` and `WAIT` before it. Thus
+equality is due for `IDLE` and expired for `ACTIVE`, while a stop request wins
+both boundaries.
 
 ## Implementation
 
@@ -327,4 +325,6 @@ arbitrating concurrent callers remain outside it.
 - [Plan a Versioned Transition for the Current Workflow Attempt](plan-a-versioned-transition-for-the-current-workflow-attempt.md)
 - [Plan Readiness Recovery Through a Monotonic Reset Cooldown](plan-readiness-recovery-through-a-monotonic-reset-cooldown.md)
 - [Hold a Switch Active Through a Monotonic Cooldown](hold-a-switch-active-through-a-monotonic-cooldown.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Deadlines and scheduling](README.md#deadlines-and-scheduling)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute Canonical Bézout Coefficients for Two Bounded Integers"
+title: "Compute Canonical Bézout Coefficients for Two Integers"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [number-theory, extended-gcd]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - factor-a-bounded-positive-integer-by-deterministic-trial-division.md
 ---
 
-# Compute Canonical Bézout Coefficients for Two Bounded Integers
+# Compute Canonical Bézout Coefficients for Two Integers
 
 ## Idea and Problem
 
@@ -28,7 +29,7 @@ canonical solution, after which the second coefficient is determined exactly.
 
 ## When to Use
 
-Use this function when a gcd calculation also needs inspectable coefficients,
+Use the extended Euclidean algorithm when a gcd calculation also needs inspectable coefficients,
 for example to prove divisibility, derive a modular inverse, or verify a small
 integer transformation. The canonical range makes results stable across
 equivalent coefficient families and input signs.
@@ -199,15 +200,15 @@ in `0 <= x < abs(second) // gcd`; this can make the derived second coefficient
 larger than another valid, non-canonical choice. The special zero cases keep
 the gcd non-negative and avoid an undefined residue interval.
 
-The function does not enumerate the infinite coefficient family, solve a
-multi-variable Diophantine system, return a congruence solution directly, or
-promise constant-time behavior suitable for cryptographic side-channel
-requirements.
+The coefficients need not be unique. Check the identity rather than comparing them
+with a particular pair from another implementation.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Solve a Bounded Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
-- [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
-- [Factor a Bounded Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
+- [Solve a Linear Congruence as a Canonical Residue Class](solve-a-bounded-linear-congruence-as-a-canonical-residue-class.md)
+- [Combine a System of Possibly Non-Coprime Integer Congruences](combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md)
+- [Factor a Positive Integer by Deterministic Trial Division](factor-a-bounded-positive-integer-by-deterministic-trial-division.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

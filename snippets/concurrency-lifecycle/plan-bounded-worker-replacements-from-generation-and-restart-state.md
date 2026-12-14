@@ -1,11 +1,12 @@
 ---
-title: "Plan Bounded Worker Replacements from Generation and Restart State"
+title: "Plan Worker Replacements from Generation and Restart State"
 snippet_type: algorithm
 use_cases:
   - concurrency-control
   - lifecycle-management
   - retry-recovery
   - validation
+tags: [processes, supervision]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,24 +16,22 @@ related:
   - ../observability-operations/classify-required-health-stamps-by-freshness.md
 ---
 
-# Plan Bounded Worker Replacements from Generation and Restart State
+# Plan Worker Replacements from Generation and Restart State
 
 ## Idea and Problem
 
-Reconcile bounded immutable desired and observed worker snapshots into exactly one deterministic advisory outcome per target.
+Decide which workers need replacement by comparing their desired and observed generations and restart state.
 
-This is more than a worker-name configuration reload. A retained name is safe
-to retain only when its observed generation matches the desired generation and
-its explicit health is healthy. Generation drift or unhealthy state requests
-replacement, while a rolling restart budget and cooldown can instead produce
-`EXHAUSTED` or `DEFER_COOLDOWN`. New desired names produce `START`, and names no
-longer desired produce `RETIRE`.
+A matching name alone is not enough. Keep a worker only if it is healthy and its
+generation matches the desired generation. Generation drift or unhealthy state
+requests replacement, while a rolling restart budget and cooldown can instead
+produce `EXHAUSTED` or `DEFER_COOLDOWN`. New desired names produce `START`, and
+names no longer desired produce `RETIRE`.
 
 ## When to Use
 
-Use this planner when one coordinator can take complete finite snapshots,
-supply a monotonic `observed_at`, and give the complete snapshot a stable
-revision that changes with authoritative desired or observed state. Each restart
+The coordinator needs complete snapshots, a monotonic `observed_at` and a revision
+that changes whenever the desired or observed state changes. Each restart
 timestamp represents an already-recorded replacement attempt, histories are
 strictly increasing, and the restart window includes its lower boundary. Known
 failed targets must remain in the observed snapshot so their history and budget
@@ -379,13 +378,8 @@ assert len(plan.actions) == len({worker.target_id for worker in desired + observ
 
 ## Trade-offs and Limitations
 
-Validation is a complete preflight: no action is constructed until both input
-tuples, all unique IDs, generations, enum values, policies, finite times, and
-strict histories have passed. Planning then sorts the union of IDs, so input
-permutations produce the same action order. Test all six outcomes, duplicate
-IDs, zero budget, exact window and cooldown boundaries, future or repeated
-times, `NaN` and infinity, empty snapshots, and mismatched generations in both
-directions.
+The planner validates both snapshots before returning any actions. Sorting worker
+IDs makes the output independent of input order.
 
 The rolling budget counts timestamps in the closed interval
 `[observed_at - window_seconds, observed_at]`; exhaustion takes precedence over
@@ -393,12 +387,9 @@ cooldown, and equality at the cooldown boundary permits replacement. These are
 policy choices, not universal supervision semantics. Bounded full histories
 also cost more memory than a validated rolling counter.
 
-This function reads no clock and creates no thread, process, callback, log,
-lease, ownership claim, spawn, join, or other live side effect. It cannot stop
-two executors from racing, guarantee that a worker is replaced, or make a
-stale observation current. The stable token helps only when an executor
-atomically revalidates generation and revision and records that token before
-performing the separately owned lifecycle operation.
+A plan cannot prevent two executors from racing. Before making a change, the
+executor must atomically recheck the generation and revision and record the action
+token.
 
 ## Related Snippets
 
@@ -406,4 +397,6 @@ performing the separately owned lifecycle operation.
 - [Plan a Keyed Worker-Set Reload from a Coalesced SIGHUP Request](plan-a-keyed-worker-set-reload-from-a-coalesced-sighup-request.md)
 - [Plan Priority Batches with an Age-Gated Tail](plan-priority-batches-with-an-age-gated-tail.md)
 - [Classify Required Health Stamps by Freshness](../observability-operations/classify-required-health-stamps-by-freshness.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Processes](README.md#processes)
 <!-- catalog:related:end -->

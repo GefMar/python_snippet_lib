@@ -5,6 +5,7 @@ use_cases:
   - parsing
   - validation
   - configuration
+tags: [numbers-and-units, percentages, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,12 +27,11 @@ rounding independent of binary floating-point behavior.
 
 ## When to Use
 
-Use this parser for bounded configuration or command-line thresholds where
-operators may choose a stable count such as `25` or a scale-dependent value
-such as `2.5%`. The caller must already know the relevant total and decide
-whether an absolute count greater than that total is meaningful. Keep separate
-parsers when fractional ratios, signed adjustments, or domain-specific units
-are required.
+Let a configuration file or command-line flag specify a fixed count such as
+`25` or a share such as `2.5%`. The caller must already know the relevant
+total and decide whether an absolute count greater than that total is
+meaningful. Keep separate parsers when fractional ratios, signed adjustments,
+or domain-specific units are required.
 
 ## Implementation
 
@@ -117,4 +117,6 @@ limited before parsing to avoid unnecessary large-integer work.
 - [Parse Explicit Decimal and Binary Byte Sizes](parse-explicit-decimal-and-binary-byte-sizes.md)
 - [Convert Decimal Values to Exact Minor Units](convert-decimal-values-to-exact-minor-units.md)
 - [Parse Compact Durations into timedelta](parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Numbers and units](README.md#numbers-and-units)
 <!-- catalog:related:end -->

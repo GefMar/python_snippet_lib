@@ -4,10 +4,14 @@ snippet_type: recipe
 use_cases:
   - concurrency-control
   - resource-management
+tags: [async-tasks, taskgroup, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - correlate-bounded-async-results-by-original-task-as-they-complete.md
+  - keep-expected-item-failures-local-in-an-asyncio-taskgroup.md
+  - share-one-in-flight-asyncio-task-per-key-without-caching-results.md
 ---
 
 # Gather Async Results with Bounded Concurrency
@@ -23,11 +27,10 @@ count is at most the requested concurrency limit rather than one task per item.
 
 ## When to Use
 
-Use this recipe for independent asynchronous operations when a local resource
-or downstream service has a known concurrency ceiling and all results must be
-returned in input order. The input must be a finite, non-blocking synchronous
-iterable. Use a queue or async-iterator pipeline when input is unbounded,
-produced asynchronously, or requires backpressure before iteration.
+Set the worker limit to match the available connections or other resources when
+results must follow input order. The input must be a finite, non-blocking
+synchronous iterable. Use a queue or async-iterator pipeline when input is
+unbounded, produced asynchronously, or requires backpressure before iteration.
 
 ## Implementation
 
@@ -160,5 +163,9 @@ Slow synchronous input iteration still blocks the event loop.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Correlate Async Results by Original Task as They Complete](correlate-bounded-async-results-by-original-task-as-they-complete.md)
+- [Keep Expected Item Failures Local in an asyncio TaskGroup](keep-expected-item-failures-local-in-an-asyncio-taskgroup.md)
+- [Share One In-Flight asyncio Task per Key Without Caching Results](share-one-in-flight-asyncio-task-per-key-without-caching-results.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Async tasks](README.md#async-tasks)
 <!-- catalog:related:end -->

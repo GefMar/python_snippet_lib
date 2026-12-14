@@ -1,10 +1,11 @@
 ---
-title: "Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint"
+title: "Find Deterministic Content-Defined Boundaries in Bytes with a Rolling Fingerprint"
 snippet_type: algorithm
 use_cases:
   - caching
   - data-transformation
   - performance-optimization
+tags: [streams-and-batching, rolling-hash, itertools]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint
+# Find Deterministic Content-Defined Boundaries in Bytes with a Rolling Fingerprint
 
 ## Idea and Problem
 
@@ -179,17 +180,20 @@ plus `O(chunks)` result spans. The Example's independent oracle deliberately
 recomputes each eligible window in `O(N × window)` time. Python integer masking
 makes the modulo-`2**64` behavior explicit and repeatable.
 
-`polynomial64-v1` is intentionally non-parameterized: changing its constants,
-cut precedence, update timing, or reset policy defines a different profile.
-The rolling value is not cryptographic and provides no identity, integrity, or
-adversarial collision guarantee. The low-bit condition suggests rather than
-guarantees an average size, while the maximum can dominate low-entropy data.
-No streaming API or compatibility with another chunker is promised.
+`polynomial64-v1` is intentionally non-parameterized: changing its constants, cut
+precedence, update timing, or reset policy defines a different profile. The rolling
+value is not cryptographic and provides no identity, integrity, or adversarial
+collision guarantee. The low-bit condition suggests rather than guarantees an
+average size, while the maximum can dominate low-entropy data. If files are
+processed in chunks, preserve the rolling state across reads or the resulting
+boundaries can change.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Split a Binary Stream into Exclusively Created Numbered Parts](../storage-databases/split-a-binary-stream-into-exclusively-created-numbered-parts.md)
-- [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
+- [Validate a Chunk Manifest Before a Conditional Version Switch](../storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

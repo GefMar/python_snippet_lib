@@ -1,10 +1,11 @@
 ---
-title: "Maintain Bounded 2D Point Additions and Half-Open Rectangle Sums with a Fenwick Tree"
+title: "Update Points and Query Rectangle Sums with a 2D Fenwick Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, fenwick-tree]
 tested_python:
   - "3.13"
   - "3.14"
@@ -14,7 +15,7 @@ related:
   - build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md
 ---
 
-# Maintain Bounded 2D Point Additions and Half-Open Rectangle Sums with a Fenwick Tree
+# Update Points and Query Rectangle Sums with a 2D Fenwick Tree
 
 ## Idea and Problem
 
@@ -27,7 +28,7 @@ produce the sum over `[row_start, row_stop) x [column_start, column_stop)`.
 
 ## When to Use
 
-Use this structure for a fixed-shape, dense in-memory grid with many interleaved
+Use a 2D Fenwick tree for a fixed-shape, dense in-memory grid with many interleaved
 point additions and rectangle-sum queries. It is useful for mutable frequency
 tables, bounded spatial counters, and matrix-like accumulators when exact Python
 integer sums matter.
@@ -327,14 +328,16 @@ Fenwick aggregates and returned sums use exact Python integers. All validation,
 including the resulting-cell overflow check, completes before an update mutates
 either owned representation.
 
-Queries use half-open bounds. A valid rectangle with zero height or width
-returns zero, while reversed or out-of-bounds rectangles are rejected. Updates
-are additions, not assignments. The dense object provides no rectangle updates,
-sparse storage, resizing, persistence, serialization, or synchronization.
+Queries use half-open bounds. A valid rectangle with zero height or width returns
+zero, while reversed or out-of-bounds rectangles are rejected. Updates are
+additions, not assignments. A dense tree reserves space even for untouched cells.
+Compress the coordinates first if the grid is large and most cells stay empty.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

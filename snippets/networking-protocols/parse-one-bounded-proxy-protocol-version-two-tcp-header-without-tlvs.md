@@ -1,10 +1,11 @@
 ---
-title: "Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs"
+title: "Parse One PROXY Protocol Version Two TCP Header Without TLVs"
 snippet_type: recipe
 use_cases:
   - networking
   - parsing
   - validation
+tags: [network-packets, proxy-protocol, ipaddress]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - collapse-ipv4-mapped-ipv6-literals-to-one-canonical-address-key.md
 ---
 
-# Parse One Bounded PROXY Protocol Version Two TCP Header Without TLVs
+# Parse One PROXY Protocol Version Two TCP Header Without TLVs
 
 ## Idea and Problem
 
-Parse one isolated PROXY protocol version 2 binary header under an exact TCP-over-IPv4-or-IPv6 profile that admits no TLV or trailing bytes.
+Read a TCP endpoint pair from a PROXY protocol v2 header with no TLVs or trailing data.
 
 The fixed signature, version-command byte, family-protocol byte, and declared
 address length select one of two packed network-byte-order layouts. Requiring
@@ -29,11 +30,10 @@ result.
 
 ## When to Use
 
-Use this parser only on a dedicated PROXY-protocol listener after an
-authenticated or explicitly allowlisted transport peer has supplied exactly
-one already-isolated header. Retain the actual socket peer identity separately:
-the advertised source and destination are assertions made by that trusted
-peer, not facts authenticated by this parser.
+Isolate one header on a dedicated PROXY listener. The transport peer must be
+authenticated or explicitly allowlisted. Retain the actual socket peer identity
+separately: the advertised source and destination are assertions made by that
+trusted peer, not facts authenticated by this parser.
 
 Select this profile through listener configuration rather than by guessing from
 arbitrary application traffic. Use a maintained protocol implementation when
@@ -202,7 +202,9 @@ for advertised addresses remain mandatory caller responsibilities.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded PROXY Protocol Version 1 Line](parse-one-bounded-proxy-protocol-version-one-line.md)
-- [Parse a Bounded Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
+- [Parse One PROXY Protocol Version 1 Line](parse-one-bounded-proxy-protocol-version-one-line.md)
+- [Parse a Host and Port with Bracketed IPv6](parse-a-bounded-host-and-port-with-bracketed-ipv6.md)
 - [Collapse IPv4-Mapped IPv6 Literals to One Canonical Address Key](collapse-ipv4-mapped-ipv6-literals-to-one-canonical-address-key.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

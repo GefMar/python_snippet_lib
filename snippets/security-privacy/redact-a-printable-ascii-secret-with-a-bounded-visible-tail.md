@@ -5,6 +5,7 @@ use_cases:
   - observability
   - security
   - validation
+tags: [redaction, masking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,11 +26,10 @@ Generic validation errors never interpolate the sensitive value.
 
 ## When to Use
 
-Use this helper only after a threat review has approved suffix display for one
-specific credential format and audience, such as distinguishing manually
-rotated values in a restricted diagnostic view. Keep the unredacted value out
-of broad structured metadata before formatting. Use opaque IDs or keyed
-fingerprints when even a suffix or the original length would reveal too much.
+Display a suffix only if the credential format and intended audience have been
+reviewed for that disclosure. Keep the unredacted value out of broad structured
+metadata before formatting. Use opaque IDs or keyed fingerprints when even a
+suffix or the original length would reveal too much.
 
 ## Implementation
 
@@ -114,4 +114,6 @@ diagnostic output restricted.
 <!-- catalog:related:start -->
 - [Format Log Records as JSON with Explicit Extra Fields](../observability-operations/format-log-records-as-json-with-explicit-extra-fields.md)
 - [Scope Structured Log Fields with Context Variables](../observability-operations/scope-structured-log-fields-with-context-variables.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Redaction](README.md#redaction)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - lifecycle-management
   - testing
+tags: [resource-lifetimes, working-directory]
 tested_python:
   - "3.14"
 dependencies: []
@@ -95,4 +96,6 @@ not undo filesystem changes made by the operation.
 <!-- catalog:related:start -->
 - [Materialize a Package Resource Directory for a Path-Only Reader](../python-language/materialize-a-package-resource-directory-for-a-path-only-reader.md)
 - [Clean Up unittest Fixtures When setUp Fails with enterContext](../testing-tooling/clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

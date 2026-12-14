@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - persistence
   - resource-management
+tags: [sqlite-transactions, savepoints, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,9 +30,9 @@ scope from becoming the outermost transaction and committing when released.
 
 ## When to Use
 
-Use this pattern for a synchronous helper that shares one exclusively owned
-`sqlite3.Connection` with caller-managed transaction work. The body may execute
-ordinary bounded statements, and nested uses of this same helper are supported.
+The helper and caller must share one exclusively owned `sqlite3.Connection` with
+an active transaction. The body may execute ordinary bounded statements, and
+nested uses of this same helper are supported.
 
 Use an ordinary connection transaction when the helper owns the complete unit
 of work. Use a database abstraction when transaction propagation, async access,
@@ -154,5 +155,7 @@ rollback policy.
 <!-- catalog:related:start -->
 - [Commit One SQLite Item Mutation and Its Checkpoint Atomically](commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md)
 - [Compare and Swap a Versioned SQLite Setting with One Conditional Update](compare-and-swap-a-versioned-sqlite-setting-with-one-conditional-update.md)
-- [Replace a Complete Bounded SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
+- [Replace a Complete SQLite Cache Snapshot with a Generation](replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite transactions](README.md#sqlite-transactions)
 <!-- catalog:related:end -->

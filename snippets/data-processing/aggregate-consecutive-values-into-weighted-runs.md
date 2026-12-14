@@ -3,6 +3,7 @@ title: "Aggregate Consecutive Values into Weighted Runs"
 snippet_type: algorithm
 use_cases:
   - data-transformation
+tags: [grouping-and-ranking, run-length-encoding]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,7 +24,7 @@ zero, and other falsey values valid as keys.
 
 ## When to Use
 
-Use this algorithm when input order is already meaningful and only consecutive
+Use run aggregation when input order is already meaningful and only consecutive
 equal values belong together, such as compacting observations or summarizing
 encoded runs. The caller must define equality and supply a non-negative weight
 for each item. Use global aggregation instead when positions and run boundaries
@@ -156,13 +157,15 @@ assert (
 ## Trade-offs and Limitations
 
 The iterator is lazy, so an invalid late item can raise after earlier runs have
-already been consumed. Floating-point totals inherit normal rounding behavior;
-use a domain-specific exact numeric type and validator when exact sums matter.
-Key equality may execute user code or be expensive. The function does not sort
-input, merge equal non-adjacent runs, infer weights, or compute ratios.
+already been consumed. Floating-point totals inherit normal rounding behavior; use a
+domain-specific exact numeric type and validator when exact sums matter. Key
+equality may execute user code or be expensive. Equal values in separate runs stay
+separate. Sort by key first only if run boundaries have no meaning.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

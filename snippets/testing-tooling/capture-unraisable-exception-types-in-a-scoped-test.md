@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - observability
   - testing
+tags: [behavioral-checks, unraisable-exceptions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ Python passes to the hook.
 
 ## When to Use
 
-Use this in an isolated, single-threaded test of a known cleanup path, such
-as a destructor supplied by a dependency. Keep the operation short and
-control when finalization runs. Test explicit cleanup directly when it can
-report ordinary errors to its caller.
+Test a known cleanup failure, such as an exception in a destructor, in an
+isolated single-threaded run. Keep the operation short and control when
+finalization runs. Test explicit cleanup directly when it can report ordinary
+errors to its caller.
 
 ## Implementation
 
@@ -108,4 +109,6 @@ CPython object with no reference cycle.
 <!-- catalog:related:start -->
 - [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](../python-language/attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md)
 - [Capture a Bounded Pickle-Friendly Exception Report](../observability-operations/capture-a-bounded-pickle-friendly-exception-report.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

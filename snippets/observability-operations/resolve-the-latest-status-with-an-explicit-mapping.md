@@ -1,10 +1,11 @@
 ---
-title: "Resolve the Latest Status with an Explicit Mapping"
+title: "Find and Translate the Latest Status in Unordered Events"
 snippet_type: pattern
 use_cases:
   - interoperability
   - observability
   - validation
+tags: [health-checks, status-mapping]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,26 +15,25 @@ related:
   - ../data-processing/measure-time-in-a-state-within-a-half-open-window.md
 ---
 
-# Resolve the Latest Status with an Explicit Mapping
+# Find and Translate the Latest Status in Unordered Events
 
 ## Idea and Problem
 
-Resolve a current normalized status from a finite unordered event log without leaking external status names into the caller's state model.
+Recover the latest status from unordered events and translate it to the application's status vocabulary.
 
 Every encountered event is validated through an explicit mapping during one
-scan. The greatest integer sequence wins, and later input wins an equal-
-sequence tie. The result also records the winning source position; an empty
+scan. The greatest integer sequence wins, and later input wins an
+equal-sequence tie. The result also records the winning source position; an empty
 log returns the caller's explicit initial state rather than inventing an
 external status.
 
 ## When to Use
 
-Use this pattern when an integration exposes a bounded status history but no
-separate current-state field, and one totally ordered sequence determines
-recency. Keep the mapping near the integration boundary and update it when the
-external vocabulary changes. Use a real transition reducer instead when
-earlier events affect state, sequence values are only partially ordered, or
-history may be unbounded.
+Use the event sequence, not arrival order, when an integration exposes a history
+but no current status field. Keep the mapping near the integration boundary and
+update it when the external vocabulary changes. Use a real transition reducer
+instead when earlier events affect state, sequence values are only partially
+ordered, or history may be unbounded.
 
 ## Implementation
 
@@ -166,4 +166,6 @@ general event-sourcing fold.
 - [Measure and Freeze Elapsed Time in a Context](measure-and-freeze-elapsed-time-in-a-context.md)
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

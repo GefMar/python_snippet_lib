@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - security
   - validation
+tags: [authorization, route-matching]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Freeze explicit principal and route permissions once, then make every authorization decision fail closed over those validated sets.
+Require a known principal and route to share at least one permission, denying access when either is unknown.
 
 Both sides of the decision must be named in the policy. A request is allowed
 only when the known principal's grants intersect the known route's required
@@ -24,9 +25,8 @@ permissions; there is no implicit route, default permission, or wildcard.
 
 ## When to Use
 
-Use this recipe after authentication has produced one stable principal name and
-a small application has a closed set of named routes. It fits any-of ACLs where
-one matching permission is sufficient. Use a policy engine when decisions need
+Start with an authenticated principal and a fixed set of named routes. A single
+matching permission is sufficient. Use a policy engine when decisions need
 resource attributes, deny rules, inheritance, or all-of expressions, and keep
 credential verification outside this lookup.
 
@@ -152,5 +152,7 @@ record.
 
 <!-- catalog:related:start -->
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
-- [Match a Client Against a Bounded Platform Availability Rule](../configuration-serialization/match-a-client-against-a-bounded-platform-availability-rule.md)
+- [Match a Client Against a Platform Availability Rule](../configuration-serialization/match-a-client-against-a-bounded-platform-availability-rule.md)
+
+[Catalog](../../README.md) / [Security and Privacy](README.md) / [Authorization](README.md#authorization)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [intervals-and-windows, sliding-window]
 tested_python:
   - "3.14"
 dependencies: []
@@ -81,4 +82,6 @@ refreshing its own history even if a downstream filter drops flagged rows.
 <!-- catalog:related:start -->
 - [Count Distinct Active Keys in a Trailing Event Window](count-distinct-active-keys-in-a-trailing-event-window.md)
 - [Pair Repeated Keys by Occurrence Across Two Extracts](pair-repeated-keys-by-occurrence-across-two-extracts.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Intervals and windows](README.md#intervals-and-windows)
 <!-- catalog:related:end -->

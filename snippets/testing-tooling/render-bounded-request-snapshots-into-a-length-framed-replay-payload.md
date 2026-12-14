@@ -1,11 +1,12 @@
 ---
-title: "Render Bounded Request Snapshots into a Length-Framed Replay Payload"
+title: "Render Request Snapshots into a Length-Framed Replay Payload"
 snippet_type: recipe
 use_cases:
   - networking
   - serialization
   - testing
   - validation
+tags: [fixtures, replay, framing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md
 ---
 
-# Render Bounded Request Snapshots into a Length-Framed Replay Payload
+# Render Request Snapshots into a Length-Framed Replay Payload
 
 ## Idea and Problem
 
@@ -36,11 +37,11 @@ empty line.
 
 ## When to Use
 
-Use this renderer when a test or offline review tool already owns a small,
-privacy-reviewed tuple of request targets and explicitly approved headers. The
-caller must supply a closed lowercase safe-header allowlist for the particular
-fixture. Request targets must use origin-form ASCII with uppercase percent
-escapes, and header values must use visible ASCII separated by single spaces.
+Build a replay fixture from a small set of reviewed request targets and
+headers that are safe to retain. The caller must supply a closed lowercase
+safe-header allowlist for the particular fixture. Request targets must use
+origin-form ASCII with uppercase percent escapes, and header values must use
+visible ASCII separated by single spaces.
 
 Raw operational records, packet captures, credentials, cookies, and arbitrary request
 objects are unsafe inputs. Sanitize and minimize them before constructing these
@@ -284,24 +285,20 @@ assert normalized_duplicate_rejected
 
 ## Trade-offs and Limitations
 
-Complete preflight builds every bounded body and checks the final framed size
-before the function returns any bytes. This costs memory proportional to the
-output limit, but prevents a late invalid record from producing a partial
-payload. Test empty input, exact limits, one-byte-over-limit fields, mixed-case
-duplicates, forbidden and merely unallowed names, lowercase percent escapes,
-non-ASCII, CR/LF, controls, and the total-size boundary.
+The renderer buffers every body and checks the total size before returning
+any bytes. A bad final record cannot produce a partial payload, but the
+entire fixture must fit in memory.
 
-The renderer deliberately does not parse raw logs, remove secrets, write a
-file, open a connection, call an HTTP client, or execute a replay. The framing
-is a fixture format, not HTTP wire syntax. Its bytes do not prove replay
-fidelity, authorization safety, request validity for a particular server, or
-security of any downstream executor. A consumer must independently parse with
-the same caps and revalidate policy before doing anything with a record.
+The frames are test fixtures, not HTTP messages. Remove sensitive values
+before rendering. A replay client still needs to enforce frame size limits,
+check the destination and authorize each request.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build a Bounded HTTP Request Target from Typed Segments](../networking-protocols/build-a-bounded-http-request-target-from-typed-segments.md)
+- [Build an HTTP Request Target from Typed Segments](../networking-protocols/build-a-bounded-http-request-target-from-typed-segments.md)
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
 - [Verify Ordered HTTP Client Expectations with Bounded Mismatch Reports](verify-ordered-http-client-expectations-with-bounded-mismatch-reports.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

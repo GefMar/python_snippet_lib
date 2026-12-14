@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - parsing
   - persistence
+tags: [archives-and-checksums, zip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -99,6 +100,8 @@ using additional archive metadata or a positional rule.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit a Bounded ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
+- [Audit a ZIP Central Directory Without Decompressing Members](../security-privacy/audit-a-bounded-zip-central-directory-without-decompressing-members.md)
 - [Identify a Corrupted Member in an Owned In-Memory ZIP Fixture](../testing-tooling/identify-a-corrupted-member-in-an-owned-in-memory-zip-fixture.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Archives and checksums](README.md#archives-and-checksums)
 <!-- catalog:related:end -->

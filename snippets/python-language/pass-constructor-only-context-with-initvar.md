@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - validation
+tags: [dataclasses-and-copying, initvar]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,11 +25,10 @@ object.
 
 ## When to Use
 
-Use this technique for deterministic construction inputs such as a parser,
-normalizer, or validation policy that is needed once and is not part of object
-identity. Prefer a regular field when later methods need the dependency, and
-prefer a factory function when construction requires substantial orchestration
-or side effects.
+Pass a parser, normalizer or validation policy to a dataclass only during
+construction if it should not become part of the instance. Prefer a regular
+field when later methods need the dependency, and prefer a factory function
+when construction requires substantial orchestration or side effects.
 
 ## Implementation
 
@@ -90,4 +90,6 @@ an explicit factory makes those effects easier to observe and test.
 
 <!-- catalog:related:start -->
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Dataclasses and copying](README.md#dataclasses-and-copying)
 <!-- catalog:related:end -->

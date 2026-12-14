@@ -5,6 +5,7 @@ use_cases:
   - caching
   - resource-management
   - validation
+tags: [caching-and-weakrefs, interning, weakref]
 tested_python:
   - "3.14"
 dependencies: []
@@ -31,9 +32,8 @@ key and fill the last slot while the outer value is being constructed.
 
 ## When to Use
 
-Use this pattern for a bounded, process-local identity map when equal exact
-string keys should share one currently live object, but unused objects should
-not remain alive only because they were registered. Typical values include
+Share one live object per string key within a process without keeping an
+unused object alive just because it was registered. Typical values include
 weak-referenceable parsed descriptors or mutable runtime models whose identity
 is useful while a caller owns them.
 
@@ -277,23 +277,19 @@ assert (
 
 Validating a key costs `O(B)` for at most 256 UTF-8 bytes. Registry lookup,
 insertion, and removal are expected `O(1)`, excluding factory work and garbage
-collection. At most `K` live key entries and 64 active construction marks retain
-`O(K)` registry memory.
+collection. At most `K` live key entries and 64 active construction marks
+retain `O(K)` registry memory.
 
-Values must support weak references, but they need not be immutable. Mutating a
-shared live value is visible to every caller that received it. Collection
-timing is not promised; the Example explicitly calls `gc.collect()` on the
-tested CPython runtime instead of treating prompt collection as a portable
-lifecycle guarantee.
+Values must support weak references, but they need not be immutable. Mutating
+a shared live value is visible to every caller that received it. The example
+calls `gc.collect()` to make a collection observable. An entry need not
+disappear as soon as the last external reference goes away.
 
-The implementation is not thread-safe and provides no TTL, persistence,
-cross-process sharing, explicit eviction order, or factory-result ownership
-transfer. It assumes exact built-in string keys and trusted synchronous
-factories; hostile factories, recursive different-key cycles, and concurrent
-mutation are outside the contract. Successful nested different-key insertions
-are independent and are not rolled back if an outer factory later fails or
-loses the post-factory capacity check. An acyclic different-key factory chain is
-rejected when it attempts to exceed 64 simultaneously unfinished keys.
+Keep this registry on a single thread and use trusted synchronous factories.
+Successful nested different-key insertions are independent and are not rolled
+back if an outer factory later fails or loses the post-factory capacity check.
+An acyclic different-key factory chain is rejected when it attempts to exceed
+64 simultaneously unfinished keys.
 
 ## Related Snippets
 
@@ -301,4 +297,6 @@ rejected when it attempts to exceed 64 simultaneously unfinished keys.
 - [Cache One Zero-Argument Method Result per Weakly Referenced Instance](cache-one-zero-argument-method-result-per-weakly-referenced-instance.md)
 - [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - observability
   - performance-optimization
+tags: [timing, elapsed-time]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Measure intermediate and final elapsed durations from one monotonic clock while freezing the final value when a context exits.
+Read elapsed time at intermediate checkpoints and keep the final duration available after the context exits.
 
 The timer is both a single-use context manager and a callable. Calls inside the
 context sample the clock; calls after exit return the stored final duration.
@@ -171,4 +172,6 @@ its values are meaningful only within the clock's local process lifetime.
 <!-- catalog:related:start -->
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Scope Structured Log Fields with Context Variables](scope-structured-log-fields-with-context-variables.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Timing](README.md#timing)
 <!-- catalog:related:end -->

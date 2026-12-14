@@ -6,6 +6,7 @@ use_cases:
   - resource-management
   - testing
   - validation
+tags: [mocking, fault-injection]
 tested_python:
   - "3.13"
   - "3.14"
@@ -34,10 +35,10 @@ replaced the injected failure instead of allowing a false-positive test.
 
 ## When to Use
 
-Use this pattern around a small deterministic unit whose exception guarantees
-depend on a known sequence of meaningful boundaries: before and after resource
-acquisition, before publication, or after a reversible mutation. Create a new
-scenario state and a new probe for the successful run and for every target.
+Repeat a small deterministic scenario with a failure just before or after each
+critical step, such as acquiring a resource, changing state or publishing a
+result. Create a new scenario state and a new probe for the successful run and
+for every target.
 
 Use broader model-based or property-based testing when the operation order is
 not fixed. Use dedicated concurrency tooling for schedules and races, and
@@ -270,6 +271,8 @@ exception guarantee and cleanup policy the operation should provide.
 
 <!-- catalog:related:start -->
 - [Assert an Exact Iterator Pull Budget with a Fail-Closed Probe](assert-an-exact-iterator-pull-budget-with-a-fail-closed-probe.md)
-- [Find a Shortest Invariant Violation in a Bounded Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Find a Shortest Invariant Violation in a Deterministic State Model](find-a-shortest-invariant-violation-in-a-bounded-deterministic-state-model.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Mocking](README.md#mocking)
 <!-- catalog:related:end -->

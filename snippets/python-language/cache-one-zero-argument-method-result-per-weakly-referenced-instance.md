@@ -4,6 +4,7 @@ snippet_type: pattern
 use_cases:
   - caching
   - resource-management
+tags: [caching-and-weakrefs, memoization, weakref]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,9 +26,8 @@ identity equality and hashing so distinct objects cannot alias one cache entry.
 
 ## When to Use
 
-Use this pattern when a synchronous calculation is stable for an object's
-entire lifetime, has no call arguments, and repeated work is materially more
-expensive than retaining one result. Owners must support weak references and
+Cache an expensive, argument-free calculation when its result remains valid
+for the instance's entire lifetime. Owners must support weak references and
 use `object` identity equality and hashing. Prefer `functools.cached_property`
 when storing the value on the instance is acceptable, or a bounded ordinary
 cache when entries need arguments, expiry, invalidation, or cross-instance
@@ -164,4 +164,6 @@ rejected rather than given surprising cache identity semantics.
 <!-- catalog:related:start -->
 - [Bypass an LRU Cache with a Per-Call Predicate](bypass-an-lru-cache-with-a-per-call-predicate.md)
 - [Cache Values with a Monotonic TTL and Early Jitter](../reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Caching and weak references](README.md#caching-and-weak-references)
 <!-- catalog:related:end -->

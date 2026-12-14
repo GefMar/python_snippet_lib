@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [precision-and-rounding, decimal]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Build immutable Decimal views at several explicit scales after applying one bounded rounding and delta contract to every view.
+Round two decimal values at each display precision before subtracting them so the change matches the displayed numbers.
 
 Quantizing the current and previous operands before subtraction makes each
 reported delta agree with the displayed values. The relative delta divides the
@@ -232,16 +233,17 @@ most 129 `same_quantum()` comparisons, and the digit count is derived from the
 adjusted position; rejection does not materialize a coefficient tuple or text
 representation.
 
-The absolute delta is signed, while the relative denominator is the magnitude
-of the quantized previous value. Quantization can turn a nonzero input into
-zero; in that case the absolute delta remains available but the relative delta
-is `None`. A missing previous value makes both deltas `None`. The helper accepts
-no floats, applies no unit rules, and never multiplies a ratio by 100; callers
-must request percentage presentation explicitly.
+The absolute delta is signed, while the relative denominator is the magnitude of the
+quantized previous value. Quantization can turn a nonzero input into zero; in that
+case the absolute delta remains available but the relative delta is `None`. A
+missing previous value makes both deltas `None`. The relative change is a ratio.
+Multiply by 100 only when displaying it as a percentage.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Convert Decimal Values to Exact Minor Units](../configuration-serialization/convert-decimal-values-to-exact-minor-units.md)
 - [Check a Value Against an Asymmetric Tolerance Band](check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Precision and rounding](README.md#precision-and-rounding)
 <!-- catalog:related:end -->

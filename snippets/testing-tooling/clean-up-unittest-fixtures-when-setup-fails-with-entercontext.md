@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - resource-management
   - testing
+tags: [fixtures, cleanup, unittest]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,9 @@ immediately registers its exit method on the test's cleanup stack.
 
 ## When to Use
 
-Use this when a synchronous context manager owns a per-test resource and the
-test needs that resource through `tearDown`. Enter the resource before setup
-steps that depend on it, such as preparing input files in a temporary
-directory.
+Keep a synchronous resource available through `tearDown` and still release it
+if a later part of `setUp` fails. Enter the resource before setup steps that
+depend on it, such as preparing input files in a temporary directory.
 
 ## Implementation
 
@@ -92,6 +92,8 @@ needs to see an exception, for example to choose a transaction outcome.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Transfer Bounded Synchronous Cleanup Ownership with ExitStack Pop All](../concurrency-lifecycle/transfer-bounded-synchronous-cleanup-ownership-with-exitstack-pop-all.md)
-- [Hand Off Bounded Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+- [Transfer Cleanup Callbacks to a New ExitStack](../concurrency-lifecycle/transfer-bounded-synchronous-cleanup-ownership-with-exitstack-pop-all.md)
+- [Hand Off Bytes Through a Scoped Named Temporary Path](../storage-databases/hand-off-bounded-bytes-through-a-scoped-named-temporary-path.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Fixtures](README.md#fixtures)
 <!-- catalog:related:end -->

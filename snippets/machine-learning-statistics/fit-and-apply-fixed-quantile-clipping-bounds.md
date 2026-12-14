@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, quantile-clipping, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,7 +28,7 @@ equal lower and upper bounds.
 
 ## When to Use
 
-Use this recipe when a bounded, finite training sample defines a deliberate
+Use quantile clipping when a bounded, finite training sample defines a deliberate
 clipping policy that must remain fixed while processing later bounded batches.
 Choose lower and upper quantiles in the inclusive range from zero to one before
 examining future values. The immutable bounds record the quantiles and training
@@ -230,4 +231,6 @@ fixed clipping as a substitute for domain-aware anomaly handling.
 - [Flag Groupwise Numeric Outliers with IQR Fences](flag-groupwise-numeric-outliers-with-iqr-fences.md)
 - [Calculate a Symmetrically Trimmed Mean](calculate-a-symmetrically-trimmed-mean.md)
 - [Check a Value Against an Asymmetric Tolerance Band](../data-processing/check-a-value-against-an-asymmetric-tolerance-band.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

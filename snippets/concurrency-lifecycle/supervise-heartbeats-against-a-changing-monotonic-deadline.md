@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - observability
+tags: [queues-and-scheduling, heartbeats, asyncio]
 tested_python:
   - "3.14"
 dependencies: []
@@ -168,4 +169,6 @@ A heartbeat means the observer ran, not that the job made progress.
 <!-- catalog:related:start -->
 - [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md)
 - [Classify an Owner-Scoped Heartbeat Lease Snapshot](../reliability-resilience/classify-an-owner-scoped-heartbeat-lease-snapshot.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

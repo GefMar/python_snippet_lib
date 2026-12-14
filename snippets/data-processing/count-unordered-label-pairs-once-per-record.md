@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - observability
+tags: [grouping-and-ranking, co-occurrence, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -75,4 +76,6 @@ Raw counts alone do not measure association strength.
 <!-- catalog:related:start -->
 - [Encode Nullable Labels with Stable First-Seen Codes](encode-nullable-labels-with-stable-first-seen-codes.md)
 - [Count Directed Transitions Without Crossing Session Boundaries](count-directed-transitions-without-crossing-session-boundaries.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Grouping and ranking](README.md#grouping-and-ranking)
 <!-- catalog:related:end -->

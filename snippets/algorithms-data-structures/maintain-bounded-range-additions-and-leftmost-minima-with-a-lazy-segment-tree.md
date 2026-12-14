@@ -1,10 +1,11 @@
 ---
-title: "Maintain Bounded Range Additions and Leftmost Minima with a Lazy Segment Tree"
+title: "Maintain Range Additions and Leftmost Minima with a Lazy Segment Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, segment-tree]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - answer-static-half-open-range-minimum-queries-with-a-sparse-table.md
 ---
 
-# Maintain Bounded Range Additions and Leftmost Minima with a Lazy Segment Tree
+# Maintain Range Additions and Leftmost Minima with a Lazy Segment Tree
 
 ## Idea and Problem
 
@@ -362,15 +363,16 @@ updates accumulate as exact Python integers and may exceed that range. Ranges
 are non-empty and half-open. The implementation always breaks equal-value ties
 by absolute index, including after overlapping lazy updates.
 
-This batch interface does not expose point replacement, range assignment,
-range sums, insertion, deletion, persistence, snapshots, concurrent access, or
-an identity value for empty ranges. It constructs fresh detached tree state for
-every call.
+An addition shifts every value in the covered segment equally. Assignment would
+instead erase earlier changes and needs a different lazy tag. It constructs fresh
+detached tree state for every call.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

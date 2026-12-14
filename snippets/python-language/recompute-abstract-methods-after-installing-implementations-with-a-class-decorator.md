@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - interoperability
   - testing
+tags: [data-model, abstract-methods]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,10 +26,9 @@ status before the decorator returns.
 
 ## When to Use
 
-Use this when a class decorator intentionally installs a method on an ABC
-subclass you own, such as a formatter assembled from a fixed rendering
-function. Prefer an ordinary method in the class body when no deferred
-installation is needed.
+Recompute abstract methods when a class decorator supplies a missing
+implementation after Python has created the subclass. Prefer an ordinary
+method in the class body when no deferred installation is needed.
 
 ## Implementation
 
@@ -101,4 +101,6 @@ own classes.
 <!-- catalog:related:start -->
 - [Collect Decorated Methods in Class Definition Order](collect-decorated-methods-in-class-definition-order.md)
 - [Initialize a Closed Cooperative super() Diamond by Consuming Keyword Arguments](initialize-a-closed-cooperative-super-diamond-by-consuming-keyword-arguments.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Data model](README.md#data-model)
 <!-- catalog:related:end -->

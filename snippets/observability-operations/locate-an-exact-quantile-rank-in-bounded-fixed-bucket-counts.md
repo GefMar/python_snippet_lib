@@ -1,10 +1,11 @@
 ---
-title: "Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts"
+title: "Locate a Quantile Rank in a Fixed-Bucket Histogram"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
   - validation
+tags: [metrics, quantiles, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../machine-learning-statistics/measure-drift-between-two-fixed-bin-count-distributions-with-psi.md
 ---
 
-# Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts
+# Locate a Quantile Rank in a Fixed-Bucket Histogram
 
 ## Idea and Problem
 
-Locate the fixed histogram bucket containing an exact nearest-rank quantile without pretending that bucket counts retain the underlying observation.
+Find the histogram bucket containing a nearest-rank quantile without inventing a value inside that bucket.
 
 For `q` in `(0, 1]` and `n` observations, the one-based target rank is
 `ceil(q * n)`. A cumulative scan selects the first bucket whose count reaches
@@ -27,9 +28,8 @@ than inventing a point estimate inside a bucket.
 
 ## When to Use
 
-Use this algorithm after collecting a complete fixed-boundary histogram when a
-report needs an honest percentile bracket and the original observations are no
-longer available. All producers must use the same right-closed buckets:
+Report a percentile interval when the original observations are unavailable and
+only the histogram remains. All producers must use the same right-closed buckets:
 `(-infinity, b0]`, `(b0, b1]`, and a final `(bn, +infinity)` overflow bucket.
 
 Use the same boundary tuple for every compared snapshot. Retain raw values or a
@@ -179,4 +179,6 @@ numeric quantile.
 - [Count Values in Fixed Upper-Bound Bins](count-values-in-fixed-upper-bound-bins.md)
 - [Share Bounded Counters and Duration Histograms Across Spawned Processes](share-bounded-counters-and-duration-histograms-across-spawned-processes.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](../machine-learning-statistics/measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

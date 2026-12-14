@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - interoperability
   - validation
+tags: [text-and-unicode, utf-16, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -103,5 +104,7 @@ library when cursor movement must follow user-perceived characters.
 
 <!-- catalog:related:start -->
 - [Truncate Valid UTF-8 Text to a Byte Budget with an Explicit Marker](../observability-operations/truncate-valid-utf-8-text-to-a-byte-budget-with-an-explicit-marker.md)
-- [Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+- [Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks](../configuration-serialization/decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Text and Unicode](README.md#text-and-unicode)
 <!-- catalog:related:end -->

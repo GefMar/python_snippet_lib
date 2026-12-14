@@ -5,6 +5,7 @@ use_cases:
   - caching
   - interoperability
   - testing
+tags: [runtime-introspection, abstract-methods, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,10 +27,10 @@ one and clear your cache when they differ.
 
 ## When to Use
 
-Use this for an existing cache of decisions that depend on ABC membership,
-such as selecting a handler family after optional adapters are registered.
-The bare subclass check below models that dependency; if you only need
-`issubclass()`, call it directly.
+Invalidate cached handler choices that depend on ABC membership after
+registering an optional adapter as a virtual subclass. The bare subclass check
+below models that dependency; if you only need `issubclass()`, call it
+directly.
 
 ## Implementation
 
@@ -95,4 +96,6 @@ behavior. For ordinary type-based function dispatch, prefer
 <!-- catalog:related:start -->
 - [Dispatch on First-Argument Type with functools.singledispatch](../python-language/dispatch-on-first-argument-type-with-functools-singledispatch.md)
 - [Recompute Abstract Methods After Installing Implementations with a Class Decorator](../python-language/recompute-abstract-methods-after-installing-implementations-with-a-class-decorator.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Runtime introspection](README.md#runtime-introspection)
 <!-- catalog:related:end -->

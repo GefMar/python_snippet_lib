@@ -5,6 +5,7 @@ use_cases:
   - lifecycle-management
   - resource-management
   - testing
+tags: [worker-pools, subinterpreters]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Run one closed, trusted function with bounded immutable values in a fresh interpreter and destroy that interpreter on every exit path.
+Run a trusted function in a fresh Python interpreter and destroy the interpreter afterward.
 
 `concurrent.interpreters` can transfer a top-level function without a closure
 and execute it against another interpreter's isolated Python state. The call is
@@ -28,11 +29,11 @@ lifecycle explicit even when child execution fails.
 
 ## When to Use
 
-Use this pattern to probe or isolate Python interpreter state for one small,
-trusted operation on CPython 3.14 or later. The example makes isolation visible
-by adding a synthetic entry to the child interpreter's `sys.modules`; the
-entry never appears in the parent. Keep inputs and results to a closed profile
-of small immutable built-in values.
+On CPython 3.14 or later, a fresh interpreter can isolate Python state for a
+small, trusted operation. The example makes isolation visible by adding a
+synthetic entry to the child interpreter's `sys.modules`; the entry never appears
+in the parent. Keep inputs and results to a closed profile of small immutable
+built-in values.
 
 Use an `InterpreterPoolExecutor` when repeated calls justify a managed pool,
 and add threads when actual concurrent execution is required. Use a process or
@@ -162,5 +163,7 @@ available on WASI, and not every extension supports multiple interpreters.
 <!-- catalog:related:start -->
 - [Submit a Callable with a Snapshot of the Current Context](submit-a-callable-with-a-snapshot-of-the-current-context.md)
 - [Map a Large Iterable with a Bounded Thread-Pool Submission Buffer](map-a-large-iterable-with-a-bounded-thread-pool-submission-buffer.md)
-- [Run Bounded Weighted Jobs Under Shared Process Capacity](run-bounded-weighted-jobs-under-shared-process-capacity.md)
+- [Limit Weighted Jobs by Available Process Capacity](run-bounded-weighted-jobs-under-shared-process-capacity.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Worker pools](README.md#worker-pools)
 <!-- catalog:related:end -->

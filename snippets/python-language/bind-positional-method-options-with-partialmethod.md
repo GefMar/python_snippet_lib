@@ -3,6 +3,7 @@ title: "Bind Positional Method Options with partialmethod"
 snippet_type: idiom
 use_cases:
   - configuration
+tags: [function-dispatch, partialmethod, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -23,9 +24,9 @@ preset positional argument followed by the caller's arguments.
 
 ## When to Use
 
-Use this when operations share one implementation and differ only by a
-fixed leading option. Prefer a separate method if an operation needs its
-own validation, documentation or control flow.
+Expose several names for one method when each variant fixes a different
+leading argument. Prefer a separate method if an operation needs its own
+validation, documentation or control flow.
 
 ## Implementation
 
@@ -81,4 +82,6 @@ retarget them. A saved bound operation also keeps its receiver alive.
 <!-- catalog:related:start -->
 - [Bind Non-Leading Positional Arguments with functools.Placeholder](bind-non-leading-positional-arguments-with-functools-placeholder.md)
 - [Dispatch Instance Methods on the First Payload Argument](dispatch-instance-methods-on-the-first-payload-argument.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

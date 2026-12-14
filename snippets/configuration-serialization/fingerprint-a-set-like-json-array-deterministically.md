@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - serialization
   - validation
+tags: [json, hashing]
 tested_python:
   - "3.14"
 dependencies: []
@@ -19,15 +20,15 @@ related:
 Fingerprint a strict JSON array as an unordered multiset while preserving duplicate counts and the order of every nested array.
 
 Each top-level element is serialized with one explicit Python JSON contract.
-The encoded elements are sorted, length-framed, and fed once into a domain-
-separated SHA-256 digest. Mapping insertion order does not matter, but only the
+The encoded elements are sorted, length-framed, and fed once into a
+domain-separated SHA-256 digest. Mapping insertion order does not matter, but only the
 root array is set-like; nested arrays retain ordinary ordered semantics.
 
 ## When to Use
 
-Use this fingerprint for local cache keys, change detection, or deduplication
-when the root collection is semantically unordered and duplicates still
-matter. Freeze the exact encoder and domain prefix as a versioned application
+Fingerprint a collection for caching or deduplication when rearranging its
+top-level items should preserve the key but removing a duplicate should change
+it. Freeze the exact encoder and domain prefix as a versioned application
 contract. Keep ordinary ordered JSON serialization when root order carries
 meaning, and use a formal cross-language canonicalization standard when other
 implementations must reproduce the digest.
@@ -150,4 +151,6 @@ origin. Changing the domain prefix or encoder settings changes every digest.
 <!-- catalog:related:start -->
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
 - [Substitute Typed Values into a JSON-Like Template](substitute-typed-values-into-a-json-like-template.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [JSON](README.md#json)
 <!-- catalog:related:end -->

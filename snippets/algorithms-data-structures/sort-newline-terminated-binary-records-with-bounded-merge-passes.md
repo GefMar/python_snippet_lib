@@ -1,9 +1,10 @@
 ---
-title: "Sort Newline-Terminated Binary Records with Bounded Merge Passes"
+title: "Sort Newline-Terminated Binary Records with Merge Passes"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
+tags: [sorting-and-selection, external-sort, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../python-language/read-fixed-size-blocks-with-iter-sentinel.md
 ---
 
-# Sort Newline-Terminated Binary Records with Bounded Merge Passes
+# Sort Newline-Terminated Binary Records with Merge Passes
 
 ## Idea and Problem
 
@@ -26,7 +27,7 @@ has succeeded.
 
 ## When to Use
 
-Use this algorithm for trusted local files containing independent records that
+Use an external merge sort for trusted local files containing independent records that
 all end in `b"\n"`, when a full in-memory sort is too large but local scratch
 space is available. Choose a byte budget larger than the longest permitted
 record and a fan-in below the process file-descriptor limit. Use a database or
@@ -270,4 +271,6 @@ not preserved.
 - [Replace a File Atomically with a Sibling Temporary File](../storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md)
 - [Batch Items by Estimated Byte Size](../data-processing/batch-items-by-estimated-byte-size.md)
 - [Read Fixed-Size Blocks with iter() and a Sentinel](../python-language/read-fixed-size-blocks-with-iter-sentinel.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sorting and selection](README.md#sorting-and-selection)
 <!-- catalog:related:end -->

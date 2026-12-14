@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - testing
+tags: [sampling-and-splits, sampling-without-replacement]
 tested_python:
   - "3.14"
 dependencies: []
@@ -106,4 +107,6 @@ under the same runtime and inputs, including input category order.
 <!-- catalog:related:start -->
 - [Sample a Stream with a Fixed-Size Reservoir](../data-processing/sample-a-stream-with-a-fixed-size-reservoir.md)
 - [Sample a Weighted Stream with a Fixed-Size Reservoir](../data-processing/sample-a-weighted-stream-with-a-fixed-size-reservoir.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Sampling and splits](README.md#sampling-and-splits)
 <!-- catalog:related:end -->

@@ -1,11 +1,12 @@
 ---
-title: "Count Exact Shortest Paths from One Source in a Bounded Positively Weighted Directed Graph"
+title: "Count Exact Shortest Paths from One Source in a Positively Weighted Directed Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [shortest-paths, path-counting, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - count-exact-source-to-target-paths-in-a-bounded-dag.md
 ---
 
-# Count Exact Shortest Paths from One Source in a Bounded Positively Weighted Directed Graph
+# Count Exact Shortest Paths from One Source in a Positively Weighted Directed Graph
 
 ## Idea and Problem
 
@@ -315,16 +316,17 @@ and counts remain exact Python integers beyond fixed-width ranges. Their
 arithmetic and storage costs grow with operand bit length. Edge declaration
 order does not affect distances or counts.
 
-Counts distinguish vertex paths, and rejecting parallel endpoint pairs makes
-that identity unambiguous. Positive self-loops are accepted but cannot improve
-a shortest distance. The function excludes zero or negative weights,
-parallel edges, path witnesses, enumeration, all-pairs queries, dynamic graph
-updates, and persistent indexes.
+Counts distinguish vertex paths, and rejecting parallel endpoint pairs makes that
+identity unambiguous. Positive self-loops are accepted but cannot improve a shortest
+distance. Strictly positive weights ensure that every shortest-path predecessor has
+smaller distance. A zero-weight edge breaks that ordering.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Count Exact Source-to-Target Paths in a Bounded DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Count Exact Source-to-Target Paths in a DAG](count-exact-source-to-target-paths-in-a-bounded-dag.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

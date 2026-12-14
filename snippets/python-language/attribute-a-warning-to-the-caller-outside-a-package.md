@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - validation
+tags: [exceptions-and-warnings, warnings]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,11 @@ directories with similar names still count as external.
 
 ## When to Use
 
-Use this for a warning emitted through several layers of a library, such as
-when callers choose a legacy output format. Pass the trusted package root in
-the same absolute filename spelling as the running code. For a single stable
-wrapper depth, a fixed `stacklevel` may be sufficient.
+Point a warning at the application call site even when several library
+wrappers separate it from the warning, for example when a caller selects a
+legacy format. Pass the trusted package root in the same absolute filename
+spelling as the running code. For a single stable wrapper depth, a fixed
+`stacklevel` may be sufficient.
 
 ## Implementation
 
@@ -95,4 +97,6 @@ so both calls are observable.
 
 <!-- catalog:related:start -->
 - [Keep a Compatibility Wrapper with warnings.deprecated](keep-a-compatibility-wrapper-with-warnings-deprecated.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

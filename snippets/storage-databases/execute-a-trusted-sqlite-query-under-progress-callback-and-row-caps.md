@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - validation
   - performance-optimization
+tags: [sqlite-queries, progress-handler, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Run one trusted SQLite row query while bounding virtual-machine progress callbacks, returned rows, columns, SQL size, parameters, and SQLite value length.
+Run a trusted SQLite query with separate limits on execution progress, result dimensions and value sizes.
 
 SQLite can invoke a progress handler after a configured number of virtual
 machine instructions. Returning a non-zero value interrupts the statement, so
@@ -33,10 +34,9 @@ affect parsing of the database's stored schema.
 
 ## When to Use
 
-Use this boundary for trusted parameterized `SELECT` statements whose complete
-small result must fit explicit resource limits. It is useful in local tools,
-bounded previews, and defensive internal query paths where an unexpectedly
-expensive query should fail instead of monopolizing SQLite indefinitely.
+Choose this for parameterized SELECT statements when the entire result must fit
+the limits. An expensive query should stop when it exceeds the progress budget
+instead of returning an incomplete result.
 
 Use a database-level statement timeout when a real elapsed-time guarantee is
 required. Use SQLite's authorizer or a separate read-only connection to enforce
@@ -389,5 +389,7 @@ untrusted SQL, and concurrent connection use are outside the contract.
 <!-- catalog:related:start -->
 - [Page Bounded SQLite Rows with a Composite Keyset Cursor](page-bounded-sqlite-rows-with-a-composite-keyset-cursor.md)
 - [Scope Caller-Owned SQLite Work with an Explicit Savepoint](scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md)
-- [Compile a Bounded T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+- [Compile a T-String into SQLite Qmark SQL and Parameters](compile-a-bounded-t-string-into-sqlite-qmark-sql-and-parameters.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

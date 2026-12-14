@@ -1,11 +1,12 @@
 ---
-title: "Decode Bounded JSON Lines Across Arbitrary Text Chunks"
+title: "Parse JSON Lines Across Text Chunks with Size Limits"
 snippet_type: pattern
 use_cases:
   - data-transformation
   - parsing
   - resource-management
   - validation
+tags: [parsing, json-lines]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - ../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Decode Bounded JSON Lines Across Arbitrary Text Chunks
+# Parse JSON Lines Across Text Chunks with Size Limits
 
 ## Idea and Problem
 
@@ -29,7 +30,7 @@ accepted prefix or allow parsing to resume after malformed input.
 
 ## When to Use
 
-Use this pattern after an incremental decoder has already produced exact text
+Use the JSON Lines decoder after an incremental decoder has already produced exact text
 chunks and one bounded in-memory result is acceptable. It fits small imports,
 protocol fixtures and control files that require one JSON value per non-empty
 line, with optional final unterminated data.
@@ -353,6 +354,8 @@ safe for concurrent calls.
 
 <!-- catalog:related:start -->
 - [Limit Text Lines Across Arbitrary Chunks](limit-text-lines-across-arbitrary-chunks.md)
-- [Parse Bounded UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
+- [Parse UTF-8 JSON Without Duplicate Object Names or Non-Finite Numbers](../configuration-serialization/parse-bounded-utf-8-json-without-duplicate-object-names-or-non-finite-numbers.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Parsing](README.md#parsing)
 <!-- catalog:related:end -->

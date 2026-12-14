@@ -1,9 +1,10 @@
 ---
-title: "Compute Mutual Information from a Bounded Integer Contingency Table"
+title: "Compute Mutual Information from an Integer Contingency Table"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [agreement-and-correlation, mutual-information]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - measure-drift-between-two-fixed-bin-count-distributions-with-psi.md
 ---
 
-# Compute Mutual Information from a Bounded Integer Contingency Table
+# Compute Mutual Information from an Integer Contingency Table
 
 ## Idea and Problem
 
@@ -30,7 +31,7 @@ reported result are explicitly binary64 values measured in bits.
 
 ## When to Use
 
-Use this calculation when two already-binned categorical variables are
+Use mutual information when two already-binned categorical variables are
 represented by one complete contingency table and an unsigned, label-order
 independent dependence summary is useful. Rectangular tables are supported, so
 the variables do not need to share categories or represent agreement.
@@ -227,7 +228,9 @@ missing-value policy and interpretation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
 - [Compute Exact Unweighted Cohen's Kappa from a Confusion Matrix](compute-exact-unweighted-cohens-kappa-from-a-confusion-matrix.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [hashing-and-sketches, consistent-hashing, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ digest version explicit; lookup then uses precomputed sorted point arrays in
 
 ## When to Use
 
-Use this algorithm for best-effort cache placement, worker affinity, or sharding
+Use consistent hashing for best-effort cache placement, worker affinity, or sharding
 where the node set changes and reducing remapping is more important than exact
 balance. Every participant must use the same identifier set, replica
 count, and hash contract. Use rendezvous hashing when rebuilding a ring is less
@@ -177,16 +178,15 @@ assert (
 
 ## Trade-offs and Limitations
 
-Virtual nodes improve balance statistically but do not guarantee bounded load;
-more replicas also increase construction time and memory until `max_points`
-rejects the requested ring. Digest collisions are
-ordered deterministically by node identifier and replica, but still collapse
-points onto the same location. Changing the version prefix, text encoding,
-digest, replica count, or node identifier changes placement and therefore needs
-an explicit migration. This example has no weights, node health, replication,
-adversarial-key defense, bounded-load rule, or distributed agreement on ring
-configuration. Sampled movement tests demonstrate the invariant for their keys
-but are not a proof of operational balance.
+Virtual nodes improve balance statistically but do not guarantee bounded load; more
+replicas also increase construction time and memory until `max_points` rejects the
+requested ring. Digest collisions are ordered deterministically by node identifier
+and replica, but still collapse points onto the same location. Changing the version
+prefix, text encoding, digest, replica count, or node identifier changes placement
+and therefore needs an explicit migration. All participants must agree on
+membership. The ring itself cannot detect a failed node or guarantee balanced
+traffic. Sampled movement tests demonstrate the invariant for their keys but are not
+a proof of operational balance.
 
 ## Related Snippets
 
@@ -194,4 +194,6 @@ but are not a proof of operational balance.
 - [Assign Stable Schedule Slots with a Digest](../reliability-resilience/assign-stable-schedule-slots-with-a-digest.md)
 - [Build and Apply a Deterministic Mapping Delta](../storage-databases/build-and-apply-a-deterministic-mapping-delta.md)
 - [Build a Capacity-Sized Bloom Filter](build-a-capacity-sized-bloom-filter.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Hashing and sketches](README.md#hashing-and-sketches)
 <!-- catalog:related:end -->

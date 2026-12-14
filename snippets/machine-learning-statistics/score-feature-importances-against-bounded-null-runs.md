@@ -1,9 +1,10 @@
 ---
-title: "Score Feature Importances Against Bounded Null Runs"
+title: "Score Feature Importances Against Null Runs"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, feature-importance, numpy]
 tested_python:
   - "3.14"
 dependencies:
@@ -15,7 +16,7 @@ related:
   - fit-pca-with-numpy-and-report-cumulative-explained-variance.md
 ---
 
-# Score Feature Importances Against Bounded Null Runs
+# Score Feature Importances Against Null Runs
 
 ## Idea and Problem
 
@@ -230,4 +231,6 @@ that produced the observed and null importances.
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
 - [Encode Categories with Out-of-Fold Smoothed Target Means](encode-categories-with-out-of-fold-smoothed-target-means.md)
 - [Fit PCA with NumPy and Report Cumulative Explained Variance](fit-pca-with-numpy-and-report-cumulative-explained-variance.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

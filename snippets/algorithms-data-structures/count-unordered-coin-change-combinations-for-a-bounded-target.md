@@ -1,10 +1,11 @@
 ---
-title: "Count Unordered Coin-Change Combinations for a Bounded Target"
+title: "Count Coin Combinations for a Target Sum"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, coin-change]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - apportion-a-non-negative-integer-total-without-rounding-drift.md
 ---
 
-# Count Unordered Coin-Change Combinations for a Bounded Target
+# Count Coin Combinations for a Target Sum
 
 ## Idea and Problem
 
@@ -173,14 +174,15 @@ than 1,000,000 and a target from zero through 10,000. Denominations above the
 target are valid but contribute no updates. Input denomination order cannot
 change the count. The one combination for target zero is the empty multiset.
 
-Only the count is returned. The function does not enumerate combinations,
-select a witness, minimize coin count, distinguish equal-valued coin identities,
-accept duplicate or non-positive denominations, or support bounded supplies.
+Only the count is returned. Each denomination has unlimited supply. Limiting a coin
+to one use changes the recurrence and the required update order.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decide Bounded Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
-- [Solve a Bounded Zero-One Knapsack with Canonical Item Ties](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
+- [Decide Non-Negative Subset-Sum Reachability with an Integer Bitset](decide-bounded-non-negative-subset-sum-reachability-with-an-integer-bitset.md)
+- [Solve Zero-One Knapsack and Break Item Ties Consistently](solve-a-bounded-zero-one-knapsack-with-canonical-item-ties.md)
 - [Apportion a Non-Negative Integer Total Without Rounding Drift](apportion-a-non-negative-integer-total-without-rounding-drift.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

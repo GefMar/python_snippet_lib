@@ -1,11 +1,12 @@
 ---
-title: "Find a Deterministic Minimum Vertex Cover in a Bounded Bipartite Graph"
+title: "Find a Deterministic Minimum Vertex Cover in a Bipartite Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [flows-and-matching, vertex-cover]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md
 ---
 
-# Find a Deterministic Minimum Vertex Cover in a Bounded Bipartite Graph
+# Find a Deterministic Minimum Vertex Cover in a Bipartite Graph
 
 ## Idea and Problem
 
@@ -39,10 +40,10 @@ covered by choosing as few endpoint vertices as possible. Independently sized
 sides and isolated vertices are supported, so it fits small assignment,
 incidence, and graph-structure checks without requiring a balanced graph.
 
-Use the matching snippet when the selected edges, rather than a covering
-vertex set, are the required result. General or weighted vertex cover needs a
-different algorithm, and a specialized graph library is a better fit for much
-larger, dynamic, or repeatedly queried graphs.
+Use a matching algorithm when the selected edges, rather than a covering vertex set,
+are the required result. General or weighted vertex cover needs a different
+algorithm, and a specialized graph library is a better fit for much larger, dynamic,
+or repeatedly queried graphs.
 
 ## Implementation
 
@@ -307,14 +308,16 @@ equals the maximum-matching size, but another valid construction can return a
 different minimum cover. This result is deterministic under edge permutation;
 it is not promised to be the globally lexicographically first optimum.
 
-The function accepts only a static simple bipartite graph. It does not return
-the matching, enumerate all covers, attach vertex weights, solve general-graph
-vertex cover, derive a maximum independent set, or update after edge changes.
+The function accepts only a static simple bipartite graph. The equality between
+maximum matching size and minimum vertex cover size depends on bipartiteness. It
+fails on a triangle.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find a Deterministic Maximum-Cardinality Matching in a Bounded Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
-- [Count Perfect Matchings in a Bounded Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
-- [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+- [Find a Deterministic Maximum-Cardinality Matching in a Bipartite Graph](find-a-deterministic-maximum-cardinality-matching-in-a-bounded-bipartite-graph.md)
+- [Count Perfect Matchings in a Balanced Bipartite Graph with Subset DP](count-perfect-matchings-in-a-bounded-balanced-bipartite-graph-with-subset-dp.md)
+- [Compute an Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Flows and matching](README.md#flows-and-matching)
 <!-- catalog:related:end -->

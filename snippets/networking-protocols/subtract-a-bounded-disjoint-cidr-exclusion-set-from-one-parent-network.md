@@ -1,10 +1,11 @@
 ---
-title: "Subtract a Bounded Disjoint CIDR Exclusion Set from One Parent Network"
+title: "Subtract a Disjoint CIDR Exclusion Set from One Parent Network"
 snippet_type: algorithm
 use_cases:
   - networking
   - data-transformation
   - validation
+tags: [ip-addressing, cidr, ipaddress]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../algorithms-data-structures/subtract-one-canonical-half-open-integer-interval-set-from-another.md
 ---
 
-# Subtract a Bounded Disjoint CIDR Exclusion Set from One Parent Network
+# Subtract a Disjoint CIDR Exclusion Set from One Parent Network
 
 ## Idea and Problem
 
-Subtract a small disjoint CIDR exclusion set from one parent network and return a minimal canonical partition whose limits and order do not depend on caller input order.
+Subtract reserved CIDR blocks from a parent network and return the smallest equivalent set of remaining networks.
 
 This operation is set subtraction over addresses. It preserves no labels or
 input ordering and assigns no routing or firewall meaning to either the parent
@@ -26,11 +27,9 @@ or exclusions.
 
 ## When to Use
 
-Use this at a bounded networking configuration boundary when one aligned IPv4
-or IPv6 allocation has a small set of reserved, delegated, or unavailable
-subnets and downstream code needs the exact remaining address union as CIDRs.
-It is suitable when exclusions are already disjoint and every address has the
-same meaning.
+Start with an aligned IPv4 or IPv6 allocation and a small set of disjoint subnets
+to reserve or delegate. It is suitable when exclusions are already disjoint and
+every address has the same meaning.
 
 Do not use it to combine rules with priorities, actions, longest-prefix
 semantics, or per-network metadata. Normalize overlapping policy inputs before
@@ -211,7 +210,9 @@ would be easier to operate.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Collapse a Bounded Same-Family CIDR Set Without Changing Its Address Union](collapse-a-bounded-same-family-cidr-set-without-changing-its-address-union.md)
-- [Classify a Pre-Resolved IP Against a Bounded CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
+- [Collapse a Same-Family CIDR Set Without Changing Its Address Union](collapse-a-bounded-same-family-cidr-set-without-changing-its-address-union.md)
+- [Classify a Pre-Resolved IP Against a CIDR-Zone Snapshot](classify-a-pre-resolved-ip-against-a-bounded-cidr-zone-snapshot.md)
 - [Subtract One Canonical Half-Open Integer Interval Set from Another](../algorithms-data-structures/subtract-one-canonical-half-open-integer-interval-set-from-another.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [IP addressing](README.md#ip-addressing)
 <!-- catalog:related:end -->

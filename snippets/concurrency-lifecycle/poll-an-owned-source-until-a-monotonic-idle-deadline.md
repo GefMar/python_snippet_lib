@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - lifecycle-management
   - resource-management
+tags: [queues-and-scheduling, idle-timeout]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Eagerly poll one owned source through explicit item, idle, and end outcomes while one absolute monotonic deadline bounds each uninterrupted idle period.
+Reset an idle deadline when an item arrives, but not when the source reports another empty poll.
 
 The first `Idle` starts a deadline. Early readiness may wake the injected wait
 callback, but repeated idle results keep the original deadline; an `Item`
@@ -28,11 +29,11 @@ both callback calls and retained items because every item consumes one poll.
 
 ## When to Use
 
-Use this pattern for a cooperative in-process adapter that transfers cleanup
-ownership to one eager collection operation. The read callback must always
-return `Item`, `Idle`, or `End`, including when an item payload itself is
-`None`. Supply a monotonic clock and a readiness-aware wait callback that use
-the same time basis; tests can inject a manual clock without sleeping.
+The caller hands cleanup responsibility to the collector for the duration of a
+single read. The read callback must always return `Item`, `Idle`, or `End`,
+including when an item payload itself is `None`. Supply a monotonic clock and a
+readiness-aware wait callback that use the same time basis; tests can inject a
+manual clock without sleeping.
 
 The idle deadline cannot interrupt a blocking read. A source read that can
 block must enforce its own timeout no longer than the lifecycle policy allows.
@@ -514,4 +515,6 @@ needs its own finite blocking policy.
 - [Stop a Polling Worker Cooperatively with an Event](stop-a-polling-worker-cooperatively-with-an-event.md)
 - [Own One External Mount Lease with Exception-Safe Cleanup](own-one-external-mount-lease-with-exception-safe-cleanup.md)
 - [Wait for a Predicate Until a Monotonic Deadline](../reliability-resilience/wait-for-a-predicate-until-a-monotonic-deadline.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Queues and scheduling](README.md#queues-and-scheduling)
 <!-- catalog:related:end -->

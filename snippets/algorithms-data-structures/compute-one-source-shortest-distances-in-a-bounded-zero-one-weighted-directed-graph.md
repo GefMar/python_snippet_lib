@@ -1,10 +1,11 @@
 ---
-title: "Compute One-Source Shortest Distances in a Bounded Zero-One Weighted Directed Graph"
+title: "Find Shortest Paths with Zero-One BFS"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [shortest-paths, zero-one-bfs]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md
 ---
 
-# Compute One-Source Shortest Distances in a Bounded Zero-One Weighted Directed Graph
+# Find Shortest Paths with Zero-One BFS
 
 ## Idea and Problem
 
@@ -207,14 +208,15 @@ non-Boolean integers restricted to zero and one. Input edge order and duplicate
 edges cannot change the distances, but the complete graph is copied into
 adjacency lists before traversal.
 
-Only distances are returned. The function does not reconstruct paths, define
-predecessor ties, accept negative or general weights, mutate the supplied edge
-tuple, maintain a changing graph, or reuse preprocessing across sources.
+Only distances are returned. For costs other than zero and one the deque ordering
+breaks down. Dijkstra's algorithm supports arbitrary nonnegative costs.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find One Deterministic Shortest Path in a Bounded Non-Negatively Weighted Directed Graph](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
-- [Compute Bounded Bellman-Ford Distances and Detect Reachable Negative Cycles](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
-- [Compute Bounded All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+- [Find a Shortest Path with Dijkstra’s Algorithm and Stable Tie-Breaking](find-one-deterministic-shortest-path-in-a-bounded-non-negatively-weighted-directed-graph.md)
+- [Find Shortest Paths and Detect Reachable Negative Cycles with Bellman-Ford](compute-bounded-bellman-ford-distances-and-detect-reachable-negative-cycles.md)
+- [Compute All-Pairs Shortest Distances with Floyd-Warshall](compute-bounded-all-pairs-shortest-distances-with-floyd-warshall.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Shortest paths](README.md#shortest-paths)
 <!-- catalog:related:end -->

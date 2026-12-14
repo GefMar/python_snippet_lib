@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - serialization
   - validation
+tags: [expressions-and-templates, substitution]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,11 +28,11 @@ mapping keys and string contents remain unchanged.
 
 ## When to Use
 
-Use this recipe for a trusted, bounded configuration template built from
-JSON-like Python values when an entire node needs a typed replacement. Reserve
-the `$value` key in the template format and validate the rendered result with
-the destination schema. Use a real template language when text interpolation,
-conditionals, loops, expressions, or escaping rules are required.
+Replace an entire node in a trusted JSON-like template when the new value must
+retain its type rather than become text. Reserve the `$value` key in the
+template format and validate the rendered result with the destination schema.
+Use a real template language when text interpolation, conditionals, loops,
+expressions, or escaping rules are required.
 
 ## Implementation
 
@@ -213,9 +214,9 @@ prepared and again for each insertion, so large repeated replacements consume
 time and memory; aliases between inserted containers are not preserved. The
 recipe accepts only mappings, lists, strings, booleans, integers, finite
 floats, and `None`; it rejects tuples, custom scalar objects, non-string keys,
-and cycles. It deliberately provides no inline interpolation, type coercion,
-default values, expression evaluation, key substitution, schema validation,
-output-size limit, or protection against very deep recursive input.
+and cycles. A replacement occupies a whole value, never a key or part of a
+string. Repeated insertions can make the output much larger than the input,
+and deep nesting can exhaust the recursion limit.
 
 ## Related Snippets
 
@@ -223,4 +224,6 @@ output-size limit, or protection against very deep recursive input.
 - [Prune Empty Values from JSON-Like Data](prune-empty-values-from-json-like-data.md)
 - [Merge Nested Configuration with an Explicit Delete Sentinel](merge-nested-configuration-with-an-explicit-delete-sentinel.md)
 - [Load Text Templates from Package Resources](../python-language/load-text-templates-from-package-resources.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Expressions and templates](README.md#expressions-and-templates)
 <!-- catalog:related:end -->

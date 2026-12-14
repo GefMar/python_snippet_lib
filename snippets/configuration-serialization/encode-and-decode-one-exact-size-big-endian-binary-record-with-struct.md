@@ -6,6 +6,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [binary-formats, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,10 +29,9 @@ record is always 18 bytes on every supported platform.
 
 ## When to Use
 
-Use this recipe when two boundaries explicitly share this small immutable wire
-format and exactly one complete record is already available in memory. The
-magic distinguishes this profile from unrelated bytes, while strict input
-types and sizes prevent implicit coercion or trailing-record acceptance.
+Read one complete record in memory when the writer and reader agree on this
+exact binary layout. The magic bytes identify the format. A second record in
+the same buffer is an error.
 
 Use a maintained serialization format when fields must evolve independently,
 unknown versions must be skipped, records are streamed in batches, or schemas
@@ -165,6 +165,8 @@ and durable storage framing require separate contracts.
 
 <!-- catalog:related:start -->
 - [Read and Write Size-Capped Varint Frames](../networking-protocols/read-and-write-size-capped-varint-frames.md)
-- [Extract a Finite 2D Bounding Box from Bounded WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
+- [Extract a Finite 2D Bounding Box from WKB](../data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md)
 - [Decode Canonical Unpadded Base64url Under Encoded and Decoded Byte Limits](decode-canonical-unpadded-base64url-under-encoded-and-decoded-byte-limits.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Binary formats](README.md#binary-formats)
 <!-- catalog:related:end -->

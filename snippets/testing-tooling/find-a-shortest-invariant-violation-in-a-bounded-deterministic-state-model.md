@@ -1,9 +1,10 @@
 ---
-title: "Find a Shortest Invariant Violation in a Bounded Deterministic State Model"
+title: "Find a Shortest Invariant Violation in a Deterministic State Model"
 snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, model-checking]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Find a Shortest Invariant Violation in a Bounded Deterministic State Model
+# Find a Shortest Invariant Violation in a Deterministic State Model
 
 ## Idea and Problem
 
@@ -27,11 +28,10 @@ every queued item.
 
 ## When to Use
 
-Use this as a focused model-based test when state is a short integer tuple and
-each action deterministically produces one next state or declares itself
-inapplicable. It fits tiny workflow, protocol, allocator, and retry-policy
-models whose important behavior can be expressed without clocks, I/O, or
-randomness.
+Search for the shortest failing sequence when each action either transforms a
+small tuple of integers deterministically or does not apply. For example,
+model a retry policy with a counter and a terminal state instead of clocks and
+network calls.
 
 Keep actions and the invariant pure, deterministic, quick, and trusted. The
 fixed depth and state limits make an incomplete search explicit; they do not
@@ -235,7 +235,9 @@ invalidate the ordering and safety interpretation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Shrink a Bounded Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
+- [Shrink a Failing Sequence to a One-Deletion-Minimal Subsequence](shrink-a-bounded-failing-sequence-to-a-one-deletion-minimal-subsequence.md)
 - [Enumerate Every Topological Order of a Tiny DAG for Schedule Tests](enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md)
 - [Traverse a Parent Graph with Breadth-First Search](../algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

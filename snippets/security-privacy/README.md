@@ -1,45 +1,87 @@
 # Security and Privacy
 
-A threat model, cryptographic, authentication, authorization, redaction,
-privacy or hostile-input invariant is central.
+[All categories](../../README.md)
+
+Check access, handle secrets and constrain untrusted paths and archives.
 
 ## Snippets
 
 <!-- catalog:category:start -->
-| Snippet | Type | Use Cases | Problem |
+[Archives](README.md#archives) (4) · [Authentication](README.md#authentication) (5) · [Authorization](README.md#authorization) (5) · [Files and paths](README.md#files-and-paths) (6) · [Integrity and keys](README.md#integrity-and-keys) (8) · [Redaction](README.md#redaction) (6)
+
+### Archives
+
+| Snippet | Type | Problem | Tags |
 | --- | --- | --- | --- |
-| [Audit a Bounded ZIP Central Directory Without Decompressing Members](audit-a-bounded-zip-central-directory-without-decompressing-members.md) | recipe | parsing, resource-management, security, validation | Audit the decoded central-directory metadata of one small in-memory ZIP while never opening, reading, testing, extracting, or decompressing a member. |
-| [Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy](audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md) | recipe | parsing, resource-management, security, validation | Audit one exact tuple of already-decoded archive member names under bounded conservative relative POSIX lexical rules without opening an archive or touching a filesystem. |
-| [Audit Parsed Compose Services for Digest-Pinned Images](audit-parsed-compose-services-for-digest-pinned-images.md) | recipe | configuration, security, validation | Audit already parsed Compose service records with a conservative rule that accepts each declared image only when it ends in one lowercase SHA-256 digest pin. |
-| [Audit Symlinks in a Bounded Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md) | recipe | resource-management, security, validation | Inspect a stable directory without following links and reject any symbolic link whose resolved target is missing or outside the inspected root. |
-| [Authenticate Bounded Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md) | pattern | security, serialization, validation | Authenticate a bounded payload with the key assigned to the current time epoch while retaining older versioned keys for verification. |
-| [Authorize a Handler Through Explicit Request Extractors](authorize-a-handler-through-explicit-request-extractors.md) | pattern | security, validation | Gate one synchronous handler with bounded credential and resource extraction from the handler's own request arguments. |
-| [Authorize a Principal Against a Closed Route Policy Map](authorize-a-principal-against-a-closed-route-policy-map.md) | recipe | security, validation | Freeze explicit principal and route permissions once, then make every authorization decision fail closed over those validated sets. |
-| [Authorize One SQLite SELECT with a Fail-Closed Authorizer](authorize-one-sqlite-select-with-a-fail-closed-authorizer.md) | recipe | persistence, security, validation | Execute one bounded SQLite SELECT while a fail-closed authorizer permits only named main-database columns and optional named functions. |
-| [Build and Verify a Bounded HMAC-SHA-256 Record Chain](build-and-verify-a-bounded-hmac-sha-256-record-chain.md) | pattern | security, serialization, validation | Authenticate an ordered segment of byte records by making every HMAC depend on the preceding trusted tag and its absolute record index. |
-| [Build and Verify a Bounded SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md) | recipe | security, serialization, validation | Commit to an ordered bounded tuple of byte leaves and prove that one exact leaf occupies one exact position without sending the full tuple. |
-| [Create and Verify a Short-Lived HMAC Download URL](create-and-verify-a-short-lived-hmac-download-url.md) | pattern | networking, security | Issue a replayable HTTPS capability URL whose exact endpoint, resource, audience, issuance time, expiry, and key ID are authenticated together. |
-| [Decompress Exactly One Zlib Stream Under Input and Output Limits](decompress-exactly-one-zlib-stream-under-input-and-output-limits.md) | recipe | resource-management, security, serialization, validation | Decompress one complete zlib-wrapped byte stream while bounding both admitted input and returned output. |
-| [Decompress One Size-Capped Single Zstandard Frame](decompress-one-size-capped-single-zstandard-frame.md) | recipe | resource-management, security, serialization, validation | Decompress one complete ordinary Zstandard frame only after bounding its encoded input, declared output, dictionary use, and decoder window. |
-| [Derive an Authentication Host from an Explicit DNS Suffix Policy](derive-an-authentication-host-from-an-explicit-dns-suffix-policy.md) | recipe | security, validation | Derive a companion authentication hostname by replacing one validated source suffix with the longest supported suffix of a validated target hostname. |
-| [Derive and Verify a Bounded Password Record with a Closed scrypt Profile](derive-and-verify-a-bounded-password-record-with-a-closed-scrypt-profile.md) | pattern | security, validation | Derive a password-verification record with one fixed memory-hard profile so an untrusted stored record cannot choose excessive work factors. |
-| [Derive Bounded Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md) | recipe | interoperability, security, validation | Derive a bounded amount of domain-separated key material with the RFC 5869 extract-then-expand construction. |
-| [Derive Collision-Audited Keyed Pseudonyms for Bounded Identifiers](derive-collision-audited-keyed-pseudonyms-for-bounded-identifiers.md) | pattern | data-transformation, security, validation | Derive deterministic, purpose-separated pseudonyms for a bounded batch of text identifiers and reject any observed truncated-tag collision between distinct identifiers. |
-| [Encrypt a Bounded Value with a Versioned AES-GCM Key Envelope](encrypt-a-bounded-value-with-a-versioned-aes-gcm-key-envelope.md) | integration | security, serialization, validation | Encrypt one bounded byte value in a canonical envelope that identifies a retained key while authenticating the format version, purpose, and key ID as associated data. |
-| [Load an Authenticated Legacy Pickle with Restricted Globals](load-an-authenticated-legacy-pickle-with-restricted-globals.md) | recipe | interoperability, security, serialization, validation | Never unpickle untrusted or attacker-modifiable data; for an unavoidable authenticated legacy channel, verify a bounded envelope before restricting every global lookup to an immutable exact allowlist. |
-| [Match RFC 6238 SHA-256 TOTP Codes over a Bounded Counter Window](match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md) | recipe | interoperability, security, validation | Match one fixed-profile TOTP code against every explicitly allowed time-step counter without hiding which counter matched. |
-| [Parse One Canonical OpenSSH Ed25519 Public Key and Compute Its SHA-256 Fingerprint](parse-one-canonical-openssh-ed25519-public-key-and-compute-its-sha-256-fingerprint.md) | recipe | interoperability, parsing, security, validation | Parse one canonical OpenSSH Ed25519 public-key line, validate its SSH wire strings, and compute the familiar unpadded SHA-256 fingerprint. |
-| [Parse Required Contacts and Expiry from a Bounded Unsigned security.txt](parse-required-contacts-and-expiry-from-a-bounded-unsigned-security-txt.md) | recipe | interoperability, parsing, security, validation | Extract the required contact and expiry evidence from one bounded unsigned security.txt document while preserving its ordered fields. |
-| [Plan a Bounded Missing POSIX Path Beneath a Trusted Root with Allow Missing](plan-a-bounded-missing-posix-path-beneath-a-trusted-root-with-allow-missing.md) | recipe | resource-management, security, validation | Resolve existing symbolic links in a future POSIX path while allowing a missing suffix, then reject a result outside one trusted canonical root. |
-| [Plan a Bounded Notebook Storage Key with Collision Suggestions](plan-a-bounded-notebook-storage-key-with-collision-suggestions.md) | recipe | persistence, security, validation | Validate one raw relative POSIX notebook path and plan a namespaced storage key against an immutable snapshot of occupied keys. |
-| [Read One Descriptor-Relative Regular File Without Following Its Final Symlink](read-one-descriptor-relative-regular-file-without-following-its-final-symlink.md) | recipe | resource-management, security, validation | Read one bounded regular file relative to a trusted directory descriptor without following a final-component symbolic link. |
-| [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md) | recipe | observability, security, validation | Mask every character of a short secret and reveal only a bounded suffix of longer values while keeping at least eight characters hidden. |
-| [Redact Explicit Paths in Bounded JSON-Like Data](redact-explicit-paths-in-bounded-json-like-data.md) | recipe | data-transformation, observability, security, validation | Copy a bounded JSON-like value and replace leaves at explicitly tokenized field paths without retaining any part of the original values. |
-| [Redact Userinfo and Selected Query Values in a Bounded HTTP URL](redact-userinfo-and-selected-query-values-in-a-bounded-http-url.md) | recipe | observability, security, validation | Produce bounded diagnostic text for a strict HTTP(S) URL without retaining authority credentials, a fragment, or values of explicitly sensitive query fields. |
-| [Resolve a Bounded Relative HTTP Reference under a Same-Origin Policy](resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md) | recipe | networking, security, validation | Resolve one bounded relative HTTP reference only after excluding authority-changing forms, then verify the resulting origin again. |
-| [Scan Bounded Table Cells Without Retaining Matched Secrets](scan-bounded-table-cells-without-retaining-matched-secrets.md) | recipe | security, validation | Scan a small immutable table with one closed assignment-token heuristic while returning only bounded, value-free finding coordinates. |
-| [Separate Executable and Redacted Views of a Command Argument Vector](separate-executable-and-redacted-views-of-a-command-argument-vector.md) | pattern | observability, security, validation | Build one immutable command plan that keeps the shell-free execution vector hidden from representation while exposing a separately rendered view with fixed secret placeholders. |
-| [Validate a Conservative Unicode Filename Component](validate-a-conservative-unicode-filename-component.md) | recipe | interoperability, validation | Normalize and validate one user-facing Unicode filename component without treating it as an authorized storage path. |
-| [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md) | recipe | resource-management, security, validation | Verify a bounded iterable of exact byte chunks against a trusted length and canonical SHA-256 digest before returning any payload bytes. |
-| [Verify an RFC 7636 S256 PKCE Challenge](verify-an-rfc-7636-s256-pkce-challenge.md) | recipe | interoperability, security, validation | Validate an OAuth PKCE verifier and compare its RFC 7636 S256 transformation with an exact unpadded challenge. |
+| [Audit a ZIP Central Directory Without Decompressing Members](audit-a-bounded-zip-central-directory-without-decompressing-members.md) | recipe | Inspect a ZIP central directory for unsafe names and suspicious sizes without decompressing any members. | zip |
+| [Audit Relative POSIX Archive Member Names Under a Closed Policy](audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md) | recipe | Check decoded archive names against a restricted relative POSIX path grammar before using them on disk. | path-validation |
+| [Decompress Exactly One Zlib Stream Under Input and Output Limits](decompress-exactly-one-zlib-stream-under-input-and-output-limits.md) | recipe | Limit compressed input and decompressed output while accepting exactly one zlib stream. | zlib |
+| [Decompress One Size-Capped Single Zstandard Frame](decompress-one-size-capped-single-zstandard-frame.md) | recipe | Check the declared size, dictionary requirements and decoder window before decompressing a Zstandard frame. | zstandard |
+
+[Back to topics](README.md#snippets)
+
+### Authentication
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Authenticate Payloads with Versioned HMAC Keys](authenticate-bounded-payloads-with-versioned-hmac-keys.md) | pattern | Authenticate a payload with the key for the current time period and verify older messages with retained keys. | hmac |
+| [Create and Verify a Short-Lived HMAC Download URL](create-and-verify-a-short-lived-hmac-download-url.md) | pattern | Sign a time-limited HTTPS download URL that can be used more than once before expiry. | signed-urls, ipaddress |
+| [Derive and Verify a Password Record with a Closed scrypt Profile](derive-and-verify-a-bounded-password-record-with-a-closed-scrypt-profile.md) | pattern | Derive a password-verification record with one fixed memory-hard profile so an untrusted stored record cannot choose excessive work factors. | scrypt |
+| [Match RFC 6238 SHA-256 TOTP Codes over a Counter Window](match-rfc-6238-sha-256-totp-codes-over-a-bounded-counter-window.md) | recipe | Check an eight-digit TOTP code against the allowed time steps and report every matching counter. | totp |
+| [Verify an RFC 7636 S256 PKCE Challenge](verify-an-rfc-7636-s256-pkce-challenge.md) | recipe | Validate an OAuth PKCE verifier and compare its RFC 7636 S256 transformation with an exact unpadded challenge. | pkce |
+
+[Back to topics](README.md#snippets)
+
+### Authorization
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Authorize a Handler Through Explicit Request Extractors](authorize-a-handler-through-explicit-request-extractors.md) | pattern | Check credentials and the requested resource before calling a synchronous handler. | request-validation, functools |
+| [Authorize a Principal Against a Closed Route Policy Map](authorize-a-principal-against-a-closed-route-policy-map.md) | recipe | Require a known principal and route to share at least one permission, denying access when either is unknown. | route-matching |
+| [Authorize One SQLite SELECT with a Fail-Closed Authorizer](authorize-one-sqlite-select-with-a-fail-closed-authorizer.md) | recipe | Restrict a SQLite SELECT to approved columns and functions using a connection authorizer. | sqlite |
+| [Derive an Authentication Host from an Explicit DNS Suffix Policy](derive-an-authentication-host-from-an-explicit-dns-suffix-policy.md) | recipe | Keep a service prefix while moving it to the longest supported DNS suffix of a target host. | dns, ipaddress |
+| [Resolve a Relative HTTP Reference under a Same-Origin Policy](resolve-a-bounded-relative-http-reference-under-a-same-origin-policy.md) | recipe | Resolve relative HTTP references while checking that the final URL stays on the original origin. | same-origin, ipaddress |
+
+[Back to topics](README.md#snippets)
+
+### Files and paths
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Audit Symlinks in a Directory Tree](audit-symlinks-in-a-bounded-directory-tree.md) | recipe | Inspect a stable directory without following links and reject any symbolic link whose resolved target is missing or outside the inspected root. | symlinks |
+| [Parse Required Contacts and Expiry from an Unsigned security.txt](parse-required-contacts-and-expiry-from-a-bounded-unsigned-security-txt.md) | recipe | Read contact and expiry fields from an unsigned security.txt document without losing field order. | security-txt, expiry |
+| [Plan a Notebook Storage Key with Collision Suggestions](plan-a-bounded-notebook-storage-key-with-collision-suggestions.md) | recipe | Choose a namespaced storage key for a notebook upload after checking its relative path and existing keys. | collision-detection |
+| [Read One Descriptor-Relative Regular File Without Following Its Final Symlink](read-one-descriptor-relative-regular-file-without-following-its-final-symlink.md) | recipe | Read a regular file by name relative to an open directory without following a final symlink. | symlinks |
+| [Resolve a Missing POSIX Path Beneath a Trusted Root](plan-a-bounded-missing-posix-path-beneath-a-trusted-root-with-allow-missing.md) | recipe | Resolve symlinks in the existing part of a future path and reject targets outside a trusted POSIX directory. | path-resolution |
+| [Validate a Conservative Unicode Filename Component](validate-a-conservative-unicode-filename-component.md) | recipe | Normalize and validate one user-facing Unicode filename component without treating it as an authorized storage path. | unicode |
+
+[Back to topics](README.md#snippets)
+
+### Integrity and keys
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Audit Parsed Compose Services for Digest-Pinned Images](audit-parsed-compose-services-for-digest-pinned-images.md) | recipe | Flag Compose services whose declared images lack a lowercase SHA-256 digest pin. | container-images |
+| [Build and Verify a SHA-256 Merkle Inclusion Proof](build-and-verify-a-bounded-sha-256-merkle-inclusion-proof.md) | recipe | Prove that a particular leaf occupies a given position in a batch without sending all the other leaves. | merkle-tree |
+| [Build and Verify an HMAC-SHA-256 Record Chain](build-and-verify-a-bounded-hmac-sha-256-record-chain.md) | pattern | Chain record HMACs to detect changes to the contents or order of a segment of records. | hmac |
+| [Derive Key Material with RFC 5869 HKDF-SHA-256](derive-bounded-key-material-with-rfc-5869-hkdf-sha-256.md) | recipe | Derive separate keys for different purposes from the same input material using HKDF-SHA-256. | hkdf |
+| [Encrypt a Value with a Versioned AES-GCM Key Envelope](encrypt-a-bounded-value-with-a-versioned-aes-gcm-key-envelope.md) | integration | Encrypt a small value and authenticate the envelope version, purpose and key ID as associated data. | aes-gcm, cryptography |
+| [Load an Authenticated Legacy Pickle with Restricted Globals](load-an-authenticated-legacy-pickle-with-restricted-globals.md) | recipe | Never unpickle untrusted data. For a trusted legacy format, authenticate the message before loading and allow only explicitly approved globals. | pickle, hmac |
+| [Parse One Canonical OpenSSH Ed25519 Public Key and Compute Its SHA-256 Fingerprint](parse-one-canonical-openssh-ed25519-public-key-and-compute-its-sha-256-fingerprint.md) | recipe | Validate the wire fields of an OpenSSH Ed25519 public key and compute its unpadded SHA-256 fingerprint. | ed25519 |
+| [Verify a Bounded Byte Stream Before Returning Its Payload](verify-a-bounded-byte-stream-before-returning-its-payload.md) | recipe | Verify the expected length and SHA-256 digest before releasing bytes assembled from chunks. | sha256 |
+
+[Back to topics](README.md#snippets)
+
+### Redaction
+
+| Snippet | Type | Problem | Tags |
+| --- | --- | --- | --- |
+| [Derive Collision-Audited Keyed Pseudonyms for Identifiers](derive-collision-audited-keyed-pseudonyms-for-bounded-identifiers.md) | pattern | Create stable pseudonyms for joining records within one purpose and detect collisions within the batch. | pseudonymization |
+| [Redact a Printable ASCII Secret with a Bounded Visible Tail](redact-a-printable-ascii-secret-with-a-bounded-visible-tail.md) | recipe | Mask every character of a short secret and reveal only a bounded suffix of longer values while keeping at least eight characters hidden. | masking |
+| [Redact Explicit Paths in JSON-Like Data](redact-explicit-paths-in-bounded-json-like-data.md) | recipe | Copy a JSON-like tree, redact the specified paths and report how often each path matched. | json |
+| [Redact Userinfo and Selected Query Values in an HTTP URL](redact-userinfo-and-selected-query-values-in-a-bounded-http-url.md) | recipe | Prepare an HTTP or HTTPS URL for logging by removing credentials and fragments and masking selected query values. | query-string, ipaddress |
+| [Scan Table Cells Without Retaining Matched Secrets](scan-bounded-table-cells-without-retaining-matched-secrets.md) | recipe | Scan table cells for possible credential assignments and return locations instead of candidate values. | secret-detection |
+| [Separate Executable and Redacted Views of a Command Argument Vector](separate-executable-and-redacted-views-of-a-command-argument-vector.md) | pattern | Build a command argument vector alongside a separate display string that masks arguments marked as secret. | command-line, itertools |
+
+[Back to topics](README.md#snippets)
 <!-- catalog:category:end -->

@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - validation
+tags: [function-dispatch, partial, functools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,15 +30,15 @@ modulus and leaves two ordered holes for the base and exponent.
 
 ## When to Use
 
-Use this idiom when an API expects a narrower callback but the value to freeze
-is not the first positional argument of an existing callable. It avoids a
-single-purpose lambda while retaining an inspectable `partial` object and the
-wrapped callable's validation.
+Adapt an existing callable to a narrower callback signature when the argument
+you want to fix comes after an argument the caller must still supply. The
+resulting `partial` keeps the wrapped callable's validation and exposes the
+bound arguments for inspection.
 
-Prefer an ordinary leading-argument partial when no holes are needed, and use a
-named function when adaptation needs branching, transformation, documentation,
-or side-effect policy. `Placeholder` requires Python 3.14 and does not add
-runtime type checking of its own.
+Prefer an ordinary leading-argument partial when no holes are needed, and use
+a named function when adaptation needs branching, transformation,
+documentation, or side-effect policy. `Placeholder` requires Python 3.14 and
+does not add runtime type checking of its own.
 
 ## Implementation
 
@@ -143,5 +144,7 @@ compatibility with Python versions before 3.14.
 
 <!-- catalog:related:start -->
 - [Read Fixed-Size Blocks with iter() and a Sentinel](read-fixed-size-blocks-with-iter-sentinel.md)
-- [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+- [Check an Abstract Call Shape Against a Signature Without Invocation](check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Function dispatch](README.md#function-dispatch)
 <!-- catalog:related:end -->

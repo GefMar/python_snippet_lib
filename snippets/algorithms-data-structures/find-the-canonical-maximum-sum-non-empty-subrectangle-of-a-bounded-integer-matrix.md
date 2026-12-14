@@ -1,10 +1,11 @@
 ---
-title: "Find the Canonical Maximum-Sum Non-Empty Subrectangle of a Bounded Integer Matrix"
+title: "Find the Maximum-Sum Non-Empty Rectangle in an Integer Matrix"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [dynamic-programming, maximum-subarray]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md
 ---
 
-# Find the Canonical Maximum-Sum Non-Empty Subrectangle of a Bounded Integer Matrix
+# Find the Maximum-Sum Non-Empty Rectangle in an Integer Matrix
 
 ## Idea and Problem
 
@@ -168,12 +169,16 @@ assert ragged_rejected
 
 The algorithm takes `O(rows² * columns)` time and `O(columns)` auxiliary space. It deliberately keeps rows as the quadratic dimension so the stated complexity and tie order remain stable; it does not transpose the matrix automatically.
 
-This contract does not return an empty rectangle or every optimal rectangle. It also excludes ragged or sparse inputs, floating-point values, wrapping rectangles, higher-dimensional boxes, streaming or mutable matrices, dynamic updates, NumPy-specific behavior, and dimensions beyond the documented limits.
+This contract does not return an empty rectangle or every optimal rectangle. Rows
+must have equal length. Filling gaps with zeros would change which rectangles are
+eligible.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Maximum-Sum Non-Empty Contiguous Integer Subarray with Explicit Ties](find-a-maximum-sum-non-empty-contiguous-integer-subarray-with-explicit-ties.md)
-- [Build a Bounded Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
-- [Find the Canonical Largest Rectangle Under a Bounded Integer Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
+- [Build an Integer Summed-Area Table for Half-Open Rectangle Sums](build-a-bounded-integer-summed-area-table-for-half-open-rectangle-sums.md)
+- [Find the Largest Rectangle in a Histogram](find-the-canonical-largest-rectangle-under-a-bounded-integer-histogram.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Dynamic programming](README.md#dynamic-programming)
 <!-- catalog:related:end -->

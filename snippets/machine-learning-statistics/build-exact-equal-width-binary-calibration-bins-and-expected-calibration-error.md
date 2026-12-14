@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, calibration, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -292,14 +293,12 @@ bins. The three mutable integer arrays and immutable result use `O(b)` memory.
 All reported rates, gaps, boundaries, and ECE values are exact `Fraction`
 objects; no floating-point conversions occur.
 
-Equal-width bins can be empty when the tick scale is coarse and can contain
-very different sample counts. ECE changes with the bin count and population,
-hides the direction of each gap through absolute values, and does not quantify
-sampling uncertainty. Exact arithmetic does not make a sparse calibration
-estimate statistically reliable. This implementation accepts only unweighted
-binary outcomes on one shared scale and does not fit a calibration model,
-select bins from the observations, render a reliability diagram, or choose a
-decision threshold.
+Equal-width bins can be empty when the tick scale is coarse and can contain very
+different sample counts. ECE changes with the bin count and population, hides the
+direction of each gap through absolute values, and does not quantify sampling
+uncertainty. Exact arithmetic does not make a sparse calibration estimate
+statistically reliable. Each bin pools all its forecasts. A wide bin can hide
+opposite calibration errors that cancel in the average.
 
 ## Related Snippets
 
@@ -307,4 +306,6 @@ decision threshold.
 - [Compute an Exact Binary Brier Score from Integer Probability Ticks](compute-an-exact-binary-brier-score-from-integer-probability-ticks.md)
 - [Count Values in Fixed Upper-Bound Bins](../observability-operations/count-values-in-fixed-upper-bound-bins.md)
 - [Measure Drift Between Two Fixed-Bin Count Distributions with PSI](measure-drift-between-two-fixed-bin-count-distributions-with-psi.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

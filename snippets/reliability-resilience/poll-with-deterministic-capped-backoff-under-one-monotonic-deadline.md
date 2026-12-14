@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - retry-recovery
   - testing
+tags: [retry-and-backoff, polling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,10 +30,9 @@ never sleep, even if the injected clock advances during that probe.
 
 ## When to Use
 
-Use this recipe for a cheap idempotent local check whose producer cannot signal
-an event or condition. It suits bounded tests, filesystem observation, and
-small adapters where deterministic progression is preferable to randomized
-jitter. Inject a clock and sleeper when exact schedule behavior must be tested.
+Poll only when the producer cannot signal a change and the local check is cheap
+and idempotent. A fixed schedule makes polling intervals reproducible. Inject a
+clock and sleeper when exact schedule behavior must be tested.
 
 Use event-driven notification when available, and add jitter outside this
 primitive when many clients could synchronize. A slow or blocking predicate
@@ -308,4 +308,6 @@ those richer lifecycle semantics are available.
 - [Wait for a Predicate Until a Monotonic Deadline](wait-for-a-predicate-until-a-monotonic-deadline.md)
 - [Poll a Remote Operation Within Deadline and Failure Budgets](poll-a-remote-operation-within-deadline-and-failure-budgets.md)
 - [Parse Compact Durations into timedelta](../configuration-serialization/parse-compact-durations-into-timedelta.md)
+
+[Catalog](../../README.md) / [Reliability and Resilience](README.md) / [Retry and backoff](README.md#retry-and-backoff)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, breadth-first-search]
 tested_python:
   - "3.14"
 dependencies: []
@@ -89,4 +90,6 @@ the mapping before traversal.
 
 <!-- catalog:related:start -->
 - [Walk a Tree Recursively with yield from](../python-language/walk-a-tree-recursively-with-yield-from.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

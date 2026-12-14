@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [sequences-and-windows, ordered-insertion, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -161,12 +162,12 @@ assert (result, strictly_increasing) == (
 
 The result is greedy and irreversible: changing arrival order can change which
 observations survive, and the result is not a longest or maximum-cardinality
-monotonic subset. Equal times are rejected because the invariant is strict,
-and an accepted position cannot be corrected later. The returned tuples retain
-every input object, including rejected values. List insertion is linear, so
-the worst case is `O(n^2)` time with `O(n)` memory; the 10,000-item ceiling
-keeps that trade-off explicit. The function has no event-time watermark,
-expiry, persistence, concurrency control, or domain-specific conflict policy.
+monotonic subset. Equal times are rejected because the invariant is strict, and an
+accepted position cannot be corrected later. The returned tuples retain every input
+object, including rejected values. List insertion is linear, so the worst case is
+`O(n^2)` time with `O(n)` memory; the 10,000-item ceiling keeps that trade-off
+explicit. Earlier choices stay in force. If slots expire, remove expired entries
+before deciding which later observations conflict.
 
 ## Related Snippets
 
@@ -174,4 +175,6 @@ expiry, persistence, concurrency control, or domain-specific conflict policy.
 - [Find a Point in Disjoint Half-Open Intervals](find-a-point-in-disjoint-half-open-intervals.md)
 - [Select One Record per Key with an Explicit Ranking Rule](../data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md)
 - [Yield Stream Items with Bounded Neighbor Context](../data-processing/yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Sequences and windows](README.md#sequences-and-windows)
 <!-- catalog:related:end -->

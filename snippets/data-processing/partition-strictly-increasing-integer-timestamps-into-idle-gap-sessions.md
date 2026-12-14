@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [time-series, sessionization]
 tested_python:
   - "3.14"
 dependencies: []
@@ -25,7 +26,7 @@ strictly greater gap starts the next range.
 
 ## When to Use
 
-Use this algorithm for a complete in-memory event snapshot whose timestamps
+Use idle-gap sessions for a complete in-memory event snapshot whose timestamps
 already share one caller-defined integer unit and timeline. Half-open index
 ranges avoid copying event payloads and let the caller slice aligned records
 with the same session boundaries.
@@ -131,17 +132,17 @@ for `s` sessions and retains no reference to the timestamp tuple. Consumers
 must keep the original tuple, or an aligned record tuple, if they need to use
 the returned index ranges.
 
-Timestamp units and epoch semantics belong entirely to the caller. The
-function accepts no duplicate or out-of-order timestamps and performs no
-parsing, unit conversion, clock normalization, duration inference, grouping by
-another key, lateness handling, or incremental merging. Python integer
-subtraction cannot overflow, but admitted timestamps and the threshold remain
-explicitly bounded.
+Timestamp units and epoch semantics belong entirely to the caller. Partition by
+identity before grouping sessions and supply strictly increasing timestamps in a
+single unit. Python integer subtraction cannot overflow, but admitted timestamps and
+the threshold remain explicitly bounded.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Join Bounded Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
+- [Join Strictly Increasing Sequences by the Latest Prior Timestamp](join-bounded-strictly-increasing-sequences-by-the-latest-prior-timestamp.md)
 - [Measure Time in a State Within a Half-Open Window](measure-time-in-a-state-within-a-half-open-window.md)
 - [Accept Sparse Observations That Preserve Strict Position-Time Order](../algorithms-data-structures/accept-sparse-observations-that-preserve-strict-position-time-order.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Time series](README.md#time-series)
 <!-- catalog:related:end -->

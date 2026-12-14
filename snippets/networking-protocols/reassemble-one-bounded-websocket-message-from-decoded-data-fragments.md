@@ -1,11 +1,12 @@
 ---
-title: "Reassemble One Bounded WebSocket Message from Decoded Data Fragments"
+title: "Reassemble One WebSocket Message from Decoded Data Fragments"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - interoperability
   - networking
   - validation
+tags: [websocket, fragmentation]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - ../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md
 ---
 
-# Reassemble One Bounded WebSocket Message from Decoded Data Fragments
+# Reassemble One WebSocket Message from Decoded Data Fragments
 
 ## Idea and Problem
 
-Reassemble one complete WebSocket text or binary message from already decoded data fragments without decoding split UTF-8 scalars too early.
+Reassemble WebSocket data fragments before decoding text so that a UTF-8 character can span fragments.
 
 A final text or binary frame carries a complete one-frame message. Otherwise,
 the first frame selects text or binary, and continuation frames contribute the
@@ -34,12 +35,10 @@ fragment invalid on its own. Binary messages retain arbitrary bytes.
 
 ## When to Use
 
-Use this algorithm after an extension-aware WebSocket frame layer has already
-removed masking, interpreted negotiated extensions, enforced wire lengths and
-reserved-bit rules, and produced application payload bytes. Pass only decoded
-data fragments in their original relative order. An upstream connection state
-machine may process and remove interleaved control frames without disturbing
-that data-fragment order.
+The frame layer must first validate wire lengths and reserved bits, remove masks
+and handle any negotiated extensions. Pass only decoded data fragments in their
+original relative order. An upstream connection state machine may process and
+remove interleaved control frames without disturbing that data-fragment order.
 
 Use a maintained WebSocket implementation for a live connection. This bounded
 function is useful for protocol fixtures, message-level adapters, and focused
@@ -329,17 +328,17 @@ violations raise `TypeError`, count and aggregate-size bounds raise
 invalid complete text raises `WebSocketTextPayloadError`.
 
 The payload cap applies to application bytes after masking removal and any
-negotiated extension-aware decoding. This function does not validate wire
-lengths, RSV bits, masking direction, extension state, or control frames.
-Removing interleaved control frames upstream must preserve data-fragment order.
-It handles exactly one completely materialized message, not multiple messages,
-incremental connection state, sockets, handshakes, closing behavior, or
-application-level trust.
+negotiated extension-aware decoding. This function does not validate wire lengths,
+RSV bits, masking direction, extension state, or control frames. Removing
+interleaved control frames upstream must preserve data-fragment order. Provide the
+fragments of one complete message at a time.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Parse One Complete Unfragmented WebSocket Data Frame Under Role Masking Rules](parse-one-complete-unfragmented-websocket-data-frame-under-role-masking-rules.md)
-- [Parse and Render One Bounded WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md)
+- [Parse and Render One WebSocket Close Payload](parse-and-render-one-bounded-websocket-close-payload.md)
 - [Enumerate Every Contiguous Chunking of Bounded Bytes for Stream Tests](../testing-tooling/enumerate-every-contiguous-chunking-of-bounded-bytes-for-stream-tests.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [WebSocket](README.md#websocket)
 <!-- catalog:related:end -->

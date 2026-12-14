@@ -4,6 +4,7 @@ snippet_type: testing-technique
 use_cases:
   - testing
   - validation
+tags: [source-analysis, docstrings, ast]
 tested_python:
   - "3.14"
 dependencies: []
@@ -24,10 +25,10 @@ Keep definition line numbers so repeated names remain distinguishable.
 
 ## When to Use
 
-Use this for a quick documentation check on a small trusted Python source
-file. Here public means that the name does not start with an underscore.
-The rule covers synchronous functions, asynchronous functions and classes,
-but not methods or nested definitions.
+Check a small trusted Python file for public definitions that still need
+docstrings. Here public means that the name does not start with an underscore.
+The rule covers synchronous functions, asynchronous functions and classes, but
+not methods or nested definitions.
 
 ## Implementation
 
@@ -82,6 +83,8 @@ exhaust interpreter resources.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
 - [Extract Function Default Expressions from Python Source](extract-function-default-expressions-from-python-source.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Color a Bounded Simple Undirected Graph Greedily with Deterministic DSATUR"
+title: "Color a Simple Undirected Graph Greedily with Deterministic DSATUR"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, graph-coloring]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - partition-tagged-items-into-minimum-stable-conflict-free-groups.md
 ---
 
-# Color a Bounded Simple Undirected Graph Greedily with Deterministic DSATUR
+# Color a Simple Undirected Graph Greedily with Deterministic DSATUR
 
 ## Idea and Problem
 
@@ -31,7 +32,7 @@ color count need not equal the graph's chromatic number.
 
 ## When to Use
 
-Use this algorithm when a complete, bounded conflict graph is already
+Use DSATUR when a complete, bounded conflict graph is already
 available and a reproducible, usually compact grouping matters more than a
 proof that the number of groups is minimal. Typical uses include planning
 non-conflicting work rounds, test partitions, frequency slots, and transparent
@@ -191,14 +192,15 @@ reversal. The static-degree tie rule is deliberate; a variant using remaining
 uncolored degree can make different choices.
 
 DSATUR often finds compact colorings, but this greedy form neither proves nor
-guarantees a minimum. It provides no lower bound, optimality certificate,
-parallel-edge semantics, dynamic recoloring, weighted objective, capacity
-constraint, or mapping from application objects to integer vertices.
+guarantees a minimum. The number of colors is an upper bound. Exceeding a fixed
+color budget here does not prove that the graph cannot fit it.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
-- [Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
+- [Two-Color an Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+- [Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph](compute-core-numbers-and-a-deterministic-degeneracy-order-for-a-bounded-undirected-graph.md)
 - [Partition Tagged Items into Minimum Stable Conflict-Free Groups](partition-tagged-items-into-minimum-stable-conflict-free-groups.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - testing
   - validation
+tags: [behavioral-checks, floating-point, struct]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ For nonnegative binary64 values, incrementing the encoded integer by one advance
 
 ## When to Use
 
-Use this for numerical regression diagnostics on systems with binary64 Python floats and subnormal support. The metric counts steps, not absolute error divided by the spacing at one endpoint.
+Measure numerical drift in representable steps on a binary64 runtime that
+supports subnormal values. The metric counts steps, not absolute error divided
+by the spacing at one endpoint.
 
 ## Implementation
 
@@ -63,4 +66,6 @@ A small step count is not a universal accuracy guarantee. In particular, many st
 <!-- catalog:related:start -->
 - [Generate Binary64 Boundary Probes with math.nextafter](generate-binary64-boundary-probes-with-math-nextafter.md)
 - [Encode a Sortable Eight-Byte Key for Each Finite Binary64 Float](../configuration-serialization/encode-a-sortable-eight-byte-key-for-each-finite-binary64-float.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Behavioral checks](README.md#behavioral-checks)
 <!-- catalog:related:end -->

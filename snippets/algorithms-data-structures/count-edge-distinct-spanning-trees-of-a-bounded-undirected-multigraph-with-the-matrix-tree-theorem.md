@@ -1,11 +1,12 @@
 ---
-title: "Count Edge-Distinct Spanning Trees of a Bounded Undirected Multigraph with the Matrix-Tree Theorem"
+title: "Count Spanning Trees in a Multigraph with the Matrix-Tree Theorem"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - testing
   - validation
+tags: [graph-structure, matrix-tree-theorem]
 tested_python:
   - "3.14"
 dependencies: []
@@ -15,7 +16,7 @@ related:
   - encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md
 ---
 
-# Count Edge-Distinct Spanning Trees of a Bounded Undirected Multigraph with the Matrix-Tree Theorem
+# Count Spanning Trees in a Multigraph with the Matrix-Tree Theorem
 
 ## Idea and Problem
 
@@ -33,7 +34,7 @@ validated but deliberately omitted from the Laplacian.
 
 ## When to Use
 
-Use this function for a small, fully materialized undirected multigraph when
+Use the matrix-tree theorem for a small, fully materialized undirected multigraph when
 parallel edge occurrences represent distinct choices and only the exact count
 of spanning trees is needed. It is useful for checking network redundancy,
 validating graph generators, and replacing exponential tree enumeration with
@@ -259,15 +260,15 @@ separate selectable edge. Self-loops are accepted and ignored because they
 cannot belong to a spanning tree. A single vertex has one empty spanning tree,
 and a disconnected graph has determinant and count zero.
 
-The function returns only a count. It does not enumerate trees, return a
-connectivity certificate, attach weights, find a minimum spanning tree,
-distinguish self-loop identities in the result, or use sparse or modular
-linear algebra.
+The determinant counts trees without constructing one. It weights every edge
+occurrence equally, so it cannot identify a minimum-cost tree.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Compute an Exact Integer-Matrix Determinant with Bareiss Elimination](compute-an-exact-integer-matrix-determinant-with-bareiss-elimination.md)
 - [Build a Deterministic Minimum Spanning Forest with Kruskal's Algorithm](build-a-deterministic-minimum-spanning-forest-with-kruskals-algorithm.md)
-- [Encode and Decode Bounded Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
+- [Encode and Decode Labelled Trees with Prüfer Sequences](encode-and-decode-bounded-labelled-trees-with-prufer-sequences.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

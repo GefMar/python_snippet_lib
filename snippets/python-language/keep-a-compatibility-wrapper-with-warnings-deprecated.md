@@ -5,6 +5,7 @@ use_cases:
   - interoperability
   - lifecycle-management
   - testing
+tags: [exceptions-and-warnings, deprecation]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,10 +30,10 @@ implementation while migration is in progress.
 
 ## When to Use
 
-Use this pattern when a public Python API has a replacement but existing callers
-need one bounded compatibility interval. Keep the wrapper's old signature,
-message, and delegation behavior explicit, and define the removal condition in
-release policy outside the code.
+Keep a deprecated entry point for a limited migration period after its
+replacement becomes available. Keep the wrapper's old signature, message, and
+delegation behavior explicit, and define the removal condition in release
+policy outside the code.
 
 Use a normal warning at a specific behavioral branch when an entire callable is
 not deprecated. Use `category=None` only for a deliberately static-only signal.
@@ -139,7 +140,9 @@ need separate design and tests.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Load Bounded Trusted Extension Factories by One Entry Point](load-bounded-trusted-extension-factories-by-one-entry-point.md)
+- [Load a Named Factory from Each Trusted Module](load-bounded-trusted-extension-factories-by-one-entry-point.md)
 - [Dispatch Named Strategies with an Explicit Function Mapping](dispatch-named-strategies-with-an-explicit-function-mapping.md)
 - [Verify Calls to a Standalone Function with Autospec](../testing-tooling/verify-calls-to-a-standalone-function-with-create-autospec.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Exceptions and warnings](README.md#exceptions-and-warnings)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Track Bounded Causal Order with Immutable Vector Clocks"
+title: "Track Causal Order with Immutable Vector Clocks"
 snippet_type: algorithm
 use_cases:
   - concurrency-control
   - data-transformation
   - validation
+tags: [context-and-ordering, vector-clocks]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../algorithms-data-structures/compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md
 ---
 
-# Track Bounded Causal Order with Immutable Vector Clocks
+# Track Causal Order with Immutable Vector Clocks
 
 ## Idea and Problem
 
@@ -290,7 +291,9 @@ dotted vectors, pruning, persistence, and transport encoding.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Report Equal-Share Lease Ownership Excess from a Bounded Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
-- [Plan Bounded Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md)
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](../algorithms-data-structures/compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Report Equal-Share Lease Ownership Excess from a Queue Snapshot](report-equal-share-lease-ownership-excess-from-a-bounded-queue-snapshot.md)
+- [Plan Worker Replacements from Generation and Restart State](plan-bounded-worker-replacements-from-generation-and-restart-state.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](../algorithms-data-structures/compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Context and ordering](README.md#context-and-ordering)
 <!-- catalog:related:end -->

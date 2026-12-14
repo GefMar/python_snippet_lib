@@ -1,11 +1,12 @@
 ---
-title: "Reassemble Bounded DHCPv4 Options Across Overloaded Fields"
+title: "Reassemble DHCPv4 Options Across Overloaded Fields"
 snippet_type: recipe
 use_cases:
   - interoperability
   - networking
   - parsing
   - validation
+tags: [network-packets, dhcp]
 tested_python:
   - "3.13"
   - "3.14"
@@ -16,11 +17,11 @@ related:
   - reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md
 ---
 
-# Reassemble Bounded DHCPv4 Options Across Overloaded Fields
+# Reassemble DHCPv4 Options Across Overloaded Fields
 
 ## Idea and Problem
 
-Parse three already isolated DHCPv4 option fields, select overloaded fields from option 52, and concatenate repeated option values in RFC 3396 aggregate order.
+Combine repeated DHCPv4 options in RFC 3396 order, using option 52 to identify overloaded fields.
 
 [RFC 2132 Section 2](https://www.rfc-editor.org/rfc/rfc2132.html#section-2)
 encodes ordinary options as one-byte code, one-byte length, and zero to 255
@@ -30,20 +31,18 @@ both also contain options, as defined by
 [RFC 2132 Section 9.3](https://www.rfc-editor.org/rfc/rfc2132.html#section-9.3).
 
 [RFC 3396 Section 5](https://www.rfc-editor.org/rfc/rfc3396.html#section-5)
-defines logical `main`, `file`, `sname` order, which differs from the physical
-field order in a DHCPv4 packet, and
-[Section 7](https://www.rfc-editor.org/rfc/rfc3396.html#section-7) requires
-repeated codes to be joined in that encounter order. The result retains each
-ordinary code once, ordered by its first occurrence, and exposes the validated
-overload value separately.
+specifies `main`, `file`, `sname` order. This differs from the physical field
+order in a DHCPv4 packet. [Section
+7](https://www.rfc-editor.org/rfc/rfc3396.html#section-7) requires repeated codes
+to be joined in that encounter order. The result retains each ordinary code once,
+ordered by its first occurrence, and exposes the validated overload value
+separately.
 
 ## When to Use
 
-Use this recipe after another boundary has isolated the bytes after the DHCP
-magic cookie as `main_options` and copied the 128-byte `file` and 64-byte
-`sname` fields. It is useful for bounded protocol fixtures, offline inspection,
-or a narrow adapter that must preserve unknown and repeated option values
-without interpreting their registered meanings.
+Pass the bytes after the DHCP magic cookie as `main_options`, plus the 128-byte
+`file` and 64-byte `sname` fields. Unknown and repeated options keep their bytes
+for the next decoding step.
 
 Use a maintained DHCP implementation for a client, server, or relay. Field
 reassembly alone does not validate the fixed header, magic cookie, message
@@ -382,7 +381,9 @@ limit and aggregate caps are local resource policy, not protocol maxima.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse One Bounded CoAP UDP Datagram Envelope](parse-one-bounded-coap-udp-datagram-envelope.md)
-- [Decode One Bounded DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md)
-- [Reassemble One Bounded IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md)
+- [Parse One CoAP UDP Datagram Envelope](parse-one-bounded-coap-udp-datagram-envelope.md)
+- [Decode One DNS Name with Strict Backward Compression Pointers](decode-one-bounded-dns-name-with-strict-backward-compression-pointers.md)
+- [Reassemble One IPv4 Payload from Decoded Fragments](reassemble-one-bounded-ipv4-payload-from-decoded-fragments.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [Network packets](README.md#network-packets)
 <!-- catalog:related:end -->

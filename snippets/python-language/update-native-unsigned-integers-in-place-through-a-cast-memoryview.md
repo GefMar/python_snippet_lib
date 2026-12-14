@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [paths-and-buffers, memoryview, struct]
 tested_python:
   - "3.13"
   - "3.14"
@@ -29,16 +30,14 @@ so successful assignments are immediately visible through the `bytearray`.
 
 ## When to Use
 
-Use this recipe for one caller-owned `bytearray` that already contains
-host-native unsigned integers and needs a bounded set of in-place adjustments.
-It fits process-local buffers exchanged with native code that uses the same ABI,
-or temporary numeric workspaces whose representation never crosses a machine
-boundary.
+Update a fixed set of unsigned values in a caller-owned `bytearray` when the
+bytes already use the host's native representation. For example, share a
+process-local buffer with native code that uses the same ABI.
 
 Use `struct` with an explicit byte order for files, wire protocols, shared
-formats, or data exchanged between unlike systems. Prefer an array or a numeric
-library when typed values, vectorized arithmetic, or multidimensional operations
-are the primary abstraction.
+formats, or data exchanged between unlike systems. Prefer an array or a
+numeric library when typed values, vectorized arithmetic, or multidimensional
+operations are the primary abstraction.
 
 ## Implementation
 
@@ -144,11 +143,11 @@ unsuitable for persistent or interoperable bytes. The recipe makes no portable
 alignment guarantee for unrelated foreign exporters; it accepts only an exact
 `bytearray`, whose contiguous byte buffer is supported by this local contract.
 
-The cast does not copy the payload, but validation allocates a set and a staged
-list proportional to the at most 4,096 selected lanes. Staging gives
-all-or-nothing behavior for validation failures in this single-threaded helper;
-it does not provide transactionality for interpreter failure or concurrent
-mutation. Other views observe successful writes immediately.
+The cast does not copy the payload, but validation allocates a set and a
+staged list proportional to the at most 4,096 selected lanes. All indexes and
+values are checked before the first write. This protects against validation
+errors, not against another writer changing the buffer. Other views observe
+successful writes immediately.
 
 Active views prevent resizing the `bytearray`. Both views are released in a
 `finally` block, including after validation or assignment errors. The caller
@@ -160,4 +159,6 @@ still owns synchronization, buffer lifetime, and the meaning of each lane.
 - [Encode and Decode One Exact-Size Big-Endian Binary Record with struct.Struct](../configuration-serialization/encode-and-decode-one-exact-size-big-endian-binary-record-with-struct.md)
 - [Fill a Preallocated Bytearray Exactly with os.readinto](../storage-databases/fill-a-preallocated-bytearray-exactly-with-os-readinto.md)
 - [Make a Defensive Copy at a Mutable Input Boundary](make-a-defensive-copy-at-a-mutable-input-boundary.md)
+
+[Catalog](../../README.md) / [Python Language](README.md) / [Paths and buffers](README.md#paths-and-buffers)
 <!-- catalog:related:end -->

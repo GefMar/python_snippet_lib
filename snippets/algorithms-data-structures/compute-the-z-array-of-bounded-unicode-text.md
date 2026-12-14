@@ -1,10 +1,11 @@
 ---
-title: "Compute the Z-Array of Bounded Unicode Text"
+title: "Compute the Z-Array of Unicode Text"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [string-matching, z-algorithm]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md
 ---
 
-# Compute the Z-Array of Bounded Unicode Text
+# Compute the Z-Array of Unicode Text
 
 ## Idea and Problem
 
@@ -168,14 +169,16 @@ normalization-sensitive comparison. Input is limited to 65,536 code points and
 has `z[0] == len(text)`. Lone surrogate code points are rejected; grapheme
 clusters and canonically equivalent spellings are not coalesced.
 
-This function computes the table only. It does not join a pattern and text,
-choose or escape a separator, return match positions, retain the source text,
-normalize Unicode, accept bytes, process chunks, or update after edits.
+This function computes the table only. For pattern search, join the pattern and text
+with a separator absent from both. Check prefix lengths at text positions,
+accounting for the separator when converting offsets.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
-- [Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
-- [Find the Earliest Lexicographically Smallest Rotation of Bounded Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+- [Build a Unicode Suffix Array and Longest Common Prefix Table](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
+- [Find the Earliest Lexicographically Smallest Rotation of Unicode Text with Booth's Algorithm](find-the-earliest-lexicographically-smallest-rotation-of-bounded-unicode-text-with-booths-algorithm.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

@@ -1,10 +1,11 @@
 ---
-title: "Compute an Exact Poisson-Binomial PMF from Bounded Rational Probabilities"
+title: "Compute an Exact Poisson-Binomial PMF from Rational Probabilities"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [distributions, poisson-binomial, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md
 ---
 
-# Compute an Exact Poisson-Binomial PMF from Bounded Rational Probabilities
+# Compute an Exact Poisson-Binomial PMF from Rational Probabilities
 
 ## Idea and Problem
 
@@ -128,9 +129,8 @@ can acquire many bits as unrelated rational probabilities are convolved, so
 the bit-operation cost may grow substantially even within the 64-trial limit.
 
 The result assumes mutually independent Bernoulli trials and reports only the
-probability mass function. The function does not accept approximate floats,
-model dependence between events, compute a cumulative or tail probability,
-sample outcomes, estimate input probabilities, or perform a hypothesis test.
+probability mass function. Sum the entries from index `k` onward for the probability
+of at least `k` successes. Dependence between trials invalidates the recurrence.
 
 ## Related Snippets
 
@@ -138,4 +138,6 @@ sample outcomes, estimate input probabilities, or perform a hypothesis test.
 - [Compute an Exact Paired Two-Sided Sign Test](compute-an-exact-paired-two-sided-sign-test.md)
 - [Compute Fisher's Exact Test with a Probability-Ordered Two-Sided P-Value](compute-fishers-exact-test-with-a-probability-ordered-two-sided-p-value.md)
 - [Compute an Exact Two-Sample Permutation Test for a Mean Difference](compute-an-exact-two-sample-permutation-test-for-a-mean-difference.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Distributions](README.md#distributions)
 <!-- catalog:related:end -->

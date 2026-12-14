@@ -4,6 +4,7 @@ snippet_type: idiom
 use_cases:
   - data-transformation
   - interoperability
+tags: [text-encoding, surrogateescape]
 tested_python:
   - "3.14"
 dependencies: []
@@ -22,7 +23,9 @@ Use the same surrogate escape error handler for decoding and re-encoding. It giv
 
 ## When to Use
 
-Use this for a local repair or diagnostic workflow that normally receives UTF-8 but must preserve other bytes byte-for-byte. Only hand the intermediate string to code that can preserve its surrogate code points.
+Edit mostly UTF-8 data locally without losing bytes that fail decoding. Only
+hand the intermediate string to code that can preserve its surrogate code
+points.
 
 ## Implementation
 
@@ -52,6 +55,8 @@ The intermediate string is not necessarily valid interchange Unicode and can fai
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Decode One Bounded Strict UTF-8 Stream Across Arbitrary Byte Chunks](decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
+- [Decode One Strict UTF-8 Stream Across Arbitrary Byte Chunks](decode-one-bounded-strict-utf-8-stream-across-arbitrary-byte-chunks.md)
 - [Render a Unified Diff for Byte Lines with Unknown Encoding](../testing-tooling/render-a-unified-diff-for-byte-lines-with-unknown-encoding.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Text encoding](README.md#text-encoding)
 <!-- catalog:related:end -->

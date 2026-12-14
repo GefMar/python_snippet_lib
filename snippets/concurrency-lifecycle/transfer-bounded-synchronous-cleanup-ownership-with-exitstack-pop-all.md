@@ -1,10 +1,11 @@
 ---
-title: "Transfer Bounded Synchronous Cleanup Ownership with ExitStack Pop All"
+title: "Transfer Cleanup Callbacks to a New ExitStack"
 snippet_type: pattern
 use_cases:
   - lifecycle-management
   - resource-management
   - validation
+tags: [resource-lifetimes, exit-stack]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,11 +15,11 @@ related:
   - ../python-language/add-bounded-stage-context-without-replacing-an-exception.md
 ---
 
-# Transfer Bounded Synchronous Cleanup Ownership with ExitStack Pop All
+# Transfer Cleanup Callbacks to a New ExitStack
 
 ## Idea and Problem
 
-Acquire a small declared sequence of synchronous context managers, then transfer their registered exit callbacks to the caller without running cleanup.
+Acquire several resources now and transfer cleanup to the caller without closing them on return.
 
 An `ExitStack` safely unwinds already entered managers when a later factory or
 entry fails. On complete success, `pop_all()` moves the callbacks into a new
@@ -32,10 +33,9 @@ apparently successful result.
 
 ## When to Use
 
-Use this pattern when one synchronous owner must acquire between one and 32
-independent resources now and decide their lifetime later. It fits factories
-known to return context managers when declaration-wide validation must happen
-before the first side effect and partial acquisition must unwind in LIFO order.
+Use this for 1 to 32 independent resources when the caller must choose their
+lifetime after acquisition. Validate the factories before the first acquisition.
+If a later acquisition fails, release earlier resources in reverse order.
 
 Prefer an aggregate context manager when the resources have coupled lifecycle
 rules. Use `AsyncExitStack` for asynchronous managers. Transferring callbacks
@@ -232,7 +232,9 @@ cross-thread, or serializable acquisition.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Run One Async Operation with a Bounded Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
+- [Run One Async Operation with a Resource Stack](run-one-async-operation-with-a-bounded-resource-stack.md)
 - [Guard an Async Resource with Explicit Lifecycle States](guard-an-async-resource-with-explicit-lifecycle-states.md)
 - [Add Bounded Stage Context Without Replacing an Exception](../python-language/add-bounded-stage-context-without-replacing-an-exception.md)
+
+[Catalog](../../README.md) / [Concurrency and Lifecycle](README.md) / [Resource lifetimes](README.md#resource-lifetimes)
 <!-- catalog:related:end -->

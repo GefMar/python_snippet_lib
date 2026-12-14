@@ -1,10 +1,11 @@
 ---
-title: "Match Bounded Relative POSIX Paths with glob.translate"
+title: "Match Relative POSIX Paths with glob.translate"
 snippet_type: pattern
 use_cases:
   - configuration
   - parsing
   - validation
+tags: [cli-and-paths, glob]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - resolve-declared-input-paths-from-an-explicit-execution-mode.md
 ---
 
-# Match Bounded Relative POSIX Paths with glob.translate
+# Match Relative POSIX Paths with glob.translate
 
 ## Idea and Problem
 
@@ -27,11 +28,10 @@ pattern tuple into a deterministic classification policy.
 
 ## When to Use
 
-Use this pattern for configuration selectors, manifest classification, or
-offline tests when both patterns and candidate paths are already relative
-POSIX spellings. `**` may cross segments, while an ordinary `*` remains within
-one segment. Hidden segments are excluded unless a pattern explicitly begins
-the corresponding segment with a dot.
+Select files from a manifest when the patterns and candidate names are both
+relative POSIX paths. `**` may cross segments, while an ordinary `*` remains
+within one segment. Hidden segments are excluded unless a pattern explicitly
+begins the corresponding segment with a dot.
 
 This is lexical classification only. It does not expand patterns, inspect
 files, resolve symbolic links, prove containment, or authorize access. Use a
@@ -232,7 +232,9 @@ directory after symlink resolution, or is safe for an operation.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Audit Bounded Relative POSIX Archive Member Names Under a Closed Policy](../security-privacy/audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
+- [Audit Relative POSIX Archive Member Names Under a Closed Policy](../security-privacy/audit-bounded-relative-posix-archive-member-names-under-a-closed-policy.md)
 - [Map a Namespaced POSIX Path Beneath a Logical Local Root](../storage-databases/map-a-namespaced-posix-path-beneath-a-logical-local-root.md)
 - [Resolve Declared Input Paths from an Explicit Execution Mode](resolve-declared-input-paths-from-an-explicit-execution-mode.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [CLI and paths](README.md#cli-and-paths)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - concurrency-control
   - observability
   - resource-management
+tags: [metrics, multiprocessing, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -29,11 +30,10 @@ duration belong to exactly one bucket.
 
 ## When to Use
 
-Use this pattern for a bounded process family on one host when a parent needs a
-lightweight diagnostic snapshot without a separate metrics service. It fits a
-small worker pool whose process objects and shared state have the same owner.
-Choose the start method explicitly and pass the state only while constructing
-children from that context.
+A parent process can sample a small group of related workers on one host without a
+separate metrics service. The parent must own both the worker processes and their
+shared state. Choose the start method explicitly and pass the state only while
+constructing children from that context.
 
 Keep the bucket count small and choose bounds before work begins. Use an
 external collector for unrelated processes, containers, multiple hosts,
@@ -265,4 +265,6 @@ lock. A caller must use one context consistently and own bounded child cleanup.
 - [Track Current and Peak Scoped Work with a Synchronized Counter](../concurrency-lifecycle/track-current-and-peak-scoped-work-with-a-synchronized-counter.md)
 - [Measure and Freeze Elapsed Time in a Context](measure-and-freeze-elapsed-time-in-a-context.md)
 - [Measure Cache Hit Ratios from Monotonic Counter Snapshots](measure-cache-hit-ratios-from-monotonic-counter-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Metrics](README.md#metrics)
 <!-- catalog:related:end -->

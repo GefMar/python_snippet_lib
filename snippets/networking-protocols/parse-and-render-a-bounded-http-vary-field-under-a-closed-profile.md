@@ -1,5 +1,5 @@
 ---
-title: "Parse and Render a Bounded HTTP Vary Field Under a Closed Profile"
+title: "Normalize HTTP Vary to a Wildcard or a Sorted List of Field Names"
 snippet_type: recipe
 use_cases:
   - interoperability
@@ -7,6 +7,7 @@ use_cases:
   - parsing
   - serialization
   - validation
+tags: [http-caching, vary]
 tested_python:
   - "3.13"
   - "3.14"
@@ -17,11 +18,11 @@ related:
   - extract-bounded-singleton-http-headers-with-explicit-rules.md
 ---
 
-# Parse and Render a Bounded HTTP Vary Field Under a Closed Profile
+# Normalize HTTP Vary to a Wildcard or a Sorted List of Field Names
 
 ## Idea and Problem
 
-Normalize one already-combined bounded HTTP Vary field into either a wildcard or a sorted immutable tuple of unique lowercase field names.
+Normalize a combined HTTP Vary field to a wildcard or a sorted list of distinct lowercase field names.
 
 The parser accepts only ASCII field-name tokens with optional space or tab
 around comma members. It rejects empty and case-insensitively duplicate members,
@@ -30,11 +31,9 @@ deterministic spelling.
 
 ## When to Use
 
-Use this recipe at a controlled HTTP boundary where the field values have
-already been combined and a strict local representation simplifies fixtures,
-configuration comparisons, cache metadata, or deterministic serialization.
-Rejecting duplicate names exposes producer mistakes instead of silently hiding
-them during normalization.
+Combine all `Vary` field lines first. Canonical names make cache metadata
+comparable across responses. Rejecting duplicate names exposes producer mistakes
+instead of silently hiding them during normalization.
 
 Use a maintained HTTP cache implementation for general traffic. `Vary` affects
 which selected request fields extend a cache key, but parsing the field alone
@@ -202,7 +201,9 @@ for deterministic storage or testing.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded Response Cache-Control Field Under a Closed Profile](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
-- [Parse and Render a Bounded Server-Timing Field Under a Closed Profile](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md)
-- [Extract Bounded Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+- [Parse Cache-Control Response Headers and Reject Unknown Directives](parse-a-bounded-response-cache-control-field-under-a-closed-profile.md)
+- [Parse and Render HTTP Server-Timing Metrics in Order](parse-and-render-a-bounded-server-timing-field-under-a-closed-profile.md)
+- [Extract Singleton HTTP Headers with Explicit Rules](extract-bounded-singleton-http-headers-with-explicit-rules.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP caching](README.md#http-caching)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - networking
   - parsing
   - validation
+tags: [http-headers, range-requests]
 tested_python:
   - "3.14"
 dependencies: []
@@ -18,7 +19,7 @@ related:
 
 ## Idea and Problem
 
-Parse one deliberately closed canonical HTTP byte-range value and resolve its satisfiable members into one bounded union of half-open spans.
+Resolve byte ranges against a known length and merge overlapping or adjacent ranges into half-open spans.
 
 The profile recognizes only canonical closed, open-ended, and suffix members.
 It distinguishes malformed syntax, a valid request with no satisfiable member,
@@ -29,10 +30,9 @@ boundaries.
 
 ## When to Use
 
-Use this recipe at a controlled HTTP boundary that has already selected a
-positive known representation length and explicitly wants one canonical byte
-union rather than multipart response semantics. Apply method, precondition,
-`If-Range`, response-status, and response-header policy outside this parser.
+Choose this when the representation has a known positive length and only the union
+of requested bytes matters. Apply method, precondition, `If-Range`,
+response-status, and response-header policy outside this parser.
 
 Use an HTTP implementation with complete range-field support when optional
 whitespace, combined field lines, extension range units, multipart rendering,
@@ -277,6 +277,8 @@ response headers, and multipart rendering remain outside this function.
 
 <!-- catalog:related:start -->
 - [Resume a Bounded HTTP Byte Stream with Validated Range Responses](resume-a-bounded-http-byte-stream-with-validated-range-responses.md)
-- [Parse One Bounded Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
-- [Coalesce Bounded Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+- [Parse One Printable-ASCII HTTP/1 Field Section with Exact CRLF Framing](parse-one-bounded-printable-ascii-http-1-field-section-with-exact-crlf-framing.md)
+- [Coalesce Half-Open Integer Intervals Under an Explicit Adjacency Policy](../algorithms-data-structures/coalesce-bounded-half-open-integer-intervals-under-an-explicit-adjacency-policy.md)
+
+[Catalog](../../README.md) / [Networking and Protocols](README.md) / [HTTP headers](README.md#http-headers)
 <!-- catalog:related:end -->

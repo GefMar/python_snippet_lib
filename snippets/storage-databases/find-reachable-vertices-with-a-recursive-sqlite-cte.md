@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - data-transformation
   - persistence
+tags: [sqlite-queries, recursive-cte, sqlite]
 tested_python:
   - "3.14"
 dependencies: []
@@ -102,5 +103,7 @@ or a query with a runtime budget needs a separate resource policy.
 
 <!-- catalog:related:start -->
 - [Traverse a Parent Graph with Breadth-First Search](../algorithms-data-structures/traverse-a-parent-graph-with-breadth-first-search.md)
-- [Compute the Reflexive Transitive Closure of a Bounded Directed Graph with Integer Bitsets](../algorithms-data-structures/compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
+- [Compute the Reflexive Transitive Closure of a Directed Graph with Integer Bitsets](../algorithms-data-structures/compute-the-reflexive-transitive-closure-of-a-bounded-directed-graph-with-integer-bitsets.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [SQLite queries](README.md#sqlite-queries)
 <!-- catalog:related:end -->

@@ -1,9 +1,10 @@
 ---
-title: "Count Exact Source-to-Target Paths in a Bounded DAG"
+title: "Count Exact Source-to-Target Paths in a DAG"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [graph-structure, path-counting, dag]
 tested_python:
   - "3.14"
 dependencies: []
@@ -13,7 +14,7 @@ related:
   - ../testing-tooling/enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md
 ---
 
-# Count Exact Source-to-Target Paths in a Bounded DAG
+# Count Exact Source-to-Target Paths in a DAG
 
 ## Idea and Problem
 
@@ -283,17 +284,18 @@ the worst case. Adding and retaining those Python integers therefore costs more
 than constant time and space as counts grow, even though the graph traversal is
 linear.
 
-Edge declaration order can change the internal topological order, but exact
-addition makes the returned count invariant. Every cycle is rejected before
-counting, including one outside the source-to-target region and one presented
-when source equals target. The function does not enumerate paths, accept
-parallel edges, weights or probabilities, count cyclic walks, return shortest
-or longest paths, or maintain an incrementally changing graph.
+Edge declaration order can change the internal topological order, but exact addition
+makes the returned count invariant. Every cycle is rejected before counting,
+including one outside the source-to-target region and one presented when source
+equals target. The count may be large even for a sparse graph. Listing the routes
+would require at least one output per path.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute the Transitive Reduction of a Bounded Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
+- [Compute the Transitive Reduction of a Directed Acyclic Graph](compute-the-transitive-reduction-of-a-bounded-directed-acyclic-graph.md)
 - [Resolve Stable Ordering Constraints with Topological Sort](resolve-stable-ordering-constraints-with-topological-sort.md)
 - [Enumerate Every Topological Order of a Tiny DAG for Schedule Tests](../testing-tooling/enumerate-every-topological-order-of-a-tiny-dag-for-schedule-tests.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

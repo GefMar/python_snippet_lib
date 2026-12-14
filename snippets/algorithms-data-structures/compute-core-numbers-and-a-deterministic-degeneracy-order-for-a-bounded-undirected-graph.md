@@ -1,10 +1,11 @@
 ---
-title: "Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph"
+title: "Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [graph-structure, degeneracy, heapq]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md
 ---
 
-# Compute Core Numbers and a Deterministic Degeneracy Order for a Bounded Undirected Graph
+# Compute Core Numbers and a Deterministic Degeneracy Order for an Undirected Graph
 
 ## Idea and Problem
 
@@ -306,17 +307,17 @@ valid peeling orders can differ. Running-maximum assignment is essential
 because a vertex removed after part of one core has been peeled can have a raw
 residual degree below its true core number.
 
-The implementation accepts disconnected graphs and isolated vertices but
-rejects self-edges, duplicate undirected edges, and parallel-edge semantics. It
-does not enumerate each `k`-core separately, maintain cores after updates,
-measure weighted or directed density, find communities, or promise that the
-deterministic removal order optimizes any objective beyond minimum-degree
-peeling.
+The implementation accepts disconnected graphs and isolated vertices but rejects
+self-edges, duplicate undirected edges, and parallel-edge semantics. To extract the
+vertices of a `k`-core, keep vertices whose core numbers are at least `k`. A core
+need not be a clique.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Find Articulation Points and Bridges in a Bounded Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
-- [Partition a Bounded Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
-- [Two-Color a Bounded Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+- [Find Articulation Points and Bridges in an Undirected Graph](find-articulation-points-and-bridges-in-a-bounded-undirected-graph.md)
+- [Partition an Undirected Graph into Deterministic Components with Union-Find](partition-a-bounded-undirected-graph-into-deterministic-components-with-union-find.md)
+- [Two-Color an Undirected Graph or Return an Odd-Cycle Witness](two-color-a-bounded-undirected-graph-or-return-an-odd-cycle-witness.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Graph structure](README.md#graph-structure)
 <!-- catalog:related:end -->

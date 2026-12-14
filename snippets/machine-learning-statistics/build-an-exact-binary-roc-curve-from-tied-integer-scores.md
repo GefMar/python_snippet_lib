@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [classification-metrics, roc, fractions]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ rates make the evidence at each real threshold directly inspectable.
 
 ## When to Use
 
-Use this algorithm for a bounded binary evaluation sample when scores are exact
+Use an ROC curve for a bounded binary evaluation sample when scores are exact
 integers, higher means more positive, both classes occur, and every observed
 threshold needs deterministic confusion evidence. It is useful in tests, small
 reports, and exact comparisons with independently computed ROC AUC.
@@ -201,16 +202,16 @@ returned sequence never contains the `(FPR=0, TPR=0)` origin. The final
 observed point is always `(1, 1)`. Callers that integrate the curve must add
 the origin according to their chosen ROC convention, as the example does.
 
-ROC rates and precision-recall rates answer different questions even though
-both curves group the same tied thresholds. This function does not calculate
-AUC, interpolate, select an operating point, accept weights or missing labels,
-handle multiple classes, measure calibration, or establish generalization,
-fairness, or operational usefulness.
+ROC rates and precision-recall rates answer different questions even though both
+curves group the same tied thresholds. Choose an operating point using the cost of
+each error. A curve alone cannot say how many false positives are acceptable.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Build an Exact Precision-Recall Curve from Tied Integer Scores](build-an-exact-precision-recall-curve-from-tied-integer-scores.md)
 - [Compute Exact Binary ROC AUC with Tied Integer Scores](compute-exact-binary-roc-auc-with-tied-integer-scores.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Classification metrics](README.md#classification-metrics)
 <!-- catalog:related:end -->

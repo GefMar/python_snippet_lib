@@ -5,6 +5,7 @@ use_cases:
   - configuration
   - interoperability
   - validation
+tags: [dates-and-times, zoneinfo]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,10 @@ the two distinct instants of an ambiguous time.
 
 ## When to Use
 
-Use this algorithm after a boundary has parsed calendar and clock fields but
-before it stores or schedules the resulting instant. The caller must already
-have selected one exact IANA zone and must treat ambiguity as an explicit
-decision rather than silently accepting the default fold.
+Check a local date and time before scheduling a job or storing a timestamp.
+The caller must already have selected one exact IANA zone and must treat
+ambiguity as an explicit decision rather than silently accepting the default
+fold.
 
 Use an explicit offset parser when the input already contains an offset. Use a
 separate application policy to reject ambiguity, choose one candidate, ask a
@@ -149,4 +150,6 @@ guarantee that future political timezone rules will remain unchanged.
 <!-- catalog:related:start -->
 - [Parse a Closed RFC 3339 Timestamp Subset into an Aware Datetime](parse-a-closed-rfc-3339-timestamp-subset-into-an-aware-datetime.md)
 - [Convert a Weekday Bitmask to a Canonical Cron Schedule](convert-a-weekday-bitmask-to-a-canonical-cron-schedule.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Dates and times](README.md#dates-and-times)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [features-and-scaling, target-encoding, itertools]
 tested_python:
   - "3.14"
 dependencies: []
@@ -26,7 +27,7 @@ all training rows are returned only for later inference.
 
 ## When to Use
 
-Use this algorithm for finite binary targets when explicit validation folds
+Use out-of-fold target encoding for finite binary targets when explicit validation folds
 already express the required independence policy. Assign every member of a
 group to the same fold for grouped data. A complement-of-fold calculation can
 include future observations, so it is not suitable for causal temporal
@@ -265,4 +266,6 @@ weights, missing values, multiclass targets, and incremental updates.
 - [Fit and Apply an Exact Categorical Frequency Encoder](fit-and-apply-an-exact-categorical-frequency-encoder.md)
 - [Encode Cyclic Positions with Sine and Cosine](encode-cyclic-positions-with-sine-and-cosine.md)
 - [Build a Read-Only Mapping with Canonical Text Keys](../python-language/build-a-read-only-mapping-with-canonical-text-keys.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Features and scaling](README.md#features-and-scaling)
 <!-- catalog:related:end -->

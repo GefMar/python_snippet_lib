@@ -1,10 +1,11 @@
 ---
-title: "Answer Bounded Lowest-Common-Ancestor Queries with Binary Lifting"
+title: "Find Lowest Common Ancestors with Binary Lifting"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [trees, binary-lifting]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - traverse-a-parent-graph-with-breadth-first-search.md
 ---
 
-# Answer Bounded Lowest-Common-Ancestor Queries with Binary Lifting
+# Find Lowest Common Ancestors with Binary Lifting
 
 ## Idea and Problem
 
@@ -365,16 +366,15 @@ function also rebuilds the table for each call; a reusable index object is a
 better interface when several query batches share one tree. The root and
 integer labels are observable parts of the contract.
 
-Only one complete, static rooted tree is accepted. The implementation does not
-handle forests, multiple parents, directed acyclic graphs, changing parents,
-path aggregates, distances, `k`-th ancestor queries, or online insertion. It
-preserves duplicate and reversed query declarations instead of deduplicating
-them.
+Each vertex needs one parent chain ending at the same root. If two nodes belong to
+separate trees, there is no shared ancestor to report.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Repair Selected Hierarchy Parents Through a Bounded Ancestor Map](repair-selected-hierarchy-parents-through-a-bounded-ancestor-map.md)
-- [Build a Canonical Min-Cartesian-Tree Parent Map for Bounded Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
+- [Repair Selected Hierarchy Parents Through an Ancestor Map](repair-selected-hierarchy-parents-through-a-bounded-ancestor-map.md)
+- [Build a Canonical Min-Cartesian-Tree Parent Map for Integers](build-a-canonical-min-cartesian-tree-parent-map-for-bounded-integers.md)
 - [Traverse a Parent Graph with Breadth-First Search](traverse-a-parent-graph-with-breadth-first-search.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Trees](README.md#trees)
 <!-- catalog:related:end -->

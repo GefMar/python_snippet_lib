@@ -5,6 +5,7 @@ use_cases:
   - serialization
   - testing
   - validation
+tags: [document-formats, xml]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,11 +29,10 @@ UTF-8 limit.
 
 ## When to Use
 
-Use this recipe when the complete XML text is already trusted, available in
-memory, and needed for a stable local equality comparison or review fixture.
-Both producers must agree on this exact canonicalization profile: comments are
-removed, surrounding text is preserved, namespace prefixes are not rewritten,
-and no attributes or tags are excluded.
+Compare trusted XML documents in memory or prepare fixtures whose differences
+are easy to review. Both producers must agree on this exact canonicalization
+profile: comments are removed, surrounding text is preserved, namespace
+prefixes are not rewritten, and no attributes or tags are excluded.
 
 Do not use this wrapper as a hostile-input defense. Use a hardened XML workflow
 for untrusted documents, and use a schema-aware parser when application meaning
@@ -157,7 +157,9 @@ profiles are separate contracts and must not be mixed silently.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Parse a Bounded XML Envelope with Closed Variant Dispatch](parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
+- [Parse an XML Envelope with Closed Variant Dispatch](parse-a-bounded-xml-envelope-with-closed-variant-dispatch.md)
 - [Create Reproducible gzip Bytes with an Explicit Zero Modification Time](create-reproducible-gzip-bytes-with-an-explicit-zero-modification-time.md)
 - [Render a Stable Unified Diff for Nested JSON Values](render-a-stable-unified-diff-for-nested-json-values.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Document formats](README.md#document-formats)
 <!-- catalog:related:end -->

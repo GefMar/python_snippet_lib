@@ -4,10 +4,13 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [intervals, dyadic-intervals]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - build-a-static-interval-stabbing-index-for-bounded-overlapping-integer-ranges.md
+  - cover-one-half-open-integer-target-with-the-fewest-bounded-intervals.md
 ---
 
 # Cover a Half-Open Integer Range with Dyadic Intervals
@@ -23,7 +26,7 @@ integer ranges.
 
 ## When to Use
 
-Use this algorithm when another data structure already stores summaries for
+Use a dyadic cover when another data structure already stores summaries for
 aligned power-of-two intervals. Inputs must use half-open semantics
 `[start, stop)` and non-negative integer coordinates. For arbitrary real
 intervals, inclusive endpoints, or direct iteration over a small range, first
@@ -141,5 +144,8 @@ belongs at that boundary.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Build a Static Interval Stabbing Index for Overlapping Integer Ranges](build-a-static-interval-stabbing-index-for-bounded-overlapping-integer-ranges.md)
+- [Cover One Half-Open Integer Target with the Fewest Intervals](cover-one-half-open-integer-target-with-the-fewest-bounded-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

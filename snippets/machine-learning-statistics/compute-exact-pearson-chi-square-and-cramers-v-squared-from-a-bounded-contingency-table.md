@@ -1,10 +1,11 @@
 ---
-title: "Compute Exact Pearson Chi-Square and Cramer's V Squared from a Bounded Contingency Table"
+title: "Compute Exact Pearson Chi-Square and Cramer's V Squared from a Contingency Table"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [agreement-and-correlation, chi-square, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - build-an-exact-bounded-multiclass-confusion-matrix.md
 ---
 
-# Compute Exact Pearson Chi-Square and Cramer's V Squared from a Bounded Contingency Table
+# Compute Exact Pearson Chi-Square and Cramer's V Squared from a Contingency Table
 
 ## Idea and Problem
 
@@ -218,16 +219,17 @@ excluded from the active dimensions. A zero cell inside positive marginals is
 not structural absence and still contributes through its non-zero expected
 count. At least two active rows and columns keep Cramer's V squared defined.
 
-The reported V squared is the ordinary uncorrected empirical association
-measure. It is unsigned and invariant to row or column permutation. The result
-does not provide effect direction, a p-value, a threshold, Yates correction,
-bias correction, structural-zero modeling, sparse-table advice, weights,
-floating observations, uncertainty, or evidence of causality.
+The reported V squared is the ordinary uncorrected empirical association measure. It
+is unsigned and invariant to row or column permutation. Inspect the cells separately
+to see which counts differ most from expectation. Exact arithmetic does not justify
+a large-sample approximation for a sparse table.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute Mutual Information from a Bounded Integer Contingency Table](compute-mutual-information-from-a-bounded-integer-contingency-table.md)
+- [Compute Mutual Information from an Integer Contingency Table](compute-mutual-information-from-a-bounded-integer-contingency-table.md)
 - [Compute Fisher's Exact Test with a Probability-Ordered Two-Sided P-Value](compute-fishers-exact-test-with-a-probability-ordered-two-sided-p-value.md)
-- [Build an Exact Bounded Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+- [Build an Exact Multiclass Confusion Matrix](build-an-exact-bounded-multiclass-confusion-matrix.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Agreement and correlation](README.md#agreement-and-correlation)
 <!-- catalog:related:end -->

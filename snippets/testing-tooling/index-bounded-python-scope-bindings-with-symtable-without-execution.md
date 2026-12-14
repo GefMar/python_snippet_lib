@@ -1,10 +1,11 @@
 ---
-title: "Index Bounded Python Scope Bindings with symtable without Execution"
+title: "Index Python Scope Bindings with symtable without Execution"
 snippet_type: testing-technique
 use_cases:
   - parsing
   - testing
   - validation
+tags: [source-analysis, symtable]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../data-processing/count-static-imports-across-bounded-python-notebook-cells.md
 ---
 
-# Index Bounded Python Scope Bindings with symtable without Execution
+# Index Python Scope Bindings with symtable without Execution
 
 ## Idea and Problem
 
@@ -28,10 +29,10 @@ the result after compilation.
 
 ## When to Use
 
-Use this index in tests, documentation tools, or static audits that need the
-compiler's binding decisions for one self-contained source string. It is
-particularly useful for checking closure capture, explicit `global` and
-`nonlocal` declarations, inlined-comprehension bindings, and generic syntax.
+Inspect how the compiler binds names in one source string without running the
+module. It is particularly useful for checking closure capture, explicit
+`global` and `nonlocal` declarations, inlined-comprehension bindings, and
+generic syntax.
 
 This is not a type checker, control-flow analyzer, linter, or import resolver.
 It does not report every AST occurrence or source span. Use an AST-oriented
@@ -304,7 +305,9 @@ format. The helper never imports, compiles to bytecode, or executes the source.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Extract a Bounded Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
-- [Compare Bounded Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
-- [Count Static Imports Across Bounded Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+- [Extract a Static Python Annotation Index without Evaluation](extract-a-bounded-static-python-annotation-index-without-evaluation.md)
+- [Compare Python Expressions Structurally without Execution](compare-bounded-python-expressions-structurally-without-execution.md)
+- [Count Static Imports Across Python Notebook Cells](../data-processing/count-static-imports-across-bounded-python-notebook-cells.md)
+
+[Catalog](../../README.md) / [Testing and Tooling](README.md) / [Source analysis](README.md#source-analysis)
 <!-- catalog:related:end -->

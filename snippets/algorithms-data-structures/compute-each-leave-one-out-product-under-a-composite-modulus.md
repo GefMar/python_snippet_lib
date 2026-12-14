@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
+tags: [number-theory, modular-arithmetic]
 tested_python:
   - "3.14"
 dependencies: []
@@ -90,5 +91,7 @@ range queries or interleaved updates, use an index designed for those queries.
 
 <!-- catalog:related:start -->
 - [Answer Static Range Product Queries Modulo an Integer with a Disjoint Sparse Table](answer-static-range-product-queries-modulo-an-integer-with-a-disjoint-sparse-table.md)
-- [Invert Bounded Nonzero Prime-Field Residues with One Modular Inversion](invert-bounded-nonzero-prime-field-residues-with-one-modular-inversion.md)
+- [Invert Nonzero Prime-Field Residues with One Modular Inversion](invert-bounded-nonzero-prime-field-residues-with-one-modular-inversion.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->

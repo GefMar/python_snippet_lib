@@ -4,17 +4,21 @@ snippet_type: recipe
 use_cases:
   - caching
   - persistence
+tags: [snapshots-and-retention, content-addressing]
 tested_python:
   - "3.14"
 dependencies: []
-related: []
+related:
+  - plan-mark-and-sweep-garbage-collection-for-a-bounded-content-addressed-object-graph.md
+  - ../security-privacy/verify-a-bounded-byte-stream-before-returning-its-payload.md
+  - publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md
 ---
 
 # Store Bytes by Their Content Digest
 
 ## Idea and Problem
 
-Store immutable byte payloads under paths derived from their SHA-256 digest so identical content shares one deterministic location.
+Store identical payloads at the same path by using the SHA-256 digest as the storage key.
 
 The first digest bytes form shallow shard directories. A new payload is
 written and flushed to a temporary file in the target directory before
@@ -23,10 +27,10 @@ hexadecimal digests and verify that the stored bytes still match their name.
 
 ## When to Use
 
-Use this recipe for a trusted local cache or small immutable artifact store
-when callers already hold each payload in memory. Deterministic names make
-deduplication and cache references simple. The root directory must be owned by
-the application and protected from untrusted filesystem modification.
+Use an existing, trusted storage root for small payloads that are already in
+memory. Deterministic names make deduplication and cache references simple. The
+root directory must be owned by the application and protected from untrusted
+filesystem modification.
 
 ## Implementation
 
@@ -150,5 +154,9 @@ essential because symlinks or external writers can invalidate path assumptions.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-No related snippets.
+- [Plan Mark-and-Sweep Garbage Collection for a Content-Addressed Object Graph](plan-mark-and-sweep-garbage-collection-for-a-bounded-content-addressed-object-graph.md)
+- [Verify a Bounded Byte Stream Before Returning Its Payload](../security-privacy/verify-a-bounded-byte-stream-before-returning-its-payload.md)
+- [Publish a New POSIX File Without Replacement and Sync Directory Entries](publish-a-new-posix-file-without-replacement-and-sync-directory-entries.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

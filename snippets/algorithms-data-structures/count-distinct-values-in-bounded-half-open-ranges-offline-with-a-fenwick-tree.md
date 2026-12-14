@@ -1,10 +1,11 @@
 ---
-title: "Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree"
+title: "Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, fenwick-tree]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - count-strict-inversions-in-a-bounded-integer-sequence.md
 ---
 
-# Count Distinct Values in Bounded Half-Open Ranges Offline with a Fenwick Tree
+# Count Distinct Values in Half-Open Ranges Offline with a Fenwick Tree
 
 ## Idea and Problem
 
@@ -31,7 +32,7 @@ every count back in declaration order, including repeated and empty queries.
 
 ## When to Use
 
-Use this algorithm for one immutable integer sequence when all half-open range
+Use an offline Fenwick tree sweep for one immutable integer sequence when all half-open range
 queries are known together. It is useful when repeatedly constructing a set
 from each slice would revisit too much data, while the full query batch fits in
 memory and answers need to follow the original query order.
@@ -153,14 +154,16 @@ each value. This solves static distinct counts, not a generic aggregation API.
 It materializes and sorts the complete query batch, so it does not stream
 answers and cannot incorporate point updates between queries.
 
-The implementation accepts exact signed 64-bit integers as values and exact
-indexes as bounds. It does not handle arbitrary hashable objects, weighted
-distinctness, approximate cardinality, range modes, or frequency thresholds.
+The implementation accepts exact signed 64-bit integers as values and exact indexes
+as bounds. An occurrence contributes only until replaced by another occurrence of
+the same value. The index cannot answer how often that value appeared.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Maintain Bounded Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
+- [Maintain Point Adds and Half-Open Range Sums with a Fenwick Tree](maintain-bounded-point-adds-and-half-open-range-sums-with-a-fenwick-tree.md)
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
-- [Count Strict Inversions in a Bounded Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+- [Count Strict Inversions in an Integer Sequence](count-strict-inversions-in-a-bounded-integer-sequence.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

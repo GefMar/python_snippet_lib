@@ -4,6 +4,7 @@ snippet_type: recipe
 use_cases:
   - observability
   - validation
+tags: [health-checks, freshness]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Classify every required source as fresh, stale, or missing from its latest successful timestamp instead of running expensive checks in the read path.
+Classify each source as fresh, stale or missing from its last successful check without rerunning the check.
 
 The evaluator receives a fixed aware `now`, a positive freshness window, and
 an ordered set of required source names. It validates every stamp, keeps the
@@ -28,11 +29,10 @@ their actual instants instead of repeated wall-clock values.
 
 ## When to Use
 
-Use this pure read-side policy when checks run separately and publish
-last-success stamps to storage. Choose a freshness window longer than the
-normal check interval plus expected scheduling delay. Keep failed-check details
-elsewhere: not updating a success stamp eventually makes it stale, but does
-not explain why the latest check failed.
+Keep expensive checks in a separate worker that records the time of each success.
+Choose a freshness window longer than the normal check interval plus expected
+scheduling delay. Keep failed-check details elsewhere: not updating a success
+stamp eventually makes it stale, but does not explain why the latest check failed.
 
 ## Implementation
 
@@ -196,6 +196,8 @@ writers.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Resolve the Latest Status with an Explicit Mapping](resolve-the-latest-status-with-an-explicit-mapping.md)
+- [Find and Translate the Latest Status in Unordered Events](resolve-the-latest-status-with-an-explicit-mapping.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Health checks](README.md#health-checks)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - resource-management
   - serialization
   - validation
+tags: [archives-and-compression, gzip]
 tested_python:
   - "3.14"
 dependencies: []
@@ -27,10 +28,9 @@ Python and zlib runtime.
 
 ## When to Use
 
-Use this recipe for small generated payloads when repeated work in one governed
-runtime must not change solely because the current time changed. It fits cache
-artifacts, reproducible local fixtures, and content-addressed outputs whose
-producer version and compression level are part of the contract.
+A gzip file used as a fixture or content-addressed cache entry should not
+change just because the clock advanced. Pin the runtime and compression level
+as well as the timestamp.
 
 Use a versioned packaging process when compressed bytes must remain identical
 across Python or zlib upgrades. Use a bounded decompression boundary for
@@ -85,19 +85,14 @@ assert (
 
 ## Trade-offs and Limitations
 
-The input cap is checked before compression and includes empty input. The
-function materializes the complete gzip result, which may be slightly larger
-than incompressible source data, and the compressor uses additional bounded
-runtime memory. Higher compression levels can trade more CPU for a smaller
-result without guaranteeing that the result will shrink.
+The input cap applies before compression. Empty input is valid. Incompressible
+data can grow slightly once gzip adds its header and trailer, and a higher
+compression level can cost CPU without saving space.
 
-Zero modification time removes one source of variation; it is not a
-cross-version canonical gzip format. Python, zlib, compression-level, or gzip
-header behavior can change output bytes, so producer versions belong in any
-long-lived reproducibility contract. The gzip CRC detects some accidental
-corruption but is not authentication. This function provides no encryption,
-signature, streaming, archive metadata, decompression limit, or protection
-against malicious compressed input.
+A zero timestamp removes one source of variation. Changing Python, zlib or the
+compression level can still change the bytes. The CRC detects accidental
+damage but does not authenticate the payload. Apply an independent output
+limit when decompressing.
 
 ## Related Snippets
 
@@ -105,4 +100,6 @@ against malicious compressed input.
 - [Build a Deterministic Size-Capped USTAR Archive from Bytes](build-a-deterministic-size-capped-ustar-archive-from-bytes.md)
 - [Decompress Exactly One Zlib Stream Under Input and Output Limits](../security-privacy/decompress-exactly-one-zlib-stream-under-input-and-output-limits.md)
 - [Store Bytes by Their Content Digest](../storage-databases/store-bytes-by-their-content-digest.md)
+
+[Catalog](../../README.md) / [Configuration and Serialization](README.md) / [Archives and compression](README.md#archives-and-compression)
 <!-- catalog:related:end -->

@@ -5,6 +5,7 @@ use_cases:
   - data-transformation
   - resource-management
   - validation
+tags: [joins-and-diffs, merge-join]
 tested_python:
   - "3.14"
 dependencies: []
@@ -28,7 +29,7 @@ inside the state transition.
 
 ## When to Use
 
-Use this pattern when two independently delivered, already ordered streams use
+Use an exact-time join when two independently delivered, already ordered streams use
 the same exact integer timestamp as a correlation key. It fits a single-owner
 consumer that can process every returned batch before making the next push and
 can choose an explicit pending-record limit for temporary skew.
@@ -250,11 +251,10 @@ linear across the stream. The pending-record count is checked before any
 queue, watermark, or last-seen timestamp is changed, making a capacity failure
 safe to retry after the caller resolves pressure.
 
-Payloads are retained by reference and are not copied or validated. The
-joiner is mutable, single-owner, and not thread-safe. It provides no parsing,
-deduplication, approximate matching, timeout, persistence, callback delivery,
-or recovery protocol. `finish()` deterministically flushes both sides and
-permanently closes the instance.
+Payloads are retained by reference and are not copied or validated. The joiner is
+mutable, single-owner, and not thread-safe. Even a one-tick difference leaves two
+records unmatched. `finish()` deterministically flushes both sides and permanently
+closes the instance.
 
 ## Related Snippets
 
@@ -262,4 +262,6 @@ permanently closes the instance.
 - [Accept Sparse Observations That Preserve Strict Position-Time Order](../algorithms-data-structures/accept-sparse-observations-that-preserve-strict-position-time-order.md)
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
 - [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Joins and diffs](README.md#joins-and-diffs)
 <!-- catalog:related:end -->

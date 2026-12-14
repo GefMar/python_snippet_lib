@@ -1,10 +1,11 @@
 ---
-title: "Compute Linux cgroup v2 CPU Deltas from Two Bounded cpu.stat Snapshots"
+title: "Compute Linux cgroup v2 CPU Deltas from Two cpu.stat Snapshots"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - observability
   - validation
+tags: [profiling, cgroups, fractions]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,11 +16,11 @@ related:
   - compute-a-validated-delta-between-cumulative-histogram-snapshots.md
 ---
 
-# Compute Linux cgroup v2 CPU Deltas from Two Bounded cpu.stat Snapshots
+# Compute Linux cgroup v2 CPU Deltas from Two cpu.stat Snapshots
 
 ## Idea and Problem
 
-Parse two recorded Linux cgroup v2 cpu.stat snapshots under one closed profile and compute exact monotonic counter deltas over an explicit observation interval.
+Measure changes in Linux cgroup v2 CPU counters between two recorded samples.
 
 The kernel exposes cumulative microsecond and event counters rather than
 per-interval rates. Canonical key ordering in the immutable result makes the
@@ -28,11 +29,8 @@ average number of CPU cores consumed during the caller-supplied interval.
 
 ## When to Use
 
-Use this algorithm after a Linux-specific collector has captured complete
-`cpu.stat` bytes together with monotonic nanosecond timestamps. It fits small
-diagnostic snapshots, deterministic fixtures, and custom telemetry boundaries
-that need cgroup-scoped CPU deltas without consulting a file or clock during
-calculation.
+Collect complete `cpu.stat` samples and monotonic timestamps in nanoseconds for
+the same cgroup.
 
 The accepted keys form a deliberately local current-and-LTS compatibility
 profile. Unknown future fields are rejected instead of silently discarded.
@@ -286,6 +284,8 @@ coordinate collection.
 
 <!-- catalog:related:start -->
 - [Compute a Process CPU Rate from Two Linux procfs Samples](compute-a-process-cpu-rate-from-two-linux-procfs-samples.md)
-- [Compute Linux PSI Stall Deltas from Two Bounded System Snapshots](compute-linux-psi-stall-deltas-from-two-bounded-system-snapshots.md)
+- [Compute Linux PSI Stall Deltas from Two System Snapshots](compute-linux-psi-stall-deltas-from-two-bounded-system-snapshots.md)
 - [Compute a Validated Delta Between Cumulative Histogram Snapshots](compute-a-validated-delta-between-cumulative-histogram-snapshots.md)
+
+[Catalog](../../README.md) / [Observability and Operations](README.md) / [Profiling](README.md#profiling)
 <!-- catalog:related:end -->

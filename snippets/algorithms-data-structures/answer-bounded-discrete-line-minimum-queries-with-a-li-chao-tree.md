@@ -1,10 +1,11 @@
 ---
-title: "Answer Bounded Discrete Line-Minimum Queries with a Li Chao Tree"
+title: "Answer Discrete Line-Minimum Queries with a Li Chao Tree"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - performance-optimization
   - validation
+tags: [range-queries, li-chao-tree]
 tested_python:
   - "3.13"
   - "3.14"
@@ -15,7 +16,7 @@ related:
   - ../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md
 ---
 
-# Answer Bounded Discrete Line-Minimum Queries with a Li Chao Tree
+# Answer Discrete Line-Minimum Queries with a Li Chao Tree
 
 ## Idea and Problem
 
@@ -207,5 +208,7 @@ the earliest declaration; it does not attempt to remove redundant lines.
 <!-- catalog:related:start -->
 - [Maintain Point Replacements and Half-Open Range Minima with a Segment Tree](maintain-point-replacements-and-half-open-range-minima-with-a-segment-tree.md)
 - [Answer Static Half-Open Range-Minimum Queries with a Sparse Table](answer-static-half-open-range-minimum-queries-with-a-sparse-table.md)
-- [Fit an Exact Ordinary Least-Squares Line to Bounded Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+- [Fit an Exact Ordinary Least-Squares Line to Integer Points](../machine-learning-statistics/fit-an-exact-ordinary-least-squares-line-to-bounded-integer-points.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Range queries](README.md#range-queries)
 <!-- catalog:related:end -->

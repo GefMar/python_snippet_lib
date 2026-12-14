@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [geometry, rectangle-tiling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -103,6 +104,8 @@ coordinates require a different geometric model.
 ## Related Snippets
 
 <!-- catalog:related:start -->
-- [Compute the Exact Union Area of Bounded Axis-Aligned Integer Rectangles](compute-the-exact-union-area-of-bounded-axis-aligned-integer-rectangles.md)
-- [Compute the Exact Union Perimeter of Bounded Axis-Aligned Integer Rectangles](compute-the-exact-union-perimeter-of-bounded-axis-aligned-integer-rectangles.md)
+- [Compute the Exact Union Area of Axis-Aligned Integer Rectangles](compute-the-exact-union-area-of-bounded-axis-aligned-integer-rectangles.md)
+- [Compute the Exact Union Perimeter of Axis-Aligned Integer Rectangles](compute-the-exact-union-perimeter-of-bounded-axis-aligned-integer-rectangles.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Geometry](README.md#geometry)
 <!-- catalog:related:end -->

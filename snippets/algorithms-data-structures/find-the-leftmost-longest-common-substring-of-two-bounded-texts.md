@@ -1,10 +1,11 @@
 ---
-title: "Find the Leftmost Longest Common Substring of Two Bounded Texts"
+title: "Find the Leftmost Longest Common Substring of Two Texts"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
   - testing
+tags: [string-matching, longest-common-substring]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md
 ---
 
-# Find the Leftmost Longest Common Substring of Two Bounded Texts
+# Find the Leftmost Longest Common Substring of Two Texts
 
 ## Idea and Problem
 
@@ -184,15 +185,16 @@ Returned positions are Python string indexes rather than UTF-8 byte offsets or
 grapheme indexes. The function rejects surrogate code points and does not copy
 the matching text; slice `left[start : start + length]` when a copy is needed.
 
-The dynamic program handles two static strings and one longest match. It does
-not enumerate every equal optimum, find non-contiguous subsequences, match
-approximately, normalize text, compare by locale, accept more than two texts,
-reuse work after edits, or scale beyond the bounded Cartesian product.
+The dynamic program handles two static strings and one longest match. A mismatch
+ends the contiguous match. Use a longest common subsequence algorithm if gaps should
+be allowed.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Find a Longest Common Integer Subsequence with Earliest Index-Pair Ties](find-a-longest-common-integer-subsequence-with-earliest-index-pair-ties.md)
-- [Build a Canonical Suffix Array and Adjacent LCP Table for Bounded Unicode Text](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
+- [Build a Unicode Suffix Array and Longest Common Prefix Table](build-a-canonical-suffix-array-and-adjacent-lcp-table-for-bounded-unicode-text.md)
 - [Find All Overlapping Exact Text Matches with Knuth-Morris-Pratt](find-all-overlapping-exact-text-matches-with-knuth-morris-pratt.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [String matching](README.md#string-matching)
 <!-- catalog:related:end -->

@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - automation
   - persistence
+tags: [snapshots-and-retention, retention-policy]
 tested_python:
   - "3.14"
 dependencies: []
@@ -16,7 +17,7 @@ related:
 
 ## Idea and Problem
 
-Select the newest snapshot from each recent populated UTC day, ISO week, and month without performing deletion as part of the policy.
+Choose the newest snapshot for each populated UTC day, ISO week and month covered by a retention policy.
 
 Each retention tier chooses one deterministic representative per bucket and
 the final result is their union. Keeping selection pure makes it possible to
@@ -24,11 +25,10 @@ review or log the proposed result before a separate component removes data.
 
 ## When to Use
 
-Use this algorithm when snapshots have unique stable identifiers and
-timezone-aware creation timestamps, and retention is defined by UTC calendar
-buckets rather than elapsed durations. Limits count the newest buckets present
-in the input, not every calendar period relative to the current clock. Use an
-age-based policy when an empty week or month must still consume retention time.
+Supply unique IDs and timezone-aware timestamps when policy uses UTC calendar
+periods rather than elapsed time. Limits count the newest buckets present in the
+input, not every calendar period relative to the current clock. Use an age-based
+policy when an empty week or month must still consume retention time.
 
 ## Implementation
 
@@ -170,4 +170,6 @@ records around any destructive operation.
 <!-- catalog:related:start -->
 - [Store Bytes by Their Content Digest](store-bytes-by-their-content-digest.md)
 - [Measure Time in a State Within a Half-Open Window](../data-processing/measure-time-in-a-state-within-a-half-open-window.md)
+
+[Catalog](../../README.md) / [Storage and Databases](README.md) / [Snapshots and retention](README.md#snapshots-and-retention)
 <!-- catalog:related:end -->

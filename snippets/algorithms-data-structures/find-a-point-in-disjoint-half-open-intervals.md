@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - performance-optimization
   - validation
+tags: [intervals, binary-search, bisect]
 tested_python:
   - "3.14"
 dependencies: []
@@ -168,4 +169,6 @@ closed ranges requires deliberate endpoint handling.
 
 <!-- catalog:related:start -->
 - [Cover a Half-Open Integer Range with Dyadic Intervals](cover-a-half-open-integer-range-with-dyadic-intervals.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Intervals](README.md#intervals)
 <!-- catalog:related:end -->

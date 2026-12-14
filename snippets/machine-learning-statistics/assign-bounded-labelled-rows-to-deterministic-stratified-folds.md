@@ -1,10 +1,11 @@
 ---
-title: "Assign Bounded Labelled Rows to Deterministic Stratified Folds"
+title: "Assign Labelled Rows to Deterministic Stratified Folds"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - testing
   - validation
+tags: [sampling-and-splits, stratification]
 tested_python:
   - "3.14"
 dependencies: []
@@ -14,7 +15,7 @@ related:
   - ../algorithms-data-structures/map-keys-with-an-immutable-consistent-hash-ring.md
 ---
 
-# Assign Bounded Labelled Rows to Deterministic Stratified Folds
+# Assign Labelled Rows to Deterministic Stratified Folds
 
 ## Idea and Problem
 
@@ -31,7 +32,7 @@ collision therefore has deterministic behavior.
 
 ## When to Use
 
-Use this algorithm for bounded, uniquely identified rows when exact
+Use stratified folds for bounded, uniquely identified rows when exact
 reproducibility and simple single-label stratification matter more than
 compatibility with a particular machine-learning framework. It can supply the
 explicit validation ownership expected by a later out-of-fold calculation.
@@ -210,11 +211,8 @@ partition. Changing any row, stratum, seed, fold count, framing version, or
 ordering domain may reassign multiple existing rows; this is not an
 incrementally stable partitioner.
 
-Stratification preserves only bounded single-label counts. It does not prevent
-group, user, temporal, spatial, or feature leakage; optimize multilabel
-balance; enforce a minimum class size; train a model; or score a fold. Decide
-those study-design constraints before treating the result as a valid
-evaluation split.
+Preserving label counts does not keep related observations together. If two rows
+describe the same subject, splitting them across folds may leak information.
 
 ## Related Snippets
 
@@ -222,4 +220,6 @@ evaluation split.
 - [Assemble Out-of-Fold Scores from Explicit Validation Splits](assemble-out-of-fold-scores-from-explicit-validation-splits.md)
 - [Encode Categories with Out-of-Fold Smoothed Target Means](encode-categories-with-out-of-fold-smoothed-target-means.md)
 - [Map Keys with an Immutable Consistent Hash Ring](../algorithms-data-structures/map-keys-with-an-immutable-consistent-hash-ring.md)
+
+[Catalog](../../README.md) / [Machine Learning and Statistics](README.md) / [Sampling and splits](README.md#sampling-and-splits)
 <!-- catalog:related:end -->

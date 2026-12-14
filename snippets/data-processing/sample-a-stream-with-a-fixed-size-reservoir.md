@@ -4,6 +4,7 @@ snippet_type: algorithm
 use_cases:
   - data-transformation
   - resource-management
+tags: [streams-and-batching, reservoir-sampling]
 tested_python:
   - "3.14"
 dependencies: []
@@ -108,15 +109,16 @@ assert (
 
 ## Trade-offs and Limitations
 
-The algorithm still reads all `n` items and performs `O(n)` random draws after
-the reservoir fills, while storing `O(k)` references. Reservoir slot order is
-not source order and is not an independent random permutation. A seeded
-`random.Random` is reproducible but not cryptographically secure. Statistical
-uniformity follows from the algorithm; avoid flaky tests that try to infer it
-from a small number of random runs.
+The algorithm still reads all `n` items and performs `O(n)` random draws after the
+reservoir fills, while storing `O(k)` references. Reservoir slot order is not source
+order and is not an independent random permutation. A seeded `random.Random` is
+reproducible but not cryptographically secure. Sampling is uniform over positions. A
+value that appears several times has several opportunities to enter the reservoir.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Yield Stream Items with Bounded Neighbor Context](yield-stream-items-with-bounded-neighbor-context.md)
+
+[Catalog](../../README.md) / [Data Processing](README.md) / [Streams and batching](README.md#streams-and-batching)
 <!-- catalog:related:end -->

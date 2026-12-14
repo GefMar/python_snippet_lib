@@ -1,9 +1,10 @@
 ---
-title: "Combine a Bounded System of Possibly Non-Coprime Integer Congruences"
+title: "Combine a System of Possibly Non-Coprime Integer Congruences"
 snippet_type: algorithm
 use_cases:
   - data-transformation
   - validation
+tags: [number-theory, chinese-remainder-theorem]
 tested_python:
   - "3.14"
 dependencies: []
@@ -11,7 +12,7 @@ related:
   - ../networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md
 ---
 
-# Combine a Bounded System of Possibly Non-Coprime Integer Congruences
+# Combine a System of Possibly Non-Coprime Integer Congruences
 
 ## Idea and Problem
 
@@ -24,7 +25,7 @@ makes a modular inverse available and produces the next canonical residue.
 
 ## When to Use
 
-Use this algorithm when one bounded in-memory calculation must satisfy several
+Use the generalized Chinese remainder theorem when one bounded in-memory calculation must satisfy several
 periodic integer conditions and the moduli are not guaranteed to be coprime.
 The canonical result is useful for deterministic scheduling calculations,
 cycle alignment, or fixtures that need the first non-negative representative.
@@ -192,12 +193,13 @@ but incompatible system returns `None`, while malformed or over-budget input
 raises an exception. Modulus one is supported explicitly and adds no
 restriction.
 
-The function does not accept inequalities, negative or zero moduli, floating
-or approximate arithmetic, unbounded result spaces, solution enumeration, or
-cryptographic claims.
+The result describes a residue class. To restrict it to a range, intersect that
+arithmetic progression with the bounds.
 
 ## Related Snippets
 
 <!-- catalog:related:start -->
 - [Unwrap One uint32 Serial Around an Explicit Absolute Reference](../networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md)
+
+[Catalog](../../README.md) / [Algorithms and Data Structures](README.md) / [Number theory](README.md#number-theory)
 <!-- catalog:related:end -->
