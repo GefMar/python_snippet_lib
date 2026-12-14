@@ -22,12 +22,12 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 141 |
-| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 80 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 143 |
+| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 81 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 113 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 96 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 97 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
@@ -537,6 +537,7 @@ not edit it by hand.
 | [Count Distinct Active Keys in a Trailing Event Window](snippets/data-processing/count-distinct-active-keys-in-a-trailing-event-window.md) | data-processing | algorithm | data-transformation, observability |
 | [Count Mixed Line Endings Before Normalizing Text](snippets/data-processing/count-mixed-line-endings-before-normalizing-text.md) | data-processing | recipe | parsing, validation |
 | [Count Static Imports Across Bounded Python Notebook Cells](snippets/data-processing/count-static-imports-across-bounded-python-notebook-cells.md) | data-processing | algorithm | data-transformation, parsing, validation |
+| [Count Unordered Label Pairs Once per Record](snippets/data-processing/count-unordered-label-pairs-once-per-record.md) | data-processing | recipe | data-transformation, observability |
 | [Count Working Dates in a Half-Open Range with Explicit Closures](snippets/data-processing/count-working-dates-in-a-half-open-range-with-explicit-closures.md) | data-processing | algorithm | data-transformation, validation |
 | [Decode Bounded Fixed-Width ASCII Records Across Arbitrary Byte Chunks](snippets/data-processing/decode-bounded-fixed-width-ascii-records-across-arbitrary-byte-chunks.md) | data-processing | pattern | data-transformation, parsing, resource-management, validation |
 | [Decode Bounded JSON Lines Across Arbitrary Text Chunks](snippets/data-processing/decode-bounded-json-lines-across-arbitrary-text-chunks.md) | data-processing | pattern | data-transformation, parsing, resource-management, validation |
@@ -628,6 +629,7 @@ not edit it by hand.
 | [Select a CSV Delimiter from an Exact Header](snippets/data-processing/select-a-csv-delimiter-from-an-exact-header.md) | data-processing | recipe | parsing, validation |
 | [Select One Record per Key with an Explicit Ranking Rule](snippets/data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md) | data-processing | algorithm | data-transformation, validation |
 | [Select Preferred Inline Text from a MIME Message](snippets/data-processing/select-preferred-inline-text-from-a-mime-message.md) | data-processing | recipe | interoperability, parsing |
+| [Select the Fewest Contributors to Reach a Target Share](snippets/data-processing/select-the-fewest-contributors-to-reach-a-target-share.md) | data-processing | recipe | data-transformation, resource-management |
 | [Select Top Rows per Group with All Cutoff Ties](snippets/data-processing/select-top-rows-per-group-with-all-cutoff-ties.md) | data-processing | recipe | data-transformation |
 | [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](snippets/data-processing/shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md) | data-processing | algorithm | data-transformation, validation |
 | [Sort by Integer Score with Missing Values Last in Both Directions](snippets/data-processing/sort-by-integer-score-with-missing-values-last-in-both-directions.md) | data-processing | recipe | data-transformation |
@@ -685,6 +687,7 @@ not edit it by hand.
 | [Compute Exact Binary ROC AUC with Tied Integer Scores](snippets/machine-learning-statistics/compute-exact-binary-roc-auc-with-tied-integer-scores.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Compute Exact Fleiss' Kappa from a Bounded Rating-Count Matrix](snippets/machine-learning-statistics/compute-exact-fleiss-kappa-from-a-bounded-rating-count-matrix.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
 | [Compute Exact Full-Window Trailing Medians for Bounded Integers](snippets/machine-learning-statistics/compute-exact-full-window-trailing-medians-for-bounded-integers.md) | machine-learning-statistics | algorithm | data-transformation, performance-optimization, validation |
+| [Compute Exact Group Means Excluding the Current Observation](snippets/machine-learning-statistics/compute-exact-group-means-excluding-the-current-observation.md) | machine-learning-statistics | algorithm | data-transformation |
 | [Compute Exact Jaccard Similarity for Bounded Unique Text-Feature Sets](snippets/machine-learning-statistics/compute-exact-jaccard-similarity-for-bounded-unique-text-feature-sets.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Compute Exact Multiclass Precision, Recall, and F1 with Zero for Undefined Values](snippets/machine-learning-statistics/compute-exact-multiclass-precision-recall-and-f1-with-zero-for-undefined-values.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Compute Exact Nominal Krippendorff's Alpha from Bounded Ratings with Missing Values](snippets/machine-learning-statistics/compute-exact-nominal-krippendorffs-alpha-from-bounded-ratings-with-missing-values.md) | machine-learning-statistics | algorithm | data-transformation, testing, validation |
@@ -730,6 +733,7 @@ not edit it by hand.
 | [Select a Forecast Vector Only When It Beats a Frozen Baseline](snippets/machine-learning-statistics/select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Select the Lower Weighted Median of Bounded Integer Observations](snippets/machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Summarize Paired Benchmark Speedups with a Geometric Mean](snippets/machine-learning-statistics/summarize-paired-benchmark-speedups-with-a-geometric-mean.md) | machine-learning-statistics | recipe | data-transformation, performance-optimization |
+| [Append Complete Gzip Members to a Borrowed Binary Stream](snippets/storage-databases/append-complete-gzip-members-to-a-borrowed-binary-stream.md) | storage-databases | recipe | resource-management, serialization |
 | [Audit a Bounded Transaction Schedule for Conflict Serializability](snippets/storage-databases/audit-a-bounded-transaction-schedule-for-conflict-serializability.md) | storage-databases | algorithm | data-transformation, testing, validation |
 | [Audit Existing SQLite Foreign Key Violations Without Changing Enforcement](snippets/storage-databases/audit-existing-sqlite-foreign-key-violations-without-changing-enforcement.md) | storage-databases | testing-technique | persistence, validation |
 | [Audit One SQLite Table Against an Exact Ordered Column Contract](snippets/storage-databases/audit-one-sqlite-table-against-an-exact-ordered-column-contract.md) | storage-databases | testing-technique | persistence, testing, validation |
@@ -979,6 +983,7 @@ not edit it by hand.
 | [Check a Bounded Complete History for Linearizability Against a Deterministic Model](snippets/testing-tooling/check-a-bounded-complete-history-for-linearizability-against-a-deterministic-model.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
 | [Check a Decorated Call Against Both Public and Wrapper Signatures](snippets/testing-tooling/check-a-decorated-call-against-both-public-and-wrapper-signatures.md) | testing-tooling | testing-technique | testing, validation |
 | [Check Async Fixture Order and Context with Isolated Asyncio Test Case](snippets/testing-tooling/check-async-fixture-order-and-context-with-isolated-asyncio-test-case.md) | testing-tooling | testing-technique | lifecycle-management, testing |
+| [Check POSIX Command Discovery with an Explicit Search Path](snippets/testing-tooling/check-posix-command-discovery-with-an-explicit-search-path.md) | testing-tooling | testing-technique | configuration, testing |
 | [Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid](snippets/testing-tooling/classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Clean Up unittest Fixtures When setUp Fails with enterContext](snippets/testing-tooling/clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md) | testing-tooling | testing-technique | lifecycle-management, resource-management, testing |
 | [Compare a Bounded Text Capture Against a Golden Fixture](snippets/testing-tooling/compare-a-bounded-text-capture-against-a-golden-fixture.md) | testing-tooling | testing-technique | testing, validation |
