@@ -37,6 +37,8 @@ when only the first argument controls dispatch and MRO-based subclass matching
 is useful. Use a static overload or a purpose-built visitor when compile-time
 type checking is the main requirement.
 
+For example, route a single row to a vertical card and a collection of rows to a table. Both handlers use one ordered field specification and the same projection, so they cannot silently disagree on column order.
+
 ## Implementation
 
 ```python
@@ -44,7 +46,6 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from itertools import islice
 from types import MappingProxyType
-
 
 _MAX_REGISTRATIONS = 128
 _MIN_ARITY = 2
@@ -85,9 +86,7 @@ class ExactTypeDispatcher:
         arity: int | None = None
         for registration in provided:
             if type(registration) is not ExactTypeRegistration:
-                raise TypeError(
-                    "every registration must be an ExactTypeRegistration"
-                )
+                raise TypeError("every registration must be an ExactTypeRegistration")
             signature = registration.argument_types
             if type(signature) is not tuple:
                 raise TypeError("argument_types must be a tuple")
@@ -128,10 +127,47 @@ class ExactTypeDispatcher:
             handler = self._handlers[signature]
         except KeyError as error:
             names = ", ".join(item.__name__ for item in signature)
-            raise NoExactTypeMatchError(
-                f"no handler for exact argument types: {names}"
-            ) from error
+            raise NoExactTypeMatchError(f"no handler for exact argument types: {names}") from error
         return handler(*arguments)
+
+
+@dataclass(frozen=True)
+class Layout:
+    fields: tuple[str, ...]
+
+    def __post_init__(self) -> None:
+        if (
+            type(self.fields) is not tuple
+            or not self.fields
+            or not all(type(name) is str and name for name in self.fields)
+        ):
+            raise ValueError("expected named columns")
+        if len(set(self.fields)) != len(self.fields):
+            raise ValueError("duplicate column")
+
+
+@dataclass(frozen=True)
+class Row:
+    cells: tuple[str, ...]
+
+
+def project(layout: Layout, row: Row) -> tuple[tuple[str, str], ...]:
+    if (
+        type(row) is not Row
+        or type(row.cells) is not tuple
+        or not all(type(cell) is str for cell in row.cells)
+    ):
+        raise TypeError("expected a row of text cells")
+    return tuple(zip(layout.fields, row.cells, strict=True))
+
+
+def card(layout: Layout, row: Row) -> tuple[str, ...]:
+    return tuple(f"{name}: {value}" for name, value in project(layout, row))
+
+
+def table(layout: Layout, rows: tuple[Row, ...]) -> tuple[tuple[str, ...], ...]:
+    body = tuple(tuple(value for _, value in project(layout, row)) for row in rows)
+    return (layout.fields, *body)
 ```
 
 ## Example
@@ -158,7 +194,7 @@ dispatcher = ExactTypeDispatcher(
 )
 
 try:
-    dispatcher(type("TextSubclass", (str,), {})('x'), 2)
+    dispatcher(type("TextSubclass", (str,), {})("x"), 2)
 except NoExactTypeMatchError:
     subclass_rejected = True
 else:
@@ -179,6 +215,31 @@ assert (
     subclass_rejected,
     handler_error_preserved,
 ) == ("abab", b"abab", 2, 3, True, True)
+
+render = ExactTypeDispatcher(
+    (
+        ExactTypeRegistration((Layout, Row), card),
+        ExactTypeRegistration((Layout, tuple), table),
+    )
+)
+layout = Layout(("name", "count"))
+row = Row(("pear", "2"))
+assert render(layout, row) == ("name: pear", "count: 2")
+assert render(layout, (row, Row(("lime", "4")))) == (
+    ("name", "count"),
+    ("pear", "2"),
+    ("lime", "4"),
+)
+assert render(layout, ()) == (layout.fields,)
+for wrong in (Row(("pear",)), Row(("pear", "2", "extra"))):
+    for payload in (wrong, (row, wrong)):
+        try:
+            render(layout, payload)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("row width mismatch was hidden")
+assert render(layout, (row,)) == (layout.fields, row.cells)
 ```
 
 ## Trade-offs and Limitations
@@ -193,6 +254,8 @@ protocols, unions, coercions, keyword arguments, and ambiguity resolution. It
 also gives a static type checker only a broad callable result unless the caller
 adds a separate typed facade. Handler exceptions propagate unchanged; only a
 missing registry key becomes `NoExactTypeMatchError`.
+
+Exact dispatch sees the tuple, not the types inside it. The projection checks each row and consumes strict zip completely to reject both shorter and longer records. The table materializes all rows and returns cells, not escaped HTML or aligned terminal text. For only two cases ordinary named functions may be enough.
 
 ## Related Snippets
 
