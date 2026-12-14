@@ -39,6 +39,8 @@ def csv_parts(
         raise ValueError("need a positive byte limit and a header")
 
     def encode(row: tuple[str, ...]) -> bytes:
+        if not isinstance(row, tuple):
+            raise TypeError("expected a tuple of cells")
         if len(row) != len(header) or not all(isinstance(cell, str) for cell in row):
             raise ValueError("expected one string per column")
         text = StringIO(newline="")
