@@ -17,15 +17,15 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 62 |
-| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 63 |
+| [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 257 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
-| [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
+| [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 38 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 145 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 146 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 81 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 114 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 115 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 98 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 48 |
@@ -80,6 +80,7 @@ not edit it by hand.
 | [Pass Constructor-Only Context with dataclasses.InitVar](snippets/python-language/pass-constructor-only-context-with-initvar.md) | python-language | idiom | data-transformation, validation |
 | [Preserve Span Invariants with a Custom Replace Protocol](snippets/python-language/preserve-span-invariants-with-a-custom-replace-protocol.md) | python-language | pattern | data-transformation, interoperability, validation |
 | [Preserve Top-Level Annotated Metadata When Resolving Schema Hints](snippets/python-language/preserve-top-level-annotated-metadata-when-resolving-schema-hints.md) | python-language | recipe | automation, configuration, testing |
+| [Preview a Bounded Prefix and Replay a One-Shot Iterable](snippets/python-language/preview-a-bounded-prefix-and-replay-a-one-shot-iterable.md) | python-language | recipe | data-transformation, resource-management |
 | [Read a Fixed-Width Byte Record with the Index Protocol](snippets/python-language/read-a-fixed-width-byte-record-with-the-index-protocol.md) | python-language | recipe | data-transformation, validation |
 | [Read Direct Generic Base Arguments at Runtime](snippets/python-language/read-direct-generic-base-arguments-at-runtime.md) | python-language | recipe | interoperability, testing |
 | [Read Fixed-Size Blocks with iter() and a Sentinel](snippets/python-language/read-fixed-size-blocks-with-iter-sentinel.md) | python-language | idiom | performance-optimization, resource-management |
@@ -143,6 +144,7 @@ not edit it by hand.
 | [Color a Bounded Simple Undirected Graph Greedily with Deterministic DSATUR](snippets/algorithms-data-structures/color-a-bounded-simple-undirected-graph-greedily-with-deterministic-dsatur.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Combine a Bounded System of Possibly Non-Coprime Integer Congruences](snippets/algorithms-data-structures/combine-a-bounded-system-of-possibly-non-coprime-integer-congruences.md) | algorithms-data-structures | algorithm | data-transformation, validation |
 | [Compile and Match a Bounded Postfix Regular Expression with a Thompson Epsilon-NFA](snippets/algorithms-data-structures/compile-and-match-a-bounded-postfix-regular-expression-with-a-thompson-epsilon-nfa.md) | algorithms-data-structures | algorithm | data-transformation, parsing, validation |
+| [Compress Single-Parent Dependencies into Runnable Chains](snippets/algorithms-data-structures/compress-single-parent-dependencies-into-runnable-chains.md) | algorithms-data-structures | algorithm | performance-optimization, resource-management |
 | [Compute a Bounded Integer Maximum Flow and Canonical Minimum Cut with Edmonds-Karp](snippets/algorithms-data-structures/compute-a-bounded-integer-maximum-flow-and-canonical-minimum-cut-with-edmonds-karp.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Compute a Canonical Convex Hull for Bounded Integer Points](snippets/algorithms-data-structures/compute-a-canonical-convex-hull-for-bounded-integer-points.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
 | [Compute a Distant Linear-Recurrence Term Modulo an Integer by Polynomial Reduction](snippets/algorithms-data-structures/compute-a-distant-linear-recurrence-term-modulo-an-integer-by-polynomial-reduction.md) | algorithms-data-structures | algorithm | data-transformation, performance-optimization, validation |
@@ -435,6 +437,7 @@ not edit it by hand.
 | [Reduce a Serialized Circuit Breaker Through Explicit Events](snippets/reliability-resilience/reduce-a-serialized-circuit-breaker-through-explicit-events.md) | reliability-resilience | pattern | lifecycle-management, retry-recovery, validation |
 | [Reduce Bounded Acknowledgements into Exactly-Once Completions](snippets/reliability-resilience/reduce-bounded-acknowledgements-into-exactly-once-completions.md) | reliability-resilience | algorithm | retry-recovery, validation |
 | [Replay a Frozen Read Outcome for an Exact Access Budget](snippets/reliability-resilience/replay-a-frozen-read-outcome-for-an-exact-access-budget.md) | reliability-resilience | pattern | caching, concurrency-control, retry-recovery |
+| [Require Every Sample to Pass During a Monotonic Window](snippets/reliability-resilience/require-every-sample-to-pass-during-a-monotonic-window.md) | reliability-resilience | recipe | observability, testing |
 | [Resolve a Guarded Retry Decision from Operation and Worker Policies](snippets/reliability-resilience/resolve-a-guarded-retry-decision-from-operation-and-worker-policies.md) | reliability-resilience | algorithm | retry-recovery, validation |
 | [Resolve Incoming Configuration with Last-Known-Good Values](snippets/reliability-resilience/resolve-incoming-configuration-with-last-known-good-values.md) | reliability-resilience | pattern | configuration, validation |
 | [Retry Only Eligible Items in a Bounded Batch](snippets/reliability-resilience/retry-only-eligible-items-in-a-bounded-batch.md) | reliability-resilience | pattern | networking, retry-recovery |
@@ -642,6 +645,7 @@ not edit it by hand.
 | [Split Quoted and Bracketed Log Fields](snippets/data-processing/split-quoted-and-bracketed-log-fields.md) | data-processing | algorithm | data-transformation, parsing |
 | [Stream Count Deltas Between Two Sorted Inventories](snippets/data-processing/stream-count-deltas-between-two-sorted-inventories.md) | data-processing | algorithm | data-transformation, validation |
 | [Stream the Last Record of Each Consecutive Key Run](snippets/data-processing/stream-the-last-record-of-each-consecutive-key-run.md) | data-processing | recipe | data-transformation |
+| [Sum Sorted Streams by Key and Count Contributing Sources](snippets/data-processing/sum-sorted-streams-by-key-and-count-contributing-sources.md) | data-processing | recipe | data-transformation, validation |
 | [Summarize an Irregular Integer Gauge with Expiry](snippets/data-processing/summarize-an-irregular-integer-gauge-with-expiry.md) | data-processing | algorithm | data-transformation, observability |
 | [Track Physical Line Spans for Multiline CSV Records](snippets/data-processing/track-physical-line-spans-for-multiline-csv-records.md) | data-processing | recipe | parsing, validation |
 | [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](snippets/data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md) | data-processing | recipe | data-transformation, validation |
@@ -874,6 +878,7 @@ not edit it by hand.
 | [Keep JSON Number Spellings Distinct from Quoted Text](snippets/configuration-serialization/keep-json-number-spellings-distinct-from-quoted-text.md) | configuration-serialization | recipe | interoperability, parsing |
 | [Load a Bounded Allocation Rule with Marshmallow Cross-Field Validation](snippets/configuration-serialization/load-a-bounded-allocation-rule-with-marshmallow-cross-field-validation.md) | configuration-serialization | integration | configuration, validation |
 | [Load a Bounded Protobuf Descriptor Set in Dependency Order](snippets/configuration-serialization/load-a-bounded-protobuf-descriptor-set-in-dependency-order.md) | configuration-serialization | integration | interoperability, serialization, validation |
+| [Locate Every Occurrence of Repeated Integer IDs in a Document](snippets/configuration-serialization/locate-every-occurrence-of-repeated-integer-ids-in-a-document.md) | configuration-serialization | recipe | data-transformation, validation |
 | [Match a Client Against a Bounded Platform Availability Rule](snippets/configuration-serialization/match-a-client-against-a-bounded-platform-availability-rule.md) | configuration-serialization | recipe | configuration, interoperability, validation |
 | [Match Bounded Relative POSIX Paths with glob.translate](snippets/configuration-serialization/match-bounded-relative-posix-paths-with-glob-translate.md) | configuration-serialization | pattern | configuration, parsing, validation |
 | [Merge Bounded Ordered Nodes with Qualified Tombstones](snippets/configuration-serialization/merge-bounded-ordered-nodes-with-qualified-tombstones.md) | configuration-serialization | algorithm | configuration, data-transformation, validation |
