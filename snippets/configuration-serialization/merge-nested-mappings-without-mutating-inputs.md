@@ -16,19 +16,24 @@ related:
 
 ## Idea and Problem
 
-Recursively merge colliding mappings into new dictionary containers while letting every non-mapping override replace the corresponding base value.
+Merge nested dictionaries without changing either input, replacing lists by default or moving the incoming items to the end.
 
 Top-level `dict.update` replaces a nested mapping completely. A structural
 merge can preserve unspecified nested keys, but it needs explicit collision
-rules. This version recurses only when both values are mappings, clones all
-mapping containers it traverses, and treats every other value as an indivisible
-leaf.
+rules. By default this version recurses only when both values are mappings,
+clones all mapping containers it traverses, and treats every other value as
+an indivisible leaf.
+
+With `append_lists=True`, two colliding lists follow a different rule.
+Remove every item on the left that equals any item on the right, then
+append the entire right list in order, including its duplicates. An empty
+right list clears the field.
 
 ## When to Use
 
 Use this recipe for acyclic configuration-like mappings whose keys are strings
-and whose nested objects follow the same merge rule. It works when lists,
-tuples, scalars, and other leaves should be replaced whole. Use a schema-aware
+and whose nested objects follow the same merge rule. Enable the list option
+for ordered labels whose latest occurrences should come last. Use a schema-aware
 merge when deletion markers, list-by-key behavior, conflict detection, or
 different rules per field are required.
 
@@ -47,30 +52,28 @@ def _copy_mapping_containers(value: object) -> object:
     if not isinstance(value, Mapping):
         return value
     _require_string_keys(value)
-    return {
-        key: _copy_mapping_containers(child)
-        for key, child in value.items()
-    }
+    return {key: _copy_mapping_containers(child) for key, child in value.items()}
 
 
 def merge_nested_mappings(
     base: Mapping[str, object],
     override: Mapping[str, object],
+    *,
+    append_lists: bool = False,
 ) -> dict[str, object]:
     _require_string_keys(base)
     _require_string_keys(override)
 
-    merged = {
-        key: _copy_mapping_containers(value)
-        for key, value in base.items()
-    }
+    merged = {key: _copy_mapping_containers(value) for key, value in base.items()}
     for key, override_value in override.items():
-        if (
-            key in base
-            and isinstance(base[key], Mapping)
-            and isinstance(override_value, Mapping)
-        ):
-            merged[key] = merge_nested_mappings(base[key], override_value)
+        prior = base.get(key)
+        if isinstance(prior, Mapping) and isinstance(override_value, Mapping):
+            merged[key] = merge_nested_mappings(prior, override_value, append_lists=append_lists)
+        elif append_lists and isinstance(prior, list) and isinstance(override_value, list):
+            retained = (
+                [item for item in prior if item not in override_value] if override_value else []
+            )
+            merged[key] = retained + override_value
         else:
             merged[key] = _copy_mapping_containers(override_value)
     return merged
@@ -113,16 +116,28 @@ assert (
     {"nested": {"value": 1}},
     {"kept": 1},
 )
+
+defaults = {"view": {"tags": ["x", "y", "x", "z"]}}
+labels = ["x", "w", "x"]
+changes = {"view": {"tags": labels}}
+assert merge_nested_mappings(defaults, changes)["view"]["tags"] is labels
+combined = merge_nested_mappings(defaults, changes, append_lists=True)
+assert combined["view"]["tags"] == ["y", "z", "x", "w", "x"]
+cleared = merge_nested_mappings(defaults, {"view": {"tags": []}}, append_lists=True)
+assert cleared["view"]["tags"] == []
+assert defaults["view"]["tags"] == ["x", "y", "x", "z"]
+assert labels == ["x", "w", "x"]
 ```
 
 ## Trade-offs and Limitations
 
-Mapping containers become ordinary dictionaries, while non-mapping leaves are
-shared by reference. Mutating a retained list or custom leaf can therefore
-affect an input; copy those values under a domain-specific ownership policy.
-Sequences are replaced rather than combined. Cyclic mappings recurse forever,
-and very deep trees can exceed Python's recursion limit. The helper has no
-deletion, schema validation, provenance, or conflict-resolution semantics.
+Mapping containers become ordinary dictionaries. The list option creates
+a new outer list only when two lists collide. Other leaves and the elements
+inside combined lists remain shared by reference. Equality-based filtering
+supports unhashable items but can require a comparison for every pair
+of elements. It treats equal values such as zero and false alike.
+Tuples are still replaced. Cyclic or very deep mappings can exceed
+Python's recursion limit. No key deletion or schema validation is provided.
 
 ## Related Snippets
 

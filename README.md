@@ -17,15 +17,15 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 63 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 65 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 257 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 38 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 146 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 148 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 81 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 115 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 116 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 98 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 48 |
@@ -69,6 +69,7 @@ not edit it by hand.
 | [Keep Bound-Method Registrations without Retaining Their Owners](snippets/python-language/keep-bound-method-registrations-without-retaining-their-owners.md) | python-language | pattern | lifecycle-management, resource-management |
 | [Keep Exception Handlers Narrow with try/else](snippets/python-language/keep-exception-handlers-narrow-with-try-else.md) | python-language | idiom | parsing, validation |
 | [Keep Stream Ownership When Accepting a Path or an Open Text Stream](snippets/python-language/keep-stream-ownership-when-accepting-a-path-or-an-open-text-stream.md) | python-language | recipe | interoperability, resource-management |
+| [Load a Command Registry on First Explicit Dispatch](snippets/python-language/load-a-command-registry-on-first-explicit-dispatch.md) | python-language | pattern | configuration, resource-management |
 | [Load Bounded Trusted Extension Factories by One Entry Point](snippets/python-language/load-bounded-trusted-extension-factories-by-one-entry-point.md) | python-language | recipe | interoperability, validation |
 | [Load Text Templates from Package Resources](snippets/python-language/load-text-templates-from-package-resources.md) | python-language | recipe | resource-management, validation |
 | [Make a Defensive Copy at a Mutable Input Boundary](snippets/python-language/make-a-defensive-copy-at-a-mutable-input-boundary.md) | python-language | idiom | data-transformation, resource-management |
@@ -78,6 +79,7 @@ not edit it by hand.
 | [Normalize Raw Docstring Indentation with inspect.cleandoc](snippets/python-language/normalize-raw-docstring-indentation-with-inspect-cleandoc.md) | python-language | idiom | data-transformation |
 | [Overwrite a BytesIO Range Without Moving Its Cursor](snippets/python-language/overwrite-a-bytesio-range-without-moving-its-cursor.md) | python-language | recipe | data-transformation, resource-management |
 | [Pass Constructor-Only Context with dataclasses.InitVar](snippets/python-language/pass-constructor-only-context-with-initvar.md) | python-language | idiom | data-transformation, validation |
+| [Patch Nested Dataclasses with Field-Level Write Rules](snippets/python-language/patch-nested-dataclasses-with-field-level-write-rules.md) | python-language | pattern | data-transformation, validation |
 | [Preserve Span Invariants with a Custom Replace Protocol](snippets/python-language/preserve-span-invariants-with-a-custom-replace-protocol.md) | python-language | pattern | data-transformation, interoperability, validation |
 | [Preserve Top-Level Annotated Metadata When Resolving Schema Hints](snippets/python-language/preserve-top-level-annotated-metadata-when-resolving-schema-hints.md) | python-language | recipe | automation, configuration, testing |
 | [Preview a Bounded Prefix and Replay a One-Shot Iterable](snippets/python-language/preview-a-bounded-prefix-and-replay-a-one-shot-iterable.md) | python-language | recipe | data-transformation, resource-management |
@@ -570,6 +572,7 @@ not edit it by hand.
 | [Forward Fill Only Short Missing Runs](snippets/data-processing/forward-fill-only-short-missing-runs.md) | data-processing | recipe | data-transformation, validation |
 | [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](snippets/data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md) | data-processing | algorithm | data-transformation, validation |
 | [Guard Decimal Conversion Against Implicit Binary Floats](snippets/data-processing/guard-decimal-conversion-against-implicit-binary-floats.md) | data-processing | recipe | data-transformation, validation |
+| [Infer Metric Column Types Across Sparse Rows](snippets/data-processing/infer-metric-column-types-across-sparse-rows.md) | data-processing | recipe | data-transformation, validation |
 | [Integrate Regular Rate Samples Across Explicit Time Buckets](snippets/data-processing/integrate-regular-rate-samples-across-explicit-time-buckets.md) | data-processing | algorithm | data-transformation, observability, validation |
 | [Interleave Bounded Finite Tuple Sources Round-Robin Until Exhausted](snippets/data-processing/interleave-bounded-finite-tuple-sources-round-robin-until-exhausted.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
 | [Interpolate Increasing Integer Time-Series Points Exactly](snippets/data-processing/interpolate-increasing-integer-time-series-points-exactly.md) | data-processing | algorithm | data-transformation, validation |
@@ -623,6 +626,7 @@ not edit it by hand.
 | [Report Unicode NFC Collisions Before Importing Keys](snippets/data-processing/report-unicode-nfc-collisions-before-importing-keys.md) | data-processing | recipe | data-transformation, validation |
 | [Reshape Repeated pandas Column Families with Wide-to-Long](snippets/data-processing/reshape-repeated-pandas-column-families-with-wide-to-long.md) | data-processing | integration | data-transformation, interoperability, validation |
 | [Resolve Bounded Overlapping Integer Intervals by Priority into Canonical Winner Spans](snippets/data-processing/resolve-bounded-overlapping-integer-intervals-by-priority-into-canonical-winner-spans.md) | data-processing | algorithm | data-transformation, validation |
+| [Resolve Overlapping Editorial Checks with a Decision and Reason](snippets/data-processing/resolve-overlapping-editorial-checks-with-a-decision-and-reason.md) | data-processing | pattern | data-transformation, validation |
 | [Round Signed Integer Quantities to a Step with Ties to Even](snippets/data-processing/round-signed-integer-quantities-to-a-step-with-ties-to-even.md) | data-processing | recipe | data-transformation |
 | [Route Estimated Work by Ordered Source and Size Rules](snippets/data-processing/route-estimated-work-by-ordered-source-and-size-rules.md) | data-processing | recipe | data-transformation, resource-management, validation |
 | [Route Items by Ordered Text Prefixes](snippets/data-processing/route-items-by-ordered-text-prefixes.md) | data-processing | recipe | data-transformation, validation |
@@ -888,6 +892,7 @@ not edit it by hand.
 | [Normalize a Bounded JSON Copy Before Standard Schema Validation](snippets/configuration-serialization/normalize-a-bounded-json-copy-before-standard-schema-validation.md) | configuration-serialization | integration | configuration, data-transformation, validation |
 | [Normalize Bounded Named Options with Explicit Default Semantics](snippets/configuration-serialization/normalize-bounded-named-options-with-explicit-default-semantics.md) | configuration-serialization | recipe | configuration, data-transformation, validation |
 | [Overlay Explicit CLI Boolean Flags on Loaded Settings](snippets/configuration-serialization/overlay-explicit-cli-boolean-flags-on-loaded-settings.md) | configuration-serialization | recipe | configuration, parsing |
+| [Overlay Typed Sections Without Losing Explicit Empty Values](snippets/configuration-serialization/overlay-typed-sections-without-losing-explicit-empty-values.md) | configuration-serialization | recipe | configuration, data-transformation |
 | [Pack and Restore a Bounded Strictly Increasing Integer Sequence with Elias–Fano](snippets/configuration-serialization/pack-and-restore-a-bounded-strictly-increasing-integer-sequence-with-elias-fano.md) | configuration-serialization | algorithm | data-transformation, serialization, validation |
 | [Pack and Unpack a Bounded Boolean Tuple with Explicit Bit Length](snippets/configuration-serialization/pack-and-unpack-a-bounded-boolean-tuple-with-explicit-bit-length.md) | configuration-serialization | algorithm | interoperability, serialization, validation |
 | [Parse a Bounded Component Options Expression](snippets/configuration-serialization/parse-a-bounded-component-options-expression.md) | configuration-serialization | algorithm | parsing, validation |
