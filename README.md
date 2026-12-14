@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 58 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 59 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 51 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 124 |
-| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 126 |
+| [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 77 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 90 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 91 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 46 |
 
 ### Snippets
@@ -42,6 +42,7 @@ not edit it by hand.
 | [Batch Any Iterable Lazily with itertools.batched](snippets/python-language/batch-any-iterable-lazily-with-itertools-batched.md) | python-language | idiom | data-transformation, resource-management |
 | [Bind Call Arguments and Materialize Defaults from a Signature](snippets/python-language/bind-call-arguments-and-materialize-defaults-from-a-signature.md) | python-language | recipe | data-transformation, testing, validation |
 | [Bind Non-Leading Positional Arguments with functools.Placeholder](snippets/python-language/bind-non-leading-positional-arguments-with-functools-placeholder.md) | python-language | idiom | data-transformation, validation |
+| [Bind Positional Method Options with partialmethod](snippets/python-language/bind-positional-method-options-with-partialmethod.md) | python-language | idiom | configuration |
 | [Build a Read-Only Mapping with Canonical Text Keys](snippets/python-language/build-a-read-only-mapping-with-canonical-text-keys.md) | python-language | recipe | interoperability, validation |
 | [Build an Immutable Slice-Aware Sequence](snippets/python-language/build-an-immutable-slice-aware-sequence.md) | python-language | recipe | data-transformation, interoperability |
 | [Bypass an LRU Cache with a Per-Call Predicate](snippets/python-language/bypass-an-lru-cache-with-a-per-call-predicate.md) | python-language | pattern | caching, performance-optimization |
@@ -544,6 +545,7 @@ not edit it by hand.
 | [Extract Bounded Anchor Targets from HTML with HTMLParser](snippets/data-processing/extract-bounded-anchor-targets-from-html-with-htmlparser.md) | data-processing | recipe | data-transformation, parsing, validation |
 | [Extract Bounded Features with an Explicit Abstention Outcome](snippets/data-processing/extract-bounded-features-with-an-explicit-abstention-outcome.md) | data-processing | algorithm | data-transformation, validation |
 | [Extract Flat XML Records and Detach Processed Elements](snippets/data-processing/extract-flat-xml-records-and-detach-processed-elements.md) | data-processing | recipe | parsing, resource-management |
+| [Extract State Transitions with Two-Threshold Hysteresis](snippets/data-processing/extract-state-transitions-with-two-threshold-hysteresis.md) | data-processing | recipe | data-transformation, observability |
 | [Fan Out Events into Bounded Lookback Windows](snippets/data-processing/fan-out-events-into-bounded-lookback-windows.md) | data-processing | algorithm | data-transformation, resource-management, validation |
 | [Find a Half-Open Time Slice in Sorted Records with bisect](snippets/data-processing/find-a-half-open-time-slice-in-sorted-records-with-bisect.md) | data-processing | recipe | data-transformation |
 | [Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint](snippets/data-processing/find-deterministic-content-defined-boundaries-in-bounded-bytes-with-a-rolling-fingerprint.md) | data-processing | algorithm | caching, data-transformation, performance-optimization |
@@ -591,6 +593,7 @@ not edit it by hand.
 | [Read CSV from a Borrowed Binary Stream Without Closing It](snippets/data-processing/read-csv-from-a-borrowed-binary-stream-without-closing-it.md) | data-processing | recipe | parsing, resource-management |
 | [Reconcile a Bounded Partial Record Under Explicit Field Policies](snippets/data-processing/reconcile-a-bounded-partial-record-under-explicit-field-policies.md) | data-processing | pattern | concurrency-control, data-transformation, validation |
 | [Reject Ambiguous DictReader Headers and Ragged CSV Rows](snippets/data-processing/reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md) | data-processing | recipe | parsing, validation |
+| [Rename Record Keys Simultaneously Without Collisions](snippets/data-processing/rename-record-keys-simultaneously-without-collisions.md) | data-processing | recipe | data-transformation, validation |
 | [Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound](snippets/data-processing/reorder-bounded-out-of-order-timestamped-records-under-a-declared-lateness-bound.md) | data-processing | pattern | data-transformation, resource-management, validation |
 | [Reorder Positional Rows to Match an Exact Header](snippets/data-processing/reorder-positional-rows-to-match-an-exact-header.md) | data-processing | recipe | data-transformation, validation |
 | [Replace Literal Strings in One Leftmost-Longest Pass](snippets/data-processing/replace-literal-strings-in-one-leftmost-longest-pass.md) | data-processing | recipe | data-transformation |
@@ -707,6 +710,7 @@ not edit it by hand.
 | [Score Feature Importances Against Bounded Null Runs](snippets/machine-learning-statistics/score-feature-importances-against-bounded-null-runs.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Select a Forecast Vector Only When It Beats a Frozen Baseline](snippets/machine-learning-statistics/select-a-forecast-vector-only-when-it-beats-a-frozen-baseline.md) | machine-learning-statistics | algorithm | data-transformation, validation |
 | [Select the Lower Weighted Median of Bounded Integer Observations](snippets/machine-learning-statistics/select-the-lower-weighted-median-of-bounded-integer-observations.md) | machine-learning-statistics | algorithm | data-transformation, validation |
+| [Summarize Paired Benchmark Speedups with a Geometric Mean](snippets/machine-learning-statistics/summarize-paired-benchmark-speedups-with-a-geometric-mean.md) | machine-learning-statistics | recipe | data-transformation, performance-optimization |
 | [Audit a Bounded Transaction Schedule for Conflict Serializability](snippets/storage-databases/audit-a-bounded-transaction-schedule-for-conflict-serializability.md) | storage-databases | algorithm | data-transformation, testing, validation |
 | [Audit Existing SQLite Foreign Key Violations Without Changing Enforcement](snippets/storage-databases/audit-existing-sqlite-foreign-key-violations-without-changing-enforcement.md) | storage-databases | testing-technique | persistence, validation |
 | [Audit One SQLite Table Against an Exact Ordered Column Contract](snippets/storage-databases/audit-one-sqlite-table-against-an-exact-ordered-column-contract.md) | storage-databases | testing-technique | persistence, testing, validation |
@@ -948,6 +952,7 @@ not edit it by hand.
 | [Capture Unraisable Exception Types in a Scoped Test](snippets/testing-tooling/capture-unraisable-exception-types-in-a-scoped-test.md) | testing-tooling | testing-technique | lifecycle-management, observability, testing |
 | [Check a Bounded Complete History for Linearizability Against a Deterministic Model](snippets/testing-tooling/check-a-bounded-complete-history-for-linearizability-against-a-deterministic-model.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
 | [Check a Decorated Call Against Both Public and Wrapper Signatures](snippets/testing-tooling/check-a-decorated-call-against-both-public-and-wrapper-signatures.md) | testing-tooling | testing-technique | testing, validation |
+| [Check Async Fixture Order and Context with Isolated Asyncio Test Case](snippets/testing-tooling/check-async-fixture-order-and-context-with-isolated-asyncio-test-case.md) | testing-tooling | testing-technique | lifecycle-management, testing |
 | [Classify Bounded Interactive Python Source as Complete, Incomplete, or Invalid](snippets/testing-tooling/classify-bounded-interactive-python-source-as-complete-incomplete-or-invalid.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Clean Up unittest Fixtures When setUp Fails with enterContext](snippets/testing-tooling/clean-up-unittest-fixtures-when-setup-fails-with-entercontext.md) | testing-tooling | testing-technique | lifecycle-management, resource-management, testing |
 | [Compare a Bounded Text Capture Against a Golden Fixture](snippets/testing-tooling/compare-a-bounded-text-capture-against-a-golden-fixture.md) | testing-tooling | testing-technique | testing, validation |
