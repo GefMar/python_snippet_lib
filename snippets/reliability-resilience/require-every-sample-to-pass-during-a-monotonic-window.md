@@ -51,7 +51,7 @@ def passes_throughout(
     if not isfinite(window) or window < 0 or not isfinite(interval) or interval <= 0:
         raise ValueError("use finite seconds, a nonnegative window and a positive interval")
 
-    start = clock()
+    deadline = clock() + window
     passed = 0
     while True:
         if not check():
@@ -60,11 +60,11 @@ def passes_throughout(
         if progress is not None:
             progress(passed)
 
-        remaining = window - (clock() - start)
+        remaining = deadline - clock()
         if remaining <= 0:
             return True
         sleep(min(interval, remaining))
-        if clock() - start >= window:
+        if clock() >= deadline:
             return True
 ```
 
@@ -109,6 +109,18 @@ assert not passes_throughout(
 )
 assert counts == [1] and timer.delays == [2] and next(depths) == 4
 assert not passes_throughout(lambda: False, window=0, interval=1)
+
+timer = Timeline()
+timer.now = 1.0
+samples = iter([True, True, False])
+assert passes_throughout(
+    lambda: next(samples),
+    window=0.2,
+    interval=0.1,
+    clock=timer.clock,
+    sleep=timer.sleep,
+)
+assert timer.now == 1.2 and next(samples) is False
 ```
 
 ## Trade-offs and Limitations
