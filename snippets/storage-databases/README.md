@@ -8,6 +8,7 @@ determine correctness.
 <!-- catalog:category:start -->
 | Snippet | Type | Use Cases | Problem |
 | --- | --- | --- | --- |
+| [Append Complete Gzip Members to a Borrowed Binary Stream](append-complete-gzip-members-to-a-borrowed-binary-stream.md) | recipe | resource-management, serialization | Append a new batch of compressed bytes without recompressing earlier batches or closing the destination. |
 | [Audit a Bounded Transaction Schedule for Conflict Serializability](audit-a-bounded-transaction-schedule-for-conflict-serializability.md) | algorithm | data-transformation, testing, validation | Derive a transaction precedence graph from a bounded read/write schedule, then either produce a deterministic equivalent serial order or expose one concrete cycle. |
 | [Audit Existing SQLite Foreign Key Violations Without Changing Enforcement](audit-existing-sqlite-foreign-key-violations-without-changing-enforcement.md) | testing-technique | persistence, validation | Find existing foreign key violations in SQLite while preserving the connection's enforcement setting. |
 | [Audit One SQLite Table Against an Exact Ordered Column Contract](audit-one-sqlite-table-against-an-exact-ordered-column-contract.md) | testing-technique | persistence, testing, validation | Compare one live SQLite main-schema table with an explicit ordered lexical column contract without constructing SQL from identifiers or changing the database. |
