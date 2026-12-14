@@ -22,13 +22,13 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 51 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 126 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 129 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 77 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 91 |
-| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 46 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 92 |
+| [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
 
@@ -551,6 +551,7 @@ not edit it by hand.
 | [Find Deterministic Content-Defined Boundaries in Bounded Bytes with a Rolling Fingerprint](snippets/data-processing/find-deterministic-content-defined-boundaries-in-bounded-bytes-with-a-rolling-fingerprint.md) | data-processing | algorithm | caching, data-transformation, performance-optimization |
 | [Find the Largest Drop and Its First Recovery](snippets/data-processing/find-the-largest-drop-and-its-first-recovery.md) | data-processing | algorithm | data-transformation |
 | [Find the Nth Weekday in a Calendar Month](snippets/data-processing/find-the-nth-weekday-in-a-calendar-month.md) | data-processing | recipe | data-transformation |
+| [Flag Keys Seen in the Previous N Records](snippets/data-processing/flag-keys-seen-in-the-previous-n-records.md) | data-processing | recipe | data-transformation, validation |
 | [Forward Fill Only Short Missing Runs](snippets/data-processing/forward-fill-only-short-missing-runs.md) | data-processing | recipe | data-transformation, validation |
 | [Group Items by an Exact Compatibility Signature and Report Unmatched Inputs](snippets/data-processing/group-items-by-an-exact-compatibility-signature-and-report-unmatched-inputs.md) | data-processing | algorithm | data-transformation, validation |
 | [Guard Decimal Conversion Against Implicit Binary Floats](snippets/data-processing/guard-decimal-conversion-against-implicit-binary-floats.md) | data-processing | recipe | data-transformation, validation |
@@ -617,10 +618,12 @@ not edit it by hand.
 | [Sort by Integer Score with Missing Values Last in Both Directions](snippets/data-processing/sort-by-integer-score-with-missing-values-last-in-both-directions.md) | data-processing | recipe | data-transformation |
 | [Split a Half-Open Date Range into Clipped ISO Weeks](snippets/data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md) | data-processing | algorithm | data-transformation, validation |
 | [Split a Tick Interval Across Fixed-Width Buckets](snippets/data-processing/split-a-tick-interval-across-fixed-width-buckets.md) | data-processing | recipe | data-transformation, observability |
+| [Split Byte Chunks on an Exact Multibyte Separator](snippets/data-processing/split-byte-chunks-on-an-exact-multibyte-separator.md) | data-processing | recipe | data-transformation, parsing |
 | [Split Quoted and Bracketed Log Fields](snippets/data-processing/split-quoted-and-bracketed-log-fields.md) | data-processing | algorithm | data-transformation, parsing |
 | [Stream Count Deltas Between Two Sorted Inventories](snippets/data-processing/stream-count-deltas-between-two-sorted-inventories.md) | data-processing | algorithm | data-transformation, validation |
 | [Stream the Last Record of Each Consecutive Key Run](snippets/data-processing/stream-the-last-record-of-each-consecutive-key-run.md) | data-processing | recipe | data-transformation |
 | [Summarize an Irregular Integer Gauge with Expiry](snippets/data-processing/summarize-an-irregular-integer-gauge-with-expiry.md) | data-processing | algorithm | data-transformation, observability |
+| [Track Physical Line Spans for Multiline CSV Records](snippets/data-processing/track-physical-line-spans-for-multiline-csv-records.md) | data-processing | recipe | parsing, validation |
 | [Transpose Bounded Ragged Exact-String Rows with None for Missing Cells](snippets/data-processing/transpose-bounded-ragged-exact-string-rows-with-none-for-missing-cells.md) | data-processing | recipe | data-transformation, validation |
 | [Try an Optional Text Header Without Consuming a Mismatch](snippets/data-processing/try-an-optional-text-header-without-consuming-a-mismatch.md) | data-processing | recipe | data-transformation, parsing |
 | [Validate and Expand a Bounded Image Variant Specification](snippets/data-processing/validate-and-expand-a-bounded-image-variant-specification.md) | data-processing | algorithm | data-transformation, resource-management, validation |
@@ -988,6 +991,7 @@ not edit it by hand.
 | [Inspect Bounded Named Class Attributes Without Invoking Descriptors](snippets/testing-tooling/inspect-bounded-named-class-attributes-without-invoking-descriptors.md) | testing-tooling | testing-technique | automation, testing, validation |
 | [Invalidate Cached ABC Eligibility After Virtual Subclass Registration](snippets/testing-tooling/invalidate-cached-abc-eligibility-after-virtual-subclass-registration.md) | testing-tooling | testing-technique | caching, interoperability, testing |
 | [Inventory Live Function Dependencies by Binding Scope](snippets/testing-tooling/inventory-live-function-dependencies-by-binding-scope.md) | testing-tooling | testing-technique | automation, testing, validation |
+| [Inventory Python Type Ignore Comments Without Matching String Literals](snippets/testing-tooling/inventory-python-type-ignore-comments-without-matching-string-literals.md) | testing-tooling | recipe | testing, validation |
 | [Keep Repeated Tokens in Matching Blocks with SequenceMatcher](snippets/testing-tooling/keep-repeated-tokens-in-matching-blocks-with-sequence-matcher.md) | testing-tooling | testing-technique | data-transformation, testing |
 | [Locate the Innermost Failing Expression as UTF-8 Byte Columns](snippets/testing-tooling/locate-the-innermost-failing-expression-as-utf-8-byte-columns.md) | testing-tooling | testing-technique | observability, testing |
 | [Parse a Bounded Debugger Function Listing into Canonical Source Locations](snippets/testing-tooling/parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md) | testing-tooling | testing-technique | parsing, testing, validation |
@@ -1046,6 +1050,7 @@ not edit it by hand.
 | [Find Repeated Handlers on a Logger Propagation Path](snippets/observability-operations/find-repeated-handlers-on-a-logger-propagation-path.md) | observability-operations | recipe | observability |
 | [Format Log Records as JSON with Explicit Extra Fields](snippets/observability-operations/format-log-records-as-json-with-explicit-extra-fields.md) | observability-operations | recipe | observability, serialization |
 | [Group Metric Samples by Their Exact Label-Key Shape](snippets/observability-operations/group-metric-samples-by-their-exact-label-key-shape.md) | observability-operations | algorithm | data-transformation, observability, validation |
+| [Isolate Cached Exception Text Between Log Formatters](snippets/observability-operations/isolate-cached-exception-text-between-log-formatters.md) | observability-operations | recipe | observability |
 | [Locate an Exact Quantile Rank in Bounded Fixed-Bucket Counts](snippets/observability-operations/locate-an-exact-quantile-rank-in-bounded-fixed-bucket-counts.md) | observability-operations | algorithm | data-transformation, observability, validation |
 | [Measure and Freeze Elapsed Time in a Context](snippets/observability-operations/measure-and-freeze-elapsed-time-in-a-context.md) | observability-operations | idiom | observability, performance-optimization |
 | [Measure Cache Hit Ratios from Monotonic Counter Snapshots](snippets/observability-operations/measure-cache-hit-ratios-from-monotonic-counter-snapshots.md) | observability-operations | algorithm | observability, validation |
