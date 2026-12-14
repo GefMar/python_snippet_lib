@@ -23,7 +23,9 @@ Extract metadata and canonical raw little-endian PCM frame bytes from one bounde
 
 The helper validates channel, sample-width, sample-rate, frame-count, and exact
 payload budgets before one bounded read. The returned frames remain interleaved
-encoded bytes: they are not decoded numeric samples.
+encoded bytes: they are not decoded numeric samples. For a paced consumer,
+offer the first block immediately and schedule each later block by the number
+of complete frames preceding it, including any time the consumer already spent.
 
 ## When to Use
 
@@ -41,7 +43,9 @@ audio recording contains.
 
 ```python
 import sys
+import time
 import wave
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from io import BytesIO
 
@@ -89,43 +93,27 @@ def extract_pcm_wav(data: bytes) -> PcmWav:
             frame_count = reader.getnframes()
 
             if reader.getcomptype() != "NONE":
-                raise PcmWavError(
-                    "WAV must contain uncompressed PCM"
-                )
+                raise PcmWavError("WAV must contain uncompressed PCM")
             if channels not in {1, 2}:
-                raise PcmWavError(
-                    "channel count is outside the supported profile"
-                )
+                raise PcmWavError("channel count is outside the supported profile")
             if not 1 <= sample_width <= 4:
-                raise PcmWavError(
-                    "sample width is outside the supported profile"
-                )
+                raise PcmWavError("sample width is outside the supported profile")
             if not 1 <= frame_rate <= _MAX_FRAME_RATE:
-                raise PcmWavError(
-                    "frame rate is outside the supported profile"
-                )
+                raise PcmWavError("frame rate is outside the supported profile")
             if not 0 <= frame_count <= _MAX_FRAMES:
-                raise PcmWavError(
-                    "frame count exceeds the supported profile"
-                )
+                raise PcmWavError("frame count exceeds the supported profile")
 
             expected_bytes = channels * sample_width * frame_count
             if expected_bytes > _MAX_FRAME_BYTES:
-                raise PcmWavError(
-                    "PCM payload exceeds the byte limit"
-                )
+                raise PcmWavError("PCM payload exceeds the byte limit")
             frames = reader.readframes(frame_count + 1)
     except PcmWavError:
         raise
-    except (wave.Error, EOFError, RuntimeError, ValueError):
-        raise PcmWavError(
-            "data is not a supported bounded PCM WAV"
-        ) from None
+    except wave.Error, EOFError, RuntimeError, ValueError:
+        raise PcmWavError("data is not a supported bounded PCM WAV") from None
 
     if len(frames) != expected_bytes:
-        raise PcmWavError(
-            "PCM frame data is truncated or partial"
-        )
+        raise PcmWavError("PCM frame data is truncated or partial")
     if sys.byteorder == "big" and sample_width > 1:
         frames = _reverse_sample_bytes(frames, sample_width)
 
@@ -136,6 +124,25 @@ def extract_pcm_wav(data: bytes) -> PcmWav:
         frame_count=frame_count,
         frames=frames,
     )
+
+
+def paced_pcm(
+    pcm: PcmWav,
+    frames_per_block: int,
+    *,
+    clock: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Iterator[bytes]:
+    """Offer whole frames from an extracted WAV at nominal block start times."""
+    if type(frames_per_block) is not int or frames_per_block <= 0:
+        raise ValueError("frames_per_block must be a positive integer")
+    stride = pcm.channels * pcm.sample_width
+    start = clock()
+    for offset in range(0, pcm.frame_count, frames_per_block):
+        wait = start + offset / pcm.frame_rate - clock()
+        if wait > 0:
+            sleep(wait)
+        yield pcm.frames[offset * stride : (offset + frames_per_block) * stride]
 ```
 
 ## Example
@@ -165,9 +172,7 @@ payload = build_pcm_wav(
     frames=samples,
 )
 decoded = extract_pcm_wav(payload)
-with_trailing_bytes = extract_pcm_wav(
-    payload + b"ignored trailing bytes"
-)
+with_trailing_bytes = extract_pcm_wav(payload + b"ignored trailing bytes")
 empty = extract_pcm_wav(
     build_pcm_wav(
         channels=1,
@@ -225,6 +230,25 @@ assert (
     == b"\x02\x01\x04\x03"
     and rejected == 4
 )
+
+
+class PlaybackClock:
+    def __init__(self) -> None:
+        self.now = 0.0
+        self.waits: list[float] = []
+
+    def sleep(self, seconds: float) -> None:
+        self.waits.append(seconds)
+        self.now += seconds
+
+
+timer = PlaybackClock()
+blocks = paced_pcm(decoded, 2, clock=lambda: timer.now, sleep=timer.sleep)
+assert next(blocks) == samples[:4]
+assert timer.waits == []
+timer.now += 1 / 8_000
+assert list(blocks) == [samples[4:]]
+assert timer.waits == [1 / 8_000]
 ```
 
 ## Trade-offs and Limitations
@@ -244,7 +268,13 @@ only when the tested standard library reports compression type `NONE`.
 Unknown ancillary chunks and bytes after the data chunk are deliberately
 ignored inside the bounded capture. The function therefore does not validate
 the whole RIFF container, infer a channel mask, decode sample values, verify
-audio semantics, or provide a streaming interface.
+audio semantics, or parse a live stream.
+
+`paced_pcm` assumes a validated result and keeps the full recording in memory.
+Each block starts at a frame boundary, so channels stay together. The final
+block may be shorter and exhaustion never waits for playback to finish.
+A late consumer gets overdue blocks immediately. This schedule uses monotonic
+seconds, not a real-time audio clock, and does not guarantee precise playback.
 
 ## Related Snippets
 

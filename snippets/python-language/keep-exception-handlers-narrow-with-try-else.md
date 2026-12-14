@@ -29,9 +29,17 @@ contract. Keep both the `try` suite and the caught exception type narrow. Plain
 straight-line code after `except` may be clearer when the success path is very
 short or the team is unfamiliar with this form.
 
+When a synchronous operation has an acceptable fallback, keep the same
+boundary: catch only selected failures from the call itself. Notify a
+required error handler before returning the fallback. If the handler
+fails, its caller needs to know.
+
 ## Implementation
 
 ```python
+from collections.abc import Callable
+
+
 class InvalidProbability(ValueError):
     pass
 
@@ -45,6 +53,25 @@ def parse_probability(text: str) -> float:
         if not 0.0 <= probability <= 1.0:
             raise InvalidProbability("probability must be between zero and one")
         return probability
+
+
+def with_fallback[T, E: Exception](
+    operation: Callable[[], T],
+    *,
+    expected: tuple[type[E], ...],
+    fallback: T,
+    on_error: Callable[[E], None],
+) -> T:
+    if not isinstance(expected, tuple) or not expected:
+        raise ValueError("specify at least one exception type")
+    for kind in expected:
+        if not isinstance(kind, type) or not issubclass(kind, Exception) or kind is Exception:
+            raise TypeError("select specific Exception subclasses")
+    try:
+        return operation()
+    except expected as error:
+        on_error(error)
+        return fallback
 ```
 
 ## Example
@@ -75,6 +102,49 @@ assert (
     True,
     True,
 )
+
+reported: list[InvalidProbability] = []
+for raw, wanted in (("0", 0.0), ("bad", 0.5)):
+    value = with_fallback(
+        lambda raw=raw: parse_probability(raw),
+        expected=(InvalidProbability,),
+        fallback=0.5,
+        on_error=reported.append,
+    )
+    assert value == wanted
+assert len(reported) == 1 and type(reported[0].__cause__) is ValueError
+
+try:
+    with_fallback(
+        lambda: float("bad"),
+        expected=(InvalidProbability,),
+        fallback=0.5,
+        on_error=reported.append,
+    )
+except ValueError as unexpected:
+    assert type(unexpected) is ValueError and len(reported) == 1
+else:
+    raise AssertionError("an unrelated failure must propagate")
+
+
+def reject_report(error: InvalidProbability) -> None:
+    raise InvalidProbability("report refused") from error
+
+
+try:
+    with_fallback(
+        lambda: parse_probability("2"),
+        expected=(InvalidProbability,),
+        fallback=0.5,
+        on_error=reject_report,
+    )
+except InvalidProbability as failure:
+    assert str(failure) == "report refused"
+    original = failure.__cause__
+else:
+    raise AssertionError("a failed handler must not produce the fallback")
+
+assert isinstance(original, InvalidProbability)
 ```
 
 ## Trade-offs and Limitations
@@ -85,6 +155,14 @@ unrelated defects. An `else` clause also does not run after `return`, `break`,
 or `continue` leaves the `try` suite. If the success-only work does not benefit
 from a visually explicit branch, placing it after the complete `try/except`
 statement provides the same narrow-handler boundary.
+
+`with_fallback` accepts specific exception classes and also matches
+their subclasses. Unlisted failures propagate without notifying the
+handler. An exception raised by the handler escapes even if it matches
+the same tuple. The fallback is a precomputed value, not a factory;
+it cannot distinguish recovery from a genuine result of equal value.
+The helper does not await coroutines or catch errors deferred until
+iteration.
 
 ## Related Snippets
 

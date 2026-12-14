@@ -38,13 +38,13 @@ that have already parsed and bounded their inputs. Put guaranteed cleanup in a
 separate context manager around the whole call; response callbacks run only
 after the terminal has returned a valid response.
 
+For a read that is safe to replay, wrap the transport inside the terminal. Retry only a designated transient failure and only once. Apply status policy and body parsing after that retry boundary. The outer runner still invokes the terminal exactly once.
+
 ## Implementation
 
 ```python
 from collections.abc import Callable
-from dataclasses import dataclass
-from typing import TypeAlias
-
+from dataclasses import dataclass, replace
 
 _MAX_LAYERS = 16
 _MAX_METHOD_LENGTH = 16
@@ -57,7 +57,7 @@ _TOKEN_CHARACTERS = frozenset(
     "!#$%&'*+-.^_`|~0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 )
 
-HeaderBlock: TypeAlias = tuple[tuple[str, str], ...]
+type HeaderBlock = tuple[tuple[str, str], ...]
 
 
 class HttpValueError(ValueError):
@@ -79,9 +79,9 @@ class HttpResponse:
     body: bytes
 
 
-RequestTransform: TypeAlias = Callable[[HttpRequest], HttpRequest]
-ResponseTransform: TypeAlias = Callable[[HttpResponse], HttpResponse]
-TerminalHandler: TypeAlias = Callable[[HttpRequest], HttpResponse]
+type RequestTransform = Callable[[HttpRequest], HttpRequest]
+type ResponseTransform = Callable[[HttpResponse], HttpResponse]
+type TerminalHandler = Callable[[HttpRequest], HttpResponse]
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,9 +124,7 @@ def _validate_headers(headers: object, *, owner: str) -> None:
         if len(value) > _MAX_HEADER_VALUE_LENGTH:
             raise HttpValueError(f"{owner} header {index} value is too long")
         if any(not 0x20 <= ord(character) <= 0x7E for character in value):
-            raise HttpValueError(
-                f"{owner} header {index} value must contain only printable ASCII"
-            )
+            raise HttpValueError(f"{owner} header {index} value must contain only printable ASCII")
         normalized_name = name.lower()
         if normalized_name in seen_names:
             raise HttpValueError(f"{owner} header names must be unique ignoring case")
@@ -209,14 +207,36 @@ def run_http_layers(
     for layer in reversed(layers):
         current_response = _validate_response(layer.after(current_response))
     return current_response
+
+
+class TransientReadError(Exception):
+    pass
+
+
+def read_terminal(send: TerminalHandler, parse: Callable[[bytes], str]) -> TerminalHandler:
+    def read(current: HttpRequest) -> HttpResponse:
+        if current.method != "GET" or current.body:
+            raise HttpValueError("expected a bodyless GET")
+        try:
+            raw = send(current)
+        except TransientReadError:
+            raw = send(current)
+        response = _validate_response(raw)
+        if response.status == 204:
+            return HttpResponse(204, (("X-Outcome", "warning"),), b"")
+        if response.status != 200:
+            raise HttpValueError(f"unexpected status {response.status}")
+        text = parse(response.body).strip()
+        if not text:
+            raise HttpValueError("empty result")
+        return HttpResponse(200, (("X-Outcome", "success"),), text.encode("utf-8"))
+
+    return read
 ```
 
 ## Example
 
 ```python
-from dataclasses import replace
-
-
 trace = []
 terminal_requests = []
 
@@ -225,7 +245,7 @@ def outer_before(request: HttpRequest) -> HttpRequest:
     trace.append("outer:before")
     return replace(
         request,
-        headers=request.headers + (("X-Flow", "request"),),
+        headers=(*request.headers, ("X-Flow", "request")),
     )
 
 
@@ -249,7 +269,7 @@ def outer_after(response: HttpResponse) -> HttpResponse:
     trace.append("outer:after")
     return replace(
         response,
-        headers=response.headers + (("X-Flow", "response"),),
+        headers=(*response.headers, ("X-Flow", "response")),
     )
 
 
@@ -334,7 +354,7 @@ structure_rejections = 0
 for candidate_layers in structure_cases:
     try:
         run_http_layers(request, candidate_layers, quiet_handler)
-    except (TypeError, HttpValueError):
+    except TypeError, HttpValueError:
         structure_rejections += 1
 
 
@@ -497,6 +517,63 @@ assert (
     ],
     True,
 )
+
+events: list[str] = []
+responses = iter([None, b" answer ", b" second "])
+
+
+def read_once(current: HttpRequest) -> HttpResponse:
+    events.append("send")
+    payload = next(responses)
+    if payload is None:
+        raise TransientReadError
+    return HttpResponse(200, (), payload)
+
+
+def parse_text(body: bytes) -> str:
+    events.append("parse")
+    return body.decode("utf-8")
+
+
+query = HttpRequest("GET", "/item", (), b"")
+observed = (HttpLayer("audit", tracing_before(events, "audit"), tracing_after(events, "audit")),)
+assert run_http_layers(query, observed, read_terminal(read_once, parse_text)) == HttpResponse(
+    200, (("X-Outcome", "success"),), b"answer"
+)
+assert events == ["audit:before", "send", "send", "parse", "audit:after"]
+
+events.clear()
+assert run_http_layers(query, (), read_terminal(direct_handler, parse_text)).headers == (
+    ("X-Outcome", "warning"),
+)
+assert events == []
+
+
+def refused(current: HttpRequest) -> HttpResponse:
+    events.append("refused")
+    return HttpResponse(403, (), b"")
+
+
+try:
+    run_http_layers(query, (), read_terminal(refused, parse_text))
+except HttpValueError:
+    assert events == ["refused"]
+else:
+    raise AssertionError("unexpected status accepted")
+
+
+def broken_parser(body: bytes) -> str:
+    events.append("bad parse")
+    raise TransientReadError
+
+
+try:
+    run_http_layers(query, (), read_terminal(read_once, broken_parser))
+except TransientReadError:
+    pass
+else:
+    raise AssertionError("parser error lost")
+assert events == ["refused", "send", "bad parse"]
 ```
 
 ## Trade-offs and Limitations
@@ -517,6 +594,8 @@ execution, retry or redirect policy, cookies, caching, authentication, timeout,
 cancellation, rollback, close operation, or resource ownership. It also does
 not inspect callable signatures or recursively freeze state captured by trusted
 callbacks.
+
+The optional terminal uses a local policy: 200 requires nonblank text, 204 is a warning and all other statuses fail. It returns a new representation without forwarding stale headers. The transport must own timeouts and cleanup, and the caller must know that the read is safe to repeat. HTTP status, validation, parsing and transformation failures never trigger a retry.
 
 ## Related Snippets
 
