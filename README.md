@@ -19,15 +19,15 @@ not edit it by hand.
 | --- | --- | ---: |
 | [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 65 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 257 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 55 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 58 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 40 |
-| [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 67 |
+| [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 68 |
 | [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 149 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 83 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 84 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 118 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 99 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 100 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 48 |
 
 ### Snippets
@@ -368,10 +368,12 @@ not edit it by hand.
 | [Drain Bounded asyncio Queue Work with Graceful Shutdown](snippets/concurrency-lifecycle/drain-bounded-asyncio-queue-work-with-graceful-shutdown.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Drain Bounded Deferred Writes Outside the Queue Lock](snippets/concurrency-lifecycle/drain-bounded-deferred-writes-outside-the-queue-lock.md) | concurrency-lifecycle | pattern | concurrency-control, networking, resource-management |
 | [Elect One Final Releaser from Bounded Named Leases](snippets/concurrency-lifecycle/elect-one-final-releaser-from-bounded-named-leases.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
+| [Exchange One Framed JSON RPC over a Duplex Pipe](snippets/concurrency-lifecycle/exchange-one-framed-json-rpc-over-a-duplex-pipe.md) | concurrency-lifecycle | integration | interoperability, lifecycle-management, serialization |
 | [Fan Out Periodic Keyed Jobs Without Overlapping In-Flight Work](snippets/concurrency-lifecycle/fan-out-periodic-keyed-jobs-without-overlapping-in-flight-work.md) | concurrency-lifecycle | pattern | automation, concurrency-control, lifecycle-management |
 | [Gather Async Results with Bounded Concurrency](snippets/concurrency-lifecycle/gather-async-results-with-bounded-concurrency.md) | concurrency-lifecycle | recipe | concurrency-control, resource-management |
 | [Guard an Async Resource with Explicit Lifecycle States](snippets/concurrency-lifecycle/guard-an-async-resource-with-explicit-lifecycle-states.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Guard Readers with a Writer-Priority Read-Write Lock](snippets/concurrency-lifecycle/guard-readers-with-a-writer-priority-read-write-lock.md) | concurrency-lifecycle | pattern | concurrency-control, resource-management |
+| [Hand a Bounded Upload Snapshot to an Application Task Group](snippets/concurrency-lifecycle/hand-a-bounded-upload-snapshot-to-an-application-task-group.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Initialize One Shared Resource Lazily with Serialized Retries](snippets/concurrency-lifecycle/initialize-one-shared-resource-lazily-with-serialized-retries.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, retry-recovery |
 | [Isolate asyncio Completion Callbacks from Request Context](snippets/concurrency-lifecycle/isolate-asyncio-completion-callbacks-from-request-context.md) | concurrency-lifecycle | recipe | concurrency-control, observability |
 | [Keep Expected Item Failures Local in an asyncio TaskGroup](snippets/concurrency-lifecycle/keep-expected-item-failures-local-in-an-asyncio-taskgroup.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management |
@@ -390,6 +392,7 @@ not edit it by hand.
 | [Restore Thread-Local State Between Jobs on a Reused Worker](snippets/concurrency-lifecycle/restore-thread-local-state-between-jobs-on-a-reused-worker.md) | concurrency-lifecycle | recipe | concurrency-control, lifecycle-management |
 | [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](snippets/concurrency-lifecycle/reuse-one-pending-future-across-non-cancelling-poll-timeouts.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Reuse One Scratch Buffer per Thread Pool Worker](snippets/concurrency-lifecycle/reuse-one-scratch-buffer-per-thread-pool-worker.md) | concurrency-lifecycle | recipe | concurrency-control, resource-management |
+| [Run a Trusted Command in a Fresh Directory and Collect Required Files](snippets/concurrency-lifecycle/run-a-trusted-command-in-a-fresh-directory-and-collect-required-files.md) | concurrency-lifecycle | integration | automation, lifecycle-management, resource-management |
 | [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](snippets/concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md) | concurrency-lifecycle | pattern | automation, concurrency-control, lifecycle-management |
 | [Run Bounded Thread Work by Priority and Submission Order](snippets/concurrency-lifecycle/run-bounded-thread-work-by-priority-and-submission-order.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Run Bounded Weighted Jobs Under Shared Process Capacity](snippets/concurrency-lifecycle/run-bounded-weighted-jobs-under-shared-process-capacity.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
@@ -512,6 +515,7 @@ not edit it by hand.
 | [Render One Bounded Set-Cookie Field from Explicit Attributes](snippets/networking-protocols/render-one-bounded-set-cookie-field-from-explicit-attributes.md) | networking-protocols | recipe | interoperability, networking, validation |
 | [Resume a Bounded HTTP Byte Stream with Validated Range Responses](snippets/networking-protocols/resume-a-bounded-http-byte-stream-with-validated-range-responses.md) | networking-protocols | integration | networking, resource-management, retry-recovery, validation |
 | [Run Ordered HTTP Request and Response Layers Around One Handler](snippets/networking-protocols/run-ordered-http-request-and-response-layers-around-one-handler.md) | networking-protocols | pattern | data-transformation, networking, validation |
+| [Set Default Timeouts and Limit Status Retries in a Requests Session](snippets/networking-protocols/set-default-timeouts-and-limit-status-retries-in-a-requests-session.md) | networking-protocols | integration | configuration, networking |
 | [Split One Bounded IPFIX v10 Message into Raw Set Envelopes](snippets/networking-protocols/split-one-bounded-ipfix-v10-message-into-raw-set-envelopes.md) | networking-protocols | recipe | interoperability, networking, parsing, validation |
 | [Subtract a Bounded Disjoint CIDR Exclusion Set from One Parent Network](snippets/networking-protocols/subtract-a-bounded-disjoint-cidr-exclusion-set-from-one-parent-network.md) | networking-protocols | algorithm | data-transformation, networking, validation |
 | [Unwrap One uint32 Serial Around an Explicit Absolute Reference](snippets/networking-protocols/unwrap-one-uint32-serial-around-an-explicit-absolute-reference.md) | networking-protocols | algorithm | interoperability, networking, validation |
@@ -828,6 +832,7 @@ not edit it by hand.
 | [Split a Half-Open UTC Range Across Ordered Storage Tiers](snippets/storage-databases/split-a-half-open-utc-range-across-ordered-storage-tiers.md) | storage-databases | algorithm | data-transformation, persistence, validation |
 | [Spool a Bounded Byte Iterable into a Scoped Seekable Temporary File](snippets/storage-databases/spool-a-bounded-byte-iterable-into-a-scoped-seekable-temporary-file.md) | storage-databases | recipe | data-transformation, performance-optimization, resource-management |
 | [Store Bytes by Their Content Digest](snippets/storage-databases/store-bytes-by-their-content-digest.md) | storage-databases | recipe | caching, persistence |
+| [Stream PostgreSQL COPY into Staging and Upsert Newer Revisions](snippets/storage-databases/stream-postgresql-copy-into-staging-and-upsert-newer-revisions.md) | storage-databases | integration | data-transformation, persistence |
 | [Suggest One-to-One File Content Matches Between Removed and Added Paths](snippets/storage-databases/suggest-one-to-one-file-content-matches-between-removed-and-added-paths.md) | storage-databases | recipe | automation, persistence, validation |
 | [Sum Only Earlier Timestamp Groups in SQLite](snippets/storage-databases/sum-only-earlier-timestamp-groups-in-sqlite.md) | storage-databases | recipe | data-transformation, persistence |
 | [Validate a Bounded Chunk Manifest Before a Conditional Version Switch](snippets/storage-databases/validate-a-bounded-chunk-manifest-before-a-conditional-version-switch.md) | storage-databases | pattern | concurrency-control, persistence, validation |
@@ -1053,6 +1058,7 @@ not edit it by hand.
 | [Parse a Bounded Debugger Function Listing into Canonical Source Locations](snippets/testing-tooling/parse-a-bounded-debugger-function-listing-into-canonical-source-locations.md) | testing-tooling | testing-technique | parsing, testing, validation |
 | [Parse a Bounded Space-Indented Test Outline into Leaf Paths](snippets/testing-tooling/parse-a-bounded-space-indented-test-outline-into-leaf-paths.md) | testing-tooling | algorithm | parsing, testing, validation |
 | [Patch a Real Property with PropertyMock and Restore It on Error](snippets/testing-tooling/patch-a-real-property-with-propertymock-and-restore-it-on-error.md) | testing-tooling | testing-technique | lifecycle-management, testing |
+| [Preview a Small Stored ZIP Site on an Ephemeral Loopback Port](snippets/testing-tooling/preview-a-small-stored-zip-site-on-an-ephemeral-loopback-port.md) | testing-tooling | testing-technique | resource-management, testing, validation |
 | [Profile One Synchronous Workload and Read Call Counts](snippets/testing-tooling/profile-one-synchronous-workload-and-read-call-counts.md) | testing-tooling | testing-technique | observability, performance-optimization, testing |
 | [Prune Named Generated Subtrees with Top-Down Path.walk](snippets/testing-tooling/prune-named-generated-subtrees-with-top-down-path-walk.md) | testing-tooling | recipe | automation, testing |
 | [Refresh a Cached Path.info Classification After Replacing an Entry](snippets/testing-tooling/refresh-a-cached-path-info-classification-after-replacing-an-entry.md) | testing-tooling | testing-technique | testing, validation |
