@@ -20,7 +20,7 @@ related:
 Preview a tiny static site over real HTTP without extracting its files or reserving a fixed port.
 
 Validate the entire ZIP and load its accepted text files before
-binding a listener. Map exact URL paths to bytes in memory. Bind
+binding a listener. Map parsed request paths to bytes in memory. Bind
 only to IPv4 loopback on port zero and read the assigned port from
 the server itself.
 
@@ -173,8 +173,9 @@ visible to that reader, not the entire binary layout. It never writes
 archive paths to disk.
 
 Use the numeric loopback address and assigned port in the URL.
-Only GET is implemented. No query stripping or percent decoding is
-performed. The server handles one request at a time; even with an
+Only GET is implemented. The HTTP handler collapses multiple leading
+slashes before lookup. It does not strip queries or decode percent
+escapes. The server handles one request at a time; even with an
 idle timeout a slow client can delay shutdown. Local processes can
 read the site. This is neither a sandbox for hostile pages nor a
 production web server.
