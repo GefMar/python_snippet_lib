@@ -26,12 +26,15 @@ A stale, reordered, or unfamiliar completion history must not be treated as prog
 
 Use this algorithm when a caller already has a canonical ordered plan and a separately loaded completion record. Stage identifiers must be stable conservative ASCII tokens, and changing the order or inserting an earlier stage must deliberately invalidate an old record. Handle plan-version migration outside this function.
 
+To execute a single stage, also require an explicit ready signal for the exact next identifier. Paused and running are both nonterminal, but neither grants permission to start work.
+
 ## Implementation
 
 ```python
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-
+from enum import Enum, auto
 
 _MAX_STAGES = 256
 _MAX_STAGE_ID_BYTES = 64
@@ -67,17 +70,13 @@ def _validate_stage_ids(
         if type(stage_id) is not str:
             raise TypeError(f"{name}[{index}] must be an exact string")
         if _STAGE_ID_PATTERN.fullmatch(stage_id) is None:
-            raise ValueError(
-                f"{name}[{index}] must be a 1-{_MAX_STAGE_ID_BYTES} byte ASCII token"
-            )
+            raise ValueError(f"{name}[{index}] must be a 1-{_MAX_STAGE_ID_BYTES} byte ASCII token")
         if stage_id in seen:
             raise ValueError(f"{name} contains duplicate identifier {stage_id!r}")
 
         total_bytes += len(stage_id.encode("ascii"))
         if total_bytes > _MAX_STAGE_ID_BYTES_PER_TUPLE:
-            raise ValueError(
-                f"{name} identifiers exceed {_MAX_STAGE_ID_BYTES_PER_TUPLE} bytes"
-            )
+            raise ValueError(f"{name} identifiers exceed {_MAX_STAGE_ID_BYTES_PER_TUPLE} bytes")
 
         seen.add(stage_id)
         validated.append(stage_id)
@@ -112,6 +111,30 @@ def plan_remaining_stages(
         remaining=remaining,
         next_stage=next_stage,
     )
+
+
+class StageState(Enum):
+    READY = auto()
+    PAUSED = auto()
+    RUNNING = auto()
+    FAILED = auto()
+
+
+def advance_once(
+    stages: tuple[str, ...],
+    completed: tuple[str, ...],
+    *,
+    target: str,
+    state: StageState,
+    execute: Callable[[str], None],
+) -> StageResumeDecision:
+    plan = plan_remaining_stages(stages, completed)
+    if type(target) is not str or plan.next_stage != target:
+        raise ValueError("the signal does not identify the next stage")
+    if state is not StageState.READY:
+        raise ValueError("stage is not ready")
+    execute(target)
+    return plan_remaining_stages(stages, (*completed, target))
 ```
 
 ## Example
@@ -127,11 +150,33 @@ assert decision == StageResumeDecision(
     remaining=("publish",),
     next_stage="publish",
 )
+
+workflow = ("read", "render", "store")
+started: list[str] = []
+for target, state in (
+    ("render", StageState.PAUSED),
+    ("render", StageState.RUNNING),
+    ("store", StageState.READY),
+):
+    try:
+        advance_once(workflow, ("read",), target=target, state=state, execute=started.append)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid signal accepted")
+assert started == []
+advanced = advance_once(
+    workflow, ("read",), target="render", state=StageState.READY, execute=started.append
+)
+assert started == ["render"]
+assert advanced == StageResumeDecision(("read", "render"), ("store",), "store")
 ```
 
 ## Trade-offs and Limitations
 
 Validation is linear in the number of stages and materializes bounded tuples and sets. Any change before the recorded prefix intentionally rejects that history; systems that evolve plans need an explicit versioning and migration policy. The decision does not prove that completed stages produced valid artifacts or that future actions are idempotent. It performs no persistence, retries, callbacks, concurrency control, or I/O.
+
+The optional executor treats normal return as completion. A callback failure propagates without returning new progress or undoing effects. The caller must supply a current signal. A local status check cannot prevent another worker from claiming the same stage: use an atomic claim for shared work.
 
 ## Related Snippets
 

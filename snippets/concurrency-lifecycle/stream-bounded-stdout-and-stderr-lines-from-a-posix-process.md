@@ -39,19 +39,22 @@ selector invariants themselves are the subject. Use an async subprocess API
 inside an event loop, and a dedicated process supervisor for process groups,
 services, interactive terminals, or descendant management.
 
+For a command with a JSON result, build a tuple of arguments, drain both streams through successful exit and only then decode stdout. Keep user text in a separate argument, never in the program source.
+
 ## Implementation
 
 ```python
+import json
 import math
 import os
 import selectors
 import signal
+import sys
 import time
 from collections import deque
 from dataclasses import dataclass
 from types import TracebackType
 from typing import Literal, Self
-
 
 _MAX_ARGUMENTS = 64
 _MAX_ARGUMENT_BYTES = 64 * 1024
@@ -300,7 +303,7 @@ class PosixProcessLines:
         if self._selector is not None:
             try:
                 self._selector.unregister(descriptor)
-            except (KeyError, ValueError):
+            except KeyError, ValueError:
                 pass
         os.close(descriptor)
         buffer = self._buffers[stream]
@@ -329,9 +332,7 @@ class PosixProcessLines:
 
     def _finish_after_eof(self) -> None:
         if not self._wait_until(self._deadline):
-            raise ProcessStreamTimeoutError(
-                "the process did not exit before the deadline"
-            )
+            raise ProcessStreamTimeoutError("the process did not exit before the deadline")
         self._completed = True
         self._close_selector()
         self._closed = True
@@ -382,9 +383,7 @@ class PosixProcessLines:
             while True:
                 remaining = self._deadline - time.monotonic()
                 if remaining <= 0.0:
-                    raise ProcessStreamTimeoutError(
-                        "the process stream deadline was reached"
-                    )
+                    raise ProcessStreamTimeoutError("the process stream deadline was reached")
                 if self._pending:
                     return self._pending.popleft()
                 if not self._open_fds:
@@ -417,9 +416,7 @@ class PosixProcessLines:
             try:
                 self.close()
             except BaseException as cleanup_error:
-                primary_error.add_note(
-                    f"process cleanup also failed: {cleanup_error!r}"
-                )
+                primary_error.add_note(f"process cleanup also failed: {cleanup_error!r}")
             raise
 
     def close(self) -> None:
@@ -445,19 +442,35 @@ class PosixProcessLines:
                 raise
             if exc is not None:
                 exc.add_note(f"process cleanup also failed: {cleanup_error!r}")
+
+
+def label_command(label: str) -> tuple[str, ...]:
+    program = "import json, sys; print(json.dumps({'label': sys.argv[1]}))"
+    return (sys.executable, "-I", "-S", "-c", program, label)
+
+
+def successful_json(argv: tuple[str, ...]) -> object:
+    stream = PosixProcessLines(
+        argv, timeout=3.0, max_lines=128, max_line_bytes=8192, max_total_bytes=65536
+    )
+    output = bytearray()
+    with stream:
+        for line in stream:
+            if line.stream == "stdout":
+                output.extend(line.data)
+                if line.ended_with_newline:
+                    output.append(10)
+    try:
+        return json.loads(output.decode("utf-8"))
+    except ValueError, RecursionError:
+        pass
+    raise PosixProcessError("expected a UTF-8 JSON result")
 ```
 
 ## Example
 
 ```python
-import sys
-
-
-program = (
-    "import os; "
-    "os.write(1, b'out-1\\npartial'); "
-    "os.write(2, b'err-1\\n')"
-)
+program = "import os; os.write(1, b'out-1\\npartial'); os.write(2, b'err-1\\n')"
 stream = PosixProcessLines(
     (sys.executable, "-I", "-S", "-c", program),
     timeout=2.0,
@@ -468,16 +481,8 @@ stream = PosixProcessLines(
 with stream:
     lines = list(stream)
 
-stdout_lines = [
-    (line.data, line.ended_with_newline)
-    for line in lines
-    if line.stream == "stdout"
-]
-stderr_lines = [
-    (line.data, line.ended_with_newline)
-    for line in lines
-    if line.stream == "stderr"
-]
+stdout_lines = [(line.data, line.ended_with_newline) for line in lines if line.stream == "stdout"]
+stderr_lines = [(line.data, line.ended_with_newline) for line in lines if line.stream == "stderr"]
 
 failing = PosixProcessLines(
     (sys.executable, "-I", "-S", "-c", "raise SystemExit(3)"),
@@ -494,11 +499,7 @@ except ProcessExitError as error:
 else:
     failing_returncode = 0
 
-slow_program = (
-    "import os, time; "
-    "os.write(1, b'ready\\n'); "
-    "time.sleep(5)"
-)
+slow_program = "import os, time; os.write(1, b'ready\\n'); time.sleep(5)"
 early = PosixProcessLines(
     (sys.executable, "-I", "-S", "-c", slow_program),
     timeout=2.0,
@@ -526,6 +527,22 @@ assert (
     ProcessLine("stdout", b"ready", True),
     True,
 )
+
+label = 'two words "quoted"'
+assert successful_json(label_command(label)) == {"label": label}
+invalid_program = "print('private text')"
+for code in (3, 0):
+    argv = (sys.executable, "-I", "-S", "-c", invalid_program + f"; raise SystemExit({code})")
+    try:
+        successful_json(argv)
+    except ProcessExitError as error:
+        assert code == 3 and error.returncode == 3
+        assert "private text" not in str(error)
+    except PosixProcessError as error:
+        assert code == 0 and str(error) == "expected a UTF-8 JSON result"
+    else:
+        raise AssertionError("invalid result was accepted")
+assert successful_json((sys.executable, "-I", "-S", "-c", "print('[1,'); print('2]')")) == [1, 2]
 ```
 
 ## Trade-offs and Limitations
@@ -556,6 +573,8 @@ after `SIGKILL` can still be delayed by the operating system. Only the direct
 child is owned; commands that daemonize or leave descendants, process groups,
 signal forwarding, terminal emulation, encoding, and callbacks remain outside
 this snippet.
+
+The JSON adapter buffers bounded stdout, including line breaks, and discards stderr. A nonzero exit takes precedence over parsing if the stream stayed within its limits. Parser diagnostics omit the original text. The standard JSON decoder accepts duplicate names and nonfinite numbers by default; validate the result separately. Avoid secrets in arguments and output.
 
 ## Related Snippets
 
