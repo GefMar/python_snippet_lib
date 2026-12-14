@@ -17,14 +17,14 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 57 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 58 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 50 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 51 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 122 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 124 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 82 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 76 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 77 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 90 |
@@ -80,6 +80,7 @@ not edit it by hand.
 | [Read Direct Generic Base Arguments at Runtime](snippets/python-language/read-direct-generic-base-arguments-at-runtime.md) | python-language | recipe | interoperability, testing |
 | [Read Fixed-Size Blocks with iter() and a Sentinel](snippets/python-language/read-fixed-size-blocks-with-iter-sentinel.md) | python-language | idiom | performance-optimization, resource-management |
 | [Recompute Abstract Methods After Installing Implementations with a Class Decorator](snippets/python-language/recompute-abstract-methods-after-installing-implementations-with-a-class-decorator.md) | python-language | recipe | interoperability, testing |
+| [Render Cyclic Objects Without Recursive Repr Failures](snippets/python-language/render-cyclic-objects-without-recursive-repr-failures.md) | python-language | idiom | observability |
 | [Report Multiple Invalid Options in One ExceptionGroup](snippets/python-language/report-multiple-invalid-options-in-one-exceptiongroup.md) | python-language | recipe | configuration, validation |
 | [Return NotImplemented for Unsupported Rich Comparisons](snippets/python-language/return-notimplemented-for-unsupported-rich-comparisons.md) | python-language | idiom | interoperability, validation |
 | [Reuse Live Objects by Exact String Key with WeakValueDictionary](snippets/python-language/reuse-live-objects-by-exact-string-key-with-weakvaluedictionary.md) | python-language | pattern | caching, resource-management, validation |
@@ -397,6 +398,7 @@ not edit it by hand.
 | [Track Bounded Causal Order with Immutable Vector Clocks](snippets/concurrency-lifecycle/track-bounded-causal-order-with-immutable-vector-clocks.md) | concurrency-lifecycle | algorithm | concurrency-control, data-transformation, validation |
 | [Track Current and Peak Scoped Work with a Synchronized Counter](snippets/concurrency-lifecycle/track-current-and-peak-scoped-work-with-a-synchronized-counter.md) | concurrency-lifecycle | pattern | concurrency-control, observability, resource-management |
 | [Transfer Bounded Synchronous Cleanup Ownership with ExitStack Pop All](snippets/concurrency-lifecycle/transfer-bounded-synchronous-cleanup-ownership-with-exitstack-pop-all.md) | concurrency-lifecycle | pattern | lifecycle-management, resource-management, validation |
+| [Wait for a Newer Snapshot with an asyncio Condition](snippets/concurrency-lifecycle/wait-for-a-newer-snapshot-with-an-asyncio-condition.md) | concurrency-lifecycle | recipe | concurrency-control |
 | [Adjust a Bounded Batch Size from Processing Time](snippets/reliability-resilience/adjust-a-bounded-batch-size-from-processing-time.md) | reliability-resilience | algorithm | performance-optimization, resource-management |
 | [Assign Stable Schedule Slots with a Digest](snippets/reliability-resilience/assign-stable-schedule-slots-with-a-digest.md) | reliability-resilience | algorithm | performance-optimization, resource-management |
 | [Cache Exact String Keys and Byte Values Under Entry and Content-Byte LRU Caps](snippets/reliability-resilience/cache-exact-string-keys-and-byte-values-under-entry-and-content-byte-lru-caps.md) | reliability-resilience | pattern | caching, resource-management, validation |
@@ -537,6 +539,7 @@ not edit it by hand.
 | [Encode Nullable Labels with Stable First-Seen Codes](snippets/data-processing/encode-nullable-labels-with-stable-first-seen-codes.md) | data-processing | recipe | data-transformation, serialization |
 | [Enforce a Many-to-One pandas Left-Merge Contract](snippets/data-processing/enforce-a-many-to-one-pandas-left-merge-contract.md) | data-processing | integration | data-transformation, interoperability, validation |
 | [Expand and Merge Bounded Structured Key Pairs with Stable Deduplication](snippets/data-processing/expand-and-merge-bounded-structured-key-pairs-with-stable-deduplication.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
+| [Expand Dotted Text Fields Without Overwriting Parent Values](snippets/data-processing/expand-dotted-text-fields-without-overwriting-parent-values.md) | data-processing | recipe | data-transformation, validation |
 | [Extract a Finite 2D Bounding Box from Bounded WKB](snippets/data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md) | data-processing | integration | data-transformation, parsing, validation |
 | [Extract Bounded Anchor Targets from HTML with HTMLParser](snippets/data-processing/extract-bounded-anchor-targets-from-html-with-htmlparser.md) | data-processing | recipe | data-transformation, parsing, validation |
 | [Extract Bounded Features with an Explicit Abstention Outcome](snippets/data-processing/extract-bounded-features-with-an-explicit-abstention-outcome.md) | data-processing | algorithm | data-transformation, validation |
@@ -606,6 +609,7 @@ not edit it by hand.
 | [Select a CSV Delimiter from an Exact Header](snippets/data-processing/select-a-csv-delimiter-from-an-exact-header.md) | data-processing | recipe | parsing, validation |
 | [Select One Record per Key with an Explicit Ranking Rule](snippets/data-processing/select-one-record-per-key-with-an-explicit-ranking-rule.md) | data-processing | algorithm | data-transformation, validation |
 | [Select Preferred Inline Text from a MIME Message](snippets/data-processing/select-preferred-inline-text-from-a-mime-message.md) | data-processing | recipe | interoperability, parsing |
+| [Select Top Rows per Group with All Cutoff Ties](snippets/data-processing/select-top-rows-per-group-with-all-cutoff-ties.md) | data-processing | recipe | data-transformation |
 | [Shift an Exact Date by Whole Calendar Months with Explicit Day Overflow](snippets/data-processing/shift-an-exact-date-by-whole-calendar-months-with-explicit-day-overflow.md) | data-processing | algorithm | data-transformation, validation |
 | [Sort by Integer Score with Missing Values Last in Both Directions](snippets/data-processing/sort-by-integer-score-with-missing-values-last-in-both-directions.md) | data-processing | recipe | data-transformation |
 | [Split a Half-Open Date Range into Clipped ISO Weeks](snippets/data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md) | data-processing | algorithm | data-transformation, validation |
@@ -710,6 +714,7 @@ not edit it by hand.
 | [Build a Bounded File Manifest with Internal Symlink Aliases](snippets/storage-databases/build-a-bounded-file-manifest-with-internal-symlink-aliases.md) | storage-databases | recipe | persistence, resource-management, validation |
 | [Build and Apply a Deterministic Mapping Delta](snippets/storage-databases/build-and-apply-a-deterministic-mapping-delta.md) | storage-databases | algorithm | data-transformation, persistence |
 | [Check Whether a Generated File Is Older Than Its Inputs](snippets/storage-databases/check-whether-a-generated-file-is-older-than-its-inputs.md) | storage-databases | recipe | automation, caching, validation |
+| [Claim the Oldest Pending SQLite Job in One Statement](snippets/storage-databases/claim-the-oldest-pending-sqlite-job-in-one-statement.md) | storage-databases | recipe | concurrency-control, persistence |
 | [Clone a Bounded In-Memory SQLite Fixture with Connection.backup](snippets/storage-databases/clone-a-bounded-in-memory-sqlite-fixture-with-connection-backup.md) | storage-databases | recipe | persistence, resource-management, testing, validation |
 | [Combine zlib CRC-32 Values for Concatenated Byte Segments](snippets/storage-databases/combine-zlib-crc-32-values-for-concatenated-byte-segments.md) | storage-databases | algorithm | data-transformation, persistence, validation |
 | [Commit One SQLite Item Mutation and Its Checkpoint Atomically](snippets/storage-databases/commit-one-sqlite-item-mutation-and-its-checkpoint-atomically.md) | storage-databases | pattern | persistence, retry-recovery |
