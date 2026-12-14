@@ -17,17 +17,17 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 60 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 61 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 134 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 137 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 78 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 112 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 93 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 94 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
@@ -50,6 +50,7 @@ not edit it by hand.
 | [Cache One Zero-Argument Method Result per Weakly Referenced Instance](snippets/python-language/cache-one-zero-argument-method-result-per-weakly-referenced-instance.md) | python-language | pattern | caching, resource-management |
 | [Check a Bounded Abstract Call Shape Against a Signature Without Invocation](snippets/python-language/check-a-bounded-abstract-call-shape-against-a-signature-without-invocation.md) | python-language | recipe | automation, testing, validation |
 | [Collect Decorated Methods in Class Definition Order](snippets/python-language/collect-decorated-methods-in-class-definition-order.md) | python-language | pattern | automation, configuration |
+| [Compute a Relative Path Between Absolute POSIX Paths Without IO](snippets/python-language/compute-a-relative-path-between-absolute-posix-paths-without-io.md) | python-language | recipe | interoperability |
 | [Compute C3 Linearizations for a Bounded Indexed Class Hierarchy](snippets/python-language/compute-c3-linearizations-for-a-bounded-indexed-class-hierarchy.md) | python-language | algorithm | automation, testing, validation |
 | [Deep Copy Related Roots with One Shared Object Graph](snippets/python-language/deep-copy-related-roots-with-one-shared-object-graph.md) | python-language | idiom | data-transformation |
 | [Dispatch Instance Methods on the First Payload Argument](snippets/python-language/dispatch-instance-methods-on-the-first-payload-argument.md) | python-language | idiom | data-transformation |
@@ -529,6 +530,7 @@ not edit it by hand.
 | [Compare Ordered Integer Time-Series Snapshots with Explicit Tolerance](snippets/data-processing/compare-ordered-integer-time-series-snapshots-with-explicit-tolerance.md) | data-processing | algorithm | data-transformation, validation |
 | [Compute Linearly Weighted Moving Averages in One Pass](snippets/data-processing/compute-linearly-weighted-moving-averages-in-one-pass.md) | data-processing | recipe | data-transformation, performance-optimization |
 | [Convert Aware Datetimes to Exact Unix Microseconds](snippets/data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md) | data-processing | recipe | data-transformation, serialization |
+| [Convert Integer Deltas While Rounding Every Running Total](snippets/data-processing/convert-integer-deltas-while-rounding-every-running-total.md) | data-processing | recipe | data-transformation, interoperability |
 | [Count Changed Positions Between Two Run-Length Encoded Sequences](snippets/data-processing/count-changed-positions-between-two-run-length-encoded-sequences.md) | data-processing | algorithm | data-transformation, validation |
 | [Count Distinct Active Keys in a Trailing Event Window](snippets/data-processing/count-distinct-active-keys-in-a-trailing-event-window.md) | data-processing | algorithm | data-transformation, observability |
 | [Count Mixed Line Endings Before Normalizing Text](snippets/data-processing/count-mixed-line-endings-before-normalizing-text.md) | data-processing | recipe | parsing, validation |
@@ -587,6 +589,7 @@ not edit it by hand.
 | [Normalize Optional CSV Columns in a Single Pass](snippets/data-processing/normalize-optional-csv-columns-in-a-single-pass.md) | data-processing | recipe | data-transformation, parsing, validation |
 | [Overlay Aligned Time Series at the Finest Step](snippets/data-processing/overlay-aligned-time-series-at-the-finest-step.md) | data-processing | algorithm | data-transformation, validation |
 | [Pair Repeated Keys by Occurrence Across Two Extracts](snippets/data-processing/pair-repeated-keys-by-occurrence-across-two-extracts.md) | data-processing | recipe | data-transformation, validation |
+| [Parse Page Selections into Merged Half-Open Spans](snippets/data-processing/parse-page-selections-into-merged-half-open-spans.md) | data-processing | recipe | parsing, validation |
 | [Parse Pipe-Delimited Tables with Continuation Rows](snippets/data-processing/parse-pipe-delimited-tables-with-continuation-rows.md) | data-processing | algorithm | data-transformation, parsing |
 | [Partition Strictly Increasing Integer Timestamps into Idle-Gap Sessions](snippets/data-processing/partition-strictly-increasing-integer-timestamps-into-idle-gap-sessions.md) | data-processing | algorithm | data-transformation, validation |
 | [Pivot Bounded Coordinate Records into a Closed Rectangular Table with Collision Evidence](snippets/data-processing/pivot-bounded-coordinate-records-into-a-closed-rectangular-table-with-collision-evidence.md) | data-processing | algorithm | data-transformation, validation |
@@ -626,6 +629,7 @@ not edit it by hand.
 | [Split a Half-Open Date Range into Clipped ISO Weeks](snippets/data-processing/split-a-half-open-date-range-into-clipped-iso-weeks.md) | data-processing | algorithm | data-transformation, validation |
 | [Split a Tick Interval Across Fixed-Width Buckets](snippets/data-processing/split-a-tick-interval-across-fixed-width-buckets.md) | data-processing | recipe | data-transformation, observability |
 | [Split Byte Chunks on an Exact Multibyte Separator](snippets/data-processing/split-byte-chunks-on-an-exact-multibyte-separator.md) | data-processing | recipe | data-transformation, parsing |
+| [Split CSV into Standalone Parts by Exact UTF-8 Size](snippets/data-processing/split-csv-into-standalone-parts-by-exact-utf-8-size.md) | data-processing | recipe | data-transformation, serialization |
 | [Split Quoted and Bracketed Log Fields](snippets/data-processing/split-quoted-and-bracketed-log-fields.md) | data-processing | algorithm | data-transformation, parsing |
 | [Stream Count Deltas Between Two Sorted Inventories](snippets/data-processing/stream-count-deltas-between-two-sorted-inventories.md) | data-processing | algorithm | data-transformation, validation |
 | [Stream the Last Record of Each Consecutive Key Run](snippets/data-processing/stream-the-last-record-of-each-consecutive-key-run.md) | data-processing | recipe | data-transformation |
@@ -962,6 +966,7 @@ not edit it by hand.
 | [Capture Executed Lines for One Code Object with sys.monitoring](snippets/testing-tooling/capture-executed-lines-for-one-code-object-with-sys-monitoring.md) | testing-tooling | testing-technique | observability, testing |
 | [Capture Mutable Mock Arguments at Call Time](snippets/testing-tooling/capture-mutable-mock-arguments-at-call-time.md) | testing-tooling | testing-technique | testing, validation |
 | [Capture Syntax Warnings Without Executing Python Source](snippets/testing-tooling/capture-syntax-warnings-without-executing-python-source.md) | testing-tooling | testing-technique | testing, validation |
+| [Capture Uncaught Worker Errors with a Scoped Thread Hook](snippets/testing-tooling/capture-uncaught-worker-errors-with-a-scoped-thread-hook.md) | testing-tooling | testing-technique | concurrency-control, testing |
 | [Capture Unraisable Exception Types in a Scoped Test](snippets/testing-tooling/capture-unraisable-exception-types-in-a-scoped-test.md) | testing-tooling | testing-technique | lifecycle-management, observability, testing |
 | [Check a Bounded Complete History for Linearizability Against a Deterministic Model](snippets/testing-tooling/check-a-bounded-complete-history-for-linearizability-against-a-deterministic-model.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
 | [Check a Decorated Call Against Both Public and Wrapper Signatures](snippets/testing-tooling/check-a-decorated-call-against-both-public-and-wrapper-signatures.md) | testing-tooling | testing-technique | testing, validation |
