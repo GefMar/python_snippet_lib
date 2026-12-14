@@ -32,15 +32,16 @@ arbitrary chunks and the caller needs strict UTF-8 text only after the entire
 stream succeeds. Empty input and empty chunks are valid, and a UTF-8 byte-order
 mark is retained as the `\ufeff` character rather than removed.
 
-Use a streaming text consumer when decoded prefixes must be processed before
-the source ends. Define framing separately when several logical documents share
-one byte stream, and apply normalization or application parsing only after this
-decoding boundary.
+Use `codecs.iterdecode` directly when a consumer can process text before
+the source ends and can tolerate a later failure. The example contrasts
+these two error boundaries. Define framing separately when several logical
+documents share one byte stream, and apply normalization or application
+parsing only after this decoding boundary.
 
 ## Implementation
 
 ```python
-from codecs import getincrementaldecoder
+from codecs import getincrementaldecoder, iterdecode
 
 _MAX_CHUNKS = 4_096
 _MAX_CHUNK_BYTES = 65_536
@@ -102,6 +103,21 @@ assert (text, decode_strict_utf8_chunks(()), incomplete_rejected) == (
     "",
     True,
 )
+
+assert "".join(iterdecode(iter(chunks), "utf-8", errors="strict")) == text
+
+source = iter([b"paid: \xe2", b"\x82\xac", b"\xf0\x9f"])
+parts = iterdecode(source, "utf-8", errors="strict")
+assert next(parts) == "paid: "
+assert next(parts) == "\u20ac"
+try:
+    next(parts)
+except UnicodeDecodeError as error:
+    rejected_tail = error.object[error.start : error.end]
+else:
+    raise AssertionError("expected an incomplete final character")
+
+assert rejected_tail == b"\xf0\x9f"
 ```
 
 ## Trade-offs and Limitations
@@ -111,12 +127,19 @@ The decoded fragments and final joined string use bounded memory proportional
 to the admitted stream. Input chunks already exist in memory, and joining can
 temporarily retain both the fragments and the completed string.
 
-The function raises `StrictUtf8StreamError` before returning any text when a
+The tuple decoder raises `StrictUtf8StreamError` before returning any text when a
 chunk is malformed, but it is a one-shot in-memory operation rather than a
 transactional external write. It deliberately does not report byte offsets,
 replace malformed data, remove a byte-order mark, normalize Unicode, count
 grapheme clusters, frame documents, or stream partial text. Exact tuples and
 exact `bytes` keep coercion and mutable-buffer behavior outside the contract.
+
+The lazy alternative applies none of the tuple decoder's size checks.
+Enforce limits upstream. One request for more text can read several
+chunks. A malformed sequence can raise `UnicodeDecodeError` immediately
+upon reaching it, while a truncated final character is detected only
+when the decoder reaches end of input. Stopping early can miss that
+error. Text already delivered cannot be recalled.
 
 ## Related Snippets
 
