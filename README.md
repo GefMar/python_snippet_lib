@@ -19,15 +19,15 @@ not edit it by hand.
 | --- | --- | ---: |
 | [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 65 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 257 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 54 |
-| [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 39 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 55 |
+| [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 40 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 67 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 148 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 149 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 84 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 81 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 116 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 98 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 99 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 48 |
 
 ### Snippets
@@ -405,6 +405,7 @@ not edit it by hand.
 | [Stop a Polling Worker Cooperatively with an Event](snippets/concurrency-lifecycle/stop-a-polling-worker-cooperatively-with-an-event.md) | concurrency-lifecycle | pattern | concurrency-control, resource-management |
 | [Stream Bounded stdout and stderr Lines from a POSIX Process](snippets/concurrency-lifecycle/stream-bounded-stdout-and-stderr-lines-from-a-posix-process.md) | concurrency-lifecycle | integration | automation, concurrency-control, lifecycle-management, resource-management |
 | [Submit a Callable with a Snapshot of the Current Context](snippets/concurrency-lifecycle/submit-a-callable-with-a-snapshot-of-the-current-context.md) | concurrency-lifecycle | recipe | concurrency-control, interoperability, observability |
+| [Supervise Heartbeats Against a Changing Monotonic Deadline](snippets/concurrency-lifecycle/supervise-heartbeats-against-a-changing-monotonic-deadline.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, observability |
 | [Tighten One asyncio Deadline After Reading a Work Budget](snippets/concurrency-lifecycle/tighten-one-asyncio-deadline-after-reading-a-work-budget.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management |
 | [Track Bounded Causal Order with Immutable Vector Clocks](snippets/concurrency-lifecycle/track-bounded-causal-order-with-immutable-vector-clocks.md) | concurrency-lifecycle | algorithm | concurrency-control, data-transformation, validation |
 | [Track Current and Peak Scoped Work with a Synchronized Counter](snippets/concurrency-lifecycle/track-current-and-peak-scoped-work-with-a-synchronized-counter.md) | concurrency-lifecycle | pattern | concurrency-control, observability, resource-management |
@@ -412,6 +413,7 @@ not edit it by hand.
 | [Wait for a Newer Snapshot with an asyncio Condition](snippets/concurrency-lifecycle/wait-for-a-newer-snapshot-with-an-asyncio-condition.md) | concurrency-lifecycle | recipe | concurrency-control |
 | [Adjust a Bounded Batch Size from Processing Time](snippets/reliability-resilience/adjust-a-bounded-batch-size-from-processing-time.md) | reliability-resilience | algorithm | performance-optimization, resource-management |
 | [Assign Stable Schedule Slots with a Digest](snippets/reliability-resilience/assign-stable-schedule-slots-with-a-digest.md) | reliability-resilience | algorithm | performance-optimization, resource-management |
+| [Build a Send Context Only When the Snapshot Is Missing or Stale](snippets/reliability-resilience/build-a-send-context-only-when-the-snapshot-is-missing-or-stale.md) | reliability-resilience | recipe | caching, lifecycle-management |
 | [Cache Exact String Keys and Byte Values Under Entry and Content-Byte LRU Caps](snippets/reliability-resilience/cache-exact-string-keys-and-byte-values-under-entry-and-content-byte-lru-caps.md) | reliability-resilience | pattern | caching, resource-management, validation |
 | [Cache Values with a Monotonic TTL and Early Jitter](snippets/reliability-resilience/cache-values-with-a-monotonic-ttl-and-early-jitter.md) | reliability-resilience | recipe | caching, resource-management |
 | [Classify an Owner-Scoped Heartbeat Lease Snapshot](snippets/reliability-resilience/classify-an-owner-scoped-heartbeat-lease-snapshot.md) | reliability-resilience | algorithm | concurrency-control, lifecycle-management, retry-recovery, validation |
@@ -539,6 +541,7 @@ not edit it by hand.
 | [Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage](snippets/data-processing/co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md) | data-processing | algorithm | data-transformation, validation |
 | [Collect Expected Parse Failures Without Stopping a Batch](snippets/data-processing/collect-expected-parse-failures-without-stopping-a-batch.md) | data-processing | pattern | parsing, validation |
 | [Compare Ordered Integer Time-Series Snapshots with Explicit Tolerance](snippets/data-processing/compare-ordered-integer-time-series-snapshots-with-explicit-tolerance.md) | data-processing | algorithm | data-transformation, validation |
+| [Compute a Matrix of Named Counts with One Shared Filter](snippets/data-processing/compute-a-matrix-of-named-counts-with-one-shared-filter.md) | data-processing | recipe | data-transformation, observability |
 | [Compute Linearly Weighted Moving Averages in One Pass](snippets/data-processing/compute-linearly-weighted-moving-averages-in-one-pass.md) | data-processing | recipe | data-transformation, performance-optimization |
 | [Convert Aware Datetimes to Exact Unix Microseconds](snippets/data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md) | data-processing | recipe | data-transformation, serialization |
 | [Convert Integer Deltas While Rounding Every Running Total](snippets/data-processing/convert-integer-deltas-while-rounding-every-running-total.md) | data-processing | recipe | data-transformation, interoperability |
@@ -1075,6 +1078,7 @@ not edit it by hand.
 | [Verify Synchronous Generator Cleanup Before and After First Next](snippets/testing-tooling/verify-synchronous-generator-cleanup-before-and-after-first-next.md) | testing-tooling | testing-technique | lifecycle-management, testing |
 | [Verify That an Async Collaborator Is Called and Awaited Exactly](snippets/testing-tooling/verify-that-an-async-collaborator-is-called-and-awaited-exactly.md) | testing-tooling | testing-technique | testing, validation |
 | [Wait for a Cross-Thread Callback with ThreadingMock Instead of Sleeping](snippets/testing-tooling/wait-for-a-cross-thread-callback-with-threadingmock-instead-of-sleeping.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
+| [Wait for a Test Child to Announce Its Endpoint and Reap It on Exit](snippets/testing-tooling/wait-for-a-test-child-to-announce-its-endpoint-and-reap-it-on-exit.md) | testing-tooling | testing-technique | lifecycle-management, resource-management, testing |
 | [Wait for Every Named Connector Under One Shared Deadline](snippets/testing-tooling/wait-for-every-named-connector-under-one-shared-deadline.md) | testing-tooling | testing-technique | concurrency-control, resource-management, testing, validation |
 | [Wait for Named Queue Conditions Under One Monotonic Deadline](snippets/testing-tooling/wait-for-named-queue-conditions-under-one-monotonic-deadline.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
 | [Aggregate Bounded Sampled Stacks into Deterministic Collapsed Counts](snippets/observability-operations/aggregate-bounded-sampled-stacks-into-deterministic-collapsed-counts.md) | observability-operations | algorithm | data-transformation, observability, serialization, validation |

@@ -23,7 +23,9 @@ Plan one workflow state change only when an immutable snapshot still describes t
 An explicit closed transition table defines every state and allowed directed
 edge. The planner validates that bounded table, rejects stale snapshots, and
 returns prior and new values without changing either the caller's snapshot or
-any external state.
+any external state. Recording a stage error also advances the revision,
+even though the workflow state stays the same. A small in-memory log shows
+how to make that check and write indivisible.
 
 ## When to Use
 
@@ -40,8 +42,8 @@ must calculate domain output beyond the next state and revision.
 
 ```python
 import re
-from dataclasses import dataclass
-
+from dataclasses import dataclass, replace
+from threading import Lock
 
 _MAX_STATES = 16
 _MAX_EDGES = 64
@@ -183,6 +185,38 @@ def plan_transition_for_current_attempt(
         prior=prior,
         new=WorkflowAttemptSnapshot(attempt, next_state, prior.revision + 1),
     )
+
+
+type AttemptRecord = tuple[WorkflowAttemptSnapshot, tuple[tuple[str, str], ...]]
+
+
+class AttemptErrorLog:
+    """Keep the current snapshot and ordered (stage, code) pairs together."""
+
+    def __init__(self, snapshot: WorkflowAttemptSnapshot) -> None:
+        self._lock = Lock()
+        self._record: AttemptRecord = (_validated_snapshot(snapshot), ())
+
+    def read(self) -> AttemptRecord:
+        with self._lock:
+            return self._record
+
+    def append(self, expected: WorkflowAttemptSnapshot, *, stage: str, code: str) -> None:
+        prior = _validated_snapshot(expected)
+        entry = (
+            _validated_state(stage, field="stage"),
+            _validated_state(code, field="code"),
+        )
+        with self._lock:
+            current, errors = self._record
+            if current != prior:
+                raise StaleWorkflowAttemptError("attempt changed before error append")
+            if prior.revision == _MAX_REVISION:
+                raise OverflowError("snapshot revision cannot be incremented")
+            self._record = (
+                replace(prior, revision=prior.revision + 1),
+                (*errors, entry),
+            )
 ```
 
 ## Example
@@ -226,6 +260,25 @@ assert (plan, stale_rejected) == (
     ),
     True,
 )
+
+log = AttemptErrorLog(plan.new)
+observed, errors = log.read()
+assert errors == ()
+log.append(observed, stage="parse", code="empty")
+try:
+    log.append(observed, stage="check", code="missing")
+except StaleWorkflowAttemptError:
+    pass
+else:
+    raise AssertionError("a stale write was accepted")
+
+fresh, errors = log.read()
+assert errors == (("parse", "empty"),)
+log.append(fresh, stage="check", code="missing")
+assert log.read() == (
+    WorkflowAttemptSnapshot("round-7", "running", 7),
+    (("parse", "empty"), ("check", "missing")),
+)
 ```
 
 ## Trade-offs and Limitations
@@ -235,11 +288,19 @@ endpoints must belong to the declared state tuple, making the table closed.
 Revisions use a nonnegative signed 64-bit range, and planning at its maximum
 is rejected rather than wrapping.
 
-The function performs no external mutation, persistence, clock reads, retries,
+The transition planner performs no external mutation, persistence, clock reads, retries,
 or workflow actions. A persistence layer that applies the plan must compare
 both the attempt token and revision atomically in one compare-and-swap; checking
 either value separately leaves a race. The plan does not resolve a conflict or
 decide whether an action associated with a state is safe to repeat.
+
+The log stores and returns the state as plain text and errors as immutable
+pairs, without a second decoding step. Each append copies the error tuple,
+so keep this history short. The lock protects only writers sharing this log.
+For durable storage, commit the revision change and the error append together
+in one transaction, using the same conditional update as state transitions.
+After a conflict, read again and check that the error still applies before
+retrying. Never reuse an attempt token for a different run.
 
 ## Related Snippets
 
