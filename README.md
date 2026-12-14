@@ -17,15 +17,15 @@ not edit it by hand.
 
 | Category | Scope | Snippets |
 | --- | --- | ---: |
-| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 59 |
+| [Python Language](snippets/python-language/README.md) | Python data-model, typing, decorator, descriptor or metaprogramming semantics are the learning objective, not merely the implementation language. | 60 |
 | [Algorithms and Data Structures](snippets/algorithms-data-structures/README.md) | A general computational procedure, complexity property or data structure determines correctness independent of a product domain. | 256 |
-| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 51 |
+| [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 129 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 131 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
 | [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 77 |
-| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 111 |
+| [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 112 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
 | [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 92 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
@@ -34,6 +34,7 @@ not edit it by hand.
 
 | Snippet | Category | Type | Use Cases |
 | --- | --- | --- | --- |
+| [Accept Legacy String Values While Emitting Canonical Enum Values](snippets/python-language/accept-legacy-string-values-while-emitting-canonical-enum-values.md) | python-language | idiom | configuration, interoperability |
 | [Add Bounded Stage Context Without Replacing an Exception](snippets/python-language/add-bounded-stage-context-without-replacing-an-exception.md) | python-language | idiom | observability, validation |
 | [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](snippets/python-language/apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md) | python-language | recipe | data-transformation, validation |
 | [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](snippets/python-language/attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md) | python-language | pattern | lifecycle-management, resource-management |
@@ -382,6 +383,7 @@ not edit it by hand.
 | [Request an Event Loop Result from a Worker Thread](snippets/concurrency-lifecycle/request-an-event-loop-result-from-a-worker-thread.md) | concurrency-lifecycle | recipe | concurrency-control |
 | [Restore Thread-Local State Between Jobs on a Reused Worker](snippets/concurrency-lifecycle/restore-thread-local-state-between-jobs-on-a-reused-worker.md) | concurrency-lifecycle | recipe | concurrency-control, lifecycle-management |
 | [Reuse One Pending Future Across Non-Cancelling Poll Timeouts](snippets/concurrency-lifecycle/reuse-one-pending-future-across-non-cancelling-poll-timeouts.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
+| [Reuse One Scratch Buffer per Thread Pool Worker](snippets/concurrency-lifecycle/reuse-one-scratch-buffer-per-thread-pool-worker.md) | concurrency-lifecycle | recipe | concurrency-control, resource-management |
 | [Run an Async Worker on Clock-Aligned Ticks Without Catch-Up](snippets/concurrency-lifecycle/run-an-async-worker-on-clock-aligned-ticks-without-catch-up.md) | concurrency-lifecycle | pattern | automation, concurrency-control, lifecycle-management |
 | [Run Bounded Thread Work by Priority and Submission Order](snippets/concurrency-lifecycle/run-bounded-thread-work-by-priority-and-submission-order.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
 | [Run Bounded Weighted Jobs Under Shared Process Capacity](snippets/concurrency-lifecycle/run-bounded-weighted-jobs-under-shared-process-capacity.md) | concurrency-lifecycle | pattern | concurrency-control, lifecycle-management, resource-management |
@@ -509,6 +511,7 @@ not edit it by hand.
 | [Audit Bounded Keyed Half-Open Intervals with Gap and Overlap Evidence](snippets/data-processing/audit-bounded-keyed-half-open-intervals-with-gap-and-overlap-evidence.md) | data-processing | algorithm | data-transformation, validation |
 | [Audit Candidate pandas Downcasts Before Applying Them](snippets/data-processing/audit-candidate-pandas-downcasts-before-applying-them.md) | data-processing | integration | data-transformation, performance-optimization, resource-management, validation |
 | [Audit pandas Missing-Value Shares Against Column Policies](snippets/data-processing/audit-pandas-missing-value-shares-against-column-policies.md) | data-processing | integration | data-transformation, validation |
+| [Batch Adjacent Key Runs Without Splitting a Run](snippets/data-processing/batch-adjacent-key-runs-without-splitting-a-run.md) | data-processing | recipe | data-transformation, resource-management |
 | [Batch Items by Estimated Byte Size](snippets/data-processing/batch-items-by-estimated-byte-size.md) | data-processing | algorithm | data-transformation, resource-management |
 | [Bound Forward Counter Deltas from Two Modular Readings](snippets/data-processing/bound-forward-counter-deltas-from-two-modular-readings.md) | data-processing | recipe | data-transformation, observability, validation |
 | [Branch SHA-256 Digests After One Shared Prefix](snippets/data-processing/branch-sha-256-digests-after-one-shared-prefix.md) | data-processing | recipe | data-transformation, performance-optimization |
@@ -524,6 +527,7 @@ not edit it by hand.
 | [Co-Group Bounded Sorted Integer Keys with Full-Outer Coverage](snippets/data-processing/co-group-bounded-sorted-integer-keys-with-full-outer-coverage.md) | data-processing | algorithm | data-transformation, validation |
 | [Collect Expected Parse Failures Without Stopping a Batch](snippets/data-processing/collect-expected-parse-failures-without-stopping-a-batch.md) | data-processing | pattern | parsing, validation |
 | [Compare Ordered Integer Time-Series Snapshots with Explicit Tolerance](snippets/data-processing/compare-ordered-integer-time-series-snapshots-with-explicit-tolerance.md) | data-processing | algorithm | data-transformation, validation |
+| [Compute Linearly Weighted Moving Averages in One Pass](snippets/data-processing/compute-linearly-weighted-moving-averages-in-one-pass.md) | data-processing | recipe | data-transformation, performance-optimization |
 | [Convert Aware Datetimes to Exact Unix Microseconds](snippets/data-processing/convert-aware-datetimes-to-exact-unix-microseconds.md) | data-processing | recipe | data-transformation, serialization |
 | [Count Changed Positions Between Two Run-Length Encoded Sequences](snippets/data-processing/count-changed-positions-between-two-run-length-encoded-sequences.md) | data-processing | algorithm | data-transformation, validation |
 | [Count Distinct Active Keys in a Trailing Event Window](snippets/data-processing/count-distinct-active-keys-in-a-trailing-event-window.md) | data-processing | algorithm | data-transformation, observability |
@@ -845,6 +849,7 @@ not edit it by hand.
 | [Inspect a Bounded Native FLAC Metadata Prefix without Decoding Audio](snippets/configuration-serialization/inspect-a-bounded-native-flac-metadata-prefix-without-decoding-audio.md) | configuration-serialization | recipe | interoperability, parsing, security, validation |
 | [Inspect Bounded PNG Critical-Chunk Structure without Decompressing Pixels](snippets/configuration-serialization/inspect-bounded-png-critical-chunk-structure-without-decompressing-pixels.md) | configuration-serialization | recipe | interoperability, parsing, security, validation |
 | [Interleave Two Unsigned Coordinates into a Morton Key](snippets/configuration-serialization/interleave-two-unsigned-coordinates-into-a-morton-key.md) | configuration-serialization | algorithm | data-transformation, serialization |
+| [Keep JSON Number Spellings Distinct from Quoted Text](snippets/configuration-serialization/keep-json-number-spellings-distinct-from-quoted-text.md) | configuration-serialization | recipe | interoperability, parsing |
 | [Load a Bounded Allocation Rule with Marshmallow Cross-Field Validation](snippets/configuration-serialization/load-a-bounded-allocation-rule-with-marshmallow-cross-field-validation.md) | configuration-serialization | integration | configuration, validation |
 | [Load a Bounded Protobuf Descriptor Set in Dependency Order](snippets/configuration-serialization/load-a-bounded-protobuf-descriptor-set-in-dependency-order.md) | configuration-serialization | integration | interoperability, serialization, validation |
 | [Match a Client Against a Bounded Platform Availability Rule](snippets/configuration-serialization/match-a-client-against-a-bounded-platform-availability-rule.md) | configuration-serialization | recipe | configuration, interoperability, validation |

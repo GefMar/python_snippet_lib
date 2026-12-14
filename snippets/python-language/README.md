@@ -8,6 +8,7 @@ are the learning objective, not merely the implementation language.
 <!-- catalog:category:start -->
 | Snippet | Type | Use Cases | Problem |
 | --- | --- | --- | --- |
+| [Accept Legacy String Values While Emitting Canonical Enum Values](accept-legacy-string-values-while-emitting-canonical-enum-values.md) | idiom | configuration, interoperability | Accept a small set of legacy input spellings while writing only current values back to configuration. |
 | [Add Bounded Stage Context Without Replacing an Exception](add-bounded-stage-context-without-replacing-an-exception.md) | idiom | observability, validation | Add one bounded diagnostic note at a synchronous stage boundary, then re-raise the same exception without replacing its type or traceback chain. |
 | [Apply Partial Dataclass Updates with an Omitted-Value Sentinel](apply-partial-dataclass-updates-with-an-omitted-value-sentinel.md) | recipe | data-transformation, validation | Use a unique sentinel to distinguish an omitted dataclass patch field from an explicit None, false, or zero value. |
 | [Attach Best-Effort Cleanup with weakref.finalize Without Retaining the Owner](attach-best-effort-cleanup-with-weakref-finalize-without-retaining-the-owner.md) | pattern | lifecycle-management, resource-management | Attach one at-most-once best-effort cleanup callback without letting the finalizer's callback or arguments retain its weakly referenced owner. |
