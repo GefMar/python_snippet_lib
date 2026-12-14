@@ -22,12 +22,12 @@ not edit it by hand.
 | [Concurrency and Lifecycle](snippets/concurrency-lifecycle/README.md) | Scheduling, synchronization, cancellation, task ownership or thread/process/resource lifecycle is the primary invariant. | 52 |
 | [Reliability and Resilience](snippets/reliability-resilience/README.md) | Failure policy such as retry, deadline, idempotency, fallback, recovery, cache correctness or lease behavior is the primary invariant. | 37 |
 | [Networking and Protocols](snippets/networking-protocols/README.md) | Wire format, transport, HTTP/RPC/socket behavior or protocol-client semantics determine correctness. | 65 |
-| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 131 |
+| [Data Processing](snippets/data-processing/README.md) | Tabular, streaming, ETL or validation pipeline transformation is the primary problem. | 134 |
 | [Machine Learning and Statistics](snippets/machine-learning-statistics/README.md) | Statistical assumptions, model behavior, features or evaluation semantics determine correctness. | 83 |
-| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 77 |
+| [Storage and Databases](snippets/storage-databases/README.md) | Durability, transaction, query, migration, filesystem or persistence semantics determine correctness. | 78 |
 | [Configuration and Serialization](snippets/configuration-serialization/README.md) | Configuration acquisition/layering or representation, schema, codec and serialization semantics determine correctness. | 112 |
 | [Security and Privacy](snippets/security-privacy/README.md) | A threat model, cryptographic, authentication, authorization, redaction, privacy or hostile-input invariant is central. | 34 |
-| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 92 |
+| [Testing and Tooling](snippets/testing-tooling/README.md) | The primary consumer is a test/build/developer workflow and the taught behavior is how that workflow is constructed or validated. | 93 |
 | [Observability and Operations](snippets/observability-operations/README.md) | Telemetry, logging, metrics, monitoring or operational automation is the primary behavior. | 47 |
 
 ### Snippets
@@ -546,6 +546,7 @@ not edit it by hand.
 | [Expand and Merge Bounded Structured Key Pairs with Stable Deduplication](snippets/data-processing/expand-and-merge-bounded-structured-key-pairs-with-stable-deduplication.md) | data-processing | algorithm | data-transformation, performance-optimization, validation |
 | [Expand Dotted Text Fields Without Overwriting Parent Values](snippets/data-processing/expand-dotted-text-fields-without-overwriting-parent-values.md) | data-processing | recipe | data-transformation, validation |
 | [Extract a Finite 2D Bounding Box from Bounded WKB](snippets/data-processing/extract-a-finite-2d-bounding-box-from-bounded-wkb.md) | data-processing | integration | data-transformation, parsing, validation |
+| [Extract Active Spans from a Boolean Mask with a Gap Budget](snippets/data-processing/extract-active-spans-from-a-boolean-mask-with-a-gap-budget.md) | data-processing | recipe | data-transformation, observability |
 | [Extract Bounded Anchor Targets from HTML with HTMLParser](snippets/data-processing/extract-bounded-anchor-targets-from-html-with-htmlparser.md) | data-processing | recipe | data-transformation, parsing, validation |
 | [Extract Bounded Features with an Explicit Abstention Outcome](snippets/data-processing/extract-bounded-features-with-an-explicit-abstention-outcome.md) | data-processing | algorithm | data-transformation, validation |
 | [Extract Flat XML Records and Detach Processed Elements](snippets/data-processing/extract-flat-xml-records-and-detach-processed-elements.md) | data-processing | recipe | parsing, resource-management |
@@ -578,6 +579,7 @@ not edit it by hand.
 | [Measure Elapsed Time Across a Repeated Local Hour](snippets/data-processing/measure-elapsed-time-across-a-repeated-local-hour.md) | data-processing | recipe | data-transformation |
 | [Measure Time Above a Threshold Between Linear Samples](snippets/data-processing/measure-time-above-a-threshold-between-linear-samples.md) | data-processing | algorithm | data-transformation, observability |
 | [Measure Time in a State Within a Half-Open Window](snippets/data-processing/measure-time-in-a-state-within-a-half-open-window.md) | data-processing | algorithm | data-transformation |
+| [Measure Time Since the Previous Event for Each Key](snippets/data-processing/measure-time-since-the-previous-event-for-each-key.md) | data-processing | recipe | data-transformation, observability |
 | [Merge Bounded Row Batches with a First-Seen Schema Union](snippets/data-processing/merge-bounded-row-batches-with-a-first-seen-schema-union.md) | data-processing | algorithm | data-transformation, validation |
 | [Merge-Join Bounded Sorted Records with Duplicate-Key Cartesian Matches](snippets/data-processing/merge-join-bounded-sorted-records-with-duplicate-key-cartesian-matches.md) | data-processing | algorithm | data-transformation, validation |
 | [Three-Way Merge Bounded Flat String Mappings with Conflict Evidence](snippets/data-processing/merge-three-way-bounded-flat-string-mappings-with-conflict-evidence.md) | data-processing | algorithm | data-transformation, validation |
@@ -597,6 +599,7 @@ not edit it by hand.
 | [Read Bounded CSV Text into pandas Under an Explicit Schema](snippets/data-processing/read-bounded-csv-text-into-pandas-under-an-explicit-schema.md) | data-processing | integration | data-transformation, parsing, validation |
 | [Read CSV from a Borrowed Binary Stream Without Closing It](snippets/data-processing/read-csv-from-a-borrowed-binary-stream-without-closing-it.md) | data-processing | recipe | parsing, resource-management |
 | [Reconcile a Bounded Partial Record Under Explicit Field Policies](snippets/data-processing/reconcile-a-bounded-partial-record-under-explicit-field-policies.md) | data-processing | pattern | concurrency-control, data-transformation, validation |
+| [Reconstruct UTC Dates Across Midnight in Time-Only Logs](snippets/data-processing/reconstruct-utc-dates-across-midnight-in-time-only-logs.md) | data-processing | recipe | data-transformation, validation |
 | [Reject Ambiguous DictReader Headers and Ragged CSV Rows](snippets/data-processing/reject-ambiguous-dictreader-headers-and-ragged-csv-rows.md) | data-processing | recipe | parsing, validation |
 | [Rename Record Keys Simultaneously Without Collisions](snippets/data-processing/rename-record-keys-simultaneously-without-collisions.md) | data-processing | recipe | data-transformation, validation |
 | [Reorder Bounded Out-of-Order Timestamped Records Under a Declared Lateness Bound](snippets/data-processing/reorder-bounded-out-of-order-timestamped-records-under-a-declared-lateness-bound.md) | data-processing | pattern | data-transformation, resource-management, validation |
@@ -778,6 +781,7 @@ not edit it by hand.
 | [Reject Ambiguous SQLite Row Aliases Before Fetching](snippets/storage-databases/reject-ambiguous-sqlite-row-aliases-before-fetching.md) | storage-databases | pattern | persistence, validation |
 | [Replace a Complete Bounded SQLite Cache Snapshot with a Generation](snippets/storage-databases/replace-a-complete-bounded-sqlite-cache-snapshot-with-a-generation.md) | storage-databases | pattern | caching, persistence, retry-recovery |
 | [Replace a File Atomically with a Sibling Temporary File](snippets/storage-databases/replace-a-file-atomically-with-a-sibling-temporary-file.md) | storage-databases | recipe | persistence, resource-management |
+| [Replay a Text Record Using an Opaque Stream Position](snippets/storage-databases/replay-a-text-record-using-an-opaque-stream-position.md) | storage-databases | recipe | parsing, resource-management |
 | [Report Missing and Extra POSIX Permission Bits Without Changing a File](snippets/storage-databases/report-missing-and-extra-posix-permission-bits-without-changing-a-file.md) | storage-databases | recipe | observability, validation |
 | [Restore Independent In-Memory SQLite Fixtures from One Trusted Byte Snapshot](snippets/storage-databases/restore-independent-in-memory-sqlite-fixtures-from-one-trusted-byte-snapshot.md) | storage-databases | recipe | persistence, resource-management, testing |
 | [Scope Caller-Owned SQLite Work with an Explicit Savepoint](snippets/storage-databases/scope-caller-owned-sqlite-work-with-an-explicit-savepoint.md) | storage-databases | pattern | persistence, resource-management |
@@ -957,6 +961,7 @@ not edit it by hand.
 | [Build Configuration Help from Dataclass Field Docs](snippets/testing-tooling/build-configuration-help-from-dataclass-field-docs.md) | testing-tooling | recipe | automation, configuration, testing |
 | [Capture Executed Lines for One Code Object with sys.monitoring](snippets/testing-tooling/capture-executed-lines-for-one-code-object-with-sys-monitoring.md) | testing-tooling | testing-technique | observability, testing |
 | [Capture Mutable Mock Arguments at Call Time](snippets/testing-tooling/capture-mutable-mock-arguments-at-call-time.md) | testing-tooling | testing-technique | testing, validation |
+| [Capture Syntax Warnings Without Executing Python Source](snippets/testing-tooling/capture-syntax-warnings-without-executing-python-source.md) | testing-tooling | testing-technique | testing, validation |
 | [Capture Unraisable Exception Types in a Scoped Test](snippets/testing-tooling/capture-unraisable-exception-types-in-a-scoped-test.md) | testing-tooling | testing-technique | lifecycle-management, observability, testing |
 | [Check a Bounded Complete History for Linearizability Against a Deterministic Model](snippets/testing-tooling/check-a-bounded-complete-history-for-linearizability-against-a-deterministic-model.md) | testing-tooling | testing-technique | concurrency-control, testing, validation |
 | [Check a Decorated Call Against Both Public and Wrapper Signatures](snippets/testing-tooling/check-a-decorated-call-against-both-public-and-wrapper-signatures.md) | testing-tooling | testing-technique | testing, validation |
