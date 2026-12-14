@@ -98,7 +98,9 @@ assert asyncio.run(exercise()) == ("ValueError", ["LookupError"])
 The handler is shared by the whole loop. Do not overlap probes or replace
 the handler concurrently. Other loops may omit the handle, causing a
 timeout just like a callback that succeeds. The timeout cannot interrupt
-a callback that blocks the loop. Await actual tasks directly instead.
+a callback that blocks the loop. If the waiting task is cancelled before
+the callback fails, the previous handler can still receive that failure.
+Await actual tasks directly instead.
 
 ## Related Snippets
 
