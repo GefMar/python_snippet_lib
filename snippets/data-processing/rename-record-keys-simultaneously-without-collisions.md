@@ -16,7 +16,7 @@ related:
 
 ## Idea and Problem
 
-Apply a set of field renames in one pass over the original record so that swaps and longer cycles preserve every value.
+Apply field renames using the original names so that swaps and longer cycles preserve every value.
 
 Looking up the destination for each original name avoids feeding a newly
 created name into another rule. Build a fresh dictionary and check for a

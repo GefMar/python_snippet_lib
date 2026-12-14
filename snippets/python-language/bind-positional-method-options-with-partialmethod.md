@@ -17,9 +17,9 @@ related:
 
 Expose named operations that fix one method argument while still binding each call to the correct instance.
 
-An ordinary partial stored on a class does not bind the receiver like
-a method. A partial method binds the underlying function to the instance
-first and then supplies the preset positional argument.
+The receiver has to come before the preset option. With `partialmethod`,
+the underlying function binds to the instance first, then receives the
+preset positional argument followed by the caller's arguments.
 
 ## When to Use
 
